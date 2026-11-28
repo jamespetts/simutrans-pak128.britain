@@ -175,6 +175,10 @@ layer thickness does not change the price.
 
 - **The conversion chain.** `0.00396311` and `0.09511464` reproduce the workbook columns; the
   `PER_KM = 252.3` constant is correct to 0.01 per cent. `[CODE New ex-15 @ 81ffb5911]`
+- **The 2026-11-28 engine arithmetic.** `set_scale_generic` now rounds the per-tile `price` to the
+  nearest unit and carries maintenance in `maintenance_milli`, so the exact workbook factors are
+  correct to the final rounding; the old integer truncation is gone.
+  `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
 - **The 125 m tile.** Every way is priced per kilometre, and the eight tiles cancel the
   `meters_per_tile/1000` scale for both capital and maintenance.
 - **The `.dat` prices.** They are the quantity under audit and were not used as evidence.
@@ -184,8 +188,9 @@ layer thickness does not change the price.
   1569, dataobj/settings.cc 4049]`
 - **A handful of rows.** The same failure produces the nine over-half rows, the eleven negatives,
   the eight-fold maintenance error, the 60-fold motorway maintenance error, the elevated-way error
-  of up to 7,241-fold, and one way-sheet value above the signed 32-bit field that is a binder
-  artefact rather than a genuine price.
+  of up to 7,241-fold, and one way-sheet value that was above the old signed 32-bit field and is a
+  binder artefact rather than a genuine price. The 64-bit cost field now holds that value; it does
+  not make the value genuine.
 
 ## 3. Capital: the scope failure
 
@@ -393,7 +398,7 @@ or a matching scope. Seven of the nine measured way binds are wrong:
 |---|---:|---|---|---|
 | Barge canal | GBP500 (1891) | GBP/km | a boat hull; the note says "hull cost; engines a further 336" | false measured target |
 | Narrowboat canal | GBP900 (1935) | GBP/km | a number from a multi-item forum post | false measured target |
-| Large ship canal | GBP15,000,000 (1894) | GBP/km | a whole 58 km project | 54.8x too high; 3,984,111,893 raw units, above the signed 32-bit field |
+| Large ship canal | GBP15,000,000 (1894) | GBP/km | a whole 58 km project | 54.8x too high; 3,984,111,893 raw units, now representable in the 64-bit field but a whole-project artefact |
 | Ship canal (improved) | GBP300,000 (1905) | GBP/km | a whole 9 km project | 9.0x too high |
 | 41 lb tramway | GBP600 (1911) | GBP/km | the tram forge rate, GBP600/mile | measured-side negative |
 | Concrete runway | GBP69 (1990) | GBP/km | GBP69 per square metre | 45,000x too low; measured-side negative |
@@ -462,7 +467,8 @@ The scope of each measured price still has to be recorded, because the arithmeti
   `simtool.cc` 2888, `grund.cc` 803-813). This makes the new-build charge and the renewal charge
   exact for every object and preserves the parallel-way discount. It requires a `.pak` format change
   (descriptor field plus reader/writer version) and a new engine and pakset release. It is a
-  refinement, not a requirement, and can be bundled with the signed 32-bit field decision.
+  refinement, not a requirement; it no longer needs to be bundled with the field-width decision
+  because the 64-bit cost field is now available, but it still needs its own pak-format change.
 - **Zero forge for non-canal waytypes (rejected).** It removes a real distinction, loses the
   new-build premium and the parallel-way discount, and contradicts the user's direction.
 - **Keep the current midpoint (rejected).** Rule 0 and the user's direction.

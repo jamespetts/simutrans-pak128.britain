@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ 2ec587a; New ex-15 working tree, 2026-11-23
+verified: simutrans-extended ex-15 @ 2a60e66159 and 3a648db873 plus the 2026-11-28 working tree;
+  New ex-15 working tree, 2026-11-28
 ---
 # Vehicle cost model
 
@@ -57,12 +58,16 @@ on these functions, but every claim here was read on `ex-15`).
 - `karte_t::set_scale` passes `scale_factor = get_meters_per_tile()` to every vehicle descriptor,
   and to ways, tunnels, bridges, way objects, station buildings, goods, industries and signals.
   Depots, headquarters and city buildings are absent, so they are not scaled.
-  `SIMTYPES.H set_scale_generic<T>(value, f) = value x f / 1000`, integer division.
-  `[CODE simutrans-extended ex-15 @ 2ec587a]`
-- `obj_desc_transport_related_t::set_scale` computes `price = base_cost x scale_factor / 1000`,
-  and the same for `maintenance` and `way_only_cost`; `vehicle_desc_t::set_scale` additionally
-  scales `upgrade_price`, `fixed_cost`, `initial_overhaul_cost` and `max_overhaul_cost`.
-  **`running_cost` is not scaled.** `[CODE simutrans-extended ex-15 @ 2ec587a]`
+  `SIMTYPES.H set_scale_generic<T>(value, f)` now rounds `(value × f + 500) / 1000` to the nearest
+  whole unit (halves up); `maintenance_milli` carries the exact `value × f` for recurring
+  maintenance. `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
+- `obj_desc_transport_related_t::set_scale` computes `price = base_cost × scale_factor / 1000`
+  (rounded, `sint64`), `maintenance` (the rounded whole-unit value for comparisons) and
+  `maintenance_milli` (the exact scaled value in thousandths); `vehicle_desc_t::set_scale`
+  additionally scales `upgrade_price`, `fixed_cost`, `initial_overhaul_cost` and
+  `max_overhaul_cost`. **`running_cost` is not scaled.** `base_cost` and `price` are `sint64`, so the
+  `.dat` cost is no longer limited to 2,147,483,647.
+  `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
 - The `.dat` value is the 1900 nominal. `config/prices.tab` line 2: "100% = the price specified in
   the .dat file (adjusted for meters per tile and bits per month)". At display or charge the engine
   applies the **object type's own series** for the current month:
@@ -100,37 +105,32 @@ on these functions, but every claim here was read on `ex-15`).
 `.dat`: `cost=650000`, `runningcost=51`, `fixed_cost=10677`. Series at Jan 1891:
 `vehicle purchase` 80, `general` 97.
 
-| Figure | Arithmetic | At 125 m/tile | At 120 m/tile |
-|---|---|---|---|
-| Price | 650,000 x 0.125 = 81,250; x 80/100 = 65,000; /100 | **650.00** | **624.00** |
-| Maintenance per km | 51 x 97/100 = 49; /100 | **0.49** | **0.49** |
-| Maintenance per month | 10,677 x 0.125 = 1,334; x 97/100 = 1,293; x2 = 2,586; /100 | **25.86** | **24.84** |
+| Figure | Arithmetic | At 125 m/tile |
+|---|---|---|
+| Price | 650,000 x 0.125 = 81,250; x 80/100 = 65,000; /100 | **650.00** |
+| Maintenance per km | 51 x 97/100 = 49.47; /100 | **0.49** |
+| Maintenance per month | 10,677 x 0.125 = 1,334.625; x 97/100 = 1,294.586; x2 = 2,589.17; /100 | **25.89 exact** |
 
-The user's 2026-11-22 screenshot shows 624.00 / 0.49 / 24.84. `runningcost` is the control: it is
-not tile-scaled, so it is identical at both settings, and its 0.49 fixes the date (general 97) and
-the conversion. The two scaled figures are both 4 per cent below the 125 m/tile prediction, which
-is exactly the ratio 120/125. The three figures therefore reproduce the dialog only at
-`meters_per_tile = 120`. Setting `METERS_PER_TILE` on the workbooks' Params sheet to 120 gives
-624.00 / 0.49 / 24.86; the last differs by 0.02 from the dialog because the engine truncates to an
-integer at each step (1,281 -> 1,242 -> 2,484 -> 24.84) while the workbook multiplies exactly.
-Either the game in the screenshot did not load the pakset's `config/simuconf.tab` (125), or its
-setting was changed; this is recorded as an open question, not as an inference about the `.dat`
-values. A fresh game with the checked-out config should show 650.00 / 0.49 / 25.86.
+`runningcost` is the control: it is not tile-scaled, so it is identical at any setting, and its 0.49
+fixes the date (general 97) and the conversion. The 2026-11-22 screenshot's 624.00/24.84 was the
+pre-fix stale 120 scale from the pakset's `demo.sve`, not the 125 world; commit `2a60e66159` fixed
+that. The correct 125 reading is 650.00/0.49/25.89.
 
-The table gives the engine's integer-truncated results. Exact multiplication gives 0.4947 for the
-per-kilometre charge and 25.89 for the monthly one; the engine casts to integers after each step
-(`1,334 -> 1,293 -> 2,586`), so a workbook built on exact arithmetic will differ in the second
-decimal place.
-`[USER-DIRECTION:2026-11-22]` `[CODE New ex-15]`
+The engine rounds the fixed-cost step to 1,335, so its monthly result is 25.90; the exact product is
+25.89, which is the figure the workbook uses. The per-kilometre charge 0.4947 is displayed as 0.49
+because the per-km amount is a whole Simucent; the workbook's 0.49 is correct.
+`[USER-DIRECTION:2026-11-22]` `[CODE simutrans-extended ex-15 @ 2a60e66159 and working tree,
+2026-11-28]`
 
 ### What the example does not say
 
 - It does not make the `.dat` values 1891 prices. They are 1900 prices; the 1891 figure is the
   1900 figure deflated by the vehicle-purchase index. Writing 624 (or 650) into `cost` would
   double-count the deflation.
-- The four per cent tile difference is a settings difference, not an inflation effect. The
-  `general` index at 1890 is 96, which happens to equal 120/125; that coincidence is what made the
-  earlier derivation look like a second index.
+- The four per cent tile difference was the pre-fix stale 120 scale from the pakset's `demo.sve`,
+  not an inflation effect. The `general` index at 1890 is 96, which happens to equal 120/125; that
+  coincidence is what made the earlier derivation look like a second index. The fix is commit
+  `2a60e66159` in the engine repository.
 
 ## Per-kilometre cost
 
@@ -167,23 +167,18 @@ decimal place.
   the game month and raises the charge proportionally; lowering `meters_per_tile` shortens the
   tile and lowers it. Only the ratio of the two is visible in the `.dat` figure.
 - The same factor applies to **way, bridge, tunnel, way-object and building maintenance**.
-  `weg_t` and `gebaeude_t` book `get_maintenance()` into the player's `maintenance[waytype]`
-  accumulator; `finance_t::get_maintenance_with_bits` then applies
-  `calc_adjusted_monthly_figure` and the `infrastructure` series (buildings: `buildings`).
-  A way's `.dat` maintenance therefore costs `.dat x 0.02` SC per km per month at the pakset
-  settings, not `.dat x 0.01`. The earlier workbooks applied the doubling to vehicles only and
-  understated every infrastructure and building maintenance row by a factor of two.
-  `[CODE simutrans-extended ex-15 @ 2ec587a]`
-- The way tooltip and the charge do not agree. The charge path above applies the doubling and the
-  `infrastructure` index; the tooltip path (`tool_build_way_t::get_tooltip` ->
-  `tooltip_with_price_maintenance`) divides the per-kilometre figure by 100. For `wssri`
-  (`maintenance=450`) the charge at the price reading's own index (188, 1930) is
-  16.85 SC per km per month, and without the doubling it would still be 8.42; the tooltip showed
-  4.21. That figure is reproducible only with the index at 94 and no doubling, which contradicts
-  the price reading in the same tooltip. The maintenance line of the way tooltip is therefore
-  unreliable; do not calibrate way maintenance from it. The booking code, not the tooltip, is the
-  authority.
-  `[CODE simutrans-extended ex-15 @ 2ec587a]`
+  `weg_t` books `get_maintenance_milli()` into the player's `maintenance[waytype]` accumulator;
+  `finance_t::get_maintenance_with_bits` then applies `calc_adjusted_monthly_figure` and the
+  `infrastructure` series (buildings: `buildings`). A way's `.dat` maintenance therefore costs
+  `.dat x 0.02` SC per km per month at the pakset settings, not `.dat x 0.01`. The earlier
+  workbooks applied the doubling to vehicles only and understated every infrastructure and building
+  maintenance row by a factor of two.
+  `[CODE simutrans-extended ex-15 @ 2a60e66159 and working tree, 2026-11-28]`
+- The way tooltip and the charge agree. The charge path above applies the doubling and the
+  `infrastructure` index to the exact milli value; the structured tooltip uses
+  `get_maintenance_milli()`, the same monthly factor and the tool's own series. For `wssri`
+  (`maintenance=500`) the 1900 maintenance is **10.00** SC per km per month.
+  `[CODE simutrans-extended ex-15 @ 2a60e66159, 3a648db873 and working tree, 2026-11-28]`
 - The tile factor is the same one applied to factory output and passenger generation. For a
   monthly charge the reason for dividing by it is not documented in the engine; see the open
   questions.

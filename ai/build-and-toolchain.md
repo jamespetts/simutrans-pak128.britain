@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New master @ 92c7b701c
+verified: New master @ 92c7b701c; the 2026-11-28 makeobj/64-bit note checked on the New ex-15 working
+  tree, 2026-11-28
 ---
 # Build and toolchain
 
@@ -53,6 +54,14 @@ verified: New master @ 92c7b701c
   run the build with `C:\msys64\mingw64\bin` on `PATH`. A static relink was attempted and failed
   on the MSYS2 zlib link order, so the dynamic binary is the working build.
   `[CODE New ex-15 @ f60346f99 (working tree), 2026-11-27]`
+- **The 2026-11-28 makeobj adds 64-bit cost fields.** The engine `Makeobj-Extended.exe` dated
+  2026-11-28 22:24 writes a 69-byte way node with the appended 64-bit `cost` and `way_only_cost`;
+  the old writer wrote 53 bytes. It was copied over `New/makeobj-extended`,
+  `New/Makeobj-Extended-ex-15.exe` and `New/Makeobj-Extended.exe`. A test `.dat` with
+  `cost=7600000000` compiled to `price64 = 7600000000`; the old writer wrote only the truncated
+  32-bit field. A `.dat` cost above 2,147,483,647 is therefore written in full only with this
+  makeobj or later. Run it with `C:\msys64\mingw64\bin` on `PATH`.
+  `[EXECUTION-VERIFIED:2026-11-28]`
 - **Folder argument separator.** A whole folder can be compiled directly from PowerShell with
   `.\makeobj-extended PAK128 pak128.Britain-Ex/citycars.pak citycars/` from `New/`. The source
   folder must end in a **forward slash**. Two wrong forms both fail without a useful message: a

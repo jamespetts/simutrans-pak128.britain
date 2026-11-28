@@ -59,6 +59,14 @@ for new engine features.
   at full bunker, 144-924 km with a median of 360, now that the engine is gaining replenishment.
   Recorded with the figures in [fuel/steam](fuel/steam.md#range). What is still wanted is a water
   range, which no source in the pakset supplies. `[OPEN:2026-11-24]`
+- **15.x engine-feature data: maintenance, replenishment and depot capacity.** The 15.x engine
+  reads maintenance and overhaul fields, range and replenishment fields, depot maintenance
+  capacity and automatic-upgrade fields that the pakset does not yet populate across the fleet.
+  The field-by-field requirements, defaults and consequences are in
+  [engine-feature-gaps](engine-feature-gaps.md). The outstanding work is to set a per-class
+  maintenance and overhaul policy, add rail and air replenishment facilities with the correct
+  waytype, calibrate replenishment times, and set depot maintenance capacity.
+  `[OPEN:2026-11-28]`
 - **Steam tram fuel and power re-based on measured company accounts.** The six tram engines now carry
   1,600-3,100 g of coke per km from Kinnear Clark's reproduction of the tramway companies' coal
   returns, not the sheet's unsourced grate-area guess. The finding is that a tram engine's fire is

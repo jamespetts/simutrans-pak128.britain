@@ -16,8 +16,8 @@ Priority scale: 0 = critical showstopper (reserved); 1 = severe; 2 = significant
 
 ## Engine bugs
 
-Pakset bugs are listed above. Defects in the Simutrans-Extended engine that block pakset work
-are recorded in [engine-bugs](engine-bugs.md), because they are fixed in a different repository.
+Pakset bugs are listed above. Open engine defects and decisions that block pakset work are recorded
+in [engine-bugs](engine-bugs.md), because their fixes are made in a different repository.
 
 ## Notes
 

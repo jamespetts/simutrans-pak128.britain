@@ -108,7 +108,7 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   own `cost` field is never read. Depot maintenance is chargeable through the `.dat` `maintenance`
   field, which is unscaled at 0.00792622 GBP per raw per month. Setting `level`, `maintenance` and
   the setting must be done as one operation. Limitation and proposed engine fix:
-  [engine-bugs](engine-bugs.md) §4; figures:
+  [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price); figures:
   [cost-balancing/research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4.
   `[CODE simutrans-extended ex-15 @ ebf26cfb9b]`
 - **Mean annual distance is a class and era table, not a per-row default.** The value converts an

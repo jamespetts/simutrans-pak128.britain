@@ -29,12 +29,13 @@ Simucredit. The pakset uses two conversions because the engine has two timescale
 The ratio between them is 76.0917, the workbook's time compression.
 [prices-config](prices-config.md), [balance-conversion-check](balance-conversion-check.md)
 
-**The capital rate is settled by measurement.** [balance-conversion-check](balance-conversion-check.md)
-reads the engine's tooltip path: `set_scale` multiplies the `.dat` value by `meters_per_tile / 1000`,
-the tooltip multiplies by `base_meters_per_tile / meters_per_tile`, the length factors cancel, and
-`money_to_string` divides by 100. Two screenshots of `wssri-intermediate` (`cost=90000`, forge 15,000)
-confirm it: (90,000 + 15,000) × 0.00396311 = **£416 a kilometre**. They display 1,974.00 and 1,100.00,
-the same object under the `infrastructure` index at 188 (1930) and 104.76 (about 1910).
+**The capital rate is settled by the engine path and the in-game confirmation.**
+[balance-conversion-check](balance-conversion-check.md): `set_scale` multiplies the `.dat` value by
+`meters_per_tile / 1000`, the tooltip multiplies by `1000 / meters_per_tile`, the length factors
+cancel, and the display divides by 100. At 125 m/tile and 1900, `wssri` (`cost=75000`) displays
+750.00 a kilometre and `wssr_light` (`cost=32000`) 320.00, exactly `.dat × 0.01`. The 97.5 lb
+`wssri-intermediate` with its 15,000 forge gives (90,000 + 15,000) × 0.00396311 = **£416 a
+kilometre**.
 
 **Each object type is indexed by its own series.** `.dat` values are 1900 nominal. Vehicle `cost`
 is indexed by `vehicle purchase`, vehicle running and fixed by `general`, ways/tunnels/bridges/way
@@ -46,9 +47,12 @@ comparison; the first version deflated everything with `general`. [prices-config
 
 **Per-month charges are doubled.** `calc_adjusted_monthly_figure` = 2^(22-18) / INT(1000/125) = 2 at
 the pakset settings, and it applies to vehicle `fixed_cost`, to way/tunnel/bridge/way-object
-maintenance (`finance_t::get_maintenance_with_bits`) and to building maintenance. The way tooltip
-omits it and under-reports upkeep. [vehicle-cost-model](vehicle-cost-model.md)
-`[CODE simutrans-extended ex-15 @ 2ec587a]`
+maintenance (`finance_t::get_maintenance_with_bits`) and to building maintenance. The structured way
+tooltip applies the doubling, uses `maintenance_milli` for the exact per-tile fraction, and indexes
+the line with the tool's own series (`infrastructure` for ways, bridges, tunnels and way objects;
+`buildings` for stations, depots, signalboxes and headquarters). It therefore matches the charge.
+[vehicle-cost-model](vehicle-cost-model.md)
+`[CODE simutrans-extended ex-15 @ 3a648db873 and working tree, 2026-11-28]`
 
 **The revenue rate is pinned by two independent anchors:**
 
@@ -191,9 +195,9 @@ through `weg_t::renew()`.
 
 The bracket is real and the upper bound has a cause: the calibration workbook applies the capital
 conversion and then multiplies by 8, giving 2,019 Simucents to the pound where the confirmed rate is
-252.33. `[CODE New ex-15 @ 8d0603d81]` That 8 is exactly the excess in every steam row, so "no uniform
-correction factor" does not hold on the capital rate; the scatter is in the measured prices and the
-diesel rows. [balance-conversion-check](balance-conversion-check.md) records the same multiple.
+252.33. `[CODE New ex-15 @ 8d0603d81]` That 8 is exactly the excess in every steam row, so "no
+uniform correction factor" does not hold on the capital rate; the scatter is in the measured prices
+and the diesel rows.
 
 ### 5.3 Vehicle running cost is roughly right while fixed cost is too small — **supported**
 
@@ -302,10 +306,9 @@ uncertainty is the timescale of per-month charges (M2).
 
 ## 8. Measurement questions
 
-1. **M1 — the maintenance conversion.** [balance-conversion-check](balance-conversion-check.md) shows the
-   screenshots confirm capital and are silent on maintenance: `maintenance=450` should display 72.00 and
-   displays 4.21 and 0.00. Until one controlled reading reconciles that, every maintenance figure here is
-   provisional.
+1. **M1 — the maintenance conversion (resolved 2026-11-28).**
+   [balance-conversion-check](balance-conversion-check.md) confirms `wssri` 10.00 and `wssr_light`
+   7.50 per km per month at 1900, the exact `.dat × 0.02` values.
 2. **M2 — kilometres per game month.** Log the distance one vehicle covers in a game month at
    `bits_per_month = 22`, `meters_per_tile = 125`: it fixes the time compression, and therefore whether
    per-month charges use the capital or the revenue rate.

@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-23; simutrans-extended ex-15 @ 22cc3af
+verified: New ex-15 working tree, 2026-11-28; simutrans-extended ex-15 @ 22cc3af plus the
+  2026-11-28 working tree
 ---
 # Infrastructure base costs
 
@@ -22,16 +23,18 @@ two of them changes the answer by an order of magnitude.
 
 1. **Engine scale.** `karte_t` calls `info->set_scale(get_settings().get_meters_per_tile())` on
    every way and structure descriptor. `set_scale_generic` in `simtypes.h` computes
-   `value * scale_factor / 1000`, so with `meters_per_tile = 125` a `.dat` cost of 55,000 becomes
-   6,875 in game Simucents per tile. `[CODE simutrans-extended ex-15 @ 22cc3af]`
+   `(value × scale_factor + 500) / 1000`, rounded to the nearest unit, so with
+   `meters_per_tile = 125` a `.dat` cost of 55,000 becomes 6,875 in game Simucents per tile.
+   `maintenance_milli` holds the exact `base_maintenance × scale_factor` in thousandths.
+   `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
 2. **Length.** `meters_per_tile = 125` in `config/simuconf.tab`, so a kilometre is eight tiles.
    `[CODE New ex-15 @ 6d8ebdbc5]`
-3. **Display.** The interface divides engine money by 100 before printing it.
-   `tooltip_with_price_maintenance` in `simtool.cc` passes `price/-100.0` and
-   `... / 100.0`, and `tool_build_way_t::get_tooltip` is the way tool that uses it. **This step
-   was missing from the earlier version of this document, and its absence made every pound figure
-   in this document and in the synthesis 100 times too large.**
-   `[CODE simutrans-extended ex-15 @ bdfdc8311]`
+3. **Display.** The interface divides engine money by 100 before printing it. The structured
+   tooltip divides in `tooltip_t::add_money`; the earlier unstructured path divided in
+   `tooltip_with_price_maintenance`. **This step was missing from the earlier version of this
+   document, and its absence made every pound figure in this document and in the synthesis 100 times
+   too large.**
+   `[CODE simutrans-extended ex-15 @ 427ce77f8d]`
 4. **Timescale.** 1 displayed Simucredit is £0.396311 in 1900 for a capital or annualised amount,
    and £0.005208 for revenue. A way's cost and its maintenance are both capital-side amounts, so
    both take the first rate. `[CODE New ex-15 @ 6d8ebdbc5]`
@@ -44,8 +47,9 @@ The four combine, for a way, to a single convenient factor:
   = **`.dat` maintenance × 0.00792622**, and per year that × 12. The `2` is
   `calc_adjusted_monthly_figure` (16 ÷ 8 at the pakset settings), applied by
   `finance_t::get_maintenance_with_bits` to the `maintenance[waytype]` accumulator into which
-  `weg_t` books `get_maintenance()`. The way tooltip omits it; the charge does not.
-  `[CODE simutrans-extended ex-15 @ 2ec587a]`
+  `weg_t` books `get_maintenance_milli()`. The milli carry makes the maintenance factor exact; the
+  structured way tooltip applies it, and the earlier unstructured tooltip omitted it.
+  `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
 
 For per-object classes the same factor applies once the engine scale is used instead of the tile
 count: a scaled one-tile object is `.dat` × 0.125 ÷ 100 × 0.396311 = `.dat` × 0.00049539, and an

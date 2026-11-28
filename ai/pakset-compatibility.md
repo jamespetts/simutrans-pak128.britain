@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 @ 0a4be8077 (working tree)
+verified: New ex-15 working tree, 2026-11-28; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873
+  plus the 2026-11-28 working tree
 ---
 # Pakset compatibility
 
@@ -40,6 +41,18 @@ compatibility, and the restrictions on changing them.
 - The pakset sets `cost_buy_land=1500` and `cost_buy_city_land=2625` in `simuconf.tab`; the
   city value is the base before the engine's ×3/×4/×6 city-size multiplier.
   `[CODE New ex-15 @ 0a4be8077]`
+
+## 64-bit cost fields
+
+- `base_cost`, `price`, `base_way_only_cost` and `way_only_cost` are `sint64`; the vehicle `cost`,
+  `upgrade_price`, `fixed_cost` and overhaul costs are 64-bit as well. The pak writers append the
+  64-bit fields (way extended version 3; vehicle extended versions 12 and 13). A `.dat` value above
+  2,147,483,647 is valid. `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
+- A pak without the appended fields loads with the old 32-bit value. A pak with them requires the
+  matching engine; network peers need the same engine and pakset, because the descriptor checksum
+  includes `base_cost`. `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
+- Build with a makeobj from the current ex-15 engine; an older makeobj writes only the 32-bit field.
+  `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
 
 ## Planned sections
 

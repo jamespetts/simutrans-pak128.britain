@@ -3,21 +3,24 @@
 **Status**: analysis complete; passes 62-71 applied in the working tree; `.dat` costs deliberately
 NOT changed. The workbooks carry the current treatments and are ready for the user's review. The
 independent sanity check of 2026-11-25/26 (`sanity-check-2026-11-25.md`) found them fit for review
-and not yet fit for the `.dat` pass. Two matters take precedence over everything else and are set
-out in "Next session: read this first": an engine change to consider for the 19 values above the
-signed 32-bit cost field, and a fundamental failure of the way/forge decomposition that the
-negative way-only costs expose.
+and not yet fit for the `.dat` pass. The engine's 64-bit cost field now removes the 19-value cap
+(finding B1), so the remaining blocker is the fundamental failure of the way/forge decomposition
+that the negative way-only costs expose.
 
 ## Next session: read this first
 
 Three directions from the user on 2026-11-26 govern the next session. They take precedence over
 the remaining-work list below.
 
-1. **An engine change will need consideration.** The 19 suggested `.dat` values above
-   2,147,483,647 cannot be held by the engine's signed 32-bit cost field (finding B1). The user
-   will consider widening the field. **Remind the user of this at the start of the next session.**
-   It is a decision for the engine repository, not the pakset, and it must be settled before the
-   `.dat` pass writes those 19 rows.
+1. **The 19-value cap is resolved.** The engine's signed 32-bit cost field could not hold the 19
+   suggested `.dat` values above 2,147,483,647 (finding B1). The engine now uses a signed 64-bit
+   `base_cost`/`price` and appends 64-bit cost fields to the pak format (way extended version 3;
+   vehicle extended versions 12 and 13). The workbooks' full suggested values can be written. The
+   engine `Makeobj-Extended.exe` dated 28 November 2026 22:24 writes the new fields and has been
+   copied into `New/makeobj-extended`, `New/Makeobj-Extended-ex-15.exe` and
+   `New/Makeobj-Extended.exe`; a test object with `cost=7600000000` compiled to a 69-byte way node
+   with the 64-bit price. **This item is closed; no cap is needed in the `.dat` pass.**
+   `[EXECUTION-VERIFIED:2026-11-28]`
 
 2. **The negative way-only cost is evidence of a fundamental failure, not a local anomaly.
    Closed 2026-11-27: see "Way cost audit and passes 72-73" below.** Eight way rows had a suggested
@@ -97,12 +100,14 @@ workbooks; the full analysis and the further-research note are in
   alone. Evidence rows: `research-pricing-rows-59b.csv`; method and sources:
   [research-pricing-report-59](research-pricing-report-59.md) §3.
 - **Depots.** The engine charges `cost_depot_<waytype> x level` and ignores the building cost, so
-  every depot is 27-200 times too cheap. The workbook now carries, per object, the measured target,
-  the required level and the setting implied by the present level; the four proposed settings are
-  rail 189,245, road 47,185, ship 329,035 and air 4,729,871 raw. **None is applied**: the settings
-  are stored in savegames. Depot maintenance is 1.5 per cent of capital a year and its route into
-  the game is the depot `.dat` `maintenance` field, which is unscaled at 0.00792622 GBP per raw per
-  month. Level, maintenance field and setting must change together at the `.dat` pass.
+  every depot is 27-200 times too cheap. The engine feature gap and proposed fix are in
+  [engine-feature-gaps](../engine-feature-gaps.md#per-object-depot-price). The workbook now carries,
+  per object, the measured target, the required level and the setting implied by the present level;
+  the four proposed settings are rail 189,245, road 47,185, ship 329,035 and air 4,729,871 raw.
+  **None is applied**: the settings are stored in savegames. Depot maintenance is 1.5 per cent of
+  capital a year and its route into the game is the depot `.dat` `maintenance` field, which is
+  unscaled at 0.00792622 GBP per raw per month. Level, maintenance field and setting must change
+  together at the `.dat` pass.
 - **Station extension buildings.** The eight goods and mail extensions were priced as passenger
   concourses, treating a 250-unit goods capacity as 250 passenger places (GBP3,700 for a goods
   bunker). They are now priced by floor area at a measured rate per square metre: GBP225-1,800 each, with
@@ -545,6 +550,11 @@ handoff wording "178, 22, 12" was a rounded restatement; the current file values
     are the supported route for changes after a build.
 17. **The pass records are historical.** Current-state documents state the current position; the
     previous states and rejected treatments are in [pass-history](pass-history.md).
+18. **Use in-game readings only with the current `meters_per_tile` scale.** The engine rescales the
+    shared way descriptors at world load and after a setting change (`2a60e66159`); the
+    2026-11-28 working tree carries the fractional maintenance exactly. A reading from a build
+    before those fixes can be off by the ratio of the old and new settings. See the readings in
+    [balance-conversion-check](../balance-conversion-check.md).
 
 ## Verification used
 

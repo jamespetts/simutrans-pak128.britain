@@ -310,7 +310,7 @@ per-unit rates of £750 a rail road, £187 a bus, £478 a tram car, £208 a hors
 `cost_depot_* × level` and ignores the building cost, so each object's measured target can only be
 reached by setting `level` to its size. The proposed settings and the required level per object are
 in [research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4 and §9, and the
-engine limitation in [engine-bugs](engine-bugs.md) §4.
+engine limitation in [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price).
 
 **Headquarters — Fair (standing charge), Poor (building).** The administrative overhead is well
 bracketed (3.3-5.8% of receipts across six undertakings 1838-1958, about £175 per route km a year).

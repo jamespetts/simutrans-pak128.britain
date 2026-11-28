@@ -27,7 +27,7 @@ do not use line-number references to files that change. Never edit a document's 
 - [claim-tags](claim-tags.md) — read before interpreting claims or statuses.
 - [project-notes](project-notes.md) — read at the start of most tasks: short cross-cutting notes that are easy to miss.
 - [known-bugs](known-bugs.md) — read when starting any bug-fix task or after fixing a bug (the list must be updated); open bugs only, priority-ranked.
-- [engine-bugs](engine-bugs.md) — read before investigating a discrepancy between an engine-reported cost or distance and the value the pakset data implies; engine defects that block pakset balancing, with the evidence to fix them.
+- [engine-bugs](engine-bugs.md) — read before investigating a discrepancy between an engine-reported cost or distance and the value the pakset data implies; open engine defects and decisions that block pakset balancing, with the evidence to fix them.
 - [documentation-architecture](documentation-architecture.md) — read before authoring or restructuring any doc: what belongs in docs and the size, nesting and canonical-location rules.
 
 ## Design & planning
@@ -67,6 +67,7 @@ do not use line-number references to files that change. Never edit a document's 
 - [build-and-toolchain](build-and-toolchain.md) — read when compiling `.pak` files, touching the build files, or dealing with makeobj and its versions.
 - [pak-format-and-objects](pak-format-and-objects.md) — read when creating or editing `.dat` objects, choosing an object type, or working out which folder compiles into which `.pak`.
 - [pakset-compatibility](pakset-compatibility.md) — read before changing capacities, constraints, prices, or other save/load-relevant `.dat` values, to avoid breaking savegames or network compatibility.
+- [engine-feature-gaps](engine-feature-gaps.md) — read before starting pakset work on a 15.x engine feature, or when checking which `.dat` fields a class still lacks: the maintenance, replenishment, depot-capacity, per-object depot price, automatic-upgrade and livery fields, their defaults, and the outstanding work.
 
 ## Object types
 

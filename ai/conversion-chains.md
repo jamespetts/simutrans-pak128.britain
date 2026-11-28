@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ 2ec587a; New ex-15 working tree, 2026-11-23
+verified: simutrans-extended ex-15 @ 2a60e66159 plus the 2026-11-28 working tree; New ex-15
+  working tree, 2026-11-28
 ---
 # Conversion chains
 
@@ -51,7 +52,7 @@ the factor, and the result is 1900 pounds.
 | Fuel | `fuel.tab` per fuel type, per kg / litre / kWh; `fuel_per_km` per km | ÷ 1000 | revenue | no | **0.00005208 per Simucent; a `fuel.tab` value is 192 × the price in pence per unit** | verified |
 | Staff wages | annual old pence in `staff.tab`, one value per grade | × 10/3 | revenue | yes | **0.00010416 per stored unit per month** | verified |
 
-## The three rules this table enforces
+## The four rules this table enforces
 
 1. **Name the timescale before quoting a pound figure.** A pound figure is meaningless without it.
    The recurring error in this programme has been to mix a capital-rate figure with a revenue-rate
@@ -61,6 +62,19 @@ the factor, and the result is 1900 pounds.
    and is not.
 3. **A new money field is added here before it is used.** If a category is not in the table, its
    conversion is not known, and any figure derived from it is an assumption to be labelled as one.
+4. **Use in-game readings only with the current `meters_per_tile` scale.** The engine rescales the
+   shared descriptors at world load and after a setting change (`2a60e66159`), so the length factors
+   cancel and the displayed per-kilometre value is the `.dat` value per tile divided by 100. A
+   reading from a build before that fix can be off by the ratio of the two settings.
+
+The scaled `price` is `sint64` and `set_scale_generic` rounds it to the nearest whole unit (halves
+round up), not downwards. For a `.dat` cost not divisible by 8, the engine can therefore differ
+from the exact `.dat × 0.01` rule by at most 0.5 raw unit per tile, in either direction; the
+workbook's exact factor remains the model. `maintenance_milli` carries the exact
+`base_maintenance × meters_per_tile` in thousandths of a Simucent, and the recurring charge and
+tooltip divide it once. The `.dat × 0.02` maintenance rule is therefore exact; the earlier
+0.8-1.9 per cent shortfall from integer truncation is gone.
+`[CODE simutrans-extended ex-15 @ 2a60e66159 and working tree, 2026-11-28]`
 
 ## Fuel (resolved 2026-11-23)
 

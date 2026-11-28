@@ -331,8 +331,9 @@ two possible treatments.
 
 - **Change the engine** so that a depot with an explicit cost field is charged that cost, falling
   back to `cost_depot_* × level` when it has none. The proposal and the code are in
-  [engine-bugs](../engine-bugs.md) §4. Every depot then carries its measured target directly, the
-  `level` field returns to meaning a size, and no per-object compromise is needed.
+  [engine-feature-gaps](../engine-feature-gaps.md#per-object-depot-price). Every depot then carries
+  its measured target directly, the `level` field returns to meaning a size, and no per-object
+  compromise is needed.
 - **Use `level` to represent the whole cost.** Keep the engine as it is, set each of the four
   settings to the measured price per unit, and set each depot's `level` to the quotient that
   reproduces its target. The required level is in section 9. This works arithmetically for every
@@ -594,7 +595,8 @@ renewal.
   paved-runway binds (GBP69 per square metre read as GBP per kilometre) survived in the workbook
   while the audit recorded them as rejected. Cleared in pass 74. `[CODE New ex-15 @ 81ffb5911]`
 - **The depot price cannot carry an object price.** Recorded above and in
-  [engine-bugs](../engine-bugs.md) as a limitation with a proposed fix.
+  [engine-feature-gaps](../engine-feature-gaps.md#per-object-depot-price) as a limitation with a
+  proposed fix.
 - **The `level` field is used for three unrelated purposes**: price multiplier, default
   maintenance multiplier and building removal cost. Any change to a depot's level changes all
   three. This is why the proposal must be applied as one operation.
