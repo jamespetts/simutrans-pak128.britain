@@ -58,9 +58,17 @@ grades the building would really have carried.
 
 | Type | Grade | Where it is used |
 |---:|---|---|
-| 13 | Signalman | small and medium mechanical boxes, one-man cabins |
+| 13 | Signalman | small mechanical boxes and one-man cabins |
 | 15 | Senior signaller | large mechanical boxes, Westinghouse boxes, power boxes and centres |
 | 16 | Signalling supervisor | shift supervisors, relief and leading signalmen, control-room staff |
+| 19 | Signalman, higher class | medium mechanical boxes |
+
+The 1897 London, Tilbury & Southend signalmen were paid in four classes: first 23-26s, second
+22-25s, third 21-24s and fourth 20-23s a week. As proportions of the first class the midpoints
+are 1.000, 0.959, 0.918 and 0.878. Grade 15 holds the measured signalling average and stands for
+the first class; grade 13 is 0.878 of it, the fourth class, for a block post; and grade 19 is
+0.94, between the third and second class midpoints, for a medium box. The multiple is constant
+because the class ladder is a proportion, not an independently measured series.
 
 The three are separate because the measured spread is large. The top and bottom class of
 signalman were 1.14 apart in 1897, a large junction box paid half as much again as a small box
@@ -73,29 +81,46 @@ grade 2-4 range of GBP 36,196-42,598 and its control range of GBP 66,113-72,837.
 
 ## The per-building values
 
-| Building | Levers / signals | 13 | 15 | 16 |
-|---|---:|---:|---:|---:|
-| `policeman's-cottage` (three variants, 1830-1889) | 4-6 | 1 | - | - |
-| `underground-signal-cabin-ab`, `-tcb` | 10, 25 | 1 | - | - |
-| `mechanical-signalbox-small` | 6 | 1 | - | - |
-| `mechanical-signalbox-intermediate` | 12 | 1 | - | - |
-| `mechanical-signalbox-large` | 20 | 1 | - | 1 |
-| `westinghouse-early-signalbox-small` | 20 | - | 1 | - |
-| `westinghouse-early-signalbox-large`, `westinghouse-lms-box` | 28 | - | 1 | - |
-| `power-signalbox-deco` | 36 | - | 1 | - |
-| `power-signalgox-small` | 42 | - | 1 | 1 |
-| `power-signalbox-large` | 56 | - | 1 | 1 |
-| `tvm-signalling-tower` | 65 | - | 1 | 1 |
-| `signalling-centre` | 75 | - | 1 | 1 |
-| `seltrac-control-centre` | 80 | - | 1 | 1 |
-| `mini-signalling-centre` | 40 | - | 1 | 1 |
-| `retb-cabin` | 45 | - | 1 | 1 |
-| `etrms-centre-small`, `-large` | 25, 175 | - | 1, 3 | -, 1 |
+| Building | Levers / signals | 13 | 19 | 15 | 16 |
+|---|---:|---:|---:|---:|---:|
+| `policeman's-cottage` (three variants, 1830-1889) | 4-6 | 1 | - | - | - |
+| `underground-signal-cabin-ab`, `-tcb` | 10, 25 | 1 | - | - | - |
+| `mechanical-signalbox-small` | 6 | 1 | - | - | - |
+| `mechanical-signalbox-intermediate` | 12 | - | 1 | - | - |
+| `mechanical-signalbox-large` | 20 | - | - | 1 | - |
+| `westinghouse-early-signalbox-small` | 20 | - | - | 1 | - |
+| `westinghouse-early-signalbox-large`, `westinghouse-lms-box` | 28 | - | - | 1 | - |
+| `power-signalbox-deco` | 36 | - | - | 1 | - |
+| `power-signalgox-small` | 42 | - | - | 1 | - |
+| `power-signalbox-large` | 56 | - | - | 1 | - |
+| `tvm-signalling-tower` | 65 | - | - | 2 | - |
+| `signalling-centre` | 75 | - | - | 2 | - |
+| `seltrac-control-centre` | 80 | - | - | 2 | - |
+| `mini-signalling-centre` | 40 | - | - | 2 | - |
+| `retb-cabin` | 45 | - | - | 2 | - |
+| `etrms-centre-small` | 25 | - | - | 2 | - |
+| `etrms-centre-large` | 175 | - | - | 3 | 1 |
 
-The split follows the control area as well as the lever count: a box controlling a stretch of
-four kilometres is a mechanical box and its signallers are type 13; a power box or centre is
-power signalling and its signallers are type 15. Boxes with a cleaner carry one on type 4, and
-one on type 4 for each fireman-analogue post; they are not shown above.
+**Every box up to eighty signals carries one signaller on duty.** The measured ratio is roughly
+one signaller per fifty to eighty signals: Waterloo's 309-lever frame carried four,
+London Bridge's 311 six, and Thirsk's twelve-foot panel replaced a 170-lever frame with one man.
+A twenty-lever box is therefore a one-man box, and so is a fifty-six-signal power box.
+
+Supervision follows the signallers, not the signal count. A one-man box has no separate
+supervisor and no cleaner, because it cleaned itself; a supervisor appears only where two or more
+signallers are on duty. Only the 175-signal ERTMS centre reaches that point.
+
+**A relief rostered alongside the duty signaller is concurrent.** The London Bridge area
+signalling centre reports "one duty signaller plus one relief on shift", and that is two people
+at work at the same time: the relief is being paid to be there, ready to take the desk for
+breaks, absence or a busy period. What is *not* concurrent is the rest of the roster - the other
+shifts, and the men who cover rest days and holidays when this shift is not on at all. The
+distinction is between a second man standing beside the first and a second man who works a
+different turn.
+
+Where a box is larger than its neighbour but still one-man, the difference is carried by the
+**grade** - mechanical boxes are type 13 and power boxes type 15, a premium of about half - and
+by the building's own price and maintenance, not by an extra head. `[UNVERIFIED]`
 
 ## Concurrency: one signaller per panel or workstation
 
