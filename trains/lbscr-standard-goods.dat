@@ -30,9 +30,15 @@ bidirectional=0
 # Weight not available. Guessed from contemporaneous types
 weight=32.5
 axles=3
-cost=7750000
-runningcost=175
-fixed_cost=30458
+cost=4527757
+upgrade_cost=1584614
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797354
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=-1sound=lwalker-br-4mt-tank.wav
 Constraint[Next][0]=LBSCR-standard-goods-tender
 
@@ -92,8 +98,14 @@ rolling_resistance=19
 weight=14
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 
 
 #fixed_coupling[prev]=1

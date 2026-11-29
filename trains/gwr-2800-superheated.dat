@@ -24,10 +24,16 @@ length=6
 weight=76.7
 # https://en.wikipedia.org/wiki/GWR_2800_Class
 axle_load=17
-cost=6415200
-upgrade_price=801900
-runningcost=155
-fixed_cost=45399
+cost=10446341
+upgrade_cost=3395111
+upgrade_price=3395111
+runningcost=17
+fixed_cost=5574
+initial_overhaul_cost=283414
+max_overhaul_cost=849636
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 
 Constraint[Next][0]=GWR-2800-Tender

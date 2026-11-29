@@ -29,9 +29,15 @@ bidirectional=0
 # http://en.wikipedia.org/wiki/LB%26SCR_C2_class
 weight=38.6
 axles=3
-cost=3020000
-runningcost=149
-fixed_cost=26517
+cost=5250422
+upgrade_cost=1837547
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797354
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 upgrade[0]=LBSCR-C2x
@@ -120,8 +126,14 @@ length=4
 weight=32
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 
 
 #fixed_coupling[prev]=1

@@ -29,9 +29,15 @@ weight=5.5
 # load and thus give a weight advantage to the Wilkinson engine over the Kitson.
 axle_load=3
 #axles=2
-cost=230000
-runningcost=3
-fixed_cost=16192
+cost=1824051
+upgrade_cost=297544
+runningcost=6
+fixed_cost=1307
+initial_overhaul_cost=59347
+max_overhaul_cost=127173
+overhauls_before_max_cost=3
+max_distance_between_overhauls=96000
+overhaul_month_tenths=4
 sound=laurie-barclay-0-4-0.wav
 
 can_lead_from_rear=0

@@ -13,15 +13,21 @@ power=5
 speed=5
 weight=0.75
 axle_load=0
-cost=2
+cost=3100595
+upgrade_cost=1550298
 length=2
-runningcost=0
+runningcost=27
 # Calibrated (approximately) to the cost of "agricultural labourer" here:
 # https://www.pascalbonenfant.com/18c/wages.html
 # (£25/annum, assuming 10 hours/day 6 days/week)
 # Calibrated against goods prices in goods128.dat
 # Figures for circa 1781
-fixed_cost=350
+fixed_cost=1598
+initial_overhaul_cost=153415
+max_overhaul_cost=460245
+overhauls_before_max_cost=2
+max_distance_between_overhauls=80000
+overhaul_month_tenths=5
 intro_year=1700
 intro_month=3
 retire_year=1921

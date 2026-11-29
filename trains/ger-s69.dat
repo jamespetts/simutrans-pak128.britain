@@ -34,11 +34,17 @@ weight=64.0
 # https://en.wikipedia.org/wiki/GER_Class_S69
 axle_load=16
 # Weight-proportioned from GWR Saint (1910 4-6-0); see open questions.
-cost=9083381
+cost=7884717
+upgrade_cost=2759651
 # Fuel-proportioned from Belpaire Claud (12.37 vs 10.81 kg/km)
-runningcost=151
+runningcost=18
 # Weight-proportioned from Belpaire Claud; see open questions.
-fixed_cost=54843
+fixed_cost=5780
+initial_overhaul_cost=430773
+max_overhaul_cost=1292924
+overhauls_before_max_cost=2
+max_distance_between_overhauls=210000
+overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=27
 years_before_maintenance_max_reached=25

@@ -35,9 +35,15 @@ way_wear_factor=22713
 weight=12.5
 # http://www.steamlocomotive.com/locobase.php?country=Great_Britain&wheel=2-2-2&railroad=lm
 axle_load=5
-cost=7400500
-runningcost=102
-fixed_cost=26278
+cost=1895481
+upgrade_cost=663317
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=399081
+max_overhaul_cost=1195829
+overhauls_before_max_cost=2
+max_distance_between_overhauls=210000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=LMR-Patentee-Tender

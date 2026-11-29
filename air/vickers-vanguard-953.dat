@@ -20,12 +20,18 @@ payload[3]=0
 payload[4]=0
 weight=56
 #length=8
-cost=11500000
-upgrade_price=600000
+cost=501059017
+upgrade_cost=250529508
+upgrade_price=250529508
 # 710 gal/hour
-runningcost=47
+runningcost=0
 # 3 crew, 2 stewards: https://www.baesystems.com/en/heritage/vickers-vanguard
-fixed_cost=17986
+fixed_cost=3728191
+initial_overhaul_cost=12526526
+max_overhaul_cost=25053052
+overhauls_before_max_cost=4
+max_distance_between_overhauls=4200000
+overhaul_month_tenths=8
 intro_year=1962
 intro_month=3
 retire_year=1969
@@ -89,11 +95,17 @@ payload=24
 # Guessed as being lower than the weight of an empty passenger aircraft
 weight=55
 #length=8
-cost=11500000
-upgrade_price=600000
+cost=112081673
+upgrade_cost=3362410
+upgrade_price=3362410
 # 710 gal/hour
-runningcost=47
-fixed_cost=17986
+runningcost=0
+fixed_cost=833958
+initial_overhaul_cost=2802042
+max_overhaul_cost=5604084
+overhauls_before_max_cost=4
+max_distance_between_overhauls=4200000
+overhaul_month_tenths=8
 intro_year=1962
 intro_month=3
 # Should be earlier, but allow upgrades
@@ -150,11 +162,17 @@ payload=46
 # Guessed as being lower than the weight of an empty passenger aircraft
 weight=55
 #length=8
-cost=11500000
-upgrade_price=600000
+cost=197014971
+upgrade_cost=5910510
+upgrade_price=5910510
 # 710 gal/hour
-runningcost=47
-fixed_cost=17986
+runningcost=0
+fixed_cost=1465924
+initial_overhaul_cost=4925425
+max_overhaul_cost=9850648
+overhauls_before_max_cost=4
+max_distance_between_overhauls=4200000
+overhaul_month_tenths=8
 intro_year=1962
 intro_month=3
 # Should be earlier, but allow upgrades

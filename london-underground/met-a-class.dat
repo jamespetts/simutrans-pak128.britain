@@ -28,9 +28,15 @@ way_wear_factor=66150
 weight=42
 # This should be 15.5, but no tracks that can take this available contemporaneously.
 axle_load=14
-cost=8750000
-runningcost=251
-fixed_cost=31292
+cost=5479102
+upgrade_cost=1881351
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=246877
+max_overhaul_cost=740429
+overhauls_before_max_cost=2
+max_distance_between_overhauls=130000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 bidirectional=1

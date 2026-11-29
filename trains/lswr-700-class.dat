@@ -22,9 +22,15 @@ length=5
 
 weight=43.4
 axles=3
-cost=4650000
-runningcost=169
-fixed_cost=27875
+cost=5528991
+upgrade_cost=1935046
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797354
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 can_lead_from_rear=0
@@ -86,8 +92,14 @@ length=4
 weight=33
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 
 
 #fixed_coupling[prev]=1

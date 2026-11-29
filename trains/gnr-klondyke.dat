@@ -26,12 +26,18 @@ length=6
 weight=61
 # http://www.lner.info/locos/C/c2.shtml
 axle_load=16
-cost=7344700
+cost=7410342
+upgrade_cost=2593519
 # Should be somewhat uneconomic, as cylinders were too small for the boiler
 # and locomotives had to be worked hard to get required performance: see
 # above link
-runningcost=210
-fixed_cost=46121
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=398879
+max_overhaul_cost=1196030
+overhauls_before_max_cost=2
+max_distance_between_overhauls=210000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=28
 years_before_maintenance_max_reached=25

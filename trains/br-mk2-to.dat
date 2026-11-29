@@ -21,9 +21,15 @@ weight=33.5
 axles=4
 # Mk. 2s should have a higher purchase but
 # lower running/overhaul cost than Mk. 1s.
-cost=460000
-runningcost=0
-fixed_cost=958
+cost=8332850
+upgrade_cost=2916497
+runningcost=12
+fixed_cost=10869
+initial_overhaul_cost=103353
+max_overhaul_cost=147561
+overhauls_before_max_cost=3
+max_distance_between_overhauls=176000
+overhaul_month_tenths=5
 
 can_lead_from_rear=0
 bidirectional=1

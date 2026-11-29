@@ -29,11 +29,17 @@ weight=81.1
 axle_load=20
 # Four cylinder
 way_wear_factor=106444
-cost=10975250
-upgrade_price=2195050
+cost=11976453
+upgrade_cost=3892297
+upgrade_price=3892297
 # These were especially economical: see http://www.greatwestern.org.uk/m_in_cas.htm
-runningcost=263
-fixed_cost=49146
+runningcost=22
+fixed_cost=7121
+initial_overhaul_cost=314299
+max_overhaul_cost=942694
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140694
+overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 increase_maintenance_after_years=8
 years_before_maintenance_max_reached=9
@@ -113,8 +119,14 @@ length=4
 weight=47
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140694
+overhaul_month_tenths=15
 
 increase_maintenance_after_years=8
 years_before_maintenance_max_reached=9

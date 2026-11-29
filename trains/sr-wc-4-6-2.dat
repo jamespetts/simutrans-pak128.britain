@@ -25,9 +25,15 @@ weight=87.4
 axle_load=19
 # No hammer blow
 way_wear_factor=109250
-cost=9216500
-runningcost=320
-fixed_cost=31680
+cost=12317599
+upgrade_cost=4311160
+runningcost=31
+fixed_cost=10093
+initial_overhaul_cost=313491
+max_overhaul_cost=940070
+overhauls_before_max_cost=2
+max_distance_between_overhauls=120137
+overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 air_resistance=140
 
@@ -96,8 +102,14 @@ length=4
 weight=42.7
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=210000
+overhaul_month_tenths=15
 
 increase_maintenance_after_years=7
 years_before_maintenance_max_reached=14

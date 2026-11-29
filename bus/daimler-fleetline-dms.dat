@@ -24,10 +24,16 @@ gear=50
 weight=10.0
 axles=2
 length=6
-cost=3440000
-runningcost=130
+cost=3381183
+upgrade_cost=1690591
+runningcost=15
 # Driver only
-fixed_cost=4500
+fixed_cost=1093
+initial_overhaul_cost=213166
+max_overhaul_cost=341146
+overhauls_before_max_cost=2
+max_distance_between_overhauls=220000
+overhaul_month_tenths=5
 # Actually introduced in London later than this,
 # but this represents the general DOO version, and
 # DOO for double deckers was possible from 1966.

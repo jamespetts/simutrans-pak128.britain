@@ -15,9 +15,15 @@ waytype=water
 length=2
 
 weight=10
-cost=270000
-runningcost=20
-fixed_cost=8113
+cost=1023439
+upgrade_cost=4037233
+runningcost=0
+fixed_cost=554
+initial_overhaul_cost=20388
+max_overhaul_cost=51273
+overhauls_before_max_cost=6
+max_distance_between_overhauls=575000
+overhaul_month_tenths=4
 
 way_constraint_permissive[4]=4  # Waterway
 way_constraint_prohibitive[2]=2 # Barge

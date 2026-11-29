@@ -26,9 +26,15 @@ way_wear_factor=51975
 # http://en.wikipedia.org/wiki/LNWR_17in_Coal_Engine
 weight=33
 axles=3
-cost=4687500
-runningcost=239
-fixed_cost=27906
+cost=4368287
+upgrade_cost=1528900
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797555
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=LNWR-Cauliflower-tender

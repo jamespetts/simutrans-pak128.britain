@@ -18,9 +18,15 @@ rolling_resistance=0
 
 weight=0.4
 axle_load=0
-cost=60000
-runningcost=3
-fixed_cost=125
+cost=111024
+upgrade_cost=55512
+runningcost=0
+fixed_cost=3785
+initial_overhaul_cost=111024
+max_overhaul_cost=111024
+overhauls_before_max_cost=1
+max_distance_between_overhauls=70000
+overhaul_month_tenths=1
 
 sound=ylearkisto-horse.wav
 # Is this lower correct? The article suggests that these horses were "prized for their ground-covering ability", and could trot at 20mph and 50 miles in a day -
@@ -75,9 +81,15 @@ rolling_resistance=0
 
 weight=0.8
 axle_load=0
-cost=120000
-runningcost=5
-fixed_cost=250
+cost=222048
+upgrade_cost=111024
+runningcost=0
+fixed_cost=7570
+initial_overhaul_cost=222048
+max_overhaul_cost=222048
+overhauls_before_max_cost=1
+max_distance_between_overhauls=70000
+overhaul_month_tenths=1
 
 sound=ylearkisto-horses.wav
 range=20

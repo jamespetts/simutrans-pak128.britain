@@ -23,9 +23,15 @@ length=6
 # Weight from Wikipedia: https://en.wikipedia.org/wiki/LNWR_19in_Express_Goods_Class
 weight=64
 axle_load=15
-cost=99000000
-runningcost=159
-fixed_cost=122500
+cost=7674781
+upgrade_cost=2686173
+runningcost=16
+fixed_cost=5273
+initial_overhaul_cost=277358
+max_overhaul_cost=832074
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=LNWR-PrinceOfWales-Tender

@@ -28,10 +28,16 @@ way_wear_factor=66421
 # Weight taken from "The Locomotive", 14th of January 1928, p. 14
 weight=32
 axles=3
-cost=7096320
+cost=4255244
+upgrade_cost=1489335
 # These were economical to run: see above website.
-runningcost=138
-fixed_cost=29914
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797555
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=SDR-1001-Tender

@@ -25,11 +25,17 @@ weight=92.8
 axle_load=20
 # Three cylinder
 way_wear_factor=127600
-cost=11276400
+cost=9488693
+upgrade_cost=4696110
 # See here: http://www.lner.info/locos/A/a1a3a10.shtml for
 # information on coal consumption
-runningcost=335
-fixed_cost=63493
+runningcost=22
+fixed_cost=7002
+initial_overhaul_cost=333274
+max_overhaul_cost=999619
+overhauls_before_max_cost=2
+max_distance_between_overhauls=150252
+overhaul_month_tenths=15
 sound=the-mart-ban-lner-a4.wav
 increase_maintenance_after_years=25
 years_before_maintenance_max_reached=15

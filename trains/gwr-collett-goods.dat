@@ -26,9 +26,15 @@ length=5
 # https://en.wikipedia.org/wiki/GWR_2251_Class
 weight=44.1
 axles=3
-cost=3506000
-runningcost=113
-fixed_cost=25000
+cost=6059887
+upgrade_cost=2120961
+runningcost=25
+fixed_cost=7990
+initial_overhaul_cost=328429
+max_overhaul_cost=985691
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 
 increase_maintenance_after_years=18
@@ -90,8 +96,14 @@ length=4
 weight=41.2
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 
 increase_maintenance_after_years=18
 years_before_maintenance_max_reached=15

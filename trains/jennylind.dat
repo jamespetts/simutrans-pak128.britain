@@ -28,9 +28,15 @@ rolling_resistance=19
 # Ahrons (p. 76) gives the weight as "slightly more than 24 tons".
 weight=24.3
 axle_load=10
-cost=19968000
-runningcost=163
-fixed_cost=51733
+cost=3356960
+upgrade_cost=1174835
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=493956
+max_overhaul_cost=1480655
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 
 
 Constraint[Next][0]=JennyLind-Tender

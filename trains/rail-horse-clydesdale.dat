@@ -18,9 +18,15 @@ rolling_resistance=0
 
 weight=0.9
 axle_load=0
-cost=60000
-runningcost=3
-fixed_cost=125
+cost=353258
+upgrade_cost=176629
+runningcost=0
+fixed_cost=3785
+initial_overhaul_cost=353258
+max_overhaul_cost=353258
+overhauls_before_max_cost=1
+max_distance_between_overhauls=70000
+overhaul_month_tenths=1
 sound=colin-taft-horse-tram.wav
 
 way_constraint_prohibitive[0]=0

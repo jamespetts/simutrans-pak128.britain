@@ -25,9 +25,15 @@ way_wear_factor=100800
 weight=61
 # http://orion.math.iastate.edu/jdhsmith/term/slgbsr.htm
 axle_load=17
-cost=7400000
-runningcost=200
-fixed_cost=30167
+cost=8344961
+upgrade_cost=2920736
+runningcost=20
+fixed_cost=6428
+initial_overhaul_cost=299765
+max_overhaul_cost=899092
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=SECR-N-Class-Tender
@@ -105,8 +111,14 @@ length=4
 weight=45
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 
 #fixed_coupling[prev]=1
 Constraint[Prev][0]=SECR-N-Class

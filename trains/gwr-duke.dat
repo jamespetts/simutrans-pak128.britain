@@ -31,9 +31,15 @@ upgrade[0]=gwr-duke-superheated
 weight=46.7
 # https://en.wikipedia.org/wiki/GWR_3252_Class
 axle_load=15
-cost=7882560
-runningcost=105
-fixed_cost=31695
+cost=5888305
+upgrade_cost=2060806
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=493552
+max_overhaul_cost=1481261
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 
 Constraint[Next][0]=GWR-dean-tender

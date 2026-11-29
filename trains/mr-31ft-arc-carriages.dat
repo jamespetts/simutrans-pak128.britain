@@ -30,9 +30,15 @@ length=6
 # Otherwise, the tons per passenger is higher than for bogie stock of this era.
 weight=12.5
 axles=3
-cost=332000
-runningcost=0
-fixed_cost=395
+cost=1675452
+upgrade_cost=586408
+runningcost=2
+fixed_cost=719
+initial_overhaul_cost=92251
+max_overhaul_cost=131614
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 upgrade[0]=MR-6Wheel-lav
 
@@ -234,8 +240,15 @@ length=6
 
 weight=12.5
 axles=3
-cost=345000
-runningcost=26
+cost=1675452
+upgrade_cost=586408
+runningcost=2
+fixed_cost=719
+initial_overhaul_cost=92251
+max_overhaul_cost=131614
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 upgrade[0]=MR-6Wheel-lav-composite
 
@@ -435,9 +448,16 @@ length=6
 
 axles=3
 weight=12.5
-cost=347000
-upgrade_price=49285
-runningcost=28
+cost=2167994
+upgrade_cost=704699
+upgrade_price=704699
+runningcost=2
+fixed_cost=719
+initial_overhaul_cost=92251
+max_overhaul_cost=131614
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 can_lead_from_rear=0
 bidirectional=1
@@ -625,10 +645,16 @@ length=6
 
 axles=3
 weight=12.5
-cost=345000
-upgrade_price=49285
-runningcost=0
-fixed_cost=411
+cost=2167994
+upgrade_cost=704699
+upgrade_price=704699
+runningcost=2
+fixed_cost=719
+initial_overhaul_cost=92251
+max_overhaul_cost=131614
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 can_lead_from_rear=0
 bidirectional=1
@@ -816,9 +842,15 @@ length=6
 
 weight=12.5
 axles=3
-cost=332000
-runningcost=0
-fixed_cost=5195
+cost=1675452
+upgrade_cost=586408
+runningcost=2
+fixed_cost=719
+initial_overhaul_cost=92251
+max_overhaul_cost=131614
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 can_lead_from_rear=0
 bidirectional=1
@@ -947,9 +979,15 @@ length=6
 
 weight=12.5
 axles=3
-cost=332000
+cost=0
+upgrade_cost=0
 runningcost=0
-fixed_cost=5195
+fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=160000
+overhaul_month_tenths=10
 
 can_lead_from_rear=0
 bidirectional=1
@@ -1075,9 +1113,15 @@ length=6
 # See Lacy & Dow vol. 2. p. 385
 weight=11
 axles=3
-cost=332000
-runningcost=0
-fixed_cost=138
+cost=1352473
+upgrade_cost=473366
+runningcost=2
+fixed_cost=539
+initial_overhaul_cost=69037
+max_overhaul_cost=98710
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 can_lead_from_rear=0
 bidirectional=1
@@ -1268,9 +1312,15 @@ length=5
 # See Lacy & Dow vol. 2. p. 385
 weight=11
 axles=3
-cost=332000
-runningcost=0
-fixed_cost=24138
+cost=1352473
+upgrade_cost=473366
+runningcost=2
+fixed_cost=539
+initial_overhaul_cost=69037
+max_overhaul_cost=98710
+overhauls_before_max_cost=3
+max_distance_between_overhauls=210000
+overhaul_month_tenths=5
 
 can_lead_from_rear=0
 bidirectional=1

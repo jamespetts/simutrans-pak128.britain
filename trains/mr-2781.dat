@@ -26,10 +26,16 @@ length=6
 weight=56
 # http://orion.math.iastate.edu/jdhsmith/term/slgbmr.htm
 axle_load=18
-cost=6841000
+cost=6784571
+upgrade_cost=2374499
 # Noted for high coal consumption: http://chasewaterstuff.wordpress.com/tag/s-w-johnson/
-runningcost=136
-fixed_cost=45701
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=493754
+max_overhaul_cost=1480857
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=16
 years_before_maintenance_max_reached=25
@@ -88,8 +94,14 @@ length=4
 
 weight=37
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 
 increase_maintenance_after_years=16
 

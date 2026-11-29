@@ -22,9 +22,15 @@ length=5
 
 weight=51.4
 axle_load=17
-cost=6400000
-runningcost=129
-fixed_cost=45333
+cost=6978358
+upgrade_cost=2442324
+runningcost=15
+fixed_cost=4983
+initial_overhaul_cost=698038
+max_overhaul_cost=1163733
+overhauls_before_max_cost=3
+max_distance_between_overhauls=240000
+overhaul_month_tenths=5
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=lswr-watercart-tender

@@ -31,9 +31,15 @@ sound=lwalker-br-4mt-tank.wav
 # Weight not given - guessed.
 weight=21.5
 axle_load=8
-cost=14800000
-runningcost=117
-fixed_cost=44556
+cost=3021869
+upgrade_cost=1057553
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=266054
+max_overhaul_cost=797152
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 Constraint[Next][0]=stephenson-long-boiler-goods-tender
 
 # TODO: Other liveries.
@@ -83,8 +89,14 @@ brake_force=3
 # Weight not given in Ahrons, but guessed from contemporaneous types
 weight=14
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 
 Constraint[Prev][0]=stephenson-long-boiler-goods
 

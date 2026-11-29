@@ -30,9 +30,15 @@ brake_force=0
 weight=30.1
 # https://en.wikipedia.org/wiki/GWR_378_Class
 axle_load=13
-cost=15561450
-runningcost=220
-fixed_cost=29955
+cost=4037233
+upgrade_cost=1413032
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=493754
+max_overhaul_cost=1481059
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 
 Constraint[Next][0]=gwr-armstrong-tender

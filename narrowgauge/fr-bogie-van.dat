@@ -17,9 +17,15 @@ brake_force=1
 
 weight=4
 axles=4
-cost=370000
-runningcost=0
-fixed_cost=4954
+cost=1140518
+upgrade_cost=399282
+runningcost=1
+fixed_cost=539
+initial_overhaul_cost=69037
+max_overhaul_cost=98710
+overhauls_before_max_cost=3
+max_distance_between_overhauls=240000
+overhaul_month_tenths=5
 
 upgrade[0]=FR-bogie-van-fitted
 
@@ -108,10 +114,16 @@ brake_force=2
 rolling_resistance=19
 
 weight=4
-cost=370000
-upgrade_price=24000
-runningcost=0
-fixed_cost=440
+cost=1564428
+upgrade_cost=547449
+upgrade_price=547449
+runningcost=1
+fixed_cost=539
+initial_overhaul_cost=69037
+max_overhaul_cost=98710
+overhauls_before_max_cost=3
+max_distance_between_overhauls=240000
+overhaul_month_tenths=5
 
 available_only_as_upgrade=0
 

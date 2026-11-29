@@ -24,9 +24,15 @@ length=6
 
 weight=72.8
 axle_load=20
-cost=7715158
-runningcost=166
-fixed_cost=27004
+cost=9701472
+upgrade_cost=3395515
+runningcost=21
+fixed_cost=6768
+initial_overhaul_cost=306224
+max_overhaul_cost=918269
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=gnr-k3-tender
@@ -84,8 +90,14 @@ length=4
 weight=43.8
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 
 Constraint[Prev][0]=gnr-k3
 

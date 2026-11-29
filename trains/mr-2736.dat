@@ -26,9 +26,15 @@ length=4
 # http://en.wikipedia.org/wiki/Midland_Railway_Johnson_0-6-0
 weight=43
 axles=3
-cost=7616000
-runningcost=83
-fixed_cost=30347
+cost=5012225
+upgrade_cost=1754178
+runningcost=15
+fixed_cost=4983
+initial_overhaul_cost=271504
+max_overhaul_cost=814512
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=MR-483-Tender

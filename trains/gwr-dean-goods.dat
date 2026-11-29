@@ -27,9 +27,15 @@ length=4
 # https://en.wikipedia.org/wiki/GWR_2301_Class
 weight=37.4
 axle_load=12
-cost=2500000
-runningcost=140
-fixed_cost=24975
+cost=4864866
+upgrade_cost=1702703
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797555
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 
 Constraint[Next][0]=GWR-dean-tender

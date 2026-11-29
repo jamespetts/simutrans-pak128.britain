@@ -1,5 +1,7 @@
 obj=vehicle
 name=BR-Class29
+cost=26488288
+upgrade_cost=8608795
 engine_type=diesel
 smoke=Diesel-heavy
 speed=130
@@ -20,9 +22,14 @@ payload=0
 length=9
 weight=74
 axles=4
-upgrade_price=1125000
-runningcost=505
-fixed_cost=10000
+upgrade_price=8608795
+runningcost=26
+fixed_cost=19016
+initial_overhaul_cost=4973872
+max_overhaul_cost=4973872
+overhauls_before_max_cost=0
+max_distance_between_overhauls=791000
+overhaul_month_tenths=8
 
 increase_maintenance_after_years=25
 rolling_resistance=13

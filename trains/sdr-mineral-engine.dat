@@ -29,9 +29,15 @@ way_wear_factor=39633
 # Guessed
 weight=19.1
 axles=3
-cost=3750000
-runningcost=69
-fixed_cost=21208
+cost=2729170
+upgrade_cost=955209
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=683504
+max_overhaul_cost=1139307
+overhauls_before_max_cost=3
+max_distance_between_overhauls=240000
+overhaul_month_tenths=5
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=sdr-mineral-engine-tender
@@ -68,8 +74,14 @@ rolling_resistance=19
 
 weight=1
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 
 Constraint[Prev][0]=sdr-mineral-engine
 

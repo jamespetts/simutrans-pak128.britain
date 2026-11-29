@@ -28,9 +28,15 @@ way_wear_factor=27365
 # See p. 24 Ahrons
 weight=14.2
 axle_load=5
-cost=4220000
-runningcost=89
-fixed_cost=21861
+cost=2115510
+upgrade_cost=740429
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=265852
+max_overhaul_cost=797555
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=LMR-Planet-Tender

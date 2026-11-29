@@ -23,9 +23,15 @@ length=9
 
 weight=21
 axles=2
-cost=1090000
-runningcost=46
-fixed_cost=7514
+cost=4204779
+upgrade_cost=1471572
+runningcost=32
+fixed_cost=16691
+initial_overhaul_cost=931390
+max_overhaul_cost=1330470
+overhauls_before_max_cost=3
+max_distance_between_overhauls=960000
+overhaul_month_tenths=5
 sound=video47-class-142.wav
 
 can_lead_from_rear=1
@@ -85,9 +91,15 @@ length=9
 
 weight=21.5
 axles=2
-cost=1090000
-runningcost=46
-fixed_cost=7514
+cost=0
+upgrade_cost=0
+runningcost=32
+fixed_cost=16691
+initial_overhaul_cost=931390
+max_overhaul_cost=1330470
+overhauls_before_max_cost=3
+max_distance_between_overhauls=960000
+overhaul_month_tenths=5
 sound=video47-class-142.wav
 
 min_loading_time=40
@@ -123,6 +135,8 @@ EmptyImage[NE][0]=./railcars/br-141-rear-wyptegreen_NE.png
 ---
 obj=vehicle
 name=br-141-1-front
+cost=4667042
+upgrade_cost=559964
 engine_type=diesel
 smoke=Diesel-light
 speed=121
@@ -147,9 +161,14 @@ length=9
 
 weight=21
 axles=2
-upgrade_price=261600
-runningcost=52
-fixed_cost=6681
+upgrade_price=559964
+runningcost=34
+fixed_cost=17966
+initial_overhaul_cost=1002647
+max_overhaul_cost=1432410
+overhauls_before_max_cost=3
+max_distance_between_overhauls=960000
+overhaul_month_tenths=5
 sound=video47-class-142.wav
 
 can_lead_from_rear=1
@@ -198,6 +217,8 @@ EmptyImage[NE][0]=./railcars/br-141-front-wypte-red_NE.png
 
 obj=vehicle
 name=br-141-1-rear
+cost=0
+upgrade_cost=0
 engine_type=diesel
 smoke=Diesel-light
 speed=121
@@ -222,9 +243,14 @@ length=9
 
 weight=21.5
 axles=2
-upgrade_price=261600
-runningcost=52
-fixed_cost=6681
+upgrade_price=0
+runningcost=34
+fixed_cost=17966
+initial_overhaul_cost=1002647
+max_overhaul_cost=1432410
+overhauls_before_max_cost=3
+max_distance_between_overhauls=960000
+overhaul_month_tenths=5
 sound=video47-class-142.wav
 
 min_loading_time=40

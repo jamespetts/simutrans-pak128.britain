@@ -2,6 +2,8 @@
 # This has to be with the boat holds because of the image sizes (32x32 rather than 128x128)
 obj=vehicle
 name=mail-boot
+cost=100931
+upgrade_cost=50465
 copyright=James
 waytype=road
 speed=18
@@ -42,5 +44,9 @@ FreightImage[NW]=../images/holds.1.1,48,40
 FreightImage[N]=../images/holds.1.1,56,48
 FreightImage[NE]=../images/holds.1.1,64,48
 runningcost=0
-fixed_cost=0
+fixed_cost=42
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=0
+overhaul_month_tenths=0
 --

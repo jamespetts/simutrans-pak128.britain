@@ -33,9 +33,15 @@ way_wear_factor=45629
 # Confirmed by Ahrons, p. 48
 weight=22
 axles=3
-cost=5280000
-runningcost=126
-fixed_cost=31333
+cost=3082428
+upgrade_cost=1078749
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=266054
+max_overhaul_cost=797152
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=SDR-Derwent-Tender

@@ -22,9 +22,15 @@ length=5
 
 weight=47.4
 axle_load=16
-cost=5432500
-runningcost=165
-fixed_cost=28527
+cost=5965012
+upgrade_cost=2087653
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=683504
+max_overhaul_cost=1139307
+overhauls_before_max_cost=3
+max_distance_between_overhauls=240000
+overhaul_month_tenths=5
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=lswr-6-wheel-tender

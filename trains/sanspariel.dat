@@ -29,9 +29,15 @@ way_wear_factor=10614
 weight=4.8
 axle_load=2
 # Actual cost: £500 in 1829: see Ahrons p. 16
-cost=1022500
-runningcost=64
-fixed_cost=17420
+cost=831670
+upgrade_cost=291085
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=118695
+max_overhaul_cost=356084
+overhauls_before_max_cost=2
+max_distance_between_overhauls=62500
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=sanspariel-tender
@@ -68,8 +74,14 @@ rolling_resistance=19
 
 weight=1
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=260000
+overhaul_month_tenths=15
 
 Constraint[Prev][0]=sanspariel
 

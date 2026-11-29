@@ -30,10 +30,16 @@ weight=45
 # Should be 15, but this is too heavy for all tracks of this era.
 axle_load=14
 #axles=3
-cost=9550000
+cost=5704611
+upgrade_cost=1996614
 # These were uneconomical: Ahrons, p. 174
-runningcost=233
-fixed_cost=31958
+runningcost=14
+fixed_cost=4702
+initial_overhaul_cost=246877
+max_overhaul_cost=740429
+overhauls_before_max_cost=2
+max_distance_between_overhauls=130000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 bidirectional=1

@@ -25,9 +25,15 @@ length=6
 weight=62.9
 # See Ahrons p. 343
 axle_load=18
-cost=7013780
-runningcost=141
-fixed_cost=25851
+cost=8554898
+upgrade_cost=2994214
+runningcost=18
+fixed_cost=5885
+initial_overhaul_cost=289268
+max_overhaul_cost=868005
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=gnr-k1-tender
@@ -85,8 +91,14 @@ length=4
 weight=43.8
 axles=3
 cost=0
+upgrade_cost=0
 runningcost=0
 fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=2
+max_distance_between_overhauls=140000
+overhaul_month_tenths=15
 
 Constraint[Prev][0]=gnr-k1
 

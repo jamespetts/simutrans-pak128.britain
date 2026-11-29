@@ -31,9 +31,15 @@ rolling_resistance=18
 weight=62.2
 # http://en.wikipedia.org/wiki/NGG16
 axle_load=7
-cost=8972500
-runningcost=114
-fixed_cost=23477
+cost=6923855
+upgrade_cost=2423349
+runningcost=23
+fixed_cost=7609
+initial_overhaul_cost=344578
+max_overhaul_cost=1033935
+overhauls_before_max_cost=4
+max_distance_between_overhauls=150000
+overhaul_month_tenths=10
 sound=the-mart-ban-ngg16.wav
 
 bidirectional=1
@@ -76,7 +82,13 @@ rolling_resistance=18
 # Must be zero, as total weight is 34t on two bogies. Should be shown in front vehicle.
 weight=0
 cost=0
+upgrade_cost=0
 runningcost=0
+fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=0
+overhaul_month_tenths=0
 
 bidirectional=1
 
@@ -115,7 +127,13 @@ rolling_resistance=18
 # Must be zero, as total weight is 34t on two bogies. Should be shown in front vehicle.
 weight=0
 cost=0
+upgrade_cost=0
 runningcost=0
+fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+overhauls_before_max_cost=0
+overhaul_month_tenths=0
 sound=the-mart-ban-ngg16.wav
 
 bidirectional=1
