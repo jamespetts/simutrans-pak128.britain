@@ -72,6 +72,11 @@ def first_num(*values):
     return None
 
 
+# Rows whose measured per-km is a hire or contract rate rather than a maintenance
+# rate. The workbook note disowns the figure; the vehicle is fixed-only.
+FORCE_ZERO_RUNNINGCOST = {'MailCoach'}
+
+
 def cell(row, col):
     return row[col - 1] if len(row) >= col else None
 
@@ -168,6 +173,8 @@ def main():
             file, name, obj = cell(r, 3), cell(r, 2), cell(r, 4)
             fixed = first_num(cell(r, MAINT_MEASURED_FIXED), cell(r, MAINT_CLASS_FIXED))
             per_km = first_num(cell(r, MAINT_MEASURED_KM), cell(r, MAINT_CLASS_KM))
+            if str(name).strip() in FORCE_ZERO_RUNNINGCOST:
+                per_km = 0.0
             if sheet in VEHICLE_SHEETS:
                 if fixed is None and per_km is None:
                     stats['maint_blank'] += 1
