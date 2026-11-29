@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ f60346f99 (working tree, 2026-11-27)
+verified: New ex-15 working tree, 2026-11-29
 ---
 # Calibration sources
 
@@ -45,7 +45,7 @@ from observed values.
 | Series | Measures | Sources | Coverage | Config use |
 |---|---|---|---|---|
 | General consumer prices | UK price level | officialdata.org UK inflation (RPI-linked before 1988, CPI after) | 1750-2026 | `general` |
-| Rail fares | UK rail fares | ONS series DOCW (Jan 1987 = 100) | 1987-2026, linked to earlier fare anchors | `passenger fare` |
+| Passenger fares | UK rail fares and UK bus fare receipts per fare-paying passenger-mile | Bus: Traffic Commissioners' Seventh Annual Reports via *Commercial Motor*, 13 January 1939; Annual Abstract of Statistics tables 230, 234 and 244 (1949-1970), 10.17 (1971-1974), 238 (1960-1967 trip lengths) and 10.2 (1968-1974 trip lengths); DfT local bus fares index shape 1974-2004; DfT BUS0501/BUS05ai passenger fare receipts, BUS03a_mi passenger miles and BUS01c concessionary journeys 2005-2026. Rail: earlier fare anchors to 1937 | Rail 1750-1937; bus fare receipts per fare-paying passenger-mile 1937-2026; projected to 2050 | `passenger fare` |
 | Postage | Inland letter rate | GBPS rate tables; Postal Museum; Hansard 1925 | 1750-2026 | `mail rate` |
 | Coal | English coal price | Publisher not recorded in `fuel.tab`; the file says only "English coal prices" | 1750-2026 | `fuel[steam]` |
 | Road fuel | Petrol and diesel pump prices | DESNZ annual average road fuel prices | 1900-2026 | `fuel[petrol]`, `fuel[diesel]` |

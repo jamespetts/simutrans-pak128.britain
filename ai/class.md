@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New master @ 7a0a145e1
+verified: New ex-15 working tree, 2026-11-29
 ---
 # Classes
 
@@ -44,6 +44,12 @@ catering and travelling post offices modify revenue.
 - Fare base: the low-class second fare stage of 0.50 cents per kilometre represents 1d per
   mile, the third-class maximum of the Regulation of the Railways Act 1844, at 1900 levels.
   `[FORUM:https://forum.simutrans.com/index.php/topic,21310.0.html]`
+- The 1d/mile base belongs to the **low** class, not the **very low** class. Motor bus and
+  tram fares are very low fares (`class_revenue_percent[0]=50` against `[1]=100` in
+  `New/goods/goods-128.dat`), so their absolute level is half the low-class level by
+  construction. The `passenger fare` index therefore holds its 1937 absolute value and takes
+  only the bus series' rate of change, per fare-paying passenger-mile, from 1937 onward; see
+  [prices-config](prices-config.md). `[CODE New ex-15 working tree, 2026-11-29]`
 - Current per-class revenue percents in `New/goods/goods-128.dat`: passengers 50, 100, 150,
   200 and 300 across the five classes; mail 100 and 250 across the two classes.
   `[CODE New master @ 7a0a145e1]`

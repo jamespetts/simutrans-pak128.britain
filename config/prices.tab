@@ -20,17 +20,41 @@
 general=1750,56,1751,54,1752,57,1753,56,1754,58,1755,54,1756,57,1758,69,1759,63,1760,61,1762,60,1763,62,1764,68,1765,69,1766,71,1767,74,1768,73,1769,68,1770,68,1771,73,1772,81,1773,81,1774,82,1775,76,1776,75,1777,75,1778,77,1779,71,1780,69,1781,72,1782,73,1783,82,1784,83,1785,78,1787,78,1788,82,1789,81,1790,82,1791,82,1792,83,1793,85,1794,93,1795,102,1796,109,1797,98,1798,96,1799,108,1800,147,1801,164,1802,126,1803,120,1804,123,1805,143,1806,137,1807,134,1808,139,1809,153,1810,157,1811,153,1812,173,1813,178,1814,154,1815,138,1816,126,1817,144,1818,144,1819,141,1820,127,1821,112,1822,97,1823,103,1824,112,1825,132,1826,124,1827,117,1828,113,1829,112,1830,108,1831,119,1832,110,1833,103,1834,95,1835,97,1836,108,1837,110,1838,111,1839,119,1840,121,1841,119,1842,109,1843,97,1844,97,1845,101,1846,106,1847,119,1848,103,1849,97,1850,92,1851,88,1852,88,1853,97,1854,111,1855,114,1856,114,1857,109,1858,99,1859,98,1860,101,1861,103,1862,101,1863,98,1864,97,1865,98,1866,103,1867,110,1868,109,1869,103,1870,103,1871,104,1872,109,1873,113,1874,109,1875,107,1876,107,1878,106,1879,99,1880,102,1881,101,1882,102,1883,101,1884,99,1885,96,1886,95,1887,94,1888,95,1889,86,1890,96,1891,97,1892,97,1893,96,1894,95,1895,94,1896,93,1897,95,1898,95,1899,96,1900,100,1903,101,1907,102,1909,103,1910,104,1912,108,1913,107,1914,107,1915,120,1916,141,1917,177,1918,216,1919,238,1920,275,1921,251,1922,216,1923,203,1924,202,1925,202,1926,201,1927,196,1928,196,1929,193,1930,188,1931,180,1932,176,1933,172,1934,172,1935,173,1936,174,1937,180,1938,183,1939,188,1940,220,1941,243,1942,261,1943,270,1944,277,1945,285,1946,293,1947,314,1948,338,1949,348,1950,359,1951,391,1952,427,1953,440,1954,449,1955,468,1956,492,1957,510,1958,526,1959,528,1960,534,1961,552,1962,576,1963,587,1964,607,1965,635,1966,660,1967,677,1968,709,1969,747,1970,795,1971,870,1972,932,1973,1016,1974,1179,1975,1465,1976,1708,1977,1978,1978,2142,1979,2429,1980,2866,1981,3207,1982,3483,1983,3642,1984,3824,1985,4057,1986,4195,1987,4370,1988,4584,1989,4940,1990,5408,1991,5725,1992,5939,1993,6034,1994,6179,1995,6393,1996,6548,1997,6753,1998,6985,1999,7092,2000,7302,2001,7432,2002,7555,2003,7774,2004,8005,2005,8232,2006,8495,2007,8859,2008,9212,2009,9163,2010,9586,2011,10085,2012,10409,2013,10725,2014,10978,2015,11087,2016,11279,2017,11684,2018,11999,2019,12299,2020,12521,2021,12832,2022,13846,2023,14825,2024,15309,2025,15807,2026,16281,2027,17014,2028,17524,2029,17962,2030,18321,2035,20228,2040,22332,2045,24658,2050,27224
 
 # See https://forum.simutrans.com/index.php/topic,6521.200.html
-# Passengers are complex, as much of the fare fluctuation can be accounted for by classes. Thus, assume that the basic fare structure remained the same until the First World War.
-# Nominal third class fares had increased to 1 1/2d/mile in 1923 - see Ackworth (2nd. ed.) p. 207: https://archive.org/details/elementsofrailwa0000acwo/page/206/mode/2up?view=theater
+# Passengers are complex, as much of the fare fluctuation can be accounted for by classes.
+# The 1d/mile base is the low class. Motor bus and tram fares are the very low class
+# (class_revenue_percent 50 against 100 in goods-128.dat), so their absolute level is not
+# comparable with the low-class level. The 1937 absolute value is therefore kept and the
+# bus series supplies only the relative increase from 1937.
+# The index is a fare per passenger-mile, not per journey: the blocks that measure average
+# receipts per journey are divided by average trip length before they are chained, because
+# the .dat fare is charged per kilometre. The DfT block is a fixed-basket fare index and
+# needs no division.
+# 1750-1937: rail fares; the basic fare structure is assumed unchanged to 1914. Nominal
+# third-class fares had increased to 1 1/2d/mile in 1923 - see Ackworth (2nd ed.) p. 207:
+# https://archive.org/details/elementsofrailwa0000acwo/page/206/mode/2up?view=theater
 # https://www.railwaymuseum.org.uk/sites/default/files/2018-03/resource-pack-fares.pdf
-# Note that these are rail fares which were somewhat suppressed in the 1950s compared to 'bus fares. Consider whether it might be better to use 'bus data, especially for the mid-20th century.
-# https://www.huffingtonpost.co.uk/entry/train-and-bus-fares-have-skyrocketed-in-last-four-decades-figures-show_uk_5a85691de4b0ab6daf46260f
-# Post-1987 figures are the ONS RPI "rail fares" series (DOCW, Jan 1987 = 100),
-# scaled so that 1987 keeps this table's 1291 anchor. 2026 is provisional (mean
-# of Q1-Q3, the only quarters published).
+# 1937-1970: average receipts per passenger journey for public road passenger transport,
+# Great Britain, divided by average trip length. Fares: 1937 from the Traffic Commissioners'
+# Seventh Annual Reports (Commercial Motor, 13 January 1939, p. 62); 1949-1970 from the
+# Annual Abstract of Statistics (1956 ed. Table 230, 1961 ed. Table 234, 1971 ed. Table 244).
+# Trip length: 3.2 miles for 1937-1959, equal to the 1960 measured value because no 1948
+# figure was found; 1960-1967 from the Annual Abstract (1971 ed. Table 238); 1968-1974 from
+# the Annual Abstract (1980 ed. Table 10.2), which gives 3.80 miles in 1970 and 4.04 in 1974.
+# 1938-1948 fares are interpolated between the 1937 and 1949 anchors.
+# 1971-1974: average receipts per journey from the Annual Abstract (1980 ed. Table 10.17),
+# divided by the table 10.2 trip length.
+# 1974-2004: the DfT local bus fares index shape, log-scaled (exponent 0.955) so that it
+# runs from the 1974 measured fare (1.955p per passenger-mile) to the 2005 fare-paying
+# yield (23.28p). The index supplies the shape only; its own level is not used.
+# 2005-2026: passenger fare receipts (England) divided by fare-paying passenger miles:
+# BUS0501/BUS05ai receipts, BUS03a_mi miles and BUS01c concessionary journeys. Fare receipts
+# exclude concessionary reimbursement, BSOG, tendering and the fare-cap grant. Fare-paying
+# miles assume concessionary journeys have the same average length as the rest.
+# Before 2005 the Annual Abstract passenger receipts include concessionary reimbursement;
+# the overstatement is small before 1985 and is not removed.
 # After 2026 fares are held level in real terms, rising with the general index;
 # the 1988-2023 real-terms rise is not extrapolated.
-passenger fare=1750,100,1914,100,1921,150,1937,150,1938,157,1945,158,1953,175,1959,175,1960,200,1961,250,1962,300,1964,300,1965,325,1967,325,1970,330,1971,330,1972,341,1973,351,1974,407,1975,615,1976,684,1977,780,1987,1291,1988,1381,1989,1507,1990,1639,1991,1809,1992,1942,1993,2078,1994,2170,1995,2266,1996,2351,1997,2406,1998,2505,1999,2596,2000,2641,2001,2742,2002,2805,2003,2853,2004,2962,2005,3081,2006,3204,2007,3369,2008,3515,2009,3702,2010,3999,2011,4284,2012,4489,2013,4678,2014,4834,2015,4936,2016,4948,2017,5087,2018,5244,2019,5455,2020,5577,2021,5729,2022,6044,2023,6340,2024,6581,2025,6952,2026,7073,2027,7391,2028,7613,2029,7803,2030,7959,2035,8788,2040,9702,2045,10712,2050,11827
+passenger fare=1750,100,1914,100,1921,150,1937,150,1938,153,1939,155,1940,158,1941,161,1942,163,1943,166,1944,169,1945,171,1946,174,1947,177,1948,179,1949,182,1950,184,1951,201,1952,226,1953,239,1954,242,1955,257,1956,277,1957,302,1958,318,1959,323,1960,339,1961,361,1962,380,1963,397,1964,427,1965,450,1966,493,1967,500,1968,520,1969,547,1970,606,1971,694,1972,753,1973,817,1974,923,1975,1236,1976,1552,1977,1729,1978,1965,1979,2193,1980,2772,1981,3100,1982,3567,1983,3759,1984,3840,1985,3936,1986,4032,1987,4421,1988,4655,1989,4924,1990,5302,1991,5809,1992,6300,1993,6645,1994,6932,1995,7240,1996,7562,1997,7935,1998,8340,1999,8701,2000,8977,2001,9316,2002,9560,2003,9855,2004,10298,2005,10993,2006,11068,2007,10560,2008,10093,2009,10523,2010,11448,2011,11997,2012,12066,2013,11976,2014,13097,2015,13256,2016,13073,2017,13472,2018,13235,2019,13786,2020,14334,2021,13298,2022,13664,2023,16081,2024,16056,2025,15995,2026,16274,2027,17007,2028,17517,2029,17954,2030,18313,2035,20220,2040,22323,2045,24648,2050,27213
 
 # Basic inland letter rate, end-year, in old pence. 1900 = 100 by construction.
 # Before 1840 the rate varied with distance and the number of sheets; the series

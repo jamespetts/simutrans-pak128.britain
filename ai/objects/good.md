@@ -20,7 +20,7 @@ verified: New master @ 7a0a145e1
   index; an omitted `to_distance[i]` repeats the previous value (0 for the first). `name` is
   the registry key and is required in practice.
   `[CODE simutrans-extended master @ d09e920]`
-- Example, passengers (`name=Passagiere`): `number_of_classes=5`; staged values 55 to 16 km,
+- Example, passengers (`name=Passagiere`): `number_of_classes=5`; staged values 55 to 8 km,
   50 to 500, 45 to 2500, 40 to 5000, 35 beyond; class revenue percents 50, 100, 150, 200 and
   300 across the five classes; `weight_per_unit=70`. `[CODE New master @ 7a0a145e1]`
 - Example, coal (`name=Kohle`): `metric=tonnen`, `catg=2`, staged values 58 to 32 km, 45 to

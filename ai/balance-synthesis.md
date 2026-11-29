@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: none
+verified: New ex-15 working tree, 2026-11-29
 ---
 # Balance synthesis
 
@@ -64,7 +64,10 @@ the line with the tool's own series (`infrastructure` for ways, bridges, tunnels
 
 **The fare index does no work at 1900.** `passenger fare` is flat at 100 from 1750 to 1914 and `general`
 is 100 at 1900, so the **fare-to-general ratio at 1900 is 1.00**: any fare error is in the level, not the
-series. (At 2026 the ratio is 7,073 ÷ 16,281 = 0.43.) `New/config/prices.tab`
+series. (At 2026 the ratio is 16,274 ÷ 16,281 = 1.00.) The series holds its 1937 absolute
+value, takes the bus rate of change per passenger-mile from 1937 onward, and projects the
+2026 level with `general` to 2050; the class rationale is in [prices-config](prices-config.md).
+`New/config/prices.tab`
 
 ## 2. The representative railway, 1900, from measured sources
 

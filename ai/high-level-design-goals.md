@@ -94,6 +94,11 @@ balancing work.
   decisions; purely cosmetic objects that nevertheless cost money are contrary to the goals.
 - Historical realism in the pakset is bounded by what the engine can represent; where the two
   conflict, record the conflict rather than distorting either.
+- The pakset models a world that is more consistently free-market than the actual post-war
+  British economy. Prices, fares and revenues follow market-clearing values; subsidies,
+  concessionary reimbursement and politically suppressed fares are excluded from the price
+  series. This is a deliberate counterfactual, not an attempt to reproduce the regulated
+  post-1945 economy.
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-23; simutrans-extended ex-15 @ 2ec587a
+verified: New ex-15 working tree, 2026-11-29; simutrans-extended ex-15 @ 2ec587a
 ---
 # Prices config
 
@@ -203,6 +203,78 @@ see [vehicle-cost-model](vehicle-cost-model.md) and [engine-bugs](engine-bugs.md
 - This series is expected to diverge least from `general`. If the result stays close to
   `general` across the game's era, leaving the type on the fallback is preferable to adding a
   fragile series.
+
+### `passenger fare`
+
+- Built as a chain of four blocks. The 1d/mile base is the **low** class; motor bus and tram
+  fares are the **very low** class, whose revenue multiplier is 50 against 100 for low
+  (`class_revenue_percent[0]` and `[1]` in `New/goods/goods-128.dat`; [class](class.md)). The
+  bus series therefore supplies only the rate of change, and the 1937 absolute value is kept.
+  The series is a **fare per fare-paying passenger-mile**, not per journey: the blocks that
+  measure average receipts per journey are divided by average trip length before they are
+  chained, because the `.dat` fare is charged per kilometre. The DfT block is a fixed-basket
+  fare index and needs no division.
+  `[CODE New ex-15 working tree, 2026-11-29]`
+- Design basis: the 1900 distance structure (the 1844 maximum and the railway mileage tariff)
+  is retained for every era, and the post-1937 index follows fare-paying bus yields rather
+  than the suppressed rail series. The pakset models a more consistently free-market
+  counterfactual than the actual post-war economy, so subsidies, concessionary reimbursement
+  and rail fare suppression are excluded. Two consequences are deliberate: the 1900 distance
+  structure is flatter than the modern market, so long-distance coach and rail fares sit above
+  the actual regulated market; and the low-class rail fare sits above the actual suppressed
+  level. `[USER-DIRECTION:2026-11-29]`
+- **1750-1937**: rail fares. The basic fare structure is assumed unchanged to 1914; nominal
+  third-class fares reached 1.5d/mile in 1923 (Acworth, 2nd ed., p. 207). The 1937 value is
+  150.
+- **1937-1970**: average receipts per passenger journey for public road passenger transport,
+  Great Britain, divided by average trip length. The 1937 anchor, 2.44d, is the Seventh Annual
+  Reports of the Traffic Commissioners, the regional bodies that licensed road passenger
+  services (*Commercial Motor*, 13 January 1939, p. 62); 1949-1970 are from the Annual
+  Abstract of Statistics (1956 ed. Table 230, 1961 ed. Table 234, 1971 ed. Table 244). Trip
+  length is 3.2 miles for 1937-1959, equal to the 1960 measured value because no 1948 figure
+  was found; 1960-1967 comes from the Annual Abstract (1971 ed. Table 238) and 1968-1970 from
+  the 1980 edition (Table 10.2), which gives 3.80 miles in 1970. 1938-1948 fares are a straight
+  interpolation between the 1937 and 1949 anchors because the wartime returns are not
+  continuous. Each year's index is 150 times its fare per mile divided by 0.7625d.
+  `[LITERATURE:https://archive.commercialmotor.com/article/13th-january-1939/62/drivers-hours-warning-in-c-amissioners-annual-repo]`
+- **1971-1974**: average receipts per journey from the Annual Abstract (1980 ed. Table
+  10.17), divided by the same edition's table 10.2 trip length (4.03 miles in 1971 to 4.04 in
+  1974).
+- **1974-2004**: the DfT local bus fares index shape, log-scaled with exponent 0.955 so
+  that it runs from the 1974 measured fare (1.955p per passenger-mile) to the 2005
+  fare-paying yield (23.28p). The index supplies the shape only; its own level is not used.
+- **2005-2026**: passenger fare receipts (England) divided by fare-paying passenger miles:
+  BUS0501 and BUS05ai receipts, BUS03a_mi miles and the BUS01c concessionary journey share.
+  Fare receipts exclude concessionary reimbursement, BSOG, tendering and the fare-cap grant.
+  Fare-paying miles assume concessionary journeys have the same average length as the rest.
+  `[LITERATURE:https://www.gov.uk/government/statistical-data-sets/bus-statistics-data-tables]`
+- Results: 1937 = 150, 1949 = 182, 1959 = 323, 1965 = 450, 1970 = 606, 1974 = 923,
+  2005 = 10,993 and 2026 = 16,274. The 2026 value is 1.00 times `general` (16,281). As a
+  check, the very-low class (50 per cent) then gives 34.2p per fare-paying passenger-mile,
+  against the measured 2026 fare-paying yield of 34.47p (3,506m divided by 10.17bn
+  fare-paying miles). `[CODE New ex-15 working tree, 2026-11-29]`
+- Real-terms check: the 1d/mile base is the 1844 statutory maximum. The actual average
+  third-class fare around 1900 was about 0.55d/mile, which sits in the very-low band rather
+  than the low band. Inflated by `general` to 2026 (16,281), 0.55d becomes 37.3p per mile;
+  the bus fare-paying yield of 34.2p is 0.92 of that, and the measured rail 29.4p is 0.79.
+  Against the 1d maximum the same figures are 0.50 and 0.43, which overstates the real fall
+  because almost nobody paid the maximum.
+- The pre-war cross-check is the Board of Trade tramway returns: 1.14-1.19d average fare per
+  passenger journey in England and Wales from 1903 to 1914, flat across the period. Set against
+  rail at 1.57d per mile in 1938, bus and tram fares were below the low-class rail level before
+  the war and had caught up by about 1960. That is why the bus series is used for its movement
+  rather than as an absolute replacement for the rail level.
+- Traps: the 1937 Traffic Commissioners' figure is an all-services average whose operator
+  coverage differs from the post-1949 series; no 1948 trip length was found, so the
+  1937-1959 value is the 1960 measured 3.21 miles rounded to 3.2, and it sets the level of
+  every per-mile value; the trip-length source changes in 1968 from table 238 to table 10.2,
+  which puts 1971 at 4.03 miles, 6 per cent above 1970; the 1974-2004 DfT shape is damped
+  with exponent 0.955 to meet the measured endpoints and is not a measured path; the pre-2005
+  Annual Abstract receipts include concessionary reimbursement; the 2005 block changes
+  coverage from Great Britain to England; the fare-paying miles assume concessionary journeys
+  have the same average length as the rest, so the after-2005 yield is an approximation; and
+  the 2023-2026 fare-cap grant is excluded from fare receipts. The 2026 check (34.2p against
+  34.47p) is a level check on the fare-paying basis.
 
 ### `buildings`
 
