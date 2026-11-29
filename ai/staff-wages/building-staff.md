@@ -41,9 +41,9 @@ part of the maintenance array and must never be added to a `maintenance` field.
 | 14 | Station and office staff | booking and goods clerks, ticket collectors, checkers, yardmasters |
 | 15 | Senior signaller | the signaller at a large mechanical box, power box or signalling centre |
 | 16 | Signalling supervisor | shift supervisors, relief and leading signalmen, control-room staff |
-| 19 | Signaller | the signaller at a medium mechanical box |
 | 17 | Foreman and supervisor | depot chargehands and running foremen, station inspectors, office section heads, dock foremen |
 | 18 | Manager and senior officer | shedmasters, stationmasters of large stations, heads of department, company officers |
+| 19 | Signaller | the signaller at a medium mechanical box |
 
 Types 12-18 were added on 2026-11-29 for this work; the ratios, anchors and sources are in the
 v5 block of `config/staff.tab`. Type 4 is the pre-existing general labourer and is not used by

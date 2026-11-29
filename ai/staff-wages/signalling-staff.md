@@ -111,10 +111,11 @@ grade 2-4 range of GBP 36,196-42,598 and its control range of GBP 66,113-72,837.
 | `etrms-centre-small` | 25 | - | - | 2 | - |
 | `etrms-centre-large` | 175 | - | - | 3 | 1 |
 
-**Every box up to eighty signals carries one signaller on duty.** The measured ratio is roughly
-one signaller per fifty to eighty signals: Waterloo's 309-lever frame carried four,
+**Every box up to fifty-six signals carries one signaller on duty.** The measured ratio is
+roughly one signaller per fifty to eighty signals: Waterloo's 309-lever frame carried four,
 London Bridge's 311 six, and Thirsk's twelve-foot panel replaced a 170-lever frame with one man.
-A twenty-lever box is therefore a one-man box, and so is a fifty-six-signal power box.
+A twenty-lever box is therefore a one-man box, and so is a fifty-six-signal power box. The
+modern centres carry two, which is the duty signaller and the relief rostered beside him.
 
 Supervision follows the signallers, not the signal count. A one-man box has no separate
 supervisor and no cleaner, because it cleaned itself; a supervisor appears only where two or more
@@ -162,8 +163,9 @@ The measure is the number of **panels or workstations**, not the number of lever
 man worked a panel that did the work of a 170-lever frame; Waterloo's 309 levers took four;
 London Bridge's 311 took six. That is roughly one signaller per fifty to eighty signals.
 
-- **One signaller per panel or workstation**, at least one. Every pakset box up to eighty signals
-  is therefore a one-man box.
+- **One signaller per panel or workstation**, at least one. Every pakset box up to fifty-six
+  signals is therefore a one-man box; the modern centres carry the duty signaller and his relief,
+  two, because both are at work at the same time.
 - **One supervisor only where two or more signallers are on duty.** A one-man box has none; only
   the 175-signal ERTMS centre reaches that point.
 - **A relief rostered alongside the duty signaller is concurrent**, because both are at work.
