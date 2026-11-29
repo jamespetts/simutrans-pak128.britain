@@ -58,17 +58,25 @@ grades the building would really have carried.
 
 | Type | Grade | Where it is used |
 |---:|---|---|
-| 13 | Signalman | small mechanical boxes and one-man cabins |
-| 15 | Chief signaller | large mechanical boxes, Westinghouse boxes, power boxes and centres |
+| 13 | Junior signaller | small mechanical boxes and one-man cabins |
+| 19 | Signaller | medium mechanical boxes |
+| 15 | Senior signaller | large mechanical boxes, Westinghouse boxes, power boxes and centres |
 | 16 | Signalling supervisor | shift supervisors, relief and leading signalmen, control-room staff |
-| 19 | Senior signaller | medium mechanical boxes |
+
+The names run in pay order rather than index order: junior signaller, signaller, senior signaller,
+signalling supervisor. The indexes are not consecutive for the first two because the signaller
+grades grew out of the mechanical box split - 13 was the single mechanical grade, 15 and 16 were
+added for power boxes and supervision, and 19 was added last for the medium box.
 
 The 1897 London, Tilbury & Southend signalmen were paid in four classes: first 23-26s, second
 22-25s, third 21-24s and fourth 20-23s a week. As proportions of the first class the midpoints
 are 1.000, 0.959, 0.918 and 0.878. Grade 15 holds the measured signalling average and stands for
 the first class; grade 13 is 0.878 of it, the fourth class, for a block post; and grade 19 is
-0.94, between the third and second class midpoints, for a medium box. The multiple is constant
-because the class ladder is a proportion, not an independently measured series.
+the midpoint of grade 13 and grade 15 for a medium box. That is 0.939 of the first class on the
+1897 ladder, sitting between the second class at 0.959 and the third at 0.918, and 0.84 on the
+2026 figures, where grade 13 has fallen to 0.676 of the senior rate and the midpoint corresponds
+to grades 5-7. A fixed multiple of the senior rate would not work, because the junior rate has
+fallen away from the senior one over the century while the 1897 classes were evenly spaced.
 
 The three are separate because the measured spread is large. The top and bottom class of
 signalman were 1.14 apart in 1897, a large junction box paid half as much again as a small box
