@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ 2a60e66159 plus the 2026-11-28 working tree; New ex-15
-  working tree, 2026-11-28
+verified: simutrans-extended ex-15 working tree, 2026-11-29; New ex-15 @ e01f6b504
+  (cost-pass-2026-11-29), 2026-11-29
 ---
 # Conversion chains
 
@@ -119,5 +119,3 @@ above governs:
 - Is land scaled by `meters_per_tile` at all? It is absent from `modifiable_station_buildings`, so
   the table says no, but the multipliers in town are a separate mechanism that is only partly
   verified.
-- What are the `fuel.tab` units? That row remains open and blocks the fuel domain. The `staff.tab`
-  row is resolved.

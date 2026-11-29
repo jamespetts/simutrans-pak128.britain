@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ 2a60e66159 and 3a648db873 plus the 2026-11-28 working tree;
-  New ex-15 working tree, 2026-11-28
+verified: simutrans-extended ex-15 working tree, 2026-11-29; New ex-15 @ e01f6b504
+  (cost-pass-2026-11-29), 2026-11-29
 ---
 # Vehicle cost model
 
@@ -46,9 +46,13 @@ the base-level evidence by vehicle type belongs in a vehicle evidence doc, along
   timescale and £0.396 on the capital timescale.
 - The engine knows only one currency: a vehicle's purchase price, its per-kilometre cost and its
   monthly cost all leave the same account. The two timescale rates are a device for comparing
-  different kinds of real cost to 1900 pounds; they are not an engine distinction. Which rate a
-  given field should be calibrated at is therefore a decision for the synthesis, not a property
-  of the field. The present `.dat` level cannot be used to infer it.
+  different kinds of real cost to 1900 pounds; they are not an engine distinction. The engine
+  charges the two kinds of money through two different paths: a per-kilometre charge through the
+  odometer, with no tile scaling and no monthly factor; a monthly charge through
+  `finance_t::get_maintenance_with_bits`, tile-scaled and doubled by
+  `calc_adjusted_monthly_figure`. Each field takes one path, so its rate follows from the path and
+  is not a calibration choice: [conversion-chains](conversion-chains.md) is the table. The present
+  `.dat` level cannot be used to infer it.
 
 ## Engine scaling of the money fields
 
@@ -296,8 +300,6 @@ purchase price is 420 months of it, or 35 years. The numbers illustrate the arit
 - Why is the monthly charge divided by the tile factor? The factor exists to keep per-tile
   economics constant as tile size changes; for a charge that accrues per month regardless of
   distance, the reason is unrecorded.
-- Which of the two conversion rates applies to each vehicle field? To be settled in the vehicle
-  synthesis, not here.
 - Should the obsolescence ceiling (400 per cent) and the wear ceiling (300 per cent) be set
   independently in the pakset? Neither is currently overridden.
 - Is `upgrade_price`'s default of `cost` intended to mean that an upgrade costs as much as a new

@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New ex-15 @ 70a098c64 (working tree), 2026-11-25
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Project notes
 
@@ -103,14 +103,15 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   [vehicle-cost/maintenance-decomposition](vehicle-cost/maintenance-decomposition.md) standing
   rule 0; automated check:
   [wb_audit_coherence](cost-balancing/wb_audit_coherence.py). `[USER-DIRECTION:2026-11-25]`
-- **A depot's price is `cost_depot_<waytype> × level`, not its `.dat` `cost`.** The four settings
-  cover rail (including tram, narrow gauge, maglev and monorail), road, water and air. A depot's
-  own `cost` field is never read. Depot maintenance is chargeable through the `.dat` `maintenance`
-  field, which is unscaled at 0.00792622 GBP per raw per month. Setting `level`, `maintenance` and
-  the setting must be done as one operation. Limitation and proposed engine fix:
+- **A depot's price is its `.dat` `cost`; `cost_depot_<waytype> × level` is the fallback.** The four
+  settings cover rail (including tram, narrow gauge, maglev and monorail), road, water and air. A
+  depot's `cost` is charged unscaled; `cost_depot_*` is a savegame setting. Depot maintenance is
+  charged through the `.dat` `maintenance` field, unscaled at 0.00792622 GBP per raw per month.
+  `level` is the depot size. Engine route:
   [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price); figures:
-  [cost-balancing/research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4.
-  `[CODE simutrans-extended ex-15 @ ebf26cfb9b]`
+  [cost-balancing/research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4 and
+  [cost-balancing/dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md).
+  `[CODE simutrans-extended ex-15 working tree, 2026-11-29]`
 - **Mean annual distance is a class and era table, not a per-row default.** The value converts an
   overhaul interval in years to the engine's kilometre field and sets the reference duty for the
   fixed/per-km split. The table, its evidence and the rows it applies to:

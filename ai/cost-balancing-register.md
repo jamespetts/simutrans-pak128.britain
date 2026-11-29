@@ -1,7 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ fcd40c0bc + passes 62-65 (working tree), 2026-11-25;
-  gap classes updated for pass 74, 2026-11-27
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Cost-balancing register
 
@@ -30,11 +29,10 @@ Data-quality assessment per class: [cost-data-coverage](cost-data-coverage.md).
 - Evidence pointers name the doc and section holding the figures; the spreadsheets carry the same
   references row by row.
 
-**The costing pass.** The spreadsheets are the research store; the `.dat` files hold the
-pre-calibration values. Copying the spreadsheet values into the `.dat` files is the costing pass:
-one operation, run only when the research is complete and the spreadsheets hold the final figures.
-Corrections found before then accumulate in the spreadsheets and are not applied piecemeal.
-`[USER-DIRECTION:2026-11-24]`
+**The costing pass.** The spreadsheets are the research store; the `.dat` files carry the workbook
+targets. The pass was applied on 2026-11-29; the record, field map, way-only rebase and exceptions
+are in [dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md). Corrections found after the
+pass accumulate in the spreadsheets and are applied by the next pass.
 
 ## Continuous brakes
 
@@ -105,7 +103,7 @@ pass (defined above). `[CODE New ex-15 working tree, 2026-11-23]`
 | Way objects (electrification) | no | yes | partial (Southern 1925; BR 1955 pair; Romford 1986) | yes | £/track-km ladders 1925-2016; pakset era order reversed (750 V DC cheaper than AC). [infrastructure-cost-evidence](infrastructure-cost-evidence.md) §8 |
 | Crossings (level) | no | no | no | no | Field semantics only ([objects/crossing](objects/crossing.md)); no cost data. |
 | Stations, platforms, shelters, bus stops | no | yes (platform £/m of face; canopies; shelters) | yes (25 forum station rows 1851-1984) | yes | Per-metre and per-item ladders by construction; station maintenance conflict unresolved (conflict 2). The eight goods and mail extension buildings are priced by floor area at a measured £/m² ladder (GBP225-1,800 each) and maintained at 1.5-5 per cent a year, not as passenger concourses. [research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §5 |
-| Depots | no | yes (per-unit rates: £750 a rail road, £187 a bus, £478 a tram car, £208 a horse, £1,304 a slip, £13,812-25,440 a hangar stand) | partial (8 named sheds 1851-1969) | partial | Capital: measured per-unit rate x size. The engine charges `cost_depot_* x level` and ignores the building cost, so the four settings and every depot `level` must change together at the `.dat` pass; proposal and required level per object in [research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4 and §9, engine limitation in [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price). Maintenance: 1.5 per cent of capital a year (band 1.0-2.0, report 16), charged through the depot `.dat` `maintenance` field, which is unscaled at 0.00792622 GBP per raw per month. |
+| Depots | no | yes (per-unit rates: £750 a rail road, £187 a bus, £478 a tram car, £208 a horse, £1,304 a slip, £13,812-25,440 a hangar stand) | partial (8 named sheds 1851-1969) | partial | Capital: measured per-unit rate x size. A depot's `.dat` `cost` sets its price; `cost_depot_* x level` is the fallback, so the pass writes `cost` and `maintenance` and `level` is the size. Figures in [research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4 and §9; route in [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price). Maintenance: 1.5 per cent of capital a year (band 1.0-2.0, report 16), charged through the depot `.dat` `maintenance` field, which is unscaled at 0.00792622 GBP per raw per month. |
 | Airports (runways, terminals, hangars, towers) | no | yes (per m2 ladders; control towers £2.3m-£50m) | partial (Stansted 1991; Luton; Heathrow) | yes | Deflate modern £/m2 on the `buildings` index for pre-1950. [infrastructure-cost-evidence](infrastructure-cost-evidence.md) §9 |
 | Power lines | no | yes (132/275 kV 1959; 400 kV 1965, 2012) | partial (the line rates) | yes | 132 kV £10,000/mile and 275 kV £25,000/mile 1959; 400 kV £65,800/mile 1965 and £1.6m/km 2012; maintenance £650/km-year. [infrastructure-cost-evidence](infrastructure-cost-evidence.md) §9 |
 | Grid substations (engine `cost_transformer`) | no | partial (1933 and 1953 inferred; modern measured) | partial | yes | Modelling choice, 2026-11-24: the game object is a 132 kV grid supply point at each power station and town. £27m for 273 stations in 1933 leaves about £40,000 each, £25,000 at 1900. `cost_transformer` 2,500 → 6,308,177; `cost_maintain_transformer` 100 → 2,628. [infrastructure-cost-evidence](infrastructure-cost-evidence.md) §9 |
@@ -138,9 +136,8 @@ pass (defined above). `[CODE New ex-15 working tree, 2026-11-23]`
 
 - Conversion and normalisation method: established and recorded
   ([prices-config](prices-config.md#unit-conversion),
-  [infrastructure-base-costs](infrastructure-base-costs.md#the-conversion-chain)); open items M1
-  (maintenance display confirmation), M2 (rate for per-month charges) and the workbook x8 trap are
-  listed in [balance-synthesis](balance-synthesis.md).
+  [infrastructure-base-costs](infrastructure-base-costs.md#the-conversion-chain)); the workbook x8
+  trap is recorded in [balance-synthesis](balance-synthesis.md).
 - Class data sufficient to extrapolate, in summary: rail carriages, rail wagons, multiple units,
   road vehicles, ships, aircraft, rail ways, road ways, canal ways, piers, stations, airports,
   electrification, power lines, grid substations, horses, forge costs. Partial: locomotives (steam

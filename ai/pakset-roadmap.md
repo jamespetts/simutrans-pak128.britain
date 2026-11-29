@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ 2b3ae85bf (working tree, 2026-11-21)
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Pakset roadmap
 
@@ -83,9 +83,9 @@ for new engine features.
   [balance-synthesis](balance-synthesis.md) holds the cross-domain account against Acworth.
   Fuel evidence is in [fuel-evidence](fuel-evidence.md) and staff wages in
   [staff-wages](staff-wages.md); corporate overheads are recorded in the headquarters section of
-  the infrastructure synthesis. **Do not change `.dat` cost values until the conversion question
-  in [balance-synthesis](balance-synthesis.md) is settled**, because it scales every value in both
-  programmes by two orders of magnitude. `[USER-DIRECTION:2026-11-16]`
+  the infrastructure synthesis. The conversion is settled and the `.dat` pass is applied; the pass
+  record, field map, way-only rebase, infrastructure values and the applied engine settings are in
+  [dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md).
 - **Citycar build programme: complete.** The 2026-11-15/16 register ran to order 51 and closed on
   2026-11-20 at 436 models / 1,767 objects: 425 cars, 7 outfits and 4 horse-drawn vehicles. All
   named P1, P2 and P3 gaps are closed; the pre-1920 audit is closed; the outfits are built. The

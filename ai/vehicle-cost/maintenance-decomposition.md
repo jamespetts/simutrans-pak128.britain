@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ fcd40c0bc + passes 62-65 (working tree), 2026-11-25
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Vehicle maintenance decomposition
 
@@ -306,12 +306,14 @@ boiler-exchange event (Hart-Davies: intermediate at the halfway mark of the gene
 corrected GWR 2874 ladder: intermediate year 2, heavy overhaul year 6.5, heavy general year 13-14).
 `overhaul_month_tenths` ≈ 15-20 (works time 12-53 days; Crewe average 24). Note the call-in rule:
 BR practice was **by condition** with mileage a factor, so interval figures are averages with wide
-class-to-class scatter (Bond's own caution). **Open decision on the trigger**: the engine triggers
+class-to-class scatter (Bond's own caution). **The trigger, as in force**: the engine triggers
 overhauls on distance only, while historical practice mixed mileage-based generals with time-based
-intermediates (and BR diesels were wholly time-based). Options: (a) enter the class's historical
-distance between overhauls (wear-based; the recommended default), or (b) scale to preserve the
-historical year-frequency at in-game duty. Class annual km at the pakset's game speeds is the
-unknown in both.
+intermediates (and BR diesels were wholly time-based). The pakset enters the class's historical
+distance between overhauls, converted from its years interval at the class's mean annual distance
+([mean-annual-distance](mean-annual-distance.md)): `interval_km = interval_years × k`. The
+conversion uses the real-world class duty, not the distance a vehicle covers in a game month; a
+play-test that measures actual in-game duty is a utilisation finding, not a change to this
+conversion.
 
 ## Per-class decomposition
 

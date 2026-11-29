@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: New ex-15 @ 33a95dce1 plus working tree, 2026-11-29; simutrans-extended ex-15 @
-  ebf26cfb9b for the per-object depot price section
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29; simutrans-extended ex-15
+  working tree, 2026-11-29 for the per-object depot price section
 ---
 # Engine feature gaps
 
@@ -14,7 +14,7 @@ livery fields, the per-object depot price, and the outstanding work. Engine sour
 Read this before starting pakset work on a 15.x engine feature, or when checking which `.dat` fields
 a vehicle class or building still lacks. This document defines each field, its hard-coded default
 when omitted, and the consequence. Most sections cover an omitted `.dat` field; the per-object depot
-price section covers a missing engine route for a field that already exists. Current status and the
+price section states the direct price route and the settings fallback. Current status and the
 ordered work are in [pakset-roadmap](pakset-roadmap.md).
 
 ## How to use this document
@@ -83,51 +83,18 @@ The engine has one `range` field per vehicle. Steam locomotives have a coal rang
 
 ## Per-object depot price
 
-A depot cannot carry its own price in the `.dat`. Four settings exist: `cost_depot_rail`,
-`cost_depot_road`, `cost_depot_ship` and `cost_depot_air`. `tram_wt`, `narrowgauge_wt`,
-`maglev_wt` and `monorail_wt` all take `cost_depot_rail`. The charge is
-`cost_depot_<waytype> × building_desc_t::get_level()`. `building_desc_t::get_price()` is never
-consulted, so a depot's `.dat` `cost` field is dead.
-`[CODE simutrans-extended ex-15 @ ebf26cfb9b]`
+A depot's `.dat` `cost` sets its construction price. The engine charges `desc->get_price()` when the
+descriptor carries a price; `cost_depot_<waytype> × level` is the fallback for a depot that omits
+`cost`. Four settings exist: `cost_depot_rail`, `cost_depot_road`, `cost_depot_ship` and
+`cost_depot_air`. `tram_wt`, `narrowgauge_wt`, `maglev_wt` and `monorail_wt` take
+`cost_depot_rail` in the fallback. `[CODE simutrans-extended ex-15 working tree, 2026-11-29]`
 
-The pakset's depot `level` values are 1 to 16 and were set for an older engine in which `level` was
-the depot price. They do not describe the building: a horse stable and a twelve-road steam shed
-differ only by that number. `[CODE simutrans-extended ex-15 @ ebf26cfb9b]`
-
-The effect is large: `cost_depot_rail` is 2,000 raw and the steam depot's level is 12, so the game
-charges 24,000 raw, GBP95.11 at 1900, against a measured GBP3,000 for a four-road shed. The tram
-depot is GBP47.56 against GBP9,560. The full table is in
+The depot's `cost` and `maintenance` are unscaled: depots are absent from
+`hausbauer_t::modifiable_station_buildings`, so `building_desc_t::set_scale()` does not adjust them.
+Depot maintenance is charged through the `.dat` `maintenance` field, unscaled at 0.00792622 GBP per
+raw per month. `level` is the depot size. The measured depot rates and the applied values are in
+[cost-balancing/dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md) and
 [cost-balancing/research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4.
-
-### Proposed engine change
-
-In the depot callers, take the price from the descriptor when it has one:
-
-```cpp
-const sint64 price = (desc->get_base_price() != PRICE_MAGIC)
-    ? -desc->get_price()
-    : settings.get_cost_depot_<waytype>() * desc->get_level();
-```
-
-`price` and `maintenance` already exist on every building descriptor, and
-`building_reader.cc` already initialises `scaled_price` from `price` at read, so no `.pak` format
-change is needed. With this, a depot can carry a measured price directly, and `level` can return to
-being a size.
-
-Note that `scaled_price` is not rescaled for depots (they are absent from
-`hausbauer_t::modifiable_station_buildings`), so the descriptor price is charged unscaled, which is
-the wanted behaviour: the same convention the depot `maintenance` field already uses.
-
-### Interim treatment without the engine change
-
-Set the four settings to the measured price per unit of size and set each depot's `level` to its
-size, in one operation at the `.dat` pass. The proposed values are 189,245 rail, 47,185 road,
-329,035 ship and 4,729,871 air raw. The required level per object is in the report's section 9.
-Two limits remain: one setting cannot distinguish traction within a waytype, and the required level
-is a price quotient rather than a measurement.
-
-The proposed `.dat` pass and the settings are tracked in
-[cost-balancing/handoff](../cost-balancing/handoff.md) under "Depots".
 
 ## Automatic upgrades
 

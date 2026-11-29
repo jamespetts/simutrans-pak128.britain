@@ -1,7 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ fcd40c0bc + passes 62-65 + KB corrections (working tree), 2026-11-25;
-  gap classes updated for pass 74, 2026-11-27
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Cost data coverage
 
@@ -366,8 +365,8 @@ see [goods-rate-evidence](goods-rate-evidence.md)).
 
 ## Cross-cutting weaknesses
 
-1. The conversion chain is settled but the maintenance display confirmation (M1) and the per-month
-   rate question (M2) remain open ([balance-synthesis](balance-synthesis.md)).
+1. The conversion chain is settled, including the maintenance display confirmation (M1) and the
+   rate for a per-month charge (M2) ([balance-synthesis](balance-synthesis.md)).
 2. Two-thirds of the whole-line capital comparison is composition the rural test line does not carry
    (urban land, tunnels, viaducts, terminals, multiple track).
 3. Classes rated None account for a large share of the object count (signals aside): roadsigns,

@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ 687347620 (working tree), 2026-11-24
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Base maintenance costs
 
@@ -30,11 +30,13 @@ Two conversions, both already established:
   *d* pence per kilometre in 1900 becomes `runningcost = d × 80.4`.
   `[CODE New ex-15 @ 8d0603d81]`
 - **Monthly charges are on the capital timescale**, which is the revenue rate multiplied by the
-  workbook's time compression of 76.09. The per-vehicle-year figures below are converted on the
-  revenue rate, so if `fixed_cost` belongs on the capital rate they should be 76 times larger.
-  Which timescale a monthly charge belongs on depends on kilometres travelled per game month,
-  which is not yet known; see [balance-synthesis](../balance-synthesis.md) §8. Treat the
-  `fixed_cost` column below as a lower bound until that is settled.
+  time compression of 76.0917. The rate follows from the engine path, not from a distance: a
+  monthly charge is booked through `finance_t::get_maintenance_with_bits`, which applies
+  `calc_adjusted_monthly_figure` and the capital rate
+  ([conversion-chains](../conversion-chains.md)). The per-vehicle-year figures below are
+  therefore converted at the capital rate and divided by 12; `fixed_cost` is
+  `annual figure ÷ 12 ÷ 0.396311 ÷ the monthly factor for the object type`
+  ([vehicle-cost-model](../vehicle-cost-model.md)).
 - **Nominal figures are brought to 1900 by dividing by the `general` index** for the year of the
   figure, then converted as above. Pence per mile becomes pence per kilometre by multiplying by
   0.6214.

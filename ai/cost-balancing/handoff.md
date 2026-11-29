@@ -1,11 +1,9 @@
 # Cost-balancing workbooks: handoff
 
-**Status**: analysis complete; passes 62-71 applied in the working tree; `.dat` costs deliberately
-NOT changed. The workbooks carry the current treatments and are ready for the user's review. The
-independent sanity check of 2026-11-25/26 (`sanity-check-2026-11-25.md`) found them fit for review
-and not yet fit for the `.dat` pass. The engine's 64-bit cost field now removes the 19-value cap
-(finding B1), so the remaining blocker is the fundamental failure of the way/forge decomposition
-that the negative way-only costs expose.
+**Status**: the `.dat` pass is applied on branch `cost-pass-2026-11-29`. The workbooks carry the
+current treatments; the pass record, field mapping, way-only rebase, exceptions and the engine
+settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The availability
+and wear policy is the next session's item.
 
 ## Next session: read this first
 
@@ -358,17 +356,16 @@ dining/bogie/steel were wired was wrong.
     every pass note after 40. The locomotive ladder, the electric track, the Class 92 and 88
     overrides, the measured class duties, the pier share and the carriage distance table are now
     carried.
-13. **`.dat` update.** **Decision: not yet.** It remains one total-set pass, not object by
-    object, after the workbook review.
-14. **The 89,000 tram forge and the four depot settings.** Pass 74 puts them in the workbooks and
-    the Params sheet. The live `simuconf.tab` still has `forge_cost_tram = 225000` and
-    `cost_depot_rail/road/ship/air = 2000/1000/4000/7500`. Both are config changes for the user to
-    approve; the depot settings are stored in savegames. `[USER-DIRECTION:2026-11-27]`
-15. **Depot levels.** The proposed setting values only work if each depot's `level` is set to its
-    size in the same operation, because the engine charges `cost_depot_* × level`. The required
-    level per object is in [research-pricing-report-59](research-pricing-report-59.md) §9 and in
-    column AI of the `Depots` sheet. Changing a level alone changes the depot's default
-    maintenance as well as its price.
+13. **`.dat` update.** Applied on branch `cost-pass-2026-11-29`; see
+    [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The way-only values are rebased on the renewal
+    cost; the engine settings are applied.
+14. **The tram forge and the engine settings.** The depots carry their direct `cost`; the four
+    `cost_depot_*` settings are fallback only. `New/config/simuconf.tab` has
+    `forge_cost_road = 20000`, `forge_cost_tram = 89000`, `forge_cost_air = 110000`,
+    `cost_transformer = 6308177` and `cost_maintain_transformer = 2628`. The pass record lists
+    them.
+15. **Depot levels.** The depots carry their direct `cost` and `maintenance`; `level` is the depot
+    size.
 16. **The tram renewal life.** The 30-year life that splits the measured 4.568 per cent into
     routine and renewal is an inference. A municipal renewal-fund account, or the MoT return's
     Part III renewals line, would replace it. [research-pricing-report-59](research-pricing-report-59.md)

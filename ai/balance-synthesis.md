@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29
+verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
 ---
 # Balance synthesis
 
@@ -12,9 +12,11 @@ effect, the decisions, and the measurements outstanding.
 Sources: [vehicle-cost-evidence](vehicle-cost-evidence.md), [base-maintenance](vehicle-cost/base-maintenance.md),
 [infrastructure-cost-synthesis](infrastructure-cost-synthesis.md), [balance-conversion-check](balance-conversion-check.md),
 [fuel-evidence](fuel-evidence.md), [staff-wages](staff-wages.md), [prices-config](prices-config.md),
-[goods-rate-evidence](goods-rate-evidence.md), `New/config/prices.tab`. **No `.dat` or `config` file has
-been changed.** Every figure is quoted with a link or is arithmetic shown in the text. `[ASSUMPTION]`
-marks a working assumption no source supports; `[UNVERIFIED]` an agent inference.
+[goods-rate-evidence](goods-rate-evidence.md), `New/config/prices.tab`. The `.dat` files carry the
+cost-balancing targets and `New/config/simuconf.tab` carries the five engine settings; the pass
+record is [dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md). Every figure is quoted with a
+link or is arithmetic shown in the text. `[ASSUMPTION]` marks a working assumption no source
+supports; `[UNVERIFIED]` an agent inference.
 
 ## 1. The conversion basis
 
@@ -105,6 +107,9 @@ rates give £237.68, 11 per cent lower.
 
 ## 3. The same railway priced with the pakset's data
 
+The table is the pre-pass baseline, kept to measure the correction; the applied `.dat` values are in
+[dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md).
+
 ### 3.1 Operating account
 
 Per train-kilometre in Simucents, the unit the player pays and receives. No rate assumption enters this
@@ -139,7 +144,10 @@ gap is coverage, not the wage level.
 **The timescale caveat.** Per-month charges are 76 times smaller in pounds than per-kilometre charges of
 the same engine value. Way maintenance therefore reads 0.03 per cent of receipts in engine cash but 1.5
 per cent in pounds, and the gap column overstates the pound shortfall for every per-month item. **The
-6.85 per cent is the player's ratio; whether it should be 64 per cent depends on M2.** `[UNVERIFIED]`
+6.85 per cent is the player's ratio. Expressing it against Acworth's 64 per cent needs each per-month
+item stated per train-kilometre as 12 times its monthly charge divided by the line's annual
+train-kilometres; that is an assumption about the line's duty (37,000 km a year above), not a missing
+conversion.** `[UNVERIFIED]`
 
 ### 3.2 Capital per route kilometre
 
@@ -287,8 +295,9 @@ remaining unexplained gap sits.
 The operating ratio does not depend on either conversion rate: it is a ratio of engine Simucents. The
 capital ratios do. At the revenue rate every capital figure divides by 76.09 and the return multiplies
 by 76.09, which is impossible as a level — a way would cost £5.70 a kilometre. Only the capital rate
-gives levels within an order of magnitude of history, and it is confirmed by measurement. The residual
-uncertainty is the timescale of per-month charges (M2).
+gives levels within an order of magnitude of history, and it is confirmed by measurement. Per-month
+charges take the capital rate and the engine's monthly factor; what remains open is the duty at which
+they are expressed per train-kilometre, which is an assumption about utilisation.
 
 ## 7. Decisions
 
@@ -312,9 +321,14 @@ uncertainty is the timescale of per-month charges (M2).
 1. **M1 — the maintenance conversion (resolved 2026-11-28).**
    [balance-conversion-check](balance-conversion-check.md) confirms `wssri` 10.00 and `wssr_light`
    7.50 per km per month at 1900, the exact `.dat × 0.02` values.
-2. **M2 — kilometres per game month.** Log the distance one vehicle covers in a game month at
-   `bits_per_month = 22`, `meters_per_tile = 125`: it fixes the time compression, and therefore whether
-   per-month charges use the capital or the revenue rate.
+2. **M2 — the timescale of per-month charges.** A per-month charge is booked through
+   `finance_t::get_maintenance_with_bits`, which applies `calc_adjusted_monthly_figure` and
+   the capital rate; a per-kilometre charge is booked through the odometer at the revenue
+   rate. Neither conversion contains a distance, so no game-month measurement enters it.
+   The time compression is 76.0917, the ratio of the two rates. The distance the costing
+   uses is the class's real-world mean annual distance, which sets the per-km rate and
+   converts an overhaul interval in years to kilometres:
+   [vehicle-cost/mean-annual-distance](vehicle-cost/mean-annual-distance.md).
 3. **M3 — `fuel[steam]` unit and basis.** Pithead or delivered, and whether consumption is grammes or
    kilograms. The series equals the pithead price in shillings and the file comment says kilograms;
    both cannot be right. [fuel-evidence](fuel-evidence.md)
