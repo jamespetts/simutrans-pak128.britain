@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 #-------------------------------------------------------------------------------
 #
 #                                      HQ
@@ -11,6 +16,10 @@ type=hq
 hq_level=0
 population_and_visitor_demand_capacity=4
 employment_capacity=22
+staff[4]=2
+staff[14]=16
+staff[17]=3
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=10
@@ -48,6 +57,10 @@ type=hq
 hq_level=0
 population_and_visitor_demand_capacity=4
 employment_capacity=22
+staff[4]=2
+staff[14]=16
+staff[17]=3
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=10
@@ -85,6 +98,10 @@ type=hq
 hq_level=0
 population_and_visitor_demand_capacity=4
 employment_capacity=22
+staff[4]=2
+staff[14]=16
+staff[17]=3
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=10
@@ -118,6 +135,10 @@ type=hq
 hq_level=0
 population_and_visitor_demand_capacity=4
 employment_capacity=20
+staff[4]=2
+staff[14]=14
+staff[17]=3
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=10
@@ -151,6 +172,10 @@ type=hq
 hq_level=1
 population_and_visitor_demand_capacity=8
 employment_capacity=48
+staff[4]=5
+staff[14]=36
+staff[17]=6
+staff[18]=1
 mail_demand=8
 class_proportion[0]=0
 class_proportion[1]=10
@@ -186,6 +211,10 @@ type=hq
 hq_level=2
 population_and_visitor_demand_capacity=16
 employment_capacity=100
+staff[4]=10
+staff[14]=75
+staff[17]=14
+staff[18]=1
 mail_demand=18
 class_proportion[0]=0
 class_proportion[1]=10
@@ -221,6 +250,10 @@ type=hq
 hq_level=3
 population_and_visitor_demand_capacity=32
 employment_capacity=180
+staff[4]=18
+staff[14]=136
+staff[17]=24
+staff[18]=2
 mail_demand=32
 class_proportion[0]=0
 class_proportion[1]=10

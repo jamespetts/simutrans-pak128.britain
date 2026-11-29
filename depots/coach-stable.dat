@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=CoachStable
 # must be 1*1
@@ -8,7 +13,12 @@ noconstruction=1
 #NoInfo=1
 level=1
 population_and_visitor_demand_capacity=6
-employment_capacity=50
+employment_capacity=24
+staff[4]=14
+staff[12]=6
+staff[14]=2
+staff[17]=1
+staff[18]=1
 mail_demand=7
 class_proportion[0]=0
 class_proportion[1]=4

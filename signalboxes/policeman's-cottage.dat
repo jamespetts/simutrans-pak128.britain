@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=policeman's-cottage
 Type=signalbox
@@ -13,6 +18,7 @@ maintenance=1800
 cost=12500
 population_and_visitor_demand_capacity=0
 employment_capacity=1
+staff[13]=1
 mail_demand=1
 class_proportion[0]=0
 class_proportion[1]=4
@@ -61,6 +67,7 @@ maintenance=2600
 cost=21500
 population_and_visitor_demand_capacity=0
 employment_capacity=1
+staff[13]=1
 mail_demand=1
 class_proportion[0]=0
 class_proportion[1]=4
@@ -113,6 +120,7 @@ maintenance=3000
 cost=37625
 population_and_visitor_demand_capacity=0
 employment_capacity=1
+staff[13]=1
 mail_demand=1
 class_proportion[0]=0
 class_proportion[1]=4

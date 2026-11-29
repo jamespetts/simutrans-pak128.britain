@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 # Stop waiting comfort values added 2026-11-27.
 # Sources: Board of Trade Requirements 1892/1902; Hansard 1889-90, 1940;
 # Quick, Railway Passenger Stations (RCHS 2023); NR/GN/CIV/100/03 (2023);
@@ -23,7 +28,12 @@ retire_month=2
 level=1
 # Passenger data guessed
 population_and_visitor_demand_capacity=4
-employment_capacity=35
+employment_capacity=19
+staff[4]=13
+staff[12]=2
+staff[14]=2
+staff[17]=1
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4
@@ -89,7 +99,12 @@ intro_month=2
 level=1
 # Passenger data guessed
 population_and_visitor_demand_capacity=4
-employment_capacity=30
+employment_capacity=18
+staff[4]=9
+staff[12]=5
+staff[14]=2
+staff[17]=1
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4
@@ -153,7 +168,11 @@ cursor=harbour-passenger.3.4
 level=1
 # Passenger data guessed
 population_and_visitor_demand_capacity=4
-employment_capacity=25
+employment_capacity=14
+staff[4]=9
+staff[14]=3
+staff[17]=1
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4
@@ -228,7 +247,11 @@ cursor=harbour-passenger-deco.3.4
 level=1
 # Passenger data guessed
 population_and_visitor_demand_capacity=4
-employment_capacity=23
+employment_capacity=13
+staff[4]=8
+staff[14]=3
+staff[17]=1
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4
@@ -304,7 +327,11 @@ cursor=harbour-passenger-1950s.3.4
 level=1
 # Passenger data guessed
 population_and_visitor_demand_capacity=4
-employment_capacity=22
+employment_capacity=13
+staff[4]=7
+staff[14]=3
+staff[17]=2
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4
@@ -381,7 +408,11 @@ cursor=harbour-passenger-modern.3.4
 level=1
 # Passenger data guessed
 population_and_visitor_demand_capacity=4
-employment_capacity=18
+employment_capacity=11
+staff[4]=5
+staff[14]=3
+staff[17]=2
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4

@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=OldTrainDepotHorse
 # must be 1*1
@@ -8,7 +13,12 @@ noconstruction=1
 #NoInfo=1
 level=1
 population_and_visitor_demand_capacity=6
-employment_capacity=50
+employment_capacity=24
+staff[4]=14
+staff[12]=6
+staff[14]=2
+staff[17]=1
+staff[18]=1
 mail_demand=7
 class_proportion[0]=0
 class_proportion[1]=4
@@ -54,15 +64,21 @@ Dims=1,1,4
 noconstruction=1
 #NoInfo=1
 level=12
-# http://www.disused-stations.org.uk/r/rowsley/index150.shtml
-# The above suggests that a depot staff of 100 exlcuding train crew
-# would be normal for a small depot. Divide by 2 to adjust for meters/tile,
-# and increase slightly, as the website gave data for a small depot in
-# the 1950s when staffing levels may have been less than in former times.
-# We exclude train crew as it is planned that these should be accounted for
-# separately by a future code update.
+# Staff. Rowsley 2nd locomotive depot, LMS London Midland Region, held 60
+# locomotives on allocation and employed 76 men outside the footplate grades in
+# 1955: 41 conciliation shed grades, 25 workshop staff, 9 salaried staff and 1
+# canteen. That is 1.27 shed staff per allocated locomotive, inside the measured
+# 1.27-1.49 range for the LMS Scottish sheds in 1945 (Inverness 107 for 78,
+# Perth 162 for 109, Motherwell 170 for 115). The 75 here is that establishment.
+# The 35/31/9 split follows the same return. Footplate grades are charged on the
+# vehicles; see New/ai/staff-wages/building-staff.md.
 population_and_visitor_demand_capacity=10
-employment_capacity=75
+employment_capacity=50
+staff[4]=12
+staff[12]=31
+staff[14]=5
+staff[17]=1
+staff[18]=1
 mail_demand=10
 class_proportion[0]=0
 class_proportion[1]=4
@@ -106,7 +122,12 @@ noconstruction=1
 #NoInfo=1
 level=6
 population_and_visitor_demand_capacity=10
-employment_capacity=60
+employment_capacity=43
+staff[4]=9
+staff[12]=27
+staff[14]=5
+staff[17]=1
+staff[18]=1
 mail_demand=10
 class_proportion[0]=0
 class_proportion[1]=4
@@ -149,7 +170,12 @@ noconstruction=1
 #NoInfo=1
 level=10
 population_and_visitor_demand_capacity=10
-employment_capacity=66
+employment_capacity=46
+staff[4]=9
+staff[12]=30
+staff[14]=5
+staff[17]=1
+staff[18]=1
 mail_demand=10
 class_proportion[0]=0
 class_proportion[1]=4

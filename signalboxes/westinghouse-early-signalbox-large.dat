@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=westinghouse-early-signalbox-large
 Type=signalbox
@@ -12,7 +17,9 @@ allow_underground=0
 maintenance=10000
 cost=1750000
 population_and_visitor_demand_capacity=0
-employment_capacity=13
+employment_capacity=2
+staff[4]=1
+staff[15]=1
 mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=4

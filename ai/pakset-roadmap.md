@@ -32,16 +32,18 @@ for new engine features.
   [prices-config](prices-config.md), [vehicle-cost-evidence](vehicle-cost-evidence.md).
   `[USER-DIRECTION:2026-11-17]`
 
-- **Building staff: open question.** `staff.tab` is charged only for vehicle crew. Signalbox and
-  control-tower staff are inside the building maintenance, not separate. Should the engine gain a
-  building staff field and a charge path, so signalboxes, airports and other buildings can carry
-  staff numbers and wages? If yes, the signaller wage series is ready; an ATC series would need
-  NATS/CAA data. Analysis: [staff-wages/reconstruction](staff-wages/reconstruction.md).
-  `[OPEN:2026-11-23]`
+- **Building staff: done, with a decision outstanding.** The engine now has a building staff field
+  and charge path, and the pakset declares it on 112 player-owned buildings: depots, stops, station
+  extensions, signalboxes, headquarters and harbours. `config/staff.tab` gained workshop and
+  maintenance (12), signalling (13) and station and office (14) grades. The outstanding decision is
+  whether the labour share already inside the measured vehicle maintenance figures should be
+  removed, because depot staff is charged again on the building. Evidence and the per-type table:
+  [staff-wages/building-staff](staff-wages/building-staff.md). `[OPEN:2026-11-29]`
 - **Vehicle crew complements: rail, road, tram, sea and air declared.** Every powered rail, air and
-  water vehicle now declares a crew complement, and `config/staff.tab` has twelve grades: the seven
-  land grades plus ship's officer (7), ship's rating (8), ship's catering (9), aircraft flight deck
-  (10) and cabin crew (11). 521 rail vehicles carry a guard, 204 vessels carry sea crew and 230
+  water vehicle now declares a crew complement, and `config/staff.tab` has nineteen grades: the
+  seven land grades, ship's officer (7), ship's rating (8), ship's catering (9), aircraft flight
+  deck (10) and cabin crew (11), and the seven building grades (12-18). 521 rail vehicles carry a
+  guard, 204 vessels carry sea crew and 230
   aircraft carry flight-deck crew; 449 objects carry a multiple-working code, now the real coupling
   code rather than a single shared number. The role map, the rules and the engine limitations are
   in [staff-wages/crew-complements](staff-wages/crew-complements.md). The remaining item is that

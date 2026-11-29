@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=ModernRoadDepot
 # must be 1*1
@@ -12,6 +17,11 @@ noconstruction=1
 level=12
 population_and_visitor_demand_capacity=4
 employment_capacity=18
+staff[4]=2
+staff[12]=11
+staff[14]=3
+staff[17]=1
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -56,7 +66,12 @@ noconstruction=1
 #NoInfo=1
 level=6
 population_and_visitor_demand_capacity=4
-employment_capacity=12
+employment_capacity=13
+staff[4]=2
+staff[12]=8
+staff[14]=1
+staff[17]=1
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -102,7 +117,12 @@ noconstruction=1
 #NoInfo=1
 level=16
 population_and_visitor_demand_capacity=4
-employment_capacity=16
+employment_capacity=20
+staff[4]=3
+staff[12]=12
+staff[14]=3
+staff[17]=1
+staff[18]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4

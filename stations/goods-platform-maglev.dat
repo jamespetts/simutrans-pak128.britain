@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=GoodsPlatformMaglevStop
 copyright=James
@@ -42,6 +47,8 @@ intro_year=2004
 Dims=1,1,2
 #NoInfo=1
 Level=2
+employment_capacity=1
+staff[4]=1
 BackImage[0][0][0][0][0][0]=maglev-goods-platform-crane.1.0
 BackImage[1][0][0][0][0][0]=maglev-goods-platform-crane.0.0
 FrontImage[0][0][0][0][0][0]=maglev-goods-platform-crane.1.1
@@ -69,6 +76,9 @@ intro_year=2004
 Dims=1,1,2
 #NoInfo=1
 Level=4
+employment_capacity=3
+staff[4]=2
+staff[14]=1
 BackImage[0][0][0][0][0][0]=maglev-goods-platform-warehouse.1.0
 BackImage[1][0][0][0][0][0]=maglev-goods-platform-warehouse.0.0
 FrontImage[0][0][0][0][0][0]=maglev-goods-platform-warehouse.1.1

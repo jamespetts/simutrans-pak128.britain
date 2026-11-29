@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ f60346f99 (working tree), 2026-11-27
+verified: New ex-15 @ f60346f99 (working tree), 2026-11-29
 ---
 # Stop waiting comfort
 
@@ -56,7 +56,9 @@ to keep all its passengers, not just the route.
 3. **Comfort capacity is a waiting-area count.** It is `round_to_5(k x station capacity)` using the
    factors in the capacity research: 0.4 for a shelter, 0.45-0.60 for a platform or through-station
    building, 0.70-0.78 for a harbour, 0.95-1.0 for a terminal or airport holdroom, and 0.20 for an
-   entrance building. Open stops, open platforms and quays take `0` (unlimited).
+   entrance building. Open stops, open platforms and quays take `0` (unlimited). A platform tile is
+   the exception: its capacity is the fixed 8 described below, not a station capacity, so a covered
+   platform takes 8 and an open one takes 0.
 4. **The base stop is the open-air condition; the building is the comfort layer.** When a waiting
    room fills, the surplus falls back to platform comfort.
 5. **Planned and unplanned waits are different quantities.** The engine models the scheduled wait
@@ -120,30 +122,40 @@ are minutes.
 
 | Object | Type | Intro-retire | Capacity | Comfortable | Maximum tolerated | Comfort capacity |
 | --- | --- | --- | --- | --- | --- | --- |
-| `WoodenPlatformTrainStop` | stop | 1825-1960 | 0 | 10 | 240 | 0 |
-| `BrickPlatformTrainStop` | stop | 1858-1957 | 0 | 10 | 240 | 0 |
-| `BrickPlatformTrainStopNarrow` | stop | 1836- | 0 | 10 | 240 | 0 |
-| `ConcretePlatformTrainStop` | stop | 1957- | 0 | 10 | 240 | 0 |
-| `ConcretePlatformMaglevStop` | stop | 1960- | 0 | 10 | 240 | 0 |
+| `WoodenPlatformTrainStop` | stop | 1825-1960 | 8 | 10 | 240 | 0 |
+| `BrickPlatformTrainStop` | stop | 1858-1957 | 8 | 10 | 240 | 0 |
+| `BrickPlatformTrainStopNarrow` | stop | 1836- | 8 | 10 | 240 | 0 |
+| `ConcretePlatformTrainStop` | stop | 1957- | 8 | 10 | 240 | 0 |
+| `ConcretePlatformMaglevStop` | stop | 1960- | 8 | 10 | 240 | 0 |
 
 ### Covered platforms and overall roofs
 
 | Object | Type | Intro-retire | Capacity | Comfortable | Maximum tolerated | Comfort capacity |
 | --- | --- | --- | --- | --- | --- | --- |
-| `woodenPlatformOverallTrainStop` | stop | 1825-1858 | 42 | 18 | 360 | 20 |
-| `BrickPlatformOverallTrainStop` | stop | 1858-1957 | 48 | 18 | 360 | 30 |
-| `BrickPlatformOverallTrainStopNarrow` | stop | 1849- | 35 | 18 | 360 | 20 |
-| `ConcretePlatformOverallTrainStop` | stop | 1957- | 50 | 18 | 360 | 30 |
-| `ConcretePlatformOverallMaglevStop` | stop | 1960- | 52 | 18 | 360 | 30 |
+| `woodenPlatformOverallTrainStop` | stop | 1825-1858 | 8 | 18 | 360 | 8 |
+| `BrickPlatformOverallTrainStop` | stop | 1858-1957 | 8 | 18 | 360 | 8 |
+| `BrickPlatformOverallTrainStopNarrow` | stop | 1849- | 8 | 18 | 360 | 8 |
+| `ConcretePlatformOverallTrainStop` | stop | 1957- | 8 | 18 | 360 | 8 |
+| `ConcretePlatformOverallMaglevStop` | stop | 1960- | 8 | 18 | 360 | 8 |
 
 ### Platform buildings and enclosed waiting rooms
 
 | Object | Type | Intro-retire | Capacity | Comfortable | Maximum tolerated | Comfort capacity |
 | --- | --- | --- | --- | --- | --- | --- |
-| `BrickPlatformBuildingTrainStop` | stop | 1858-1957 | 30 | 30 | 360 | 15 |
-| `BrickPlatformBuildingTrainStopNarrow` | stop | 1849- | 22 | 30 | 360 | 10 |
-| `ConcretePlatformBuildingTrainStop` | stop | 1957- | 31 | 30 | 360 | 15 |
-| `ConcretePlatformBuildingMaglevStop` | stop | 1960- | 36 | 30 | 360 | 20 |
+| `BrickPlatformBuildingTrainStop` | stop | 1858-1957 | 8 | 30 | 360 | 8 |
+| `BrickPlatformBuildingTrainStopNarrow` | stop | 1849- | 8 | 30 | 360 | 8 |
+| `ConcretePlatformBuildingTrainStop` | stop | 1957- | 8 | 30 | 360 | 8 |
+| `ConcretePlatformBuildingMaglevStop` | stop | 1960- | 8 | 30 | 360 | 8 |
+
+**Platform sections carry one capacity and differ only in comfort.** Every platform tile gives
+the same 8 to the halt, so a station's capacity is set by its station building and not by which
+platform pieces were laid. The plain, building and overall-roof variants differ in
+`maximum_comfortable_wait_minutes` (10, 30 and 18 respectively, from the facility ladder) and
+in price and maintenance. The value 8 is the smallest non-zero capacity already in the pakset,
+that of the London Underground platforms below. A covered platform takes `comfort_capacity` 8 so
+its comfort applies to the passengers the tile holds; an open platform takes 0 because its
+comfortable value equals the overcrowded fallback, so limiting it would change nothing.
+`[USER-DIRECTION:2026-11-29]`
 
 ### Underground platforms
 
@@ -224,6 +236,8 @@ stored in savegames, so changing it affects existing games.
 
 - Long waits are permitted but heavily penalised: the comfort curve adds up to 100 per cent of the
   actual wait at the tolerable limit.
+- A station's capacity is its station building's, not its platform run's. A halt built only from
+  platform tiles holds 8 per tile, so it works as a small halt and not as a terminal.
 - A daily service can produce a 1,440-minute actual wait. The coaching inn, old harbour and modern
   airport cover it; a 720-minute main-line station or a 480-minute 1950s station will discard the
   longest-waiting passengers. That is a service-frequency problem, not a reason to raise the
@@ -238,8 +252,10 @@ The fields require a makeobj built from the current ex-15 source. The checked-in
 a makeobj rebuilt from the current source writes them. The rebuilt binary is in
 `New/makeobj-extended`. It is dynamically linked against the MSYS2 libpng and libstdc++ libraries,
 so the build must run with `C:\msys64\mingw64\bin` on `PATH` (the MSYS2 build used here does).
-Verify any new building field by compiling a test pak with and without it and comparing the
-building node bytes, not by searching the executable for the key name.
+`New/Makefile` invokes `./makeobj-extended`, the extensionless copy; replacing only
+`makeobj-extended.exe` leaves the build on the old binary and the fields are dropped without a
+warning. Verify any new building field by compiling a test pak with and without it and comparing
+the building node bytes, not by searching the executable for the key name.
 
 ## Open questions
 

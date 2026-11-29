@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 #####################################
 # Extension buildings for PakBritain
 # James Hood - March 2009
@@ -13,7 +18,9 @@ Dims=1,1,2
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=20
+employment_capacity=10
+staff[4]=8
+staff[14]=2
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -47,7 +54,9 @@ Dims=1,1,4
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=20
+employment_capacity=10
+staff[4]=8
+staff[14]=2
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -85,7 +94,9 @@ Dims=1,1,4
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=20
+employment_capacity=11
+staff[4]=8
+staff[14]=3
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -125,7 +136,9 @@ Dims=1,1,2
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=20
+employment_capacity=10
+staff[4]=8
+staff[14]=2
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -160,7 +173,9 @@ Dims=1,1,2
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=15
+employment_capacity=8
+staff[4]=6
+staff[14]=2
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -194,7 +209,9 @@ Dims=1,1,1
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=20
+employment_capacity=10
+staff[4]=9
+staff[14]=1
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -225,7 +242,10 @@ Dims=1,1,4
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=25
+employment_capacity=13
+staff[4]=5
+staff[14]=6
+staff[17]=2
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -268,7 +288,10 @@ Dims=1,1,4
 Level=4
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=21
+employment_capacity=11
+staff[4]=4
+staff[14]=5
+staff[17]=2
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4

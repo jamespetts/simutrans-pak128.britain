@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-23
+verified: New ex-15 working tree, 2026-11-29
 ---
 # Transport crew wages, 1750-2050
 
@@ -23,10 +23,13 @@ per year, per hour, or per week, by staff type and era, for `New/config/staff.ta
 ## Reconstruction, 2026-11-23
 
 The file was rebuilt as twelve grade series in annual old pence: seven land grades, three sea grades
-and two air grades. They are converted to the engine's monthly Simucents at ×10/3 (1 old penny = 80
-Simucents; /12 months; /2 for the engine's monthly factor). The previous file held annual pence
-unconverted, so the engine charged 3/10 of the intended wage, and it used one all-grades railway
-average for `staff[0]` rather than the driver rate.
+and two air grades. On 2026-11-29 seven building grades were added — workshop and maintenance,
+signalman, station and office, senior signaller, signalling supervisor, foreman and supervisor,
+and manager and senior officer — taking the file to nineteen. They are converted to the
+engine's monthly Simucents at ×10/3 (1 old penny = 80 Simucents; /12 months; /2 for the engine's
+monthly factor). The previous file held annual pence unconverted, so the engine charged 3/10 of
+the intended wage, and it used one all-grades railway average for `staff[0]` rather than the
+driver rate.
 
 The method, anchor table and measured/derived/estimated status are in
 [staff-wages/reconstruction](staff-wages/reconstruction.md). The 1839-1946 evidence added in
@@ -158,3 +161,11 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
    content is not stated. The 1912 sea rates are wages only, with food in addition.
 9. **Currency.** The 1907 carriage-cleaner figure exists only in the United States Bulletin's
    dollar conversion (S5); no sterling figure for that grade was found.
+
+## Child docs
+
+- [staff-wages/crew-complements](staff-wages/crew-complements.md) — read when setting or checking
+  which crew travel on a vehicle: the role map, the per-vehicle declarations and the gaps.
+- [staff-wages/building-staff](staff-wages/building-staff.md) — read when setting or checking how
+  many people a depot, station building, signal box, headquarters or harbour employs, or which of
+  the building grades they are charged at.

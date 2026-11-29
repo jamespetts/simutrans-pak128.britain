@@ -111,9 +111,14 @@ be economically and historically realistic.
   equivalent normalisation so that movement code and displayed vehicle speed are unchanged
   across settings.
   `[FORUM:https://forum.simutrans.com/index.php/topic,7735.msg73543.html#msg73543]`
-- Short timescale: per-kilometre revenues and costs. Long timescale: capital costs and
-  per-month or per-annum costs. A game month lasts about 6.4 hours; the day counts 16 active
-  hours after 8 hours of sleep or inactivity.
+- Short timescale: per-kilometre revenues and costs, and staff wages. Long timescale: capital
+  costs, and the monthly charges that are priced at the capital rate (infrastructure and
+  vehicle maintenance, vehicle fixed cost). A monthly charge is not automatically long
+  timescale: staff wages are monthly and short. A game month lasts about 6.4 hours; the day
+  counts 16 active hours after 8 hours of sleep or inactivity. The compression is 76.0917 =
+  5,843.84 real active hours a year / 76.8 Simutrans active hours a year. Timescales, units
+  and the monthly factor: [conversion-chains](conversion-chains.md); the derivation and what
+  it does not scale: [time-model](time-model.md).
   `[FORUM:https://forum.simutrans.com/index.php/topic,21310.0.html]`
 - Pakset records in `New/config/simuconf.tab`: `base_meters_per_tile = 1000` and
   `base_bits_per_month = 18` assume a Standard-based month length; `bits_per_month = 22`;

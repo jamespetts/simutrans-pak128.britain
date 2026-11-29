@@ -121,8 +121,8 @@ copy:
 #   @mkdir -p $(PAKDIR)/text/citylists 
 	@mkdir -p $(PAKDIR)/sound
 	@cp -p sound/* $(PAKDIR)/sound
-#	@mkdir -p $(PAKDIR)/scenario
-#	@cp -p scenario/* $(PAKDIR)/scenario
+	@mkdir -p $(PAKDIR)/scenario
+	@set -e; for f in scenario/*; do [ -e "$$f" ] || continue; cp -Rp "$$f" $(PAKDIR)/scenario/; done
 	@cp -p demo.sve $(PAKDIR)
 	@cp -p licence.txt $(PAKDIR)
 	@cp -p compat.tab $(PAKDIR)

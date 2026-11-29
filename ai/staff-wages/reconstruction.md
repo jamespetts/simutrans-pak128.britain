@@ -140,6 +140,10 @@ supported line in the file; see [post-1980](post-1980.md) section 6.
 | Year | Annual old pence | Status | Basis and source |
 |---:|---:|---|---|
 | 1710-1911 | 4,613-17,770 | measured | Williamson 1982, annual earnings |
+| 1914 | 16,692 | measured | local authority labourer 26s 9d; Hansard 1962 |
+| 1920 | 46,592 | measured | local authority labourer 74s 8d; Hansard 1962 |
+| 1930 | 32,708 | measured | local authority labourer 52s 5d; Hansard 1962 |
+| 1940 | 37,543 | measured | local authority labourer 60s 2d; Hansard 1962 |
 | 1946 | 52,416 | measured | platelayer 84s a week |
 | 1950 | 66,560 | measured | local authority labourer 106s 8d; Hansard 1962 |
 | 1961 | 118,872 | measured | local authority labourer 190s 6d; Hansard 1962 |
@@ -156,7 +160,12 @@ supported line in the file; see [post-1980](post-1980.md) section 6.
 
 The Williamson series is a general labourer, not a railway labourer. The 1907 railway
 locomotive, carriage and wagon labourer rate was 20s a week, below the general labourer's
-27.7s. The pakset's staff type is a general labourer, so the general series is used. From 1999
+27.7s. The pakset's staff type is a general labourer, so the general series is used. The
+1914-1940 points were added on 2026-11-29: the series previously ran straight from 1911 to
+1946, which put it 51 per cent below the measured 1920 rate and 11-20 per cent above the
+measured 1930 and 1940 rates, and every grade derived from it inherited the error. The
+1911-1914 step is a basis join between annual earnings and a weekly rate, as at 1960-1967.
+From 1999
 the proxy is ASHE elementary construction occupations rather than farm workers, because the
 pre-1980 series is a building and general labourer and the NES 1980 anchor is general
 labourers; farm workers are a different and lower-paid trade.

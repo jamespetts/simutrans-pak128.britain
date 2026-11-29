@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=ModernTrainDepot
 # must be 1*1
@@ -7,9 +12,19 @@ Dims=1,1,4
 noconstruction=1
 #NoInfo=1
 level=8
-# Cannot find any employment data, so guessed values for employment.
+# Staff: 42, against 75 in the steam running shed. Modern traction maintenance
+# depots are still staff-heavy (Hornsey held 237 for 188 carriages, Doncaster
+# 250 for 84 trains), but a modern depot services far more vehicles per site and
+# the boiler, ash, coaling and turntable grades are gone. The recorded
+# employment_capacity of 33 was a guess; 42 is a judgement inside the measured
+# range. Basis: New/ai/staff-wages/building-staff.md.
 population_and_visitor_demand_capacity=8
 employment_capacity=33
+staff[4]=4
+staff[12]=23
+staff[14]=4
+staff[17]=1
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4
@@ -52,7 +67,12 @@ noconstruction=1
 #NoInfo=1
 level=4
 population_and_visitor_demand_capacity=8
-employment_capacity=25
+employment_capacity=26
+staff[4]=3
+staff[12]=18
+staff[14]=3
+staff[17]=1
+staff[18]=1
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=4

@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=AirHangarOld
 # must be 1*1
@@ -9,7 +14,12 @@ noconstruction=1
 level=6
 # Guessed values for employment.
 population_and_visitor_demand_capacity=24
-employment_capacity=99
+employment_capacity=78
+staff[4]=9
+staff[12]=58
+staff[14]=8
+staff[17]=2
+staff[18]=1
 mail_demand=15
 class_proportion[0]=0
 class_proportion[1]=4

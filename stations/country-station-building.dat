@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 # Stop waiting comfort values added 2026-11-27.
 # Sources: Board of Trade Requirements 1892/1902; Hansard 1889-90, 1940;
 # Quick, Railway Passenger Stations (RCHS 2023); NR/GN/CIV/100/03 (2023);
@@ -20,7 +25,10 @@ Dims=1,1,4
 Level=2
 # Passenger data guessed
 population_and_visitor_demand_capacity=2
-employment_capacity=16
+employment_capacity=9
+staff[4]=5
+staff[14]=3
+staff[17]=1
 mail_demand=5
 class_proportion[0]=0
 class_proportion[1]=4

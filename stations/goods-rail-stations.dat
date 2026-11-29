@@ -1,3 +1,8 @@
+# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
+# building, not per tile; wages come from config/staff.tab. Type 4 general
+# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
+# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+
 Obj=building
 Name=GoodsSiding
 # must be 1*1
@@ -35,6 +40,8 @@ noconstruction=1
 #NoInfo=1
 Dims=1,1,2
 level=1
+employment_capacity=1
+staff[4]=1
 allow_underground=0
 enables_ware=1
 intro_year=1940
@@ -63,6 +70,9 @@ noconstruction=1
 #NoInfo=1
 Dims=1,1,2
 level=3
+employment_capacity=4
+staff[4]=3
+staff[14]=1
 allow_underground=0
 enables_ware=1
 intro_year=1750
@@ -93,6 +103,9 @@ noconstruction=1
 #NoInfo=1
 Dims=1,1,2
 level=3
+employment_capacity=5
+staff[4]=3
+staff[14]=2
 allow_underground=0
 enables_ware=1
 intro_year=1940
@@ -121,6 +134,8 @@ noconstruction=1
 #NoInfo=1
 Dims=1,1,16
 level=2
+employment_capacity=2
+staff[4]=2
 allow_underground=0
 enables_ware=1
 intro_year=1750
@@ -198,6 +213,9 @@ noconstruction=1
 #NoInfo=1
 Dims=1,1,16
 level=2
+employment_capacity=2
+staff[4]=1
+staff[14]=1
 allow_underground=0
 enables_ware=1
 intro_year=1930
