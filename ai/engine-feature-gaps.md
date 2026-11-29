@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ 33a95dce1 plus working tree, 2026-11-28; simutrans-extended ex-15 @
+verified: New ex-15 @ 33a95dce1 plus working tree, 2026-11-29; simutrans-extended ex-15 @
   ebf26cfb9b for the per-object depot price section
 ---
 # Engine feature gaps
@@ -65,12 +65,15 @@ The facility query is waytype-matched: a building counts only when its `get_fina
 
 A maintenance or overhaul visit resets the counter, so a depot is a replenishment point for that visit. Whether every depot departure resets it is an engine design question; do not assume that a stored convoy that never undergoes maintenance has been replenished. A halt replenishment facility is therefore needed only for range stops away from depots.
 
-The range-stop design replenishes every vehicle in the convoy with `range > 0` when the distance to the next replenishment facility exceeds the convoy's limiting remaining range `[RECOLLECTION:2026-11-28]`. The limiting remaining range is the smallest remaining range among the vehicles with `range > 0`. The dwell is the longest `replenishment_seconds()` among those vehicles. The pakset must therefore:
+The range-stop design replenishes every vehicle in the convoy with `range > 0` when the distance to the next replenishment facility exceeds the convoy's limiting remaining range `[RECOLLECTION:2026-11-28]`. The limiting remaining range is the smallest remaining range among the vehicles with `range > 0`. A **replenishment point** is an unconditional depot entry or a halt with a matching replenishment facility. The dwell is the longest `replenishment_seconds()` among those vehicles. The pakset must therefore:
 
 - set `range` on every vehicle that should be range-limited;
 - set `replenishment_seconds` on those vehicles;
-- provide a replenishment building for every waytype and era in which range stops are expected;
-- keep the spacing between facilities within the smallest range of the vehicles that serve the route.
+- provide aircraft and ship replenishment buildings at airports and ports;
+- keep road and rail halt facilities to deliberate service stops, because road and rail refuelling is normally a depot operation;
+- keep the spacing between replenishment points within the smallest range of the vehicles that serve the route.
+
+Where a pakset places `replenish_enable` is a realism decision. Road and rail refuelling is normally a depot or garage operation, so a pakset that follows the normal practice does not put the flag on road or rail station buildings; a convoy that needs to replenish visits a depot, which costs time and discards the load. Aircraft and ship replenishment normally happens at the stand or berth, so airports and ports carry the flag and passengers stay aboard. A road or rail halt facility is a deliberate service stop; its cost is the `replenishment_seconds` dwell, and the player chooses whether to use it. `replenish_enable` does not force the payload off; `discharge_payload` is the separate schedule flag for that.
 
 The engine has one `range` field per vehicle. Steam locomotives have a coal range; a separate water range is not modelled. The open question is recorded below.
 
