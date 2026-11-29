@@ -1,0 +1,295 @@
+# -*- coding: utf-8 -*-
+"""Apply cost-balancing target values to pakset `.dat` files.
+
+The pass reads a CSV of targets (one row per object and field), finds the matching
+`Obj=` section by `Name=`, and replaces or inserts the key. It is dry-run by default;
+pass --write to apply. It never touches a file whose section cannot be matched.
+
+CSV columns:
+    dat_file, base_name, obj, field, value, sheet, status
+
+`dat_file` is relative to New/ (for example `trains/4wheel-1870s.dat`).
+`base_name` is the `Name=` value. `field` is the `.dat` key. `value` is a number
+or a string. A blank value is skipped. `status` is free text for the report.
+
+Run:
+    py -3 New/ai/cost-balancing/dat_pass.py targets.csv
+    py -3 New/ai/cost-balancing/dat_pass.py targets.csv --write
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+NEW = Path(__file__).resolve().parents[2]  # New/
+KEY_RE = re.compile(r'^(?P<indent>[ \t]*)(?P<key>[A-Za-z0-9_]+)(?P<sep>[ \t]*=[ \t]*)(?P<value>.*?)(?P<tail>[ \t]*(?:#.*)?)(?P<eol>\r?\n)?$')
+OBJ_RE = re.compile(r'^[ \t]*obj[ \t]*=', re.IGNORECASE)
+SEP_RE = re.compile(r'^[ \t]*-{3,}[ \t]*(?:\r?\n)?$')
+NAME_KEY = 'name'
+
+# Preferred insertion anchors per field, in order. The pass inserts after the last
+# matching line in the section; if none matches, after `name=`, then after `obj=`.
+ANCHORS = {
+    'cost': ['name', 'weight', 'payload[0]', 'freight', 'waytype'],
+    'maintenance': ['cost', 'name'],
+    'runningcost': ['cost', 'runningcost', 'fixed_cost', 'name'],
+    'fixed_cost': ['runningcost', 'cost', 'name'],
+    'fixed_maintenance': ['runningcost', 'cost', 'name'],
+    'upgrade_cost': ['cost', 'upgrade_price', 'name'],
+    'upgrade_price': ['cost', 'upgrade_cost', 'name'],
+    'initial_overhaul_cost': ['fixed_cost', 'runningcost', 'cost', 'name'],
+    'max_overhaul_cost': ['initial_overhaul_cost', 'fixed_cost', 'runningcost', 'cost', 'name'],
+    'overhauls_before_max_cost': ['max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
+    'max_distance_between_overhauls': ['overhauls_before_max_cost', 'max_overhaul_cost', 'fixed_cost', 'name'],
+    'overhaul_month_tenths': ['max_distance_between_overhauls', 'overhauls_before_max_cost', 'max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
+    'way_only_cost': ['cost', 'name'],
+    'signal_upgrade_cost': ['cost', 'name'],
+}
+
+# Keys whose values are money and must be written as integers.
+INTEGER_FIELDS = {
+    'cost', 'maintenance', 'runningcost', 'fixed_cost', 'fixed_maintenance',
+    'upgrade_cost', 'upgrade_price', 'initial_overhaul_cost', 'max_overhaul_cost',
+    'overhauls_before_max_cost', 'max_distance_between_overhauls',
+    'way_only_cost', 'signal_upgrade_cost',
+}
+
+
+def parse_number(value: str) -> str:
+    """Return the value formatted for a `.dat` integer field, or '' to skip."""
+    text = str(value).strip()
+    if not text:
+        return ''
+    # Accept thousands separators from a spreadsheet export.
+    text = text.replace(',', '')
+    try:
+        number = float(text)
+    except ValueError:
+        return text
+    if number != number:  # NaN
+        return ''
+    # The engine stores integers; round half up for positive values.
+    return str(int(number + 0.5) if number >= 0 else -int(-number + 0.5))
+
+
+@dataclass
+class Section:
+    start: int          # index of the first line of the section
+    end: int            # index one past the last line of the section (before a separator)
+    name: str           # Name= value, '' if absent
+    obj: str            # Obj= value, '' if absent
+    lines: list[str]    # slice of the file lines
+
+
+@dataclass
+class DatFile:
+    path: Path
+    lines: list[str]
+    eol: str
+    sections: list[Section] = field(default_factory=list)
+
+    @classmethod
+    def read(cls, path: Path) -> 'DatFile':
+        data = path.read_bytes()
+        text = data.decode('utf-8', errors='surrogateescape')
+        lines = text.splitlines(keepends=True)
+        eol = '\r\n' if '\r\n' in text[:4096] else '\n'
+        obj = cls(path=path, lines=lines, eol=eol)
+        obj._parse_sections()
+        return obj
+
+    def _parse_sections(self) -> None:
+        """Split into object sections.
+
+        A section ends at a line of three or more dashes, or at an `Obj=` line
+        that follows an `Obj=` already seen in the current section. `Name=` may
+        appear before or after `Obj=`, as in `ways/tunnels.dat`.
+        """
+        ranges: list[tuple[int, int]] = []
+        start = 0
+        obj_seen = False
+
+        def add(end: int) -> None:
+            nonlocal start
+            if end > start and any(line.strip() for line in self.lines[start:end]):
+                ranges.append((start, end))
+            start = end
+
+        for i, line in enumerate(self.lines):
+            if SEP_RE.match(line):
+                add(i)
+                start = i + 1
+                obj_seen = False
+                continue
+            if OBJ_RE.match(line):
+                if obj_seen:
+                    add(i)
+                    start = i
+                obj_seen = True
+        if start < len(self.lines):
+            add(len(self.lines))
+
+        for begin, end in ranges:
+            name = ''
+            obj = ''
+            for line in self.lines[begin:end]:
+                m = KEY_RE.match(line)
+                if not m:
+                    continue
+                key = m.group('key').lower()
+                if key == NAME_KEY and not name:
+                    name = m.group('value').strip()
+                elif key == 'obj' and not obj:
+                    obj = m.group('value').strip()
+            self.sections.append(Section(begin, end, name, obj, self.lines[begin:end]))
+
+    def find(self, base_name: str, obj: str | None = None) -> Section | None:
+        wanted = base_name.strip().casefold()
+        matches = [s for s in self.sections if s.name.strip().casefold() == wanted]
+        if obj:
+            matches = [s for s in matches if s.obj.strip().casefold() == obj.strip().casefold()]
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            raise ValueError(f'{self.path}: duplicate Name={base_name!r} ({len(matches)} sections)')
+        return None
+
+    def set_field(self, section: Section, key: str, value: str) -> bool:
+        """Replace `key` in the section, or insert it. Returns True if changed."""
+        key_l = key.lower()
+        for i in range(section.start, section.end):
+            m = KEY_RE.match(self.lines[i])
+            if not m or m.group('key').lower() != key_l:
+                continue
+            if not m.group('eol'):
+                # Last line of the file without a newline; keep it that way.
+                newline = ''
+            else:
+                newline = m.group('eol')
+            new_line = f"{m.group('indent')}{m.group('key')}{m.group('sep')}{value}{m.group('tail')}{newline}"
+            if new_line == self.lines[i]:
+                return False
+            self.lines[i] = new_line
+            return True
+
+        # Insert after the last anchor line in the section.
+        anchors = ANCHORS.get(key_l, ['name'])
+        insert_at = None
+        for anchor in anchors:
+            for i in range(section.start, section.end):
+                m = KEY_RE.match(self.lines[i])
+                if m and m.group('key').lower() == anchor.lower():
+                    insert_at = i + 1
+                    break
+            if insert_at is not None:
+                break
+        if insert_at is None:
+            insert_at = section.start + 1
+        eol = self.lines[insert_at - 1][-2:] if self.lines[insert_at - 1].endswith('\r\n') else '\n'
+        self.lines.insert(insert_at, f'{key}={value}{eol}')
+        # Keep section bounds consistent for any later field in the same section.
+        for s in self.sections:
+            if s.start >= insert_at:
+                s.start += 1
+            if s.end >= insert_at:
+                s.end += 1
+        return True
+
+    def write(self) -> None:
+        text = ''.join(self.lines)
+        self.path.write_bytes(text.encode('utf-8', errors='surrogateescape'))
+
+
+def load_targets(path: Path) -> list[dict[str, str]]:
+    with path.open('r', encoding='utf-8-sig', newline='') as fh:
+        rows = list(csv.DictReader(fh))
+    required = {'dat_file', 'base_name', 'field', 'value'}
+    if not rows:
+        raise SystemExit(f'{path}: no rows')
+    missing = required - set(rows[0])
+    if missing:
+        raise SystemExit(f'{path}: missing columns {sorted(missing)}')
+    return rows
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('targets', type=Path)
+    ap.add_argument('--write', action='store_true', help='apply the changes; default is a dry run')
+    ap.add_argument('--root', type=Path, default=NEW, help='pakset source root (default: New/)')
+    args = ap.parse_args()
+
+    rows = load_targets(args.targets)
+    by_file: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in rows:
+        by_file[row['dat_file'].strip()].append(row)
+
+    stats = Counter()
+    problems: list[str] = []
+    changed_files = 0
+    changed_fields = 0
+
+    for rel, file_rows in sorted(by_file.items()):
+        path = (args.root / rel).resolve()
+        if not path.exists():
+            problems.append(f'missing file: {rel}')
+            stats['missing_file'] += 1
+            continue
+        dat = DatFile.read(path)
+        file_changed = False
+        for row in file_rows:
+            field_name = row['field'].strip()
+            value = row['value'].strip()
+            if not field_name:
+                problems.append(f'{rel}: empty field for {row.get("base_name", "")}')
+                stats['empty_field'] += 1
+                continue
+            if value == '':
+                stats['blank_value'] += 1
+                continue
+            if field_name.lower() in INTEGER_FIELDS:
+                value = parse_number(value)
+                if value == '':
+                    stats['blank_value'] += 1
+                    continue
+            try:
+                section = dat.find(row['base_name'], row.get('obj') or None)
+            except ValueError as exc:
+                problems.append(str(exc))
+                stats['duplicate_name'] += 1
+                continue
+            if section is None:
+                problems.append(f'{rel}: no section Name={row["base_name"]!r}')
+                stats['missing_section'] += 1
+                continue
+            if dat.set_field(section, field_name, value):
+                file_changed = True
+                changed_fields += 1
+                stats['changed'] += 1
+            else:
+                stats['unchanged'] += 1
+        if file_changed:
+            changed_files += 1
+            if args.write:
+                dat.write()
+
+    print(f'rows={len(rows)} files={len(by_file)} changed_files={changed_files} changed_fields={changed_fields}')
+    for key, count in sorted(stats.items()):
+        print(f'  {key}: {count}')
+    if problems:
+        print(f'problems={len(problems)}')
+        for line in problems[:80]:
+            print(f'  {line}')
+        if len(problems) > 80:
+            print(f'  ... {len(problems) - 80} more')
+    return 0 if not problems else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
