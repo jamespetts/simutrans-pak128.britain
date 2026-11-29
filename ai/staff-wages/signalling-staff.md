@@ -59,9 +59,9 @@ grades the building would really have carried.
 | Type | Grade | Where it is used |
 |---:|---|---|
 | 13 | Signalman | small mechanical boxes and one-man cabins |
-| 15 | Senior signaller | large mechanical boxes, Westinghouse boxes, power boxes and centres |
+| 15 | Chief signaller | large mechanical boxes, Westinghouse boxes, power boxes and centres |
 | 16 | Signalling supervisor | shift supervisors, relief and leading signalmen, control-room staff |
-| 19 | Signalman, higher class | medium mechanical boxes |
+| 19 | Senior signaller | medium mechanical boxes |
 
 The 1897 London, Tilbury & Southend signalmen were paid in four classes: first 23-26s, second
 22-25s, third 21-24s and fourth 20-23s a week. As proportions of the first class the midpoints
@@ -122,30 +122,50 @@ Where a box is larger than its neighbour but still one-man, the difference is ca
 **grade** - mechanical boxes are type 13 and power boxes type 15, a premium of about half - and
 by the building's own price and maintenance, not by an extra head. `[UNVERIFIED]`
 
-## Concurrency: one signaller per panel or workstation
+## The measured record
 
-The declared figure is the number of staff **on duty at one moment**, so the measure is the
-number of panels or workstations, not the levers. The measured installations give the ratio
-directly:
+Concurrency means the staff physically at work at one moment. Where a source gives only the
+weekly establishment, the concurrency column says so.
 
-- Thirsk, 1933: a 12-foot route-relay panel did the work of a 170-lever frame and was "readily
-  operated by one signalman". `[LITERATURE]`
-- Waterloo, 1962: a 309-lever frame carried "4 signalmen, on early and middle turns, and 3
-  signalmen on the late turn". `[LITERATURE]`
-- London Bridge, 1928: a 311-lever frame carried six men at the busiest times, "each having his
-  own section of the frame". `[LITERATURE]`
-- East Midlands Control Centre, 2012: six signallers and one signaller shift manager, one
-  workstation each. `[LITERATURE]`
-- Thames Valley Signalling Centre, 2011: four signallers and one shift manager over five
-  workstations. `[LITERATURE]`
-- London Bridge Area Signalling Centre, 2019: "one duty signaller plus one relief on shift",
-  15 staff in all. `[LITERATURE]`
+| Year | Installation | On duty at once | Establishment | Size | Source |
+|---:|---|---|---|---|---|
+| 1928 | London Bridge power box, Southern Railway | 6 men at the frame and 4 boys recording | 16 men and 8 boys over three shifts; the four boxes it replaced needed 50 men and 12 boys | 311 levers | https://railwaywondersoftheworld.com/m/electric-power-grand-scale.html |
+| 1933 | Thirsk relay interlocking, LNER | 1 signalman | - | a 12-ft panel doing the work of a 170-lever frame | Nock, IRSE Proceedings 1956, https://www.jonroma.net/media/signaling/articles/irse/Power%20Interlockings-%20Past%20History%20and%20Future%20Prospects.%20Nock%2C%20O.%20S.%20IRSE%20Proceedings.%201956.pdf |
+| 1962 | Waterloo, Southern Region | 4 on early and middle turns, 3 on late | - | 309 levers | Tyler, IRSE Proceedings 1962, https://www.jonroma.net/media/signaling/articles/irse/Signalling%20Developments%20on%20the%20Southern%20Region.%20Tyler%2C%20J.%20F.%20H.%20IRSE%20Proceedings.%201962.pdf |
+| 1972-73 | Preston power box | not stated | 194 posts saved on the West Coast main line, 147 more in the East Lancashire phase; a forecast, not a measured headcount | 466 signals, 87 manual boxes abolished, 114 route miles controlled | http://prestonstation.org.uk/Remodelling_1970s_Signalling.html |
+| 1975 | London Bridge Area Signalling Centre | not stated | not stated | 2 control desks, 547 signals, 47.3 route miles | https://railengineer.co.uk/fond-farewell-to-a-favourite-power-box |
+| 2008 | East Midlands Control Centre, Derby | not stated | 240 staff of all grades, including East Midlands Trains controllers | over 350 route miles | https://www.networkrailmediacentre.co.uk/news/secretary-of-state-opens-network-rail-control-centre |
+| 2011 | Thames Valley Signalling Centre, Didcot | 4 signallers and 1 signaller shift manager | not stated | 5 IECC workstations | RAIB R28/2012, https://assets.publishing.service.gov.uk/media/5a8162dce5274a2e87dbd59b/121220_R282012_Ufton.pdf |
+| 2012 | East Midlands Control Centre, Derby | 6 signallers and 1 signaller shift manager | not stated | 6 signaller workstations and 1 supervisor's | RAIB R11/2013, https://assets.publishing.service.gov.uk/media/5a74c51a40f0b61df47785ad/130729_R112013_Lindridge_Farm.pdf |
+| 2014 | Manchester Rail Operating Centre | 7 signallers on the opening day, one workstation open | up to 400 staff of all grades when complete | - | https://www.railtechnologymagazine.com/Rail-Industry-Focus-/taking-control-grand-opening-of-manchester-roc |
+| 2016 | Wales Rail Operating Centre, Cardiff | 2 signallers and a shift signalling manager identified | not stated | at least 2 workstations | RAIB R15/2017, https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/665893/R152017_171030_Cardiff_East_Junction.pdf |
+| 2018 | Severn Bridge Junction, Shrewsbury | 2, continuously double-manned | 7 signallers | 180 levers, 92 in use | https://www.railmagazine.com/news/rail-features/shrewsbury-s-record-breakers |
+| 2019-20 | London Bridge Area Signalling Centre | 1 duty signaller plus 1 relief | 15 staff | - | https://www.modernrailways.com/article/bell-tolls-london-bridge-asc |
+| 2020 | All Network Rail signalling locations | not stated | about 5,200 signalling staff | average about 5 workstations per centre, up to 15 | RAIB R03/2020, https://assets.publishing.service.gov.uk/media/5eb935c6e90e07083b7d75fe/R032020_200512_HPSO.pdf |
+| 2021-22 | Network-wide | not stated | more than 4,800 FTE signallers and 475 FTE control staff | - | ORR PR23 benchmarking, https://www.orr.gov.uk/sites/default/files/2023-10/30-pr23-final-determination-benchmarking-report-operations-and-costs.pdf |
 
-So one signaller per panel or workstation, at least one; and one shift manager or leading
-signalman where the box had more than a handful of signals, which every measured centre did.
-In pakset terms that is one signaller per 80 signals and a supervisor from 40 signals upwards.
-The counts are small because concurrency is small: a modern centre of 75 signals has one
-signaller and one shift manager on duty, which is what London Bridge's centre reports.
+`[LITERATURE]`
+
+## The rule from that record
+
+The measure is the number of **panels or workstations**, not the number of levers. Thirsk's one
+man worked a panel that did the work of a 170-lever frame; Waterloo's 309 levers took four;
+London Bridge's 311 took six. That is roughly one signaller per fifty to eighty signals.
+
+- **One signaller per panel or workstation**, at least one. Every pakset box up to eighty signals
+  is therefore a one-man box.
+- **One supervisor only where two or more signallers are on duty.** A one-man box has none; only
+  the 175-signal ERTMS centre reaches that point.
+- **A relief rostered alongside the duty signaller is concurrent**, because both are at work.
+  The other turns, and the men covering rest days and holidays, are not: they are the
+  establishment, and they are what the concurrency convention excludes.
+- **A cleaner only where three or more are on duty**; a one- or two-man box cleaned itself.
+
+Three corrections this pass made to the earlier text: London Bridge's box is 311 levers, not 203,
+with four recording boys rather than one lad; Preston's 194 saved posts belong to the West Coast
+main line with 147 more in the East Lancashire phase, and the 114 route miles is the area the new
+box controlled, not the area over which the posts were saved; and the East Midlands' 240 is
+everyone in the building, including train controllers, not a signaller count.
 
 ## Power boxes and centres
 

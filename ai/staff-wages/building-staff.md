@@ -39,8 +39,9 @@ part of the maintenance array and must never be added to a `maintenance` field.
 | 12 | Workshop and maintenance staff | fitters, turners, boilermakers, electricians, aircraft engineers, farriers, harness-makers |
 | 13 | Signalman | the working signaller at a small or medium mechanical box |
 | 14 | Station and office staff | booking and goods clerks, ticket collectors, checkers, yardmasters |
-| 15 | Senior signaller | the signaller at a large mechanical box, power box or signalling centre |
+| 15 | Chief signaller | the signaller at a large mechanical box, power box or signalling centre |
 | 16 | Signalling supervisor | shift supervisors, relief and leading signalmen, control-room staff |
+| 19 | Senior signaller | the signaller at a medium mechanical box |
 | 17 | Foreman and supervisor | depot chargehands and running foremen, station inspectors, office section heads, dock foremen |
 | 18 | Manager and senior officer | shedmasters, stationmasters of large stations, heads of department, company officers |
 
