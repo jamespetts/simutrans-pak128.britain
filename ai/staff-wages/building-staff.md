@@ -269,9 +269,15 @@ foremen on 17 and a harbour master on 18.
    about GBP 6,300 a year in wages, which is of the same order as the whole maintenance bill of
    the 60-locomotive fleet it serves. The two charges therefore overlap; see
    [vehicle-cost-model](../vehicle-cost-model.md) for what the vehicle fields are held to cover.
-2. **Depot capital is not yet calibrated.** The depot price is `cost_depot_<waytype> x level`,
-   currently 27-200 times below the measured cost, so staff dwarfs capital in the depot account.
-   The decision is in [research-pricing-report-59](../cost-balancing/research-pricing-report-59.md).
+2. **Depot capital is not yet calibrated, and the measured values are not in the pakset.** The
+   depot price is `cost_depot_<waytype> x level`, and the four `cost_depot_*` settings in
+   `config/simuconf.tab` still hold their inherited values: 2,000 for rail, 1,000 road, 4,000
+   water and 7,500 air. The measured per-object targets are in the cost-balancing workbooks and
+   in [research-pricing-report-59](../cost-balancing/research-pricing-report-59.md), where the
+   charge works out between 27 and 200 times below the target. **Applying them is a separate job
+   that has not been done**, so the gap is between the workbook and the pakset, not a defect in
+   either. Until it is closed, staff dwarfs capital in the depot account, because the staff side
+   has been calibrated and the capital side has not.
 3. **`employment_capacity` now equals the staff total on every player building.** The two fields
    answer different questions - jobs offered to the town, and staff paid by the owner - but on a
    player building they count the same people, so they are set equal and the building shows one
