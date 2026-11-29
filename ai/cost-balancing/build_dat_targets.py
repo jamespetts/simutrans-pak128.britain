@@ -39,6 +39,15 @@ BUILDING_SHEETS = [
 VALID_OBJ = {
     'vehicle', 'way', 'bridge', 'tunnel', 'way-object', 'roadsign',
     'building', 'pier', 'groundobj', 'crossing',
+    'station', 'depot', 'stop',
+}
+
+# The workbook's Obj= column uses the sheet's type for stations, stops and depots;
+# the .dat sections use Obj=building.
+DAT_OBJ = {
+    'station': 'building',
+    'depot': 'building',
+    'stop': 'building',
 }
 
 # 1-based column numbers from the workbook headers.
@@ -82,10 +91,11 @@ def cell(row, col):
 
 
 def add(rows, file, name, obj, field, value, sheet, source, status=''):
+    obj_key = str(obj).strip().lower()
     rows.append({
         'dat_file': str(file).strip(),
         'base_name': str(name).strip(),
-        'obj': str(obj).strip(),
+        'obj': DAT_OBJ.get(obj_key, str(obj).strip()),
         'field': field,
         'value': '' if value is None else str(value),
         'sheet': sheet,
