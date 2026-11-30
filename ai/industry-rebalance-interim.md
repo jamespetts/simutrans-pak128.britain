@@ -74,37 +74,42 @@ consumer rather than a visitor-driven one.
    `Dairy1975` figure of 50 to about 300 on the new `Dairy1945`/`Dairy1975`/
    `Dairy1985` series. Check cattle-farm field capacity in play; if milk is short, the
    supply side needs a separate pass.
-4. **Packaged-food balance.** Canneries and `Dairy1985` now share packaged-food supply.
+4. **Pre-1985 supermarket demand.** `Supermarket1950` and `Supermarket1960` lose the milk
+   stream, so their remaining goods demand is lower than the branch's figures. Their
+   distribution weights were derived from floor area, not from the basket, so they may now
+   be too common for the goods they sell. Watch whether they under-demand other goods and
+   adjust weights or factors in 16.x.
+5. **Packaged-food balance.** Canneries and `Dairy1985` now share packaged-food supply.
    The cannery weights were restored to preserve the branch's total supply, but the
-   workbook's absolute totals are not a reliable check (see item 8). Watch for idle
+   workbook's absolute totals are not a reliable check (see item 9). Watch for idle
    canneries or empty shop shelves after 1985.
-5. **Synthetic textile inputs.** `SynthTextileMill1950` and `SynthTextileMill1980`
+6. **Synthetic textile inputs.** `SynthTextileMill1950` and `SynthTextileMill1980`
    consume `Chemicals` and `Plastik` from oil refineries. On the branch's own numbers one
    1950 mill consumes about 81 plastic a month while one 1925 refinery produces about 28,
    and the mill's distribution weight is twelve times the refinery's. Plastic may be the
    binding constraint; check before relying on the modern textile chain.
-6. **Beer supply.** Early pub demand rises sharply (for example `Pub1750` beer demand
+7. **Beer supply.** Early pub demand rises sharply (for example `Pub1750` beer demand
    32 to 172) while breweries are unchanged. Check early beer supply.
-7. **Field-based producers.** `ArableFarm1975` halves its field count with an unchanged
+8. **Field-based producers.** `ArableFarm1975` halves its field count with an unchanged
    output factor, which cuts its output by about a third while the workbook raises flour
    demand. The orchard changes cut output per field sharply while doubling field counts.
    These are plausible only if the old field outputs were overbuilt; verify in play.
-8. **Workbook baseline.** Several `current` rows in
+9. **Workbook baseline.** Several `current` rows in
    `martin509-industry-rebalance-workbook.xlsx` do not reproduce the pre-branch `.dat`
    values. For example, the workbook lists `Supermarket1960` as weight 14, productivity 14
    and input factor 16, while the pre-branch object has 9, 80 and 100; it lists
    `ClothesShop1910` as 15, 20 and 100, while the pre-branch object has 15, 5 and 100.
    The `new` columns do match the branch. Do not use the workbook's `% change` or
    `old total` columns as a measure of the change without re-deriving them.
-9. **Other languages.** Only `text/en.tab` was completed. The branch's Italian, Japanese
+10. **Other languages.** Only `text/en.tab` was completed. The branch's Italian, Japanese
    and Swedish entries were kept where they exist; the new `Dairy1985` and
    `SynthTextileMill*` names still need translation.
-10. **Bus stops.** The branch's bus-stop costs were excluded. PR #176 and the separate
+11. **Bus stops.** The branch's bus-stop costs were excluded. PR #176 and the separate
     cost work are the place to settle that question; do not reapply the branch hunk.
-11. **Watch list.** `SteelMill1990` range changed from 0 to 212, `ForestSawmill1970`
+12. **Watch list.** `SteelMill1990` range changed from 0 to 212, `ForestSawmill1970`
     field count from 32 to 620, and the 1975 cannery weights were restored. These are
     intentional parts of the merge but are worth watching in play.
-12. **Savegames.** A save made before 1985 keeps its dairies as consumer sinks; a save
+13. **Savegames.** A save made before 1985 keeps its dairies as consumer sinks; a save
     that crosses 1985 will see `Dairy1975` retire and `Dairy1985` become available. The
     dairy model was fixed now, rather than reverted later, so that a future change does
     not silently turn existing dairies into producers. Existing shops that held bulk milk
