@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: none
+verified: New ex-15 @ e5f6a6f84 + water-class and oil-fit pass (working tree), 2026-11-30
 ---
 # Water coastal, inland motor and ferry/fast craft maintenance
 
@@ -93,8 +93,41 @@ and the Fellows Morton & Clayton docking book (BW118) remain the routes.
    class value. The FMC *Owl* capital anchor is recorded.
 
 Confidence: low-medium on the ferry absolute money (one operator, scope unsplit); very low on the
-coastal and inland levels. The measured figures are in the register, and the `UNAVAILABLE` rows are
-kept there rather than written to a target file.
+coastal and inland levels. The measured figures are in the register; the asset-family pass applies
+the 2 per cent placeholder share, and the `UNAVAILABLE` rows are carried in the register.
+
+## Application
+
+The asset-family pass applies the 2 per cent annual overhaul-and-refit provision as the class rate
+for the three classes, with the events below. All three rows are `ESTIMATE`; the measured absolute
+ferry money is recorded in this report and is not converted to a share. The interval is the class
+years converted to game km at 76.0917 historical km per game km.
+
+| Class | Rate | Event | Interval | Provision | Head | `max_distance_between_overhauls` |
+|---|---:|---|---:|---:|---:|---:|
+| Powered coastal | 2% of capital | 20% first, 26% maximum | 17.5 years | 1.314% | 0.686% | 26,450 |
+| Inland motor | 2% of capital | 5% first, 15% maximum | 5 years | 2% | 0 | 7,557 |
+| Ferry/fast craft | 2% of capital | 2% at each docking | 1 year | 2% | 0 | 1,511 |
+
+The rules are `WATER_CLASS_RULES` in `recompute_families.py`; the applied `.dat` pass is
+[dat-pass-2026-11-30-asset-families](dat-pass-2026-11-30-asset-families.md). The coastal event is
+the *Earl of Essex* 26.5 per cent single event at an unrecorded interval, applied as the existing
+20-26 per cent estimate over the 15-20 year midpoint. The inland event is the water provisioning
+shape; no working-craft event is measured. The ferry event is the 2 per cent provision charged at
+each annual docking, because the CalMac evidence is annual docking and the five-year cycle would
+contradict it.
+
+`SRInvictaOil` is the oil-cargo fit of the same hull as `SRInvicta` in
+`boats/boats192/sr-invicta.dat`; both sections carry `cost=308,121,107`. The capital workbook carries
+a same-hull `SRInvictaOil` row at the `SRInvicta` capital of 152,639.73 GBP at 1900, so the oil fit
+takes the coastal rule and the same values as the dry-cargo fit. Every water vehicle is written,
+including the oil fit.
+
+The `UNAVAILABLE` items remain: the routine/refit split for all three classes; the ferry capital
+denominator that would convert the measured GBP 0.45-1.45m per vessel-year band to a share; the
+fast-craft and hovercraft event shares; and a working narrowboat or wide barge repair account. The
+zero continuous head for inland and ferry is the arithmetic of charging the whole 2 per cent as the
+provision; it records the routine level as `UNAVAILABLE`, not as a measured zero.
 
 ## What would move each value
 

@@ -85,6 +85,12 @@ ROAD_FIXED_SHARE = 0.25
 TRAILER_YEARS = 11.0
 TRAILER_EVENT_SHARE = 0.33
 WATER_YEARS = 5.0
+# The water overhaul rows were converted from historical km by the wear pass:
+# 575,000 historical km (five years at the 115,000 km a year ship duty) = 7,557
+# game km. One year is therefore 1,511.4 game km at the same duty.
+WATER_GAME_KM_PER_YEAR = 7557.0 / 5.0
+# The wear pass divided every historical interval by this factor to obtain game km.
+HISTORICAL_KM_PER_GAME_KM = 76.0917
 AIR_YEARS = 4200000.0 / (2800.0 * 857.0)   # 1.75029 years
 AIR_RATE = 0.20
 AIR_SHARES = (0.025, 0.05)
@@ -154,11 +160,14 @@ AIR_CLASS_RULES = {
 
 # The water classes from wear-ship-availability-research.md, mapped to the six
 # maintenance-composition classes of research-water-maintenance-composition.md.
-# A value is applied only where the research gives a class rate; the coastal, inland
-# and ferry classes are UNAVAILABLE and are not overwritten.
+# A value is applied only where the research gives a class rate or a class event.
+# Every class has a rule; a class with no rule returns UNAVAILABLE instead of
+# inheriting a median of the per-fit estimates.
 WATER_CLASS_RULES = {
     'deep-sea': dict(
-        rate=0.05, first=0.05, maximum=0.15, grade='DERIVED', confidence='low',
+        rate=0.05, first=0.05, maximum=0.15, years=5.0,
+        grade='DERIVED', confidence='low', method='derived',
+        anchor_years='1900-1962',
         source=('Martin 1924 p. 184 (repairs-only 5% of original investment, late life); '
                 'Kirkaldy 1914 p. 211 (2% annual overhaul-and-refit); '
                 'research-water-maintenance-composition verdict 3'),
@@ -166,7 +175,9 @@ WATER_CLASS_RULES = {
                'of capital at five years (mean 10%, provision 2%); head 3%'),
     ),
     'sailing-inshore': dict(
-        rate=0.02, first=0.05, maximum=0.15, grade='ESTIMATE', confidence='very low',
+        rate=0.02, first=0.05, maximum=0.15, years=5.0,
+        grade='ESTIMATE', confidence='very low', method='derived',
+        anchor_years='1900-1962',
         source=('Hull, rig and spar refit estimate from maintenance-decomposition; '
                 'research-water-maintenance-composition verdict 3'),
         basis=('sailing inshore/coastal: A = 2% refit provision; overhaul event 5%/15% '
@@ -174,12 +185,60 @@ WATER_CLASS_RULES = {
                'UNAVAILABLE'),
     ),
     'sailing-deep': dict(
-        rate=0.013, first=0.03, maximum=0.10, grade='ESTIMATE', confidence='very low',
+        rate=0.013, first=0.03, maximum=0.10, years=5.0,
+        grade='ESTIMATE', confidence='very low', method='derived',
+        anchor_years='1900-1962',
         source=('Hull, rig and spar refit estimate from maintenance-decomposition; '
                 'research-water-maintenance-composition verdict 3'),
         basis=('sailing deep-sea: A = 1.3% refit provision; overhaul event 3%/10% of '
                'capital at five years (mean 6.5%, provision 1.3%); routine head '
                'UNAVAILABLE'),
+    ),
+    'coastal': dict(
+        rate=0.02, first=0.20, maximum=0.26, years=17.5,
+        distance_game_km=int(round(WATER_GAME_KM_PER_YEAR * 17.5)),
+        grade='ESTIMATE', confidence='very low', method='extrapolated',
+        anchor_years='1877-1962',
+        source=('Earl of Essex 1877 overhaul with new boilers GBP 1,100 against GBP 4,154 '
+                'new = 26.5 per cent of new (research-water-maintenance-composition S7); '
+                'research-water-coastal-inland-ferry verdict 2'),
+        basis=('powered coastal: A = 2% of capital, the annual overhaul-and-refit '
+               'provision carried across from the 1913 liner anchor (Kirkaldy 1914 '
+               'p. 211); overhaul event 20% first and 26% maximum of capital at 17.5 '
+               'years (mean 23%, provision 1.314% a year); head 0.686%. The event is '
+               'the existing coastal class estimate from the Earl of Essex single '
+               'event at an unrecorded interval; the routine level is UNAVAILABLE'),
+    ),
+    'inland': dict(
+        rate=0.02, first=0.05, maximum=0.15, years=5.0,
+        distance_game_km=int(round(WATER_GAME_KM_PER_YEAR * 5.0)),
+        grade='ESTIMATE', confidence='very low', method='inherited',
+        anchor_years='2020 modern reference; historic unmeasured',
+        source=('research-water-maintenance-composition verdict 3 (historic working '
+                'craft UNAVAILABLE); research-water-coastal-inland-ferry verdict 3 '
+                '(the modern pleasure-craft budget is not a working-craft class value)'),
+        basis=('inland motor: A = 2% of capital, the annual overhaul-and-refit '
+               'provision; overhaul event 5% first and 15% maximum of capital at five '
+               'years (mean 10%, provision 2% a year); head 0. The 5 per cent first and '
+               '15 per cent maximum split is the existing water provisioning shape, not '
+               'a measured inland-craft event; the routine level is UNAVAILABLE'),
+    ),
+    'ferry': dict(
+        rate=0.02, first=0.02, maximum=0.02, years=1.0,
+        distance_game_km=int(round(WATER_GAME_KM_PER_YEAR * 1.0)),
+        grade='ESTIMATE', confidence='very low', method='extrapolated',
+        anchor_years='2018-2026',
+        source=('CalMac / David MacBrayne FY2022-23 repairs and overhaul GBP 36.5m over '
+                '35 vessels (audited accounts); MV Manxman July 2026 docking about '
+                'GBP 5m against GBP 78m new; research-water-coastal-inland-ferry '
+                'verdict 1'),
+        basis=('ferry/fast craft: A = 2% of capital, the annual overhaul-and-refit '
+               'provision; the event is charged annually at 2% of capital (first = '
+               'maximum = 2%, provision 2% a year); head 0. The research measures '
+               'GBP 0.45-1.45m per vessel-year (anchor GBP 1.04m) but no capital '
+               'denominator, and a 6.4% per-docking event of which the scheduled '
+               'element is below 3.2%; the applied share is the placeholder provision, '
+               'not a measured ferry share. The routine/refit split is UNAVAILABLE'),
     ),
 }
 
@@ -406,6 +465,12 @@ def parse_annual(note):
     return float(m.group(1).replace(',', '')) if m else None
 
 
+def parse_annual_km(note):
+    """The row's stated annual distance, in km, or None."""
+    m = re.search(r'at\s+([\d,.]+)\s+km a year', note, re.I)
+    return float(m.group(1).replace(',', '')) if m else None
+
+
 @dataclass
 class FamilyValue:
     family: str
@@ -441,19 +506,27 @@ class FamilyValue:
     reason: str = ''
     share: float = 0.0
     copy_base: str = ''
-    copy_median: bool = False
     proposed: dict = field(default_factory=dict)
 
 
 def family_capital(members, cap_rows, waytype):
-    """Return the one asset capital and its source, or (None, reason)."""
+    """Return the one asset capital and its source, or (None, reason).
+
+    A measured purchase price is the capital where one exists (asset rule 1); the
+    class estimate is the fallback. For water vehicles the measured price is the
+    deflated transaction price already carried by the `.dat` `cost` field, while the
+    class price is the per-gross-ton ladder. Four water rows have a measured price
+    (Island, SS Great Britain, SS Great Eastern and TS King Edward) and all four
+    `.dat` costs equal it, so preferring the class price would price their
+    maintenance on a capital the object is not sold for.
+    """
     values = []
     source = ''
     for m in members:
         c = cap_rows.get(lookup_name(m['base_name']))
         if not c:
             return None, 'no capital row for %s' % m['base_name']
-        if waytype == 'air' and c.get('measured'):
+        if waytype in ('air', 'water') and c.get('measured'):
             v = c['measured']
             source = 'measured %s price deflated to 1900' % c.get('measured_year', '')
         else:
@@ -469,7 +542,7 @@ def family_capital(members, cap_rows, waytype):
 
 
 def compute_family(family, members, cap_rows, maint_rows, ovh_rows, dat_rows,
-                   trailer_line_A=None):
+                   trailer_floor=None):
     waytype = members[0]['waytype']
     out = FamilyValue(family=family, waytype=waytype, members=[m['base_name'] for m in members])
     out.write_members = [m['base_name'] for m in members]
@@ -494,26 +567,20 @@ def compute_family(family, members, cap_rows, maint_rows, ovh_rows, dat_rows,
             return out
         rule = WATER_CLASS_RULES.get(cls)
         if rule is None:
-            # The class level is UNAVAILABLE. Keep the family structurally consistent
-            # by assigning the median of the existing per-fit estimates to every fit.
-            # This is a bridge, not a measured rate; the level gap is recorded.
-            out.copy_median = True
-            out.status = 'OK'
-            out.grade = 'ESTIMATE'
-            out.method = 'inherited'
-            out.confidence = 'very low'
-            out.anchor_years = 'existing class estimate'
+            # A class with no rule must say so. Inheriting the per-fit split would
+            # charge the 2 per cent provision twice.
+            out.status = 'UNAVAILABLE'
+            out.reason = ('water class %s has no maintenance rule; the class level and '
+                          'the routine/refit split are UNAVAILABLE' % cls)
             out.source = ('research-water-maintenance-composition verdict 3: water class '
                           '%s maintenance level UNAVAILABLE' % cls)
-            out.basis = ('Family %s (%d fits): the %s maintenance level is UNAVAILABLE '
-                         '(no measured routine or class total). The family is equalised to '
-                         'the median of the existing per-fit estimates; this removes the '
-                         'variant disagreement without presenting the level as measured.'
-                         % (family, len(members), cls))
+            out.basis = ('Family %s (%d fits): the %s maintenance level and the '
+                         'routine/refit split are UNAVAILABLE. No value is written; the '
+                         'old per-fit split is not inherited.' % (family, len(members), cls))
             return out
         rate = rule['rate']
         shares = (rule['first'], rule['maximum'])
-        years = WATER_YEARS
+        years = rule.get('years', WATER_YEARS)
         out.rate, out.share_first, out.share_max, out.years = rate, shares[0], shares[1], years
         out.A = rate * capital
         out.first = shares[0] * capital
@@ -522,12 +589,21 @@ def compute_family(family, members, cap_rows, maint_rows, ovh_rows, dat_rows,
         out.head = out.A - out.provision
         out.fixed = out.head
         out.per_km = 0.0
+        out.distance_game_km = rule.get('distance_game_km')
         out.grade = rule['grade']
         out.confidence = rule['confidence']
+        out.method = rule.get('method', 'derived')
         out.source = rule['source']
-        out.anchor_years = '1900-1962'
+        out.anchor_years = rule.get('anchor_years', '1900-1962')
         out.basis = ('Family %s (%d fits): %s. capital %s GBP (%s).'
                      % (family, len(members), rule['basis'], f2(capital), cap_source))
+        # The upgrade share is outside this pass. Keep the workbook value so the
+        # maintenance correction does not also re-price the mid-life upgrade. A cargo
+        # fit with no row of its own takes the stem's row (the same hull).
+        out.upgrade = num(o_row.get('upgrade'))
+        if out.upgrade is None:
+            stem_row = ovh_rows.get(re.sub(r'-\d+$', '', family)) or {}
+            out.upgrade = num(stem_row.get('upgrade'))
     elif waytype == 'air':
         cls = air_class(members)
         rule = AIR_CLASS_RULES[cls]
@@ -559,42 +635,118 @@ def compute_family(family, members, cap_rows, maint_rows, ovh_rows, dat_rows,
             out.reason = 'not a trailer; the road-vehicle overhaul profile is outside this pass'
             out.status = 'SKIP'
             return out
-        # The FTA line is measured for the general-freight bodies. The refrigerated,
-        # tanker, car-carrier and livestock bodies carry their own plant, which the
-        # FTA scope excludes; their body add-on is UNAVAILABLE, so they are not written.
+        stem = re.sub(r'-\d+$', '', family)
+        floor = (trailer_floor or {}).get(stem) or {}
         general = [m for m in members if m.get('body', '') == 'general']
-        if not general:
-            out.reason = ('body-specific trailer plant is outside the measured FTA line; '
-                          'the body add-on is UNAVAILABLE')
+        special = [m for m in members if m.get('body', '') != 'general']
+        # main() groups road rows by (family, body), so a group is one body type. A
+        # mixture would mean the caller bypassed that grouping; refuse it rather than
+        # drop the special members silently.
+        if general and special:
             out.status = 'UNAVAILABLE'
+            out.reason = ('the family mixes general-freight and special bodies; the two '
+                          'body groups are written separately')
             return out
-        out.write_members = [m['base_name'] for m in general]
-        As = []
-        for m in general:
-            note = (maint_rows.get(lookup_name(m['base_name'])) or {}).get('note', '')
-            a = parse_annual(note)
-            if a is None:
-                a = num((maint_rows.get(lookup_name(m['base_name'])) or {}).get('class_fixed'))
-            if a is not None and a > 0:
-                As.append(a)
-        if not As:
-            out.reason = 'no road maintenance figure for the general-freight body'
-            return out
-        A = max(As)
-        if len(general) == 1 and len(members) == 1:
-            # A general-freight trailer whose own note carries the generic 5% fallback
-            # takes the class line measured on its siblings, not the fallback.
-            stem = re.sub(r'-\d+$', '', family)
-            A = (trailer_line_A or {}).get(stem, A)
+        if general:
+            As = []
+            fallback = False
+            for m in general:
+                note = (maint_rows.get(lookup_name(m['base_name'])) or {}).get('note', '')
+                a = parse_annual(note)
+                if a is None:
+                    a = num((maint_rows.get(lookup_name(m['base_name'])) or {}).get('class_fixed'))
+                if a is not None and a > 0:
+                    As.append(a)
+                if '5 per cent of the purchase price' in note:
+                    fallback = True
+            if not As:
+                out.reason = 'no road maintenance figure for the general-freight body'
+                return out
+            A = max(As)
+            uses_class_line = bool(len(general) == 1 and len(members) == 1 and floor.get('A'))
+            if uses_class_line:
+                # A general-freight trailer whose own note carries the generic 5% fallback
+                # takes the class line measured on its siblings, not the fallback.
+                A = floor['A']
+            # The motor-trailer class rule is the measured refurbishment at 0.33 of
+            # capital every eleven years. The notes of a variant that fell back to the
+            # generic 5% rule carry a different event; the class rule is the family value.
+            event = TRAILER_EVENT_SHARE * capital
+            years = TRAILER_YEARS
+            out.write_members = [m['base_name'] for m in general]
+            if fallback and not (uses_class_line and floor.get('measured')):
+                out.grade = 'ESTIMATE'
+                out.method = 'inherited'
+                out.confidence = 'very low'
+                out.source = ('legacy generator allowance of 5 per cent of the purchase '
+                              'price a year; research-trailer-special-bodies verdict 1 '
+                              'records that the 5-per-cent generator rule has no source')
+            else:
+                out.grade = 'MEASURED'
+                out.method = 'measured'
+                out.confidence = 'medium'
+                out.source = ('FTA 2016 articulated-trailer maintenance line (5.72 p/mile '
+                              'at 70,000 miles); research-trailer-wagon-body-maintenance '
+                              'verdict 1')
+            out.anchor_years = '2016'
+        else:
+            # The special body takes the general-freight line for the same stem as a
+            # floor. The FTA line is measured for the general bodies; the body-specific
+            # plant (refrigeration unit, tank, hydraulic decks, livestock pens) is
+            # outside its scope and is UNAVAILABLE.
+            if not floor.get('A'):
+                out.status = 'UNAVAILABLE'
+                out.reason = ('no general-freight trailer line for the stem %s; the '
+                              'body-specific plant add-on is UNAVAILABLE' % stem)
+                return out
+            As = []
+            events = []
+            for m in special:
+                row = maint_rows.get(lookup_name(m['base_name'])) or {}
+                a = parse_annual(row.get('note', ''))
+                if a is None:
+                    a = num(row.get('class_fixed'))
+                if a is not None and a > 0:
+                    As.append(a)
+                o = ovh_rows.get(lookup_name(m['base_name'])) or {}
+                for key in ('first', 'maximum'):
+                    v = num(o.get(key))
+                    if v is not None:
+                        events.append(v)
+            A_existing = max(As) if As else 0.0
+            event_existing = max(events) if events else 0.0
+            A = max(A_existing, floor['A'])
+            event = max(event_existing, floor.get('event') or 0.0)
+            if event <= 0:
+                out.status = 'UNAVAILABLE'
+                out.reason = ('no general overhaul event for the stem %s; the event is '
+                              'UNAVAILABLE' % stem)
+                return out
+            years = TRAILER_YEARS
+            out.write_members = [m['base_name'] for m in special]
+            out.grade = 'ESTIMATE'
+            out.method = 'inherited'
+            out.confidence = 'low' if floor.get('measured') else 'very low'
+            out.source = ('FTA 2016 articulated-trailer maintenance line (5.72 p/mile at '
+                          '70,000 miles); research-trailer-special-bodies verdicts 1-5')
+            out.anchor_years = '2016-2026'
+            floor_note = ('the measured FTA general-freight line'
+                          if floor.get('measured')
+                          else "the general sibling's legacy 5-per-cent allowance, not the "
+                               "measured FTA line")
+            out.basis = (
+                'Family %s (%d fits): the general-freight line for the stem is A = %s '
+                'GBP/yr (%s); the special body takes the higher of its existing figure '
+                '(%s GBP/yr) and that floor, so A = %s GBP/yr. The overhaul event is the '
+                'higher of the existing event (%s GBP) and the general sibling event '
+                '(%s GBP) at %s years; provision = %s GBP/yr; head = %s GBP/yr; fixed = '
+                '25%% of head; per-km = 75%% of head over %s km. The body-specific plant '
+                'add-on is UNAVAILABLE with direction up; any excess of A above the '
+                'floor is a legacy placeholder, not a measured body cost.'
+                % (family, len(members), f2(floor['A']), floor_note, f2(A_existing),
+                   f2(A), f2(event_existing), f2(event), f2(years),
+                   f2(event / years), f2(A - event / years), f2(ROAD_REF_KM)))
         out.rate = A / capital if capital else None
-        # The motor-trailer class rule is the measured refurbishment at 0.33 of
-        # capital every eleven years. The notes of a variant that fell back to the
-        # generic 5% rule carry a different event; the class rule is the family value.
-        event = TRAILER_EVENT_SHARE * capital
-        years = TRAILER_YEARS
-        if 'horse' in m_note.lower() or 'cart' in m_note.lower():
-            event = 0.60 * A
-            years = 5.0
         out.A = A
         out.first = event
         out.maximum = event
@@ -605,12 +757,16 @@ def compute_family(family, members, cap_rows, maint_rows, ovh_rows, dat_rows,
         out.years = years
         out.share_first = event / capital
         out.share_max = event / capital
-        out.grade = 'MEASURED'
-        out.method = 'measured'
-        out.confidence = 'medium'
-        out.source = ('FTA 2016 articulated-trailer maintenance line (5.72 p/mile at '
-                      '70,000 miles); research-trailer-wagon-body-maintenance verdict 1')
-        out.anchor_years = '2016'
+        # The model interval is the class rule's years at the trailer's own annual
+        # distance. The `.dat` trigger is kept when it already matches (the 40,000 km
+        # trailers); the 10,000 km Eagle class is corrected from a five-year to the
+        # eleven-year trigger so the provision and the trigger agree.
+        annual_km = parse_annual_km(m_note) or ROAD_REF_KM
+        expected_km = years * annual_km / HISTORICAL_KM_PER_GAME_KM
+        current_km = num((dat_rows.get(out.write_members[0]) or {}).get(
+            'max_distance_between_overhauls'))
+        if current_km and abs(current_km / expected_km - 1.0) > 0.02:
+            out.distance_game_km = expected_km
     else:
         out.reason = 'waytype %s is outside this pass' % waytype
         return out
@@ -657,22 +813,6 @@ def dat_int(value):
     return str(int(value + 0.5) if value >= 0 else -int(-value + 0.5))
 
 
-def median_numeric(values):
-    nums = []
-    for v in values:
-        try:
-            nums.append(float(v))
-        except (TypeError, ValueError):
-            continue
-    if not nums:
-        return ''
-    nums.sort()
-    n = len(nums)
-    if n % 2:
-        return nums[n // 2]
-    return (nums[n // 2 - 1] + nums[n // 2]) / 2.0
-
-
 def proposed_values(fv: FamilyValue, dat_rows):
     """The fields the pass writes. The interval and duration keep the anchor's current
     `.dat` value: the workbook stores the historical interval, while the wear pass has
@@ -686,17 +826,6 @@ def proposed_values(fv: FamilyValue, dat_rows):
             'fixed_cost', 'runningcost', 'initial_overhaul_cost', 'max_overhaul_cost',
             'upgrade_cost', 'overhauls_before_max_cost', 'max_distance_between_overhauls',
             'overhaul_month_tenths')}
-    if fv.copy_median:
-        out = {}
-        for field in ('fixed_cost', 'runningcost', 'initial_overhaul_cost',
-                      'max_overhaul_cost', 'overhauls_before_max_cost',
-                      'max_distance_between_overhauls', 'overhaul_month_tenths'):
-            med = median_numeric(current_values(dat_rows, m).get(field, '')
-                                 for m in fv.members)
-            out[field] = dat_int(med) if med != '' else ''
-        out['upgrade_cost'] = (dat_int(0.5 * fv.capital * COST_FACTOR)
-                               if fv.capital else '')
-        return out
     p = {
         'fixed_cost': dat_int(fv.fixed * FIXED_FACTOR) if fv.fixed is not None else '',
         'runningcost': dat_int(fv.per_km * RUNNING_FACTOR) if fv.per_km is not None else '',
@@ -797,13 +926,6 @@ def write_workbooks(families, dat_rows):
             first = gbp(base.get('initial_overhaul_cost'), COST_FACTOR)
             maximum = gbp(base.get('max_overhaul_cost'), COST_FACTOR)
             upgrade = gbp(base.get('upgrade_cost'), COST_FACTOR)
-        elif fv.copy_median:
-            p = fv.proposed
-            fixed = gbp(p.get('fixed_cost'), FIXED_FACTOR)
-            per_km = gbp(p.get('runningcost'), RUNNING_FACTOR)
-            first = gbp(p.get('initial_overhaul_cost'), COST_FACTOR)
-            maximum = gbp(p.get('max_overhaul_cost'), COST_FACTOR)
-            upgrade = gbp(p.get('upgrade_cost'), COST_FACTOR)
         else:
             fixed, per_km = fv.fixed, fv.per_km
             first, maximum, upgrade = fv.first, fv.maximum, fv.upgrade
@@ -823,14 +945,16 @@ def write_workbooks(families, dat_rows):
                     wo.cell(q, 17, round(fv.distance_game_km))
                     wo.cell(q, 22, round(fv.distance_game_km))
                 note = str(wo.cell(q, 24).value or '')
-                if 'family recomputation' not in note:
-                    extra = ''
-                    if fv.distance_game_km is not None:
+                note = note.split(' | family recomputation:', 1)[0]
+                extra = ''
+                if fv.distance_game_km is not None:
+                    if fv.waytype == 'air':
                         extra = (' The interval is game km: the historical Check IV '
                                  '1,050,000 km / 76.0917 = 13,799 game km.')
-                    wo.cell(q, 24, note + ' | family recomputation: capital base is the one '
-                            'selected for the asset family; the event is the class share of '
-                            'that base or the equalised existing estimate.' + extra)
+                    else:
+                        extra = (' The interval is the class years at the row annual '
+                                 'duty, converted to game km.')
+                wo.cell(q, 24, note + ' | family recomputation: ' + fv.basis + extra)
                 changed += 1
             loc = mnt.get(key)
             if loc:
@@ -841,8 +965,8 @@ def write_workbooks(families, dat_rows):
                 if per_km is not None:
                     ws.cell(r, 29, round(per_km, 10) if per_km else None)
                 note = str(ws.cell(r, 31).value or '')
-                if 'family recomputation' not in note:
-                    ws.cell(r, 31, note + ' | family recomputation: ' + fv.basis)
+                note = note.split(' | family recomputation:', 1)[0]
+                ws.cell(r, 31, note + ' | family recomputation: ' + fv.basis)
                 changed += 1
     wc.save(CAP)
     wm.save(MAINT)
@@ -868,34 +992,57 @@ def main() -> int:
 
     fam = defaultdict(list)
     for r in registry:
-        fam[r['family']].append(r)
+        # The body is part of the asset where it carries its own plant: a road trailer
+        # sold with a refrigerated, tanker, car-carrier or livestock body is a different
+        # physical asset from the general-freight trailer of the same chassis. Grouping
+        # by (family, body) here matches the validator and means a family that mixes the
+        # two bodies is computed as two groups, never with the special members dropped.
+        body = r.get('body', '') if r['waytype'] == 'road' else ''
+        fam[(r['family'], body)].append(r)
 
     waytype_counts = Counter(r['waytype'] for r in registry)
-    # The measured trailer line is one class value per trailer family. A body split
-    # can make the general-freight body a singleton; it still takes the class line
-    # measured on the other body fits of the same trailer.
-    trailer_line_A = {}
+    # The measured trailer line is one class value per trailer stem. It is built from
+    # the general-freight rows only: a special-body row's generic 5%-of-capital
+    # fallback must not set the class line. The event floor is the general sibling's
+    # 0.33 x capital at eleven years, and `measured` records whether the stem's general
+    # line is the FTA measurement or the unsourced legacy 5% allowance.
+    trailer_floor = {}
     for r in registry:
         if r['waytype'] != 'road' or 'trailer' not in r['base_name'].lower():
+            continue
+        if r.get('body', '') != 'general':
             continue
         note = (maint_rows.get(lookup_name(r['base_name'])) or {}).get('note', '')
         a = parse_annual(note)
         if a is None:
             continue
         stem = re.sub(r'-\d+$', '', r['family'])
-        trailer_line_A[stem] = max(trailer_line_A.get(stem, 0.0), a)
+        entry = trailer_floor.setdefault(
+            stem, dict(A=0.0, event=0.0, measured=True))
+        entry['A'] = max(entry['A'], a)
+        c = cap_rows.get(lookup_name(r['base_name'])) or {}
+        k = num(c.get('class_price'))
+        if k:
+            entry['event'] = max(entry['event'], TRAILER_EVENT_SHARE * k)
+        if '5 per cent of the purchase price' in note:
+            entry['measured'] = False
 
     families = []
-    for f, members in sorted(fam.items()):
+    for (f, _body), members in sorted(fam.items()):
         if len(members) < 2:
             m0 = members[0]
-            if not (m0['waytype'] == 'road' and m0.get('body') == 'general'
-                    and 'trailer' in m0['base_name'].lower()):
+            # A singleton is still an asset. It is processed when it is a road trailer
+            # of any body (the special body needs the general-freight floor) or a water
+            # family whose class has a rule or is explicitly unmapped (so the unmapped
+            # class returns UNAVAILABLE, not a silent skip).
+            if not ((m0['waytype'] == 'road'
+                     and 'trailer' in m0['base_name'].lower())
+                    or (m0['waytype'] == 'water' and water_class(members) is not None)):
                 continue
         if all(m['kind'] in ('hold', 'zero') for m in members):
             continue
         fv = compute_family(f, members, cap_rows, maint_rows, ovh_rows, dat_rows,
-                            trailer_line_A)
+                            trailer_floor)
         fv.share = 100.0 * len(members) / waytype_counts.get(fv.waytype, len(members))
         fv.proposed = proposed_values(fv, dat_rows) if fv.status == 'OK' else {}
         families.append(fv)
@@ -925,15 +1072,17 @@ def main() -> int:
             p = fv.proposed
             for m in fv.write_members:
                 dat = dat_rows.get(m, {})
-                cur = current_values(dat_rows, m)
                 for field_name in ('fixed_cost', 'runningcost', 'initial_overhaul_cost',
                                    'max_overhaul_cost', 'upgrade_cost',
                                    'overhauls_before_max_cost',
                                    'max_distance_between_overhauls',
                                    'overhaul_month_tenths'):
                     value = p.get(field_name, '')
-                    if value == '' or value == cur.get(field_name, ''):
+                    if value == '':
                         continue
+                    # Every field the pass writes is a target row. The comment is the
+                    # trailing `.dat` marker for the family that selected the value.
+                    comment = 'family recomputation: %s' % fv.family
                     try:
                         vnum = float(value)
                         band = 0.20 if fv.confidence in ('low', 'very low') else 0.10
@@ -963,7 +1112,7 @@ def main() -> int:
                         'status': 'proposed',
                         'approved_by': 'user',
                         'approved_date': '2026-11-30',
-                        'comment': 'family recomputation: %s' % fv.family,
+                        'comment': comment,
                         'value_low': low,
                         'value_high': high,
                     })

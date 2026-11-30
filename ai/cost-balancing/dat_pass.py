@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 NEW = Path(__file__).resolve().parents[2]  # New/
-KEY_RE = re.compile(r'^(?P<indent>[ \t]*)(?P<key>[A-Za-z0-9_]+)(?P<sep>[ \t]*=[ \t]*)(?P<value>.*?)(?P<tail>[ \t]*(?:#.*)?)(?P<eol>\r?\n)?$')
+KEY_RE = re.compile(r'^(?P<indent>[ \t]*)(?P<key>[A-Za-z0-9_]+)(?P<sep>[ \t]*=[ \t]*)(?P<value>.*?)(?P<tail>[ \t]*(?:#[^\r\n]*)?)(?P<eol>\r?\n)?$')
 OBJ_RE = re.compile(r'^[ \t]*obj[ \t]*=', re.IGNORECASE)
 SEP_RE = re.compile(r'^[ \t]*-{3,}[ \t]*(?:\r?\n)?$')
 NAME_KEY = 'name'
@@ -53,6 +53,7 @@ ANCHORS = {
     'starting_availability': ['availability_decay_start_km', 'max_distance_between_overhauls', 'max_months_between_overhauls', 'fixed_cost', 'name'],
     'minimum_availability': ['starting_availability', 'availability_decay_start_km', 'max_distance_between_overhauls', 'fixed_cost', 'name'],
     'max_running_cost': ['minimum_availability', 'starting_availability', 'runningcost', 'fixed_cost', 'name'],
+    'range': ['fuel_per_km', 'calibration_speed', 'power', 'speed', 'waytype', 'name'],
     'replenishment_seconds': ['range', 'speed', 'waytype', 'name'],
     'overhaul_month_tenths': ['max_distance_between_overhauls', 'max_months_between_overhauls', 'overhauls_before_max_cost', 'max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
     'way_only_cost': ['cost', 'name'],

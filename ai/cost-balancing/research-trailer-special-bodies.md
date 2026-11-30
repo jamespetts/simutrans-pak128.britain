@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: none
+verified: New ex-15 @ e5f6a6f84 + trailer-floor pass (working tree), 2026-11-30
 ---
 # Maintenance of special trailer bodies: refrigerated, tanker, car carrier and livestock
 
@@ -222,6 +222,30 @@ the Cooks 1988 heavy tier (0.83 of new) remains a replacement event. Confidence:
 | Car carrier and livestock totals | operator accounts; bodybuilder service schedules | up |
 | General-freight body effect | a published table covering a second body type at the same duty | could close either way; currently below the 2.10x resolvable threshold |
 | Special-body refurbishment share | a refurbishment invoice with itemised workscope | at or above 0.33 of capital |
+
+## Application
+
+The asset-family pass applies the general-freight line as a floor to each special-body trailer
+family. For one trailer stem — the family name with its trailing body-number suffix removed, for
+example `eagletrailer` for `eagletrailer-3`, as defined in
+[asset-families](../vehicle-cost/asset-families.md) — the special body's annual maintenance figure
+**A** is the higher of its existing figure and the general-freight line for the stem, and its
+overhaul event is the higher of its existing event and the general sibling event, which is 0.33 of
+the general sibling's capital at 11 years. The general-freight line is built from general-body rows
+only, so a special-body row's generic 5-per-cent fallback does not set it. The pass writes every
+member of each special family at the floor; a value above the floor is the legacy placeholder, not a
+measured body cost.
+
+The corrected files are `bus/scammell-crusader.dat`, `bus/lorry-trailers-early.dat`,
+`bus/large-artics.dat`, `bus/lorry-trailers-5t.dat`, `bus/scammell-1955-artic.dat`,
+`bus/standard-artics.dat`, `bus/scammell-mechanical-horse.dat` and `bus/eagle-trailers.dat`. The
+Eagle stem's general line is the legacy 5-per-cent-of-capital allowance, and its eleven-year trigger
+is set from its 10,000 km a year duty. The trailer-floor check in `validate_vehicle_families.py`
+asserts the rule for every road trailer stem. The body-specific add-on remains `UNAVAILABLE` with
+direction up: the ATP examination (GBP 50-59 a unit a year) and the ADR vehicle certification
+(GBP 116 a unit a test) are measured components, while the refrigeration-unit upkeep, the tanker
+inspection prices and plant, the hydraulic decks and the livestock pens have no measured annual
+figure.
 
 ## Escalation record
 

@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-30 (asset-family pass, uncommitted)
+verified: New ex-15 @ e5f6a6f84 + asset-family, water-class and trailer-floor passes (working tree),
+  2026-11-30
 ---
 # Vehicle asset families
 
@@ -71,17 +72,17 @@ The conversion is derived from the engine's own scaling in [vehicle-cost-model](
 ## The tools
 
 - `vehicle_families.py --write` regenerates the registry. `--check` reports an object missing from it or a family whose physical specifications disagree.
-- `recompute_families.py --summary` writes the family table. `--targets PATH` writes the target CSV. `--write-workbooks` writes the source GBP values into the two workbooks. It refuses a family whose capital has a spread or whose provision exceeds A.
-- `validate_vehicle_families.py` checks the `.dat` tree. `--targets PATH` applies the target CSV in memory first, so a target that would leave a family disagreeing is refused before anything is written.
+- `recompute_families.py --summary` writes the family table. `--targets PATH` writes the target CSV: one row per field the pass writes for every `OK` family, including fields whose value already matches, so the file is the full audit record rather than a list of pending changes. `--write-workbooks` writes the source GBP values into the two workbooks. It refuses a family whose capital has a spread or whose provision exceeds A. It writes every water family and every road trailer family, including single-member families.
+- `validate_vehicle_families.py` checks the `.dat` tree. `--targets PATH` applies the target CSV in memory first, so a target that would leave a family disagreeing is refused before anything is written. It also checks that every special-body trailer family's continuous fields and overhaul event are at least the general-freight sibling's for the same trailer stem.
 - `dat_pass.py --check-variants` runs that simulated check before the pass, and refuses to write if it fails.
 - `build_dat_targets.py` checks that the Overhauls sheet's capital target equals the capital the vehicle sheet selects. This is the check that would have caught the water re-base.
 - `validate_evidence.py` checks the target rows against [evidence-standards](../evidence-standards.md).
 
 ## Scope and exceptions
 
-The 2026-11-30 asset-family pass covers water vehicles, aircraft and the general-freight road trailers. It does not change rail vehicles or the non-trailer road vehicles: their overhaul profiles are not the trailer rule, and the rail wagon ladder is a measured annual figure rather than a capital share. Those families remain in the registry and the validator checks them; a difference there is an open item, not a licence to copy a value.
+The 2026-11-30 asset-family pass covers water vehicles, aircraft and the road trailers. It does not change rail vehicles or the non-trailer road vehicles: their overhaul profiles are outside the trailer rule, and the rail wagon ladder is a measured annual figure rather than a capital share. Those families remain in the registry and the validator checks them; a difference there is an open item, not a licence to copy a value.
 
-The road-trailer line is the measured FTA curtain-sided semi-trailer figure. It applies to the general-freight bodies — flatbed/platform, curtain-sided and box/van — because the measured spread between sources on that one body class is larger than any resolvable body effect. Refrigerated, tanker, car-carrier and livestock bodies carry their own plant (refrigeration unit, pump and barrel, hydraulic decks, livestock pens), which the FTA line's scope excludes. Their body add-on is `UNAVAILABLE` with direction up; their current values are not overwritten. The milk tank wagon is a separate body family, and its overhaul interval is `UNAVAILABLE`. The full evidence is in [research-trailer-wagon-body-maintenance](../cost-balancing/research-trailer-wagon-body-maintenance.md).
+The road-trailer line is the measured Freight Transport Association (FTA) curtain-sided semi-trailer figure. It applies to the general-freight bodies — flatbed/platform, curtain-sided and box/van — because the measured spread between sources on that one body class is larger than any resolvable body effect. A trailer stem is the family name with its trailing body-number suffix removed, for example `eagletrailer` for `eagletrailer-3`. Refrigerated, tanker, car-carrier and livestock bodies carry their own plant (refrigeration unit, pump and barrel, hydraulic decks, livestock pens), which the FTA line's scope excludes. Their body add-on is `UNAVAILABLE` with direction up. Each special body takes the general-freight line for the same trailer stem as a floor: its annual maintenance figure is the higher of its existing figure and the general-freight line, and its overhaul event is the higher of its existing event and the general sibling event, which is 0.33 of the general sibling's capital at 11 years. The pass writes every special-family member at that floor; any excess of the annual maintenance figure above the floor is a legacy placeholder. `validate_vehicle_families.py` checks the floor for every road trailer stem. The milk tank wagon is a separate body family, and its overhaul interval is `UNAVAILABLE`. The full evidence is in [research-trailer-wagon-body-maintenance](../cost-balancing/research-trailer-wagon-body-maintenance.md) and [research-trailer-special-bodies](../cost-balancing/research-trailer-special-bodies.md).
 
 The aircraft line replaces the old universal 20 per cent with measured class rates: early jet 13–16 per cent (14.5 per cent applied), narrow-body turbofan 4–7 per cent (5.5 per cent, provisional), wide-body 2.3–4.7 per cent (3.5 per cent), and piston/turboprop 22 per cent of measured capital (normal band 19–25 per cent). The jet overhaul event is the light C-check, 0.3 per cent first and 2.5 per cent maximum over four events for early jets and narrow-bodies, or 1.2 per cent over six events for wide-bodies. The piston/turboprop measured total includes engine and component overhaul. Their Check IV event is an `ESTIMATE` at 7.5 per cent first and 15 per cent maximum of capital — the lower bound of the research ceiling of 15–36 per cent — at the 1,050,000 km interval, with the first event half the maximum; that is a provision of 13.8 per cent a year against the measured 22 per cent total, leaving an 8.2 per cent continuous head. The piston-only/turboprop-only split is `UNAVAILABLE`; the two measured pairs are mixed-fleet. The evidence is in [research-aircraft-maintenance-rate](../cost-balancing/research-aircraft-maintenance-rate.md) and [research-piston-turboprop-maintenance](../cost-balancing/research-piston-turboprop-maintenance.md).
 
@@ -89,8 +90,15 @@ An exception must be recorded with the family, the field, the reason and the evi
 
 ## Open questions
 
-- The 2 per cent water figure is an overhaul-and-refit provision; the deep-sea and sailing classes now use the class models. Powered coastal, inland motor and ferry/fast craft levels remain `UNAVAILABLE`. The ferry class now has measured CalMac fleet money and a 6.4% annual docking event, but the routine/refit split and the 1900 capital denominator are still missing; see [research-water-coastal-inland-ferry](../cost-balancing/research-water-coastal-inland-ferry.md).
+- The 2 per cent water figure is an annual overhaul-and-refit provision. Every water class has a
+  rule: deep-sea 5 per cent, sailing 2 or 1.3 per cent, powered coastal 2 per cent with the 20-26 per
+  cent event over 17.5 years, inland motor 2 per cent with the 5 per cent first and 15 per cent
+  maximum event over five years, and ferry 2 per cent charged at each annual docking. The coastal,
+  inland and ferry shares are `ESTIMATE`; the routine/refit split is `UNAVAILABLE` for all three. The
+  ferry class has measured CalMac fleet money and a 6.4 per cent annual docking event; the 1900
+  capital denominator is `UNAVAILABLE`. See
+  [research-water-coastal-inland-ferry](../cost-balancing/research-water-coastal-inland-ferry.md).
 - Piston and turboprop aircraft now have a fleet-level measured rate (22 per cent central, normal band 19–25 per cent), but every measured pair is mixed-fleet and the piston-only/turboprop-only split is `UNAVAILABLE`. The Check IV event share is an estimate at the lower bound of the research ceiling; a per-type pair and a Check IV invoice would replace both.
 - The narrow-body 4–7 per cent share rests on a measured numerator and a price that the aircraft research pass did not verify. The pakset capital sheet carries a measured price; a second source for that price would raise the confidence.
-- Refrigerated, tanker, car-carrier and livestock trailer bodies carry plant that the FTA line excludes. Their body add-on is `UNAVAILABLE`; a refrigeration-unit service contract or a tanker/car-carrier operator account would close it.
+- Refrigerated, tanker, car-carrier and livestock trailer bodies carry plant that the FTA line excludes. They take the general-freight line for their stem as a floor and their body add-on is `UNAVAILABLE` with direction up; a refrigeration-unit service contract, a tanker inspection quotation or a car-carrier or livestock operator account would close it.
 - Does a milk tank wagon need a longer overhaul than an open fast-freight wagon? The two are now separate body families and the milk wagon's interval is `UNAVAILABLE`.

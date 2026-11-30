@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -30,6 +31,59 @@ FIELDS = [
     'upgrade_cost', 'max_distance_between_overhauls', 'overhauls_before_max_cost',
     'overhaul_month_tenths',
 ]
+
+# The special trailer bodies carry plant the measured general-freight FTA line excludes.
+# Their value is the general sibling's line used as a floor: the chassis upkeep and the
+# chassis refurbishment cannot be cheaper than the general body's. Check the continuous
+# fields and both ends of the overhaul event against the general sibling.
+TRAILER_FLOOR_FIELDS = [
+    'fixed_cost', 'runningcost', 'initial_overhaul_cost', 'max_overhaul_cost',
+]
+
+
+def trailer_stem(family: str) -> str:
+    return re.sub(r'-\d+$', '', family)
+
+
+def trailer_floor_defects(registry, tree):
+    """Return (stems checked, defects) for the special-body trailer floor.
+
+    A defect is a special-body member whose `fixed_cost`, `runningcost`,
+    `initial_overhaul_cost` or `max_overhaul_cost` is below the highest general-body
+    value for the same trailer stem. The highest general value is the floor because a
+    stem can carry more than one general family (the Eagle has a bulk/long body and a
+    longer piece body with a higher capital).
+    """
+    groups = defaultdict(list)
+    for r in registry:
+        if r['waytype'] != 'road' or 'trailer' not in r['base_name'].lower():
+            continue
+        groups[(trailer_stem(r['family']), r.get('body', ''))].append(r['base_name'])
+    defects = []
+    stems = 0
+    for stem in sorted({s for s, _ in groups}):
+        general = groups.get((stem, 'general'), [])
+        specials = [(body, names) for (s, body), names in sorted(groups.items())
+                    if s == stem and body != 'general']
+        if not general or not specials:
+            continue
+        stems += 1
+        floor = {}
+        for field in TRAILER_FLOOR_FIELDS:
+            values = [field_value(tree[n], field) for n in general if n in tree]
+            numbers = [v for v in values if isinstance(v, int)]
+            floor[field] = max(numbers) if numbers else None
+        for body, names in specials:
+            for field in TRAILER_FLOOR_FIELDS:
+                if floor[field] is None:
+                    continue
+                for name in names:
+                    if name not in tree:
+                        continue
+                    value = field_value(tree[name], field)
+                    if not isinstance(value, int) or value < floor[field]:
+                        defects.append((stem, body, field, name, value, floor[field]))
+    return stems, defects
 
 
 def field_value(d, field):
@@ -112,14 +166,25 @@ def main() -> int:
         for n in names:
             print('      %-46s %s' % (n, field_value(tree[n], field)))
 
+    floor_stems, floor_defects = trailer_floor_defects(registry, tree)
+    print('trailer_floor_stems=%d trailer_floor_defects=%d'
+          % (floor_stems, len(floor_defects)))
+    for stem, body, field, name, value, floor in floor_defects:
+        print('  %-32s %-14s %-24s %s < %s (floor)'
+              % (stem, body, field, value, floor))
+        print('      %-46s %s' % (name, value))
+
     if args.csv:
         with args.csv.open('w', encoding='utf-8', newline='') as fh:
             w = csv.writer(fh)
             w.writerow(['family', 'field', 'values', 'members'])
             for family, field, names, values in defects:
                 w.writerow([family, field, '|'.join(map(str, sorted(values))), '|'.join(names)])
+            for stem, body, field, name, value, floor in floor_defects:
+                w.writerow(['%s [%s] floor' % (stem, body), field,
+                            '%s<floor %s' % (value, floor), name])
         print('defect table written to %s' % args.csv)
-    return 1 if defects else 0
+    return 1 if (defects or floor_defects) else 0
 
 
 if __name__ == '__main__':
