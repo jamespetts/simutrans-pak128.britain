@@ -7,6 +7,8 @@ gear=50
 power=1922
 # Fuel: 2916 mL per km at 153 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=2916
+range=1325 # range: br-cl47; measured; high confidence; Dwell 1500 s. Long-range tanks on the 47/4 and 47/7 sub-classes are additional to this figure. Published capacity replaces the Type 4 band estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=153
 tractive_effort=255
 copyright=Kieron/Rollmaterial

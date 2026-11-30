@@ -9,6 +9,8 @@ speed=70
 power=63
 # Fuel: 319 mL per km at 70 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=319
+range=998 # range: ner-tyne-petrol-electric-railcar; measured; medium confidence; Dwell 600 s. The underlying historical source for the 70 gallon annotation is not recorded in the pakset, hence medium confidence.
+replenishment_seconds=600 # replenishment: 600 s diesel multiple unit; DERIVED
 calibration_speed=70
 gear=50
 tractive_effort=18

@@ -14,6 +14,8 @@ speed=96
 power=203
 # Fuel: 300 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=300
+range=1500 # range: Volvo B10M and B12M coaches; measured; low confidence; range_km=1500 (B10M at 300 mL/km) and 1406 (B12M at 320 mL/km) on the 450 L UK coach specification. The B12M coach (2002-2010) is not separately documented and inherits as the same Volvo mid-engined coach chassis family; the B12B IFS brochure cited in New/bus/caeteno-levante-3-axle.dat is a dead link (404) and could not be checked. capacity_low=285 is the smallest documented tank option. Extraction-only verification; low confidence. Supersedes the previous estimate.
+replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
 calibration_speed=96
 tractive_effort=16
 gear=50

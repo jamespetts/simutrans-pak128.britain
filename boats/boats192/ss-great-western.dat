@@ -9,6 +9,8 @@ speed=20
 power=850
 # Fuel: 59990 g per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=59990
+range=13336 # range: SSGreatWestern; measured; high confidence; Full-bunker dwell 240,000 s: 800 t at 12 t/h, the measured manual rate of 1 ton per heaver-hour (Zimmerman, Mechanical Handling 1922 p.4) for a 12-man basket gang; band 120,000-240,000 s at 12-24 t/h (the 24 t/h Zimmerman gang includes steam winches not fitted in 1838). Service interval: one Bristol-New York crossing per bunkering (Farr); no game-km conversion established. Correction for fuel/water-derivation.md 1.3 (recorded, not applied there): the voyage used 456 t 12 cwt, not 400 t. No legacy pakset range (range=0).
+replenishment_seconds=240000 # replenishment: 240000 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=Passagiere
 payload[0]=0

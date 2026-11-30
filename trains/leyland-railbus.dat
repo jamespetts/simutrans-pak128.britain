@@ -9,6 +9,8 @@ speed=90
 power=71
 # Fuel: 189 mL per km at 90 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=189
+range=3386 # range: leyland-railbus; extrapolated; very low confidence; Dwell 600 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=600 # replenishment: 600 s diesel multiple unit; DERIVED
 calibration_speed=90
 gear=50
 tractive_effort=21

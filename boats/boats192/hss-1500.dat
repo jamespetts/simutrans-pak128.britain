@@ -35,8 +35,8 @@ catering_level=4
 # 25-30 minutes
 min_loading_time=1500
 max_loading_time=1800
-range=300
-replenishment_seconds=600
+range=578 # range: HSS-1500; extrapolated; very low confidence; Estimate rung 5; anchor: the 80,000-120,000 L gas-turbine fast-ferry tank band
+replenishment_seconds=8100 # replenishment: 8100 s full bunker; wear-report-bunkering.md
 
 Constraint[Next][0]=HSS-1500(AddMail)
 Constraint[Prev][0]=none

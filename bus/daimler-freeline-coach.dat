@@ -16,6 +16,8 @@ speed=80
 power=93
 # Fuel: 250 mL per km at 80 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=250
+range=758 # range: Daimler Freeline coach; extrapolated; very low confidence; Measured-value route: Route: Wikipedia Daimler Freeline (cited in the .dat); Commercial Motor 1952 Freeline road test; the .dat notes its payload is 'typical for the type', so treat any capacity figure the same way and record provenance. | Estimate rung 4; anchor: Routemaster Association, RMC type page: a 29 UK gallon tank on the standard RM, increased to 41 gallons on the RMC coach Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
 calibration_speed=80
 tractive_effort=13
 gear=50

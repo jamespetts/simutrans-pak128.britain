@@ -1,13 +1,16 @@
 obj=vehicle
 name=BR-Class73
-engine_type=electric
+engine_type=electric, diesel
 speed=145
-gear=80
-power=1059
-# Fuel: 5155 Wh per km at 145 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=5155
+gear=80, 50
+power=1059, 447
+# Electric: 5155 Wh per km at 145 km/h. Basis and sources: New/ai/fuel/rail.md
+# Diesel: 715 mL per km at 145 km/h from the same derivation.
+fuel_per_km=5155, 715
 calibration_speed=145
-tractive_effort=178
+tractive_effort=178, 160
+range=0, 2162
+replenishment_seconds=1500
 copyright=Kieron
 intro_year=1962
 intro_month=12
@@ -38,7 +41,8 @@ increase_maintenance_after_years=22
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[0]=0
+# The third-rail restriction applies only while the electric mode is active.
+way_constraint_permissive_mode[0][0]=0
 
 # SR EMU
 Constraint[Prev][0]=BR-Class33

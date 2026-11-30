@@ -85,6 +85,44 @@ record is [wear-report-availability](cost-balancing/wear-report-availability.md)
     field quantity, the value is withdrawn. The correction is a new observation or a stated
     conversion, not a new word for the old value.
 
+## Estimates are per object
+
+A class estimate is not a licence to write one number to every member of the class. The value for
+each object is a stated function of that object's own characteristics and the class anchor, within
+the evidence band. The function, the anchor, the factor and the arithmetic are recorded in the
+row's basis.
+
+Use the characteristic that determines the field: power or tractive effort for fuel capacity and
+consumption; weight or displacement for a ship's bunker; seating, floor area or payload for
+accommodation and capacity; era, duty and technology for a maintenance regime. A continuous
+function is preferred to a handful of bands, and a band value is preferred to a class constant.
+
+A constant is admissible only when one of these is true:
+
+- the members are physically identical in the characteristic that determines the field (for
+  example the six body variants of one wagon share one fuel tank); or
+- the available evidence cannot distinguish them, and the basis says what was checked and why the
+  constant is the most plausible value.
+
+"The class value" is not a reason. An `ESTIMATE` row whose basis gives neither a differentiating
+formula and its arithmetic nor a constant justification is not applied: the gate refuses it.
+
+Worked examples from the range pass:
+
+- **Steam coal capacity.** The estimate is tied to the nearest measured class by duty, tank or
+  tender, era and power; the value is the anchor capacity multiplied by the square root of the
+  class's power ratio to the anchor, bounded by the measured band. A 9 kW narrow-gauge tank and a
+  113 kW Garratt therefore do not receive one value.
+- **Road tank.** The era/duty band value is multiplied by the square root of the class's power
+  ratio to the band anchor, so a 35 kW early bus and a 220 kW modern bus differ within their bands.
+- **Ship bunker.** The type/era band is multiplied by the class's weight relative to the nominal
+  displacement of its type to the power 0.75, so a small ferry and a large ferry differ.
+- **Horse stage.** The breed's work and the stage evidence set the value, not one stage for every
+  road horse; a heavy Shire works a shorter stage than a light Hackney.
+
+The rule applies to every field and every object, not only vehicles: a building's staff, a way's
+maintenance, a signal's price and an industry's production estimate are all subject to it.
+
 ## What a class is
 
 A class is a group of like vehicles inside a waytype and traction type. The group is defined by the
@@ -236,7 +274,7 @@ When `overhaul_month_tenths` is 0 the vehicle is never overhauled in game, so no
 the works event and the whole budget is used, netting nothing. The applied rows state which reading
 they take.
 
-**Range convention, settled 2026-12-01.** `range` is the distance on one full load of the vehicle's
+**Range convention, settled 2026-11-30.** `range` is the distance on one full load of the vehicle's
 own fuel at the calibrated service consumption:
 
 ```
@@ -252,10 +290,10 @@ The field is inert without a range: the engine starts a replenishment event only
 `range > 0`, and the depot window shows the replenishment row only for such a vehicle. The dwell is
 therefore written with the range on the same object, never on its own.
 
-**Ships use the same full-bunker endurance.** The 30-400 km values written before 2026-12-01 were
+**Ships use the same full-bunker endurance.** The 30-400 km values written before 2026-11-30 were
 service intervals between bunkering ports, not full bunkers; they are replaced in this pass. A
 ship's replenishment dwell is the full-bunker time at the documented bunkering rate, not the
-top-up time the 2026-11-30 pass used. `[USER-DIRECTION:2026-12-01]`
+top-up time the earlier 2026-11-30 pass used. `[USER-DIRECTION:2026-11-30]`
 
 The pass excludes **sail**, **electric** and **hydrogen** traction because none buys a priced fuel
 that the capacity can be divided by, and excludes unpowered stock (carriages, wagons, tenders,
@@ -303,6 +341,8 @@ a field in the register is migrated to it before the values are changed again.
   more than half of its waytype/traction type;
 - an availability row has no `method` or `confidence`, or its value lies outside its stated low-high
   band;
+- an `ESTIMATE` row has neither a differentiating formula with its anchor and arithmetic nor a
+  statement of why a constant is the most plausible value;
 - a value is applied to a class whose subclasses have different maintenance regimes and the row
   does not name the subclass or regime;
 - `approved_by` is empty for an `ESTIMATE` or an analogue.
@@ -323,6 +363,8 @@ Before a pass:
   type; no class is a type average.
 - [ ] The regime table shows that each value's population matches the objects it is applied to.
 - [ ] The arithmetic in every `DERIVED` or `ESTIMATE` row reproduces the value.
+- [ ] Every `ESTIMATE` row states a differentiating formula with its anchor and arithmetic, or why a
+  constant is the most plausible value for every member of its class.
 - [ ] `validate_evidence.py` and a `dat_pass.py` dry run pass.
 - [ ] The intended change is presented to the user under [pakset-compatibility](pakset-compatibility.md)
   before it is written.

@@ -10,6 +10,8 @@ power=72
 # Fuel: 6150 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Manning-Wardle tank (s'heated).
 fuel_per_km=6150
+range=468 # range: ng-manning-wardle-2-6-2t-superheated; extrapolated; very low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=1200 # replenishment: 1200 s narrow-gauge steam; ESTIMATE rung 4
 calibration_speed=72
 tractive_effort=32
 copyright=JamesPetts

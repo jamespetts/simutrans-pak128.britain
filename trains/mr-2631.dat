@@ -8,6 +8,8 @@ power=349
 # Fuel: 12190 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 2631 Class.
 fuel_per_km=12190
+range=409 # range: mr-2631; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=145
 tractive_effort=86
 copyright=James/JamesPetts
@@ -33,8 +35,8 @@ initial_overhaul_cost=497185
 max_overhaul_cost=1491556
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=49 # availability: derived 49%; Steam locomotive, Express duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=49 # availability: derived 49%; Steam locomotive, Express duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=17
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

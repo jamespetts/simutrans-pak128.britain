@@ -31,7 +31,7 @@ is_tall=1
 min_loading_time=2700
 max_loading_time=3600
 
-range=50
+range=0 # range: sail excluded; legacy range cleared to 0
 replenishment_seconds=0
 
 Constraint[Next][0]=none
@@ -135,7 +135,7 @@ is_tall=1
 min_loading_time=2700
 max_loading_time=3600
 
-range=50
+range=0 # range: sail excluded; legacy range cleared to 0
 replenishment_seconds=0
 
 Constraint[Next][0]=none
@@ -209,7 +209,7 @@ is_tall=1
 min_loading_time=2700
 max_loading_time=3600
 
-range=50
+range=0 # range: sail excluded; legacy range cleared to 0
 replenishment_seconds=0
 
 Constraint[Next][0]=none
@@ -279,7 +279,7 @@ Constraint[Prev][0]=none
 staff[7]=1
 staff[8]=2
 
-range=50
+range=0 # range: sail excluded; legacy range cleared to 0
 replenishment_seconds=0
 
 way_constraint_prohibitive[5]=5 # Ship
@@ -337,7 +337,7 @@ is_tall=1
 min_loading_time=2700
 max_loading_time=3600
 
-range=50
+range=0 # range: sail excluded; legacy range cleared to 0
 replenishment_seconds=0
 
 Constraint[Next][0]=none
@@ -405,7 +405,7 @@ max_loading_time=360
 comfort[0]=0
 comfort[1]=39
 
-range=50
+range=0 # range: sail excluded; legacy range cleared to 0
 replenishment_seconds=0
 
 Constraint[Next][0]=humber-keel-mail-hold

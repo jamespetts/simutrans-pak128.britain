@@ -10,6 +10,8 @@ speed=20
 power=1350
 # Fuel: 72495 g per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=72495
+range=16553 # range: SSGreatBritain; measured; medium confidence; Full-bunker dwell 360,000 s: 1,200 t at 12 t/h (12-man manual basket gang at 1 t per heaver-hour, Zimmerman 1922 p.4); band 180,000-360,000 s at 12-24 t/h. Service interval: one Liverpool-New York crossing (Wikipedia; crossings of 14 d 21 h and 13.5 d, bunkers taken at both ends). The Wikipedia sentence carries a 'better source needed' tag; Claxton 1845 was not read in this pass. No legacy pakset range (range=0).
+replenishment_seconds=360000 # replenishment: 360000 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=Passagiere
 payload[0]=0

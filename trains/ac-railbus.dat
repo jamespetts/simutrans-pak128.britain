@@ -9,6 +9,8 @@ speed=92
 power=110
 # Fuel: 277 mL per km at 92 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=277
+range=2310 # range: ac-railbus; extrapolated; very low confidence; Dwell 600 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=600 # replenishment: 600 s diesel multiple unit; DERIVED
 calibration_speed=92
 gear=50
 tractive_effort=21

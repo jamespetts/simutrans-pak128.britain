@@ -11,6 +11,8 @@ power=126
 # Fuel: 7700 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR A1 Class.
 fuel_per_km=7700
+range=132 # range: lbscr-a1; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=85
 tractive_effort=34
 copyright=Kieron
@@ -40,8 +42,8 @@ initial_overhaul_cost=285231
 max_overhaul_cost=855893
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1975
-starting_availability=100
-minimum_availability=100
+starting_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
@@ -123,6 +125,8 @@ power=134
 # Fuel: 7470 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR A1X Class.
 fuel_per_km=7470
+range=137 # range: lbscr-a1; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=85
 tractive_effort=48
 copyright=Kieron
@@ -152,8 +156,8 @@ initial_overhaul_cost=308243
 max_overhaul_cost=925132
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1975
-starting_availability=100
-minimum_availability=100
+starting_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=20
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

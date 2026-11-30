@@ -7,6 +7,8 @@ gear=50
 power=195
 # Fuel: 467 mL per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=467
+range=1370 # range: gwr-pr-railcar; extrapolated; very low confidence; Dwell 600 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=600 # replenishment: 600 s diesel multiple unit; DERIVED
 calibration_speed=100
 tractive_effort=32
 copyright=Kieron

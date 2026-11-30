@@ -7,6 +7,8 @@ gear=50
 power=1300
 # Fuel: 2174 mL per km at 140 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=2174
+range=1380 # range: sr-1-co-co-1; inherited; low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=140
 tractive_effort=214
 copyright=James

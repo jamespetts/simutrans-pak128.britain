@@ -14,6 +14,8 @@ speed=65
 power=260
 # Fuel: 430 mL per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=430
+range=674 # range: Mercedes-Benz Citaro G articulated (front unit); measured; medium confidence; range_km=674 at fuel_per_km 430 mL/km on the 2006 figure of 290 l (698 km on the current 300 l tank). Scope: the powered front unit only; the unpowered rear half-unit MercedesCitaroG(Rear) is excluded from this pass. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=65
 tractive_effort=52
 gear=50

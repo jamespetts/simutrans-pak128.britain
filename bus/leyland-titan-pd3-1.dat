@@ -15,6 +15,8 @@ speed=55
 power=112
 # Fuel: 300 mL per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=300
+range=530 # range: Leyland Titan PD1/PD2/PD3 (diesel); inherited; medium confidence; range_km=549 (PD1/PD2 at 290 mL/km) and 530 (PD3/1 at 300 mL/km). The named figure is the PD2/12 standard tank; PD1 and PD3 are the same chassis family and inherit it. Edinburgh's 28-gal lightweight tanks (28 gal = 127.3 L -> 439/424 km) were a weight-reduction special and are not the class value. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=55
 tractive_effort=14
 gear=50

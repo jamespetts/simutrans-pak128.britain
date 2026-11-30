@@ -10,6 +10,8 @@ power=35
 # Fuel: 12310 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Stephenson Goods.
 fuel_per_km=12310
+range=102 # range: stevenson-goods; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=44
 tractive_effort=8
 copyright=Kieron/JamesPetts
@@ -36,8 +38,8 @@ initial_overhaul_cost=265852
 max_overhaul_cost=797555
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
-starting_availability=100
-minimum_availability=100
+starting_availability=54 # availability: extrapolated 54%; Steam locomotive, Heavy freight duty, pre1870 era (unnamed classes); very low confidence
+minimum_availability=54 # availability: extrapolated 54%; Steam locomotive, Heavy freight duty, pre1870 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

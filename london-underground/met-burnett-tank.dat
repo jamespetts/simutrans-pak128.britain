@@ -12,6 +12,8 @@ power=232
 # Fuel: 19310 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Metropolitan Burnett tank.
 fuel_per_km=19310
+range=111 # range: london-underground/met-burnett-tank; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=74
 tractive_effort=54
 copyright=James/jamespetts
@@ -39,8 +41,8 @@ initial_overhaul_cost=246877
 max_overhaul_cost=740429
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
-starting_availability=100
-minimum_availability=100
+starting_availability=61 # availability: extrapolated 61%; Steam locomotive, Shunting and tank duty, pre1870 era (unnamed classes); very low confidence
+minimum_availability=61 # availability: extrapolated 61%; Steam locomotive, Shunting and tank duty, pre1870 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

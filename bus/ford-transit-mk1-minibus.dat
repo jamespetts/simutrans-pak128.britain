@@ -12,6 +12,8 @@ smoke=Diesel-light
 power=56
 # Fuel: 110 mL per km at 86 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=110
+range=491 # range: Ford Transit Mk1 minibus; extrapolated; very low confidence; Measured-value route: Route: the wheelbase of the source vehicle decides between the SWB 35 L and LWB 68 L tanks documented at transitcenter.ie/transit-mk1-data-specification.php; check the vehicle the pakset minibus body was modelled on (Ford Transit Mk1 minibus brochure or owner's club data), then apply the matching figure. Do not guess: the two documented tanks differ by a factor of two. | Estimate rung 4; anchor: Transit Center, "Ford Transit Mk1 - Specifications": 35 L SWB and 68 L LWB (LWB) Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=86
 tractive_effort=9
 gear=50

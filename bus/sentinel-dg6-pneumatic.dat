@@ -12,6 +12,8 @@ payload=8
 power=72
 # Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=2400
+range=212 # range: Sentinel DG6 steam wagon (solid and pneumatic tyres); measured; high confidence; range_km=350 (sentinel-dg6.dat, fuel_per_km 1450 g/km) and 212 (sentinel-dg6-pneumatic.dat, 2400 g/km). Water tank 200 gal standard (380 gal with the body tank used in the 1930 test). Bunker figure is the 1927 chain-drive DG6; the same figure is applied to the 1931 lightweight pneumatic DG6 because the pakset treats the two as one wagon on different tyres (New/ai/fuel/road-derivation.md 1.4) - confidence medium for that variant. Corroboration: DG8 (same DG family, not a pakset class) also 10 cwt (CM 9 September 1930, p.63).
+replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
 calibration_speed=50
 tractive_effort=5
 speed=50
@@ -28,8 +30,8 @@ initial_overhaul_cost=79533
 max_overhaul_cost=238399
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
-starting_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
-minimum_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
+starting_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
+minimum_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
 max_running_cost=15
 overhaul_month_tenths=5
 intro_year=1931
@@ -115,6 +117,8 @@ payload=8
 power=72
 # Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=2400
+range=212 # range: Sentinel DG6 steam wagon (solid and pneumatic tyres); measured; high confidence; range_km=350 (sentinel-dg6.dat, fuel_per_km 1450 g/km) and 212 (sentinel-dg6-pneumatic.dat, 2400 g/km). Water tank 200 gal standard (380 gal with the body tank used in the 1930 test). Bunker figure is the 1927 chain-drive DG6; the same figure is applied to the 1931 lightweight pneumatic DG6 because the pakset treats the two as one wagon on different tyres (New/ai/fuel/road-derivation.md 1.4) - confidence medium for that variant. Corroboration: DG8 (same DG family, not a pakset class) also 10 cwt (CM 9 September 1930, p.63).
+replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
 calibration_speed=50
 tractive_effort=5
 speed=50
@@ -131,8 +135,8 @@ initial_overhaul_cost=79533
 max_overhaul_cost=238399
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
-starting_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
-minimum_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
+starting_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
+minimum_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
 max_running_cost=15
 overhaul_month_tenths=5
 intro_year=1931
@@ -188,6 +192,8 @@ payload=11
 power=72
 # Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=2400
+range=212 # range: Sentinel DG6 steam wagon (solid and pneumatic tyres); measured; high confidence; range_km=350 (sentinel-dg6.dat, fuel_per_km 1450 g/km) and 212 (sentinel-dg6-pneumatic.dat, 2400 g/km). Water tank 200 gal standard (380 gal with the body tank used in the 1930 test). Bunker figure is the 1927 chain-drive DG6; the same figure is applied to the 1931 lightweight pneumatic DG6 because the pakset treats the two as one wagon on different tyres (New/ai/fuel/road-derivation.md 1.4) - confidence medium for that variant. Corroboration: DG8 (same DG family, not a pakset class) also 10 cwt (CM 9 September 1930, p.63).
+replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
 calibration_speed=50
 tractive_effort=5
 speed=50
@@ -204,8 +210,8 @@ initial_overhaul_cost=31692
 max_overhaul_cost=95077
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
-starting_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
-minimum_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
+starting_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
+minimum_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
 max_running_cost=6
 overhaul_month_tenths=5
 intro_year=1931
@@ -241,6 +247,8 @@ payload=20
 power=72
 # Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=2400
+range=212 # range: Sentinel DG6 steam wagon (solid and pneumatic tyres); measured; high confidence; range_km=350 (sentinel-dg6.dat, fuel_per_km 1450 g/km) and 212 (sentinel-dg6-pneumatic.dat, 2400 g/km). Water tank 200 gal standard (380 gal with the body tank used in the 1930 test). Bunker figure is the 1927 chain-drive DG6; the same figure is applied to the 1931 lightweight pneumatic DG6 because the pakset treats the two as one wagon on different tyres (New/ai/fuel/road-derivation.md 1.4) - confidence medium for that variant. Corroboration: DG8 (same DG family, not a pakset class) also 10 cwt (CM 9 September 1930, p.63).
+replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
 calibration_speed=50
 tractive_effort=5
 speed=50
@@ -257,8 +265,8 @@ initial_overhaul_cost=121521
 max_overhaul_cost=364562
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
-starting_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
-minimum_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
+starting_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
+minimum_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
 max_running_cost=22
 overhaul_month_tenths=5
 intro_year=1931
@@ -294,6 +302,8 @@ payload=16
 power=72
 # Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=2400
+range=212 # range: Sentinel DG6 steam wagon (solid and pneumatic tyres); measured; high confidence; range_km=350 (sentinel-dg6.dat, fuel_per_km 1450 g/km) and 212 (sentinel-dg6-pneumatic.dat, 2400 g/km). Water tank 200 gal standard (380 gal with the body tank used in the 1930 test). Bunker figure is the 1927 chain-drive DG6; the same figure is applied to the 1931 lightweight pneumatic DG6 because the pakset treats the two as one wagon on different tyres (New/ai/fuel/road-derivation.md 1.4) - confidence medium for that variant. Corroboration: DG8 (same DG family, not a pakset class) also 10 cwt (CM 9 September 1930, p.63).
+replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
 calibration_speed=50
 tractive_effort=5
 speed=50
@@ -310,8 +320,8 @@ initial_overhaul_cost=109611
 max_overhaul_cost=328833
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
-starting_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
-minimum_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
+starting_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
+minimum_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
 max_running_cost=20
 overhaul_month_tenths=5
 intro_year=1931
@@ -348,6 +358,8 @@ payload=8
 power=72
 # Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=2400
+range=212 # range: Sentinel DG6 steam wagon (solid and pneumatic tyres); measured; high confidence; range_km=350 (sentinel-dg6.dat, fuel_per_km 1450 g/km) and 212 (sentinel-dg6-pneumatic.dat, 2400 g/km). Water tank 200 gal standard (380 gal with the body tank used in the 1930 test). Bunker figure is the 1927 chain-drive DG6; the same figure is applied to the 1931 lightweight pneumatic DG6 because the pakset treats the two as one wagon on different tyres (New/ai/fuel/road-derivation.md 1.4) - confidence medium for that variant. Corroboration: DG8 (same DG family, not a pakset class) also 10 cwt (CM 9 September 1930, p.63).
+replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
 calibration_speed=50
 tractive_effort=5
 speed=50
@@ -364,8 +376,8 @@ initial_overhaul_cost=79533
 max_overhaul_cost=238399
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
-starting_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
-minimum_availability=88 # availability: interpolated 88%; Steam road wagon; very low confidence
+starting_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
+minimum_availability=88 # availability: 88%; steam road wagon Sentinel DG6 steam wagon (solid and pneumatic tyres); ESTIMATE; 11.3% of steam road
 max_running_cost=15
 overhaul_month_tenths=5
 intro_year=1931

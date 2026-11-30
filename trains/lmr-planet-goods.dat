@@ -10,6 +10,8 @@ power=10
 # Fuel: 8570 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LMR Planet goods.
 fuel_per_km=8570
+range=117 # range: lmr-planet-goods; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=42
 tractive_effort=7
 copyright=Kieron/JamesPetts
@@ -35,8 +37,8 @@ initial_overhaul_cost=118695
 max_overhaul_cost=356084
 overhauls_before_max_cost=2
 max_distance_between_overhauls=821
-starting_availability=100
-minimum_availability=100
+starting_availability=54 # availability: extrapolated 54%; Steam locomotive, Heavy freight duty, pre1870 era (unnamed classes); very low confidence
+minimum_availability=54 # availability: extrapolated 54%; Steam locomotive, Heavy freight duty, pre1870 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

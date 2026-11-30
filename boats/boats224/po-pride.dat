@@ -38,8 +38,8 @@ catering_level=4
 # 30-45 minutes
 min_loading_time=1800
 max_loading_time=2700
-range=300
-replenishment_seconds=900
+range=1805 # range: POPride; extrapolated; very low confidence; Estimate rung 5; anchor: the 100,000-200,000 L cross-Channel ferry tank band
+replenishment_seconds=12000 # replenishment: 12000 s full bunker; wear-report-bunkering.md
 
 Constraint[Next][0]=POPrideAddMail
 Constraint[Next][1]=POPrideAddPiece

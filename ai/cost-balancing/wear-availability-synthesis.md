@@ -22,10 +22,18 @@ derived, low for interpolated and very low for inherited or extrapolated.
 
 ## The applied values, and the works-overhaul netting
 
+**The applied values are now per object.** The class points in this document are the anchors. On
+2026-11-30 the class values were rebuilt as a per-object target: each object's value is the class
+budget scaled by its own annual distance, duty and era, with the formula in the row's basis. The
+pass, its formulas and the 435 filled sections are in
+[availability-differentiated-pass-2026-11-30](availability-differentiated-pass-2026-11-30.md) and
+[availability-differentiation-research](availability-differentiation-research.md). The class points
+below remain the research record; they are not the applied `.dat` values.
+
 The values in this document are the reports' class points, which include the scheduled works
 overhaul in the downtime. The `.dat` field must exclude it, because the engine charges that overhaul
 separately through `overhaul_month_tenths`; the convention is settled in
-[evidence-standards](../evidence-standards.md) under "Overhaul double counting". The applied value is
+[evidence-standards](../evidence-standards.md) under "Overhaul double counting". The class value is
 therefore
 
 ```

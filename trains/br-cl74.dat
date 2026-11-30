@@ -1,0 +1,73 @@
+# British Rail Class 74 electro-diesel, rebuilt from the Class 71.
+# The Class 74 reuses the Class 71 graphics as a first test object for the
+# multi-traction vehicle format.
+# https://en.wikipedia.org/wiki/British_Rail_Class_74
+obj=vehicle
+name=BR-Class74
+engine_type=electric, diesel
+speed=145
+gear=80, 50
+power=1720, 485
+# Electric: 8,373 Wh per km at 145 km/h, the Class 71 figure (the Class 74
+# retained the Class 71 traction equipment).
+# Diesel: 776 mL per km at 145 km/h from the pakset diesel derivation.
+fuel_per_km=8373, 776
+calibration_speed=145
+tractive_effort=211, 178
+range=0, 1640
+replenishment_seconds=1500
+copyright=Kieron
+intro_year=1967
+intro_month=11
+retire_year=1977
+retire_month=12
+waytype=track
+freight=None
+payload=0
+length=9
+rolling_resistance=13
+
+weight=78
+axles=4
+cost=42520142
+upgrade_cost=14882050
+runningcost=15
+fixed_cost=6989
+initial_overhaul_cost=1696042
+max_overhaul_cost=1696042
+overhauls_before_max_cost=0
+max_distance_between_overhauls=5980
+starting_availability=91 # availability: derived 91%; EL1 DC electric locomotive, heavy rail; medium confidence
+minimum_availability=91 # availability: derived 91%; EL1 DC electric locomotive, heavy rail; medium confidence
+max_running_cost=17
+overhaul_month_tenths=8
+sound=antman09ful1-class-71.wav
+increase_maintenance_after_years=21
+
+can_lead_from_rear=0
+bidirectional=1
+# The third-rail restriction applies only while the electric mode is active.
+way_constraint_permissive_mode[0][0]=0
+
+# SR electro-diesel; the Class 74 worked with Southern Region electric stock.
+Constraint[Prev][0]=BR-Class33
+Constraint[Prev][1]=BR-Class73
+Constraint[Prev][2]=BR-Class74
+Constraint[Prev][3]=BR-491[TC]Front
+Constraint[Prev][4]=BR-491[TC]Rear
+Constraint[Prev][5]=none
+
+driver[0]=1
+multiple_working_type=8
+
+liverytype[0]=BR-Blue
+
+EmptyImage[E][0]=./locomotives/br-cl71-b_E.0.0
+EmptyImage[SE][0]=./locomotives/br-cl71-b_SE.0.0
+EmptyImage[S][0]=./locomotives/br-cl71-b_S.0.0
+EmptyImage[SW][0]=./locomotives/br-cl71-b_SW.0.0
+EmptyImage[W][0]=./locomotives/br-cl71-b_W.0.0
+EmptyImage[NW][0]=./locomotives/br-cl71-b_NW.0.0
+EmptyImage[N][0]=./locomotives/br-cl71-b_N.0.0
+EmptyImage[NE][0]=./locomotives/br-cl71-b_NE.0.0
+--

@@ -16,6 +16,8 @@ power=47
 # Fuel: 7200 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Tayleur 2-2-2.
 fuel_per_km=7200
+range=119 # range: tayleur-2-2-2; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=85
 tractive_effort=8
 copyright=James/JamesPetts
@@ -43,8 +45,8 @@ initial_overhaul_cost=398677
 max_overhaul_cost=1196232
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
-starting_availability=100
-minimum_availability=100
+starting_availability=47 # availability: extrapolated 47%; Steam locomotive, Mixed-traffic duty, pre1870 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: extrapolated 47%; Steam locomotive, Mixed-traffic duty, pre1870 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

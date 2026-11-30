@@ -16,6 +16,8 @@ speed=64
 power=93
 # Fuel: 310 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=310
+range=513 # range: Leyland Atlantean family (PDR1/PDR2/AN68); inherited; low confidence; range_km=513 (fuel_per_km 310 mL/km), 539 (295) and 497 (320). The named figure is the 1958 PDR1/1; PDR2 and AN68 inherit as the same chassis family - no per-mark figure was found. Verification is extraction-only (single scanned brochure), so confidence is low. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=64
 tractive_effort=12
 gear=50
@@ -240,6 +242,8 @@ speed=64
 power=84
 # Fuel: 295 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=295
+range=539 # range: Leyland Atlantean family (PDR1/PDR2/AN68); inherited; low confidence; range_km=513 (fuel_per_km 310 mL/km), 539 (295) and 497 (320). The named figure is the 1958 PDR1/1; PDR2 and AN68 inherit as the same chassis family - no per-mark figure was found. Verification is extraction-only (single scanned brochure), so confidence is low. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=64
 tractive_effort=16
 gear=50

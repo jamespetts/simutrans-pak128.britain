@@ -239,6 +239,8 @@ def main() -> int:
                     help='run New/ai/validate_evidence.py first and refuse the file if it fails')
     ap.add_argument('--check-variants', action='store_true',
                     help='simulate the target and refuse it if it leaves two fits of one asset disagreeing')
+    ap.add_argument('--skip-file', action='append', default=[],
+                    help='skip every row in this dat_file (repeatable), for files another agent owns')
     ap.add_argument('--root', type=Path, default=NEW, help='pakset source root (default: New/)')
     args = ap.parse_args()
 
@@ -246,7 +248,8 @@ def main() -> int:
         import subprocess
         validator = Path(__file__).resolve().parents[1] / 'validate_evidence.py'
         print(f'evidence gate: {validator}')
-        result = subprocess.run([sys.executable, str(validator), str(args.targets)])
+        result = subprocess.run([sys.executable, str(validator), str(args.targets),
+                                 '--require-differentiation'])
         if result.returncode != 0:
             print('evidence gate failed; no .dat file was written')
             return result.returncode
@@ -272,7 +275,11 @@ def main() -> int:
     changed_files = 0
     changed_fields = 0
 
+    skip_files = {s.replace('\\', '/').strip() for s in args.skip_file}
     for rel, file_rows in sorted(by_file.items()):
+        if rel.replace('\\', '/') in skip_files:
+            stats['skipped_file'] += len(file_rows)
+            continue
         path = (args.root / rel).resolve()
         if not path.exists():
             problems.append(f'missing file: {rel}')

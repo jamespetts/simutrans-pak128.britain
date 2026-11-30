@@ -32,8 +32,8 @@ initial_overhaul_cost=305215
 max_overhaul_cost=915039
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
-starting_availability=100
-minimum_availability=100
+starting_availability=66 # availability: derived 66%; Steam locomotive, Shunting and tank duty, 1923-48 era (unnamed classes); very low confidence
+minimum_availability=66 # availability: derived 66%; Steam locomotive, Shunting and tank duty, 1923-48 era (unnamed classes); very low confidence
 max_running_cost=28
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
@@ -81,6 +81,8 @@ power=154
 # Fuel: 11500 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 133 Class.
 fuel_per_km=11500
+range=268 # range: lms-fowler-3p; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=110
 tractive_effort=98
 copyright=Kieron/JamesPetts
@@ -104,8 +106,8 @@ initial_overhaul_cost=305215
 max_overhaul_cost=915039
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
-starting_availability=100
-minimum_availability=100
+starting_availability=66 # availability: derived 66%; Steam locomotive, Shunting and tank duty, 1923-48 era (unnamed classes); very low confidence
+minimum_availability=66 # availability: derived 66%; Steam locomotive, Shunting and tank duty, 1923-48 era (unnamed classes); very low confidence
 max_running_cost=28
 overhaul_month_tenths=15
 

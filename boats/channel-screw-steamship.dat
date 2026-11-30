@@ -43,8 +43,8 @@ catering_level=4
 # 40-60 minutes
 min_loading_time=2400
 max_loading_time=3600
-range=275
-replenishment_seconds=2700
+range=3870 # range: ChannelScrewSteamship; measured; medium confidence; Full-bunker dwell 9,000 s: 150 t at 60 t/h, the lighters-at-anchor rate (BR 516A Greece 1944 p.233); band 7,714-10,800 s at 50-70 t/h. The source is a local-history site, not a builder's specification; a GER or Earle's specification would raise the grade. Replaces the 150 t (100-200) tramp-anchor estimate; the point value is unchanged and the grade rises from ESTIMATE.
+replenishment_seconds=9000 # replenishment: 9000 s full bunker; wear-report-bunkering.md
 
 way_constraint_prohibitive[6]=6 # Large ship
 

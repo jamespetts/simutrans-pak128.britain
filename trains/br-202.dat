@@ -7,6 +7,8 @@ gear=50
 power=370
 # Fuel: 716 mL per km at 120 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=716
+range=1612 # range: br-202; extrapolated; very low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=120
 tractive_effort=28
 copyright=Junna/Cake
@@ -91,6 +93,8 @@ speed=120
 power=370
 # Fuel: 716 mL per km at 120 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=716
+range=1612 # range: br-202; extrapolated; very low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=120
 tractive_effort=28
 copyright=Junna/Cake

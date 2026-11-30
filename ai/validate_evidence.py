@@ -45,6 +45,12 @@ ANALOGUE_RE = re.compile(r'\b(analogue|analogy|fleet average|spare ratio|type av
 TIME_BUDGET_RE = re.compile(
     r'\b(active service|downtime|down time|hours? a year|hours? per year|hours? per annum|'
     r'days? a year|days? per year|days? per annum|service hours?|service days?)\b', re.I)
+DIFFERENTIATION_RE = re.compile(
+    r'\b(sqrt|ratio|factor|scaled|per\s+kW|per\s+t(onne)?|per\s+kg|weight|power|nearest|'
+    r'median|band|interpolat|inherited|extrapolat|formula|pro\s?rata)\b', re.I)
+CONSTANT_RE = re.compile(
+    r'\b(physically identical|no (evidence|source|time book) distinguishes|most plausible|'
+    r'cannot distinguish|identical\b.*\bbecause|constant\b.*\bbecause|same\b.*\bbecause)\b', re.I)
 
 
 def num(value: str) -> float | None:
@@ -54,7 +60,8 @@ def num(value: str) -> float | None:
         return None
 
 
-def check_row(row: dict[str, str], legacy: bool, proposal: bool = False) -> tuple[list[str], list[str]]:
+def check_row(row: dict[str, str], legacy: bool, proposal: bool = False,
+              require_differentiation: bool = False) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     field = (row.get('field') or '').strip().lower()
@@ -90,6 +97,9 @@ def check_row(row: dict[str, str], legacy: bool, proposal: bool = False) -> tupl
     if value_num is not None and low is not None and high is not None and not (low <= value_num <= high):
         errors.append(f'value {value_num:g} is outside the stated band {low:g}-{high:g}')
     basis = (row.get('basis') or '').strip()
+    if (require_differentiation and grade == 'ESTIMATE' and basis
+            and not (DIFFERENTIATION_RE.search(basis) or CONSTANT_RE.search(basis))):
+        errors.append('ESTIMATE row has no differentiating formula or constant justification')
     source = (row.get('source') or '').strip()
     conversion = (row.get('conversion') or '').strip()
     status = (row.get('status') or '').strip().lower()
@@ -140,6 +150,8 @@ def main() -> int:
                     help='check only the field register and any evidence columns present')
     ap.add_argument('--proposal', action='store_true',
                     help='allow ESTIMATE and analogue rows without approval; the write gate stays strict')
+    ap.add_argument('--require-differentiation', action='store_true',
+                    help='refuse an ESTIMATE row with no differentiating formula or constant justification')
     args = ap.parse_args()
 
     with args.targets.open('r', encoding='utf-8-sig', newline='') as fh:
@@ -158,7 +170,8 @@ def main() -> int:
     error_count = 0
     warn_count = 0
     for i, row in enumerate(rows, 2):
-        errors, warnings = check_row(row, args.legacy, args.proposal)
+        errors, warnings = check_row(row, args.legacy, args.proposal,
+                                     args.require_differentiation)
         for msg in errors:
             print(f'{args.targets}:{i}: ERROR {msg}')
             error_count += 1

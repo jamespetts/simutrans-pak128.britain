@@ -8,6 +8,8 @@ power=750
 # http://en.wikipedia.org/wiki/British_Rail_Class_205
 # Fuel: 1451 mL per km at 120 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=1451
+range=1378 # range: br-205; inherited; low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=120
 tractive_effort=56
 copyright=Kieron

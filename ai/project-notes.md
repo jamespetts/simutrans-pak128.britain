@@ -117,6 +117,25 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   fixed/per-km split. The table, its evidence and the rows it applies to:
   [vehicle-cost/mean-annual-distance](vehicle-cost/mean-annual-distance.md); check:
   `cost-balancing/wb_distance_check.py`. `[CODE New ex-15 @ 70a098c64 (working tree)]`
+- **Range and replenishment cover every fuelled vehicle.** A `range` and a
+  `replenishment_seconds` value are written on every steam, diesel, petrol, turbine and battery
+  vehicle and on horses; sail, electric, hydrogen, unpowered and human-powered stock carry neither.
+  Ships use full-bunker endurance and a full-bunker dwell. Direct capacities exist for a minority
+  of classes; the rest are class estimates with the anchor, rung and confidence in the row. The
+  applied record is
+  [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md);
+  the audit is `cost-balancing/audit_range_coverage.py`. `[USER-DIRECTION:2026-11-30]`
+- **Estimates are per object, not per class.** An `ESTIMATE` value is a stated function of the
+  object's own characteristics (power, weight, era, duty) and its class anchor, within the evidence
+  band; the formula and arithmetic are in the row's basis. A constant is admissible only where the
+  members are physically identical in the determining characteristic, or the evidence cannot
+  distinguish them and the basis says so. The rule applies to every field and every object. Full
+  statement and examples: [evidence-standards](evidence-standards.md#estimates-are-per-object);
+  the gate is `validate_evidence.py`. `[USER-DIRECTION:2026-11-30]`
+- **When the research subagent's provider blocks or censors a response, relaunch the same task as
+  a `general` subagent.** Do not retry the blocked provider for that task. The provider block is
+  recorded in the affected report; the `general` route has working search and write access.
+  `[USER-DIRECTION:2026-11-30]`
 
 ## Planned sections
 

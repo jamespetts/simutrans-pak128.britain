@@ -15,6 +15,7 @@ power=203
 # Fuel: 7660 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR Stirling 8ft single G class.
 fuel_per_km=7660
+range=465 # range: gnr-stirling-8foot; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 calibration_speed=135
 tractive_effort=45
 copyright=Kieron
@@ -57,9 +58,9 @@ max_distance_between_overhauls=3417 # 166km/month * 60% availability * 4 years
 max_takeoffs=0
 availability_decay_start_takeoffs=0
 availability_decay_start_km=0
-starting_availability=100
-minimum_availability=100
-replenishment_seconds=600 # 10 minutes for coaling
+starting_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 max_running_cost=16
 auto_upgrade_index=255
 maintenance_interval_km=0 # Use default yearly interval

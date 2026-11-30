@@ -13,6 +13,8 @@ speed=64
 power=187
 # Fuel: 380 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=380
+range=724 # range: Enviro400 and Enviro400 MMC; measured; medium confidence; range_km=724 (380 mL/km) and 733 (375 mL/km) on the 275 l tank. The ADL figures cover the Euro 6 (2014-on) Enviro400; the 2005-2013 first-generation Enviro400 inherits and is not separately documented. The 200-litre choked option is capacity_low. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=64
 tractive_effort=38
 gear=50
@@ -73,6 +75,8 @@ speed=64
 power=138
 # Fuel: 375 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=375
+range=733 # range: Enviro400 and Enviro400 MMC; measured; medium confidence; range_km=724 (380 mL/km) and 733 (375 mL/km) on the 275 l tank. The ADL figures cover the Euro 6 (2014-on) Enviro400; the 2005-2013 first-generation Enviro400 inherits and is not separately documented. The 200-litre choked option is capacity_low. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=64
 tractive_effort=38
 gear=50

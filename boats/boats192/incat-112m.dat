@@ -34,8 +34,8 @@ catering_level=4
 # 30-40 minutes
 min_loading_time=1800
 max_loading_time=2400
-range=350
-replenishment_seconds=600
+range=1105 # range: Incat112m; extrapolated; very low confidence; Estimate rung 5; anchor: the 70,000-90,000 L fast-catamaran tank band
+replenishment_seconds=6600 # replenishment: 6600 s full bunker; wear-report-bunkering.md
 
 Constraint[Next][0]=Incat112m(AddMail)
 Constraint[Prev][0]=none

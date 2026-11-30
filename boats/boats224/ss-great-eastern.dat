@@ -10,6 +10,8 @@ power=5400
 #gear=1200
 # Fuel: 303325 g per km at 26 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=303325
+range=49452 # range: SSGreatEastern; measured; medium confidence; Design capacity, upper bound: the same source records that the operating company cut the ship's coal capacity for the American service (amount not stated), so the as-operated capacity and range are lower. Full-bunker dwell 4,500,000 s: 15,000 t at 12 t/h (12-man basket gang, Zimmerman 1922 p.4); band 2,250,000-4,500,000 s at 12-24 t/h; a full bunker was never taken this way in service (5,000 t taken at Annapolis 1860, rate not stated). Service interval: one Atlantic crossing in service; design intention half the world. Sensitivity: fuel_per_km 303,325 g/km is flagged in fuel/water-derivation.md 4.6 as the least reliable large figure; 190-430 t/day would give 35-79 steaming days. No legacy pakset range (range=0). Dwell corrected from 4,500,000 s (12 t/h) to 400,000 s (135 t/h) on 2026-11-30; a 15,000 t bunker is a mechanical-coaling job. Conflict recorded: Historic England, Ships and Boats 1840-1950 (July 2016) gives 'A bunker capacity of 10,000 tons was required' for the Australia-and-back design against the 15,000 t planned capacity above; the capacity band is therefore 10,000-15,000 t and the applied value is the stated planned capacity.
+replenishment_seconds=400000 # replenishment: 400000 s full bunker; wear-report-bunkering.md
 calibration_speed=26
 freight=Passagiere
 payload[0]=0

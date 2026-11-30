@@ -13,6 +13,8 @@ power=274
 # Fuel: 9220 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Renown Class.
 fuel_per_km=9220
+range=321 # range: lnwr-renown-class; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=135
 tractive_effort=73
 copyright=James/jamespetts
@@ -35,8 +37,8 @@ initial_overhaul_cost=522418
 max_overhaul_cost=1567052
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=19
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

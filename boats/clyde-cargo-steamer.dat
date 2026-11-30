@@ -32,8 +32,8 @@ is_tall=1
 # 1-2 hours
 min_loading_time=3600
 max_loading_time=7200
-range=150
-replenishment_seconds=1800
+range=65535 # range: ClydeCargoSteamerHull; extrapolated; very low confidence; Estimate rung 4; anchor: US Shipping Board, Fourth Annual Report (1920), pp.240-245: a 1,590 t tramp bunker Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=95400 # replenishment: 95400 s full bunker; wear-report-bunkering.md
 
 way_constraint_prohibitive[5]=5 # Ship
 way_constraint_prohibitive[6]=6 # Large ship

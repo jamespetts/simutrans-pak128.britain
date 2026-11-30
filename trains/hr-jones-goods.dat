@@ -9,6 +9,8 @@ power=281
 # Fuel: 15060 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for HR Jones Goods.
 fuel_per_km=15060
+range=327 # range: hr-jones-goods; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=100
 tractive_effort=109
 copyright=James
@@ -32,8 +34,8 @@ initial_overhaul_cost=265852
 max_overhaul_cost=797354
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
-starting_availability=100
-minimum_availability=100
+starting_availability=54 # availability: derived 54%; Steam locomotive, Heavy freight duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=54 # availability: derived 54%; Steam locomotive, Heavy freight duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

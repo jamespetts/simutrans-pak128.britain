@@ -39,8 +39,8 @@ catering_level=4
 # 30-45 minutes
 min_loading_time=2400
 max_loading_time=2700
-range=360
-replenishment_seconds=1800
+range=2127 # range: POSuperEuropeanMixed; extrapolated; very low confidence; Estimate rung 5; anchor: the 150,000-250,000 L cross-Channel ferry tank band
+replenishment_seconds=15600 # replenishment: 15600 s full bunker; wear-report-bunkering.md
 
 Constraint[Next][0]=POSuperEuropeanMixedAddMail
 Constraint[Next][1]=POSuperEuropeanMixedAddPiece

@@ -9,6 +9,8 @@ power=213
 # Fuel: 11360 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR D3 Class.
 fuel_per_km=11360
+range=127 # range: lbscr-d3; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=95
 tractive_effort=78
 copyright=James/jamespetts
@@ -33,8 +35,8 @@ initial_overhaul_cost=493754
 max_overhaul_cost=1481059
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

@@ -10,6 +10,8 @@ power=221
 # Fuel: 13870 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 1873 'Neilson Goods'.
 fuel_per_km=13870
+range=181 # range: mr-1873; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=85
 tractive_effort=73
 copyright=James/JamesPetts
@@ -34,8 +36,8 @@ initial_overhaul_cost=265852
 max_overhaul_cost=797555
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
-starting_availability=100
-minimum_availability=100
+starting_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

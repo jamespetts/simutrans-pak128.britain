@@ -7,6 +7,8 @@ gear=50
 power=1200
 # Fuel: 1913 mL per km at 150 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=1913
+range=2139 # range: lms-10000; measured; high confidence; Dwell 1500 s. Main tank 815 imp gal plus 85 imp gal service tank. Published capacity replaces the Type 4 band estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=150
 tractive_effort=184
 copyright=James

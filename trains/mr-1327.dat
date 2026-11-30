@@ -10,6 +10,8 @@ power=207
 # Fuel: 8490 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 1327 Class.
 fuel_per_km=8490
+range=417 # range: mr-1327; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=135
 tractive_effort=50
 copyright=Kieron/JamesPetts
@@ -35,8 +37,8 @@ initial_overhaul_cost=493754
 max_overhaul_cost=1480857
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

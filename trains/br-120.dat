@@ -8,6 +8,8 @@ speed=109
 power=224
 # Fuel: 477 mL per km at 109 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=477
+range=2013 # range: br-120; extrapolated; very low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=109
 gear=50
 tractive_effort=55
@@ -176,6 +178,8 @@ speed=109
 power=224
 # Fuel: 477 mL per km at 109 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=477
+range=2013 # range: br-120; extrapolated; very low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=109
 gear=50
 tractive_effort=55

@@ -135,11 +135,11 @@ in [cost-balancing/dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md); 
 and terminal buildings carry `replenish_enable=1`. The stage-coach horse takes the full rest of the
 same horse (5,400 seconds), because the engine cannot exchange the tractive unit at a stop.
 
-The 2026-12-01 pass completes the coverage: every fuelled vehicle (steam, diesel, petrol, turbine,
-battery and horse) carries a range derived from its fuel capacity and a dwell; sail, electric and
-hydrogen carry neither. Ships use full-bunker endurance, replacing the 30-400 km service intervals
-written before that date. The values are in
-[cost-balancing/range-replenishment-pass-2026-12-01](cost-balancing/range-replenishment-pass-2026-12-01.md).
+The 2026-11-30 range pass completes the coverage: every fuelled vehicle (steam, diesel, petrol,
+turbine, battery and horse) carries a range derived from its fuel capacity and a dwell; sail,
+electric and hydrogen carry neither. Ships use full-bunker endurance, replacing the 30-400 km
+service intervals written before that date. The values are in
+[cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
 
 The engine has one `range` field per vehicle. Steam locomotives have a coal range; a separate water range is not modelled. The open question is recorded below.
 

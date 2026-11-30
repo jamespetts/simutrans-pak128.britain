@@ -10,6 +10,8 @@ power=149
 # Fuel: 10780 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR Crystal Palace tank.
 fuel_per_km=10780
+range=160 # range: lbscr-crystal-palace-tank; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=85
 tractive_effort=37
 copyright=James/jamespetts
@@ -36,8 +38,8 @@ initial_overhaul_cost=493754
 max_overhaul_cost=1481059
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=61 # availability: extrapolated 61%; Steam locomotive, Shunting and tank duty, pre1870 era (unnamed classes); very low confidence
+minimum_availability=61 # availability: extrapolated 61%; Steam locomotive, Shunting and tank duty, pre1870 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

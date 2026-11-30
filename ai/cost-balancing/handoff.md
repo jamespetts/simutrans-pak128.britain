@@ -6,6 +6,38 @@ settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md).
 the class availability values are applied in [dat-pass-2026-11-30](dat-pass-2026-11-30.md); the class
 values behind them are in [wear-availability-synthesis](wear-availability-synthesis.md).
 
+The range and replenishment pass is applied in
+[range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md). Every fuelled vehicle
+now carries a `range` and a `replenishment_seconds` value: 1,461 fuelled vehicles, 0 missing ranges
+and 0 missing dwells after the write. Ships use full-bunker endurance and a full-bunker dwell,
+replacing the 30-400 km service intervals of the earlier 2026-11-30 pass; sail, electric, hydrogen,
+unpowered and human-powered stock carry neither. Direct capacities exist for a minority of classes;
+the rest are per-object estimates with the anchor, formula or constant justification, rung and
+confidence in each row. The class tables are `range-*-classes.csv`; the builders are
+`build_range_targets.py`, `range_classes.py`, `validate_range_classes.py` and
+`audit_range_coverage.py`.
+
+**Estimates are per object.** The user directed on 2026-11-30 that an estimate is a stated function
+of the object's own characteristics and its class anchor, not a class constant, unless the members
+are physically identical in the determining characteristic or the evidence cannot distinguish them
+and the basis says so. The rule is in
+[../evidence-standards](../evidence-standards.md#estimates-are-per-object); the gate is
+`validate_evidence.py --require-differentiation`, which `dat_pass.py --require-evidence` now runs
+automatically. The range target passes with 0 errors. The audit of the other estimated fields is
+[estimate-differentiation-audit](estimate-differentiation-audit.md).
+
+**Availability is rebuilt per object.** The class-value pass was superseded on 2026-11-30 by
+[availability-differentiated-pass-2026-11-30](availability-differentiated-pass-2026-11-30.md):
+6,828 rows over 3,414 objects and 177 classes, 0 differentiation errors, 435 of the 687 sections
+filled and 24 revenue objects recorded `UNAVAILABLE` with routes. Each object's value is its class
+time budget scaled by its own annual distance, duty and era; the constants are class-homogeneous and
+say what was checked. The steam road wagons, refused as a 99%-of-type class, are split into 15
+maker/era classes and differentiated by power. The target is
+`availability-differentiated-targets.csv`; the research report is
+[availability-differentiation-research](availability-differentiation-research.md). The four
+bi-mode files (`br-800`, `br-801`, `br-cl73`, `br-cl74`) are owned by a concurrent pass and were
+skipped.
+
 ## Availability research (2026-11-30)
 
 The availability field is the share of active service time for which a vehicle is fit for revenue

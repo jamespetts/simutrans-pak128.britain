@@ -13,6 +13,8 @@ power=86
 # Different gear ratio to permit higher speeds, so lower TE
 # Fuel: 265 mL per km at 90 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=265
+range=703 # range: Routemaster coach RMC and RCL; inherited; medium confidence; range_km=703 at fuel_per_km 265 mL/km (both objects). 41 gal is stated for the RMC; the RCL page describes the RCL as RMC equipment on the 30 ft chassis (plus the AV690 engine) so the coach tank is inherited. No separate RCL tank figure found - confidence medium.
+replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
 calibration_speed=90
 tractive_effort=11
 gear=50

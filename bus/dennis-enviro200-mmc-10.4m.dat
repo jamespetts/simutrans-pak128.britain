@@ -14,6 +14,8 @@ overcrowded_capacity=18
 power=147
 # Fuel: 300 mL per km at 76 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=300
+range=733 # range: Enviro200 MMC (8.9/10.4/11.8 m); measured; high confidence; range_km=746 (295 mL/km), 733 (300) and 710 (310). The Enviro200 MMC first-responder guide (2024) says the tank 'may contain up to 300 litres' - a worst-case statement for emergency crews, not the factory capacity; the specification figure is 220 l. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=76
 tractive_effort=30
 gear=50
@@ -76,6 +78,8 @@ overcrowded_capacity=23
 power=147
 # Fuel: 300 mL per km at 76 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=300
+range=733 # range: Enviro200 MMC (8.9/10.4/11.8 m); measured; high confidence; range_km=746 (295 mL/km), 733 (300) and 710 (310). The Enviro200 MMC first-responder guide (2024) says the tank 'may contain up to 300 litres' - a worst-case statement for emergency crews, not the factory capacity; the specification figure is 220 l. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=76
 tractive_effort=30
 gear=50

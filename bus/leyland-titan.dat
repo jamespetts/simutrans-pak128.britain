@@ -15,6 +15,8 @@ speed=64
 power=194
 # Fuel: 380 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=380
+range=621 # range: Leyland Titan B15; measured; medium confidence; range_km=621 at fuel_per_km 380 mL/km (both objects). The two documents agree exactly (236 l / 54 gal), which raises confidence despite extraction-only verification. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=64
 tractive_effort=30
 gear=50
@@ -88,6 +90,8 @@ speed=64
 power=194
 # Fuel: 380 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=380
+range=621 # range: Leyland Titan B15; measured; medium confidence; range_km=621 at fuel_per_km 380 mL/km (both objects). The two documents agree exactly (236 l / 54 gal), which raises confidence despite extraction-only verification. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=64
 tractive_effort=30
 gear=50

@@ -16,6 +16,8 @@ speed=55
 power=63
 # Fuel: 300 mL per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=300
+range=530 # range: Guy Arab (marks I-V); measured; high confidence; range_km=530 at fuel_per_km 300 mL/km (guy-arab-1933, GuyArab) and 549 at 290 mL/km (guy-arab-mk2/3/4/5). The 1933 article is the first-particulars of the Gardner 6LW double-deck chassis; the class scope covering the later Arab marks rests on recorded user direction 2026-11-30 ('a direct capacity source for the Guy Arab class'), not on a per-mark source. This is the weakest link in this row: see report.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=55
 tractive_effort=8
 gear=50

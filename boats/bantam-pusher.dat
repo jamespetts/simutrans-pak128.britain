@@ -7,6 +7,8 @@ power=100
 #gear=1200
 # Fuel: 1860 mL per km at 8 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=1860
+range=489 # range: BantamPusher; measured; low confidence; Class fit: Enterprise No 1 is a small diesel canal pusher tug of the class's duty and era but not the Bantam design itself, so the observation is a class-member figure at low confidence. Replaces the 500 L (300-800) band estimate. Full-bunker time: 909 L = 0.759 t at the 130 L/minute pump rate = 420 s, plus a 600 s hose and connection allowance = 1,020 s, rounded to 1,200 s.
+replenishment_seconds=1200 # replenishment: 1200 s full bunker; wear-report-bunkering.md
 calibration_speed=8
 copyright=Jamespetts
 intro_year=1948

@@ -37,8 +37,8 @@ comfort[0]=0
 comfort[1]=51
 min_loading_time=60
 max_loading_time=360
-range=60
-replenishment_seconds=900
+range=8746 # range: TyneFerry; extrapolated; very low confidence; Estimate rung 5; anchor: The Marine Review, April 1930: a 503 GRT ferry carried 28 t of coal (coal, converted at 0.835 kg/L) Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=1800 # replenishment: 1800 s full bunker; wear-report-bunkering.md
 
 way_constraint_prohibitive[5]=5 # Ship
 way_constraint_prohibitive[6]=6 # Large ship

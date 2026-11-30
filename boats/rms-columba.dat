@@ -45,8 +45,8 @@ catering_level=5
 # 30-45 minutes
 min_loading_time=2400
 max_loading_time=2700
-range=130
-replenishment_seconds=2700
+range=9170 # range: RMSColumba; extrapolated; very low confidence; Estimate rung 5; anchor: The Mechanical Handling and Storing of Material (Zimmerman, 1922), p.4: a 100 t coaster bunker at 24 t/h Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=15000 # replenishment: 15000 s full bunker; wear-report-bunkering.md
 
 Constraint[Next][0]=RMSColumbaMail
 Constraint[Prev][0]=none

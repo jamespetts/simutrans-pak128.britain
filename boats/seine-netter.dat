@@ -8,6 +8,8 @@ power=1250
 #gear=1200
 # Fuel: 1264 mL per km at 30 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=1264
+range=3956 # range: SeineNetterDiesel; extrapolated; very low confidence; Estimate rung 5; anchor: the 3,000-8,000 L fishing vessel tank band
+replenishment_seconds=1200 # replenishment: 1200 s full bunker; wear-report-bunkering.md
 calibration_speed=30
 freight=FreshFish
 payload=50
@@ -60,6 +62,8 @@ power=1000
 #gear=1200
 # Fuel: 3518 g per km at 25 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3518
+range=8812 # range: SeineNetterSteam; measured; medium confidence; Full-bunker dwell 4,650 s: 31 t at 24 t/h manual-gang rate (Mechanical Handling 1922 p.4); band 4,650-9,300 s at 12-24 t/h. Service interval (documented): drifters called at ports en route for bunkers - Feasible's March 1937 log records bunkering at Hartlepool and again at Mallaig within three days (National Historic Ships register 711). Oral-history source; 'general load' is not an explicit capacity statement, and 'the older ones' carried less. Replaces the 10 t (5-15) coaster-anchor estimate.
+replenishment_seconds=4650 # replenishment: 4650 s full bunker; wear-report-bunkering.md
 calibration_speed=25
 freight=FreshFish
 payload=55

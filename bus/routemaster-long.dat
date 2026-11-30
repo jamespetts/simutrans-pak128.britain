@@ -12,6 +12,8 @@ speed=73
 power=86
 # Fuel: 320 mL per km at 73 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=320
+range=412 # range: Routemaster standard RM and RML; inherited; medium confidence; range_km=412 at fuel_per_km 320 mL/km (both objects). 29 gal is stated for the standard RM; the RML is the RM with a 2 ft 4 in body bay inserted at the centre (RML page) on the same chassis and front subframe, so the chassis-mounted tank is inherited. No separate RML tank figure found - confidence medium.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=73
 tractive_effort=14
 gear=50

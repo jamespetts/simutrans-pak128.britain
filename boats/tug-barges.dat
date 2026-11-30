@@ -7,6 +7,8 @@ smoke=Steam
 power=100
 # Fuel: 5880 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=5880
+range=3401 # range: WoodenPaddleTug; extrapolated; very low confidence; Estimate rung 5; anchor: The Mechanical Handling and Storing of Material (Zimmerman, 1922), p.4: a 100 t coaster bunker at 24 t/h
+replenishment_seconds=3000 # replenishment: 3000 s full bunker; wear-report-bunkering.md
 calibration_speed=15
 speed=15
 weight=40
@@ -62,6 +64,8 @@ smoke=Steam
 power=200
 # Fuel: 6698 g per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=6698
+range=3732 # range: IronSteamTug; measured; medium confidence; Full-bunker dwell 3,750 s: 25 t at 24 t/h manual-gang rate (Mechanical Handling 1922 p.4); band 3,750-7,500 s at 12-24 t/h. CONFLICT recorded: the Eppleton Hall Historic Structure Report quotes Halverson 1983 for '45 to 60 tons which lasts for four days', contradicting the HAER interview figure of ~25 tons (about twenty days of harbour use); the contested figure is excluded from the row band. Endurance datum: Eppleton Hall's full load lasted 'about twenty days' of harbour duty (HAER). Replaces the 30 t (15-45) coaster-anchor estimate.
+replenishment_seconds=3750 # replenishment: 3750 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 speed=20
 weight=40
@@ -117,6 +121,8 @@ smoke=Diesel
 power=300
 # Fuel: 2571 mL per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=2571
+range=3890 # range: DieselTug; extrapolated; very low confidence; Estimate rung 5; anchor: the 5,000-15,000 L harbour tug tank band
+replenishment_seconds=1800 # replenishment: 1800 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 speed=20
 weight=40

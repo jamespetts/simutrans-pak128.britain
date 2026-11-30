@@ -12,6 +12,8 @@ speed=75
 power=93
 # Fuel: 260 mL per km at 75 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=260
+range=269 # range: Optare Alero; measured; low confidence; range_km=269 at fuel_per_km 260 mL/km with the standard 70 L tank (462 km with the optional 120 L tank). The Alero is the 7.255 m two-seat-row minibus with the Iveco 2.8 diesel; its tank is much smaller than the Solo's. Verification extraction-only; confidence low. Supersedes the previous estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=75
 tractive_effort=15
 gear=50

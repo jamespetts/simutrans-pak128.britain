@@ -10,6 +10,8 @@ power=259
 # Fuel: 16180 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR B Class.
 fuel_per_km=16180
+range=221 # range: lnwr-Bclass; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=85
 tractive_effort=104
 copyright=James
@@ -35,8 +37,8 @@ initial_overhaul_cost=497185
 max_overhaul_cost=1491556
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=61 # availability: derived 61%; Steam locomotive, Shunting and tank duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=17
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

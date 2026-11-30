@@ -19,6 +19,8 @@ speed=96
 power=283
 # Fuel: 300 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=300
+range=1667 # range: Caetano Levante (2-axle and 3-axle); extrapolated; very low confidence; Measured-value route: Route: National Express Caetano Levante specification data (busandcoach.com articles cited in the .dat); Volvo B9R/B12B chassis brochures (PDF - blocked here). | Estimate rung 5; anchor: the modern coach tank band of 300-500 L Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
 calibration_speed=96
 tractive_effort=28
 gear=50

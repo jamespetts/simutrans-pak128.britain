@@ -10,6 +10,8 @@ power=202
 # Fuel: 9880 g of bituminous per km at calibration speed (maximum output).
 # Derived: power at 5.6 per cent efficiency. No row in Steam-physics-calcs.ods.
 fuel_per_km=9880
+range=284 # range: lner-steam-railmotor-1924; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=90
 tractive_effort=70
 # Guessed
@@ -38,8 +40,8 @@ initial_overhaul_cost=245060
 max_overhaul_cost=350230
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
-starting_availability=100
-minimum_availability=100
+starting_availability=57 # availability: derived 57%; Steam locomotive, Mixed-traffic duty, 1923-48 era (unnamed classes); very low confidence
+minimum_availability=57 # availability: derived 57%; Steam locomotive, Mixed-traffic duty, 1923-48 era (unnamed classes); very low confidence
 max_running_cost=11
 overhaul_month_tenths=10
 sound=laurie-gwr-railmotor.wav

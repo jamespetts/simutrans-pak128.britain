@@ -49,7 +49,7 @@ comfort[3]=142
 
 can_lead_from_rear=1
 bidirectional=0
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800Front
 
@@ -146,7 +146,7 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800MiddlePower
 
@@ -236,7 +236,7 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800MiddleTrailer
 
@@ -283,14 +283,17 @@ EmptyImage[NE][2]=./railcars/br-803-middle-ect_NE.0.0
 
 obj=vehicle
 name=BR-801MiddleComposite
-engine_type=electric
+engine_type=electric, diesel
 speed=225
-power=904
-# Fuel: 3172 Wh per km at 225 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3172
+power=904, 560
+# Fuel: electric 3172 Wh per km at 225 km/h; diesel 507 mL per km from the
+# emergency 560 kW engine. Basis and sources: New/ai/fuel/rail.md.
+fuel_per_km=3172, 507
 calibration_speed=225
-tractive_effort=77
-gear=80
+tractive_effort=77, 98
+gear=80, 50
+range=0, 2663
+replenishment_seconds=1500
 copyright=Kieron/James
 intro_year=2018
 intro_month=2
@@ -331,7 +334,8 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+# The overhead-line restriction applies only while the electric mode is active.
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800MiddleComposite
 
@@ -427,7 +431,7 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800MiddleFirst
 
@@ -522,7 +526,7 @@ catering_level=3
 
 can_lead_from_rear=1
 bidirectional=0
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800Rear
 
@@ -621,7 +625,7 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800FrontMS
 
@@ -717,7 +721,7 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800RearMS
 
@@ -809,7 +813,7 @@ catering_level=2
 
 can_lead_from_rear=1
 bidirectional=0
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800Rear-compact
 
@@ -907,7 +911,7 @@ comfort[3]=142
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800Composite18+58
 
@@ -1000,7 +1004,7 @@ catering_level=1
 
 can_lead_from_rear=1
 bidirectional=0
-way_constraint_permissive[2]=2
+way_constraint_permissive_mode[0][2]=2
 
 upgrade[0]=BR-800Rear-trolley
 

@@ -10,6 +10,8 @@ power=170
 # Fuel: 10480 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR A Class.
 fuel_per_km=10480
+range=309 # range: gnr-a-class; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=100
 tractive_effort=56
 copyright=James/jamespetts
@@ -35,8 +37,8 @@ initial_overhaul_cost=493956
 max_overhaul_cost=1480655
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=47 # availability: extrapolated 47%; Steam locomotive, Mixed-traffic duty, pre1870 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: extrapolated 47%; Steam locomotive, Mixed-traffic duty, pre1870 era (unnamed classes); very low confidence
 max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

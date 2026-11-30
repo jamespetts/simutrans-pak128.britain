@@ -66,6 +66,23 @@ compatibility, and the restrictions on changing them.
   pakset change therefore carries its existing `overhaul_time` into the new trigger. Network peers
   need the same engine and pakset. `[CODE simutrans-extended ex-15 working tree, 2026-11-30]`
 
+## Vehicle range and replenishment values
+
+- `range` and `replenishment_seconds` are existing vehicle descriptor fields loaded at pak load.
+  The 2026-11-30 range pass changes their values on 678 files; it does not change the descriptor
+  layout or the savegame. `[CODE New working tree, 2026-11-30]`
+- An existing savegame reads the new descriptor when the pakset loads. Raising a range cannot
+  strand a running vehicle. Adding a range to a vehicle that had none introduces the engine's
+  out-of-range guard: `convoi_t::prepare_for_routing()` compares the distance from the current
+  position to the next halt or depot with the full range, and a leg longer than the range enters
+  `OUT_OF_RANGE` and the depot recovery. The applied class ranges are hundreds of kilometres, so
+  normal routes are unaffected; a route whose single leg exceeds the new range would fail.
+  `[CODE simutrans-extended ex-15 working tree, 2026-11-30]`
+- The ship replacement raises every existing ship range from 30-400 km to full-bunker endurance,
+  so no running ship becomes out of range. The dwells become full-bunker times, which apply only
+  when a replenishment point is selected. The pass record is
+  [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
+
 ## Planned sections
 
 - Which `.dat` fields and value changes are save/load-relevant and which are not.

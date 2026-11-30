@@ -57,18 +57,22 @@ for new engine features.
   sector are in [fuel-consumption](fuel-consumption.md). Open: `fuel[hydrogene]` is still commented
   out, so hydrogen maglev is free; marine bunker fuel has no price series of its own; and the 1968
   point of the coal series is about half what it should be. `[OPEN:2026-11-23]`
-- **Steam locomotive coal range applied.** `range` is set on 175 steam locomotives as the coal range
-  at full bunker, 144-924 km with a median of 360, now that the engine is gaining replenishment.
-  Recorded with the figures in [fuel/steam](fuel/steam.md#range). What is still wanted is a water
-  range, which no source in the pakset supplies. `[OPEN:2026-11-24]`
+- **Steam locomotive coal range applied.** `range` is set on the steam locomotives as the coal range
+  at full bunker; the 176 measured classes run 144-924 km with a median of 360, and the 2026-11-30
+  range pass completes the rest of the fuelled fleet. Recorded with the figures in
+  [fuel/steam](fuel/steam.md#range). What is still wanted is a water range, which no source in the
+  pakset supplies. `[OPEN:2026-11-30]`
 - **15.x engine-feature data: maintenance, replenishment and depot capacity.** The 15.x engine
   reads maintenance and overhaul fields, range and replenishment fields, depot maintenance
-  capacity and automatic-upgrade fields that the pakset does not yet populate across the fleet.
-  The field-by-field requirements, defaults and consequences are in
-  [engine-feature-gaps](engine-feature-gaps.md). The outstanding work is to set a per-class
-  maintenance and overhaul policy, review road and rail halt facilities outside depots, provide
-  aircraft and ship facilities at airports and ports, calibrate replenishment times, and set depot
-  maintenance capacity. `[OPEN:2026-11-29]`
+  capacity and automatic-upgrade fields. The field-by-field requirements, defaults and
+  consequences are in [engine-feature-gaps](engine-feature-gaps.md). The 2026-11-30 range pass
+  applies a range and a replenishment dwell to every fuelled vehicle (1,461 of them, excluding
+  sail, electric, hydrogen, unpowered and human-powered stock); ships use full-bunker endurance.
+  The outstanding work is to set a per-class maintenance and overhaul policy, review road and rail
+  halt facilities outside depots, provide aircraft and ship facilities at airports and ports, and
+  set depot maintenance capacity. The pass record is
+  [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
+  `[OPEN:2026-11-30]`
 - **Steam tram fuel and power re-based on measured company accounts.** The six tram engines now carry
   1,600-3,100 g of coke per km from Kinnear Clark's reproduction of the tramway companies' coal
   returns, not the sheet's unsourced grate-area guess. The finding is that a tram engine's fire is

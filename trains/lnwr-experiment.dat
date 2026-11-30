@@ -9,6 +9,8 @@ power=330
 # Fuel: 12240 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR 'Experiment' Class.
 fuel_per_km=12240
+range=408 # range: lnwr-experiment; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 calibration_speed=143
 tractive_effort=83
 copyright=James
@@ -33,8 +35,8 @@ initial_overhaul_cost=410183
 max_overhaul_cost=1230549
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
-starting_availability=100
-minimum_availability=100
+starting_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
+minimum_availability=47 # availability: derived 47%; Steam locomotive, Mixed-traffic duty, pre1923 era (unnamed classes); very low confidence
 max_running_cost=18
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav

@@ -7,6 +7,8 @@ gear=50
 power=930
 # Fuel: 1660 mL per km at 130 km/h. Basis and sources: New/ai/fuel/rail.md
 fuel_per_km=1660
+range=1506 # range: br-cl30; measured; medium confidence; Dwell 1500 s. The 550 imp gal figure is the Class 31 figure and covers the Class 30 before reclassification. Published capacity replaces the Type 2 band estimate.
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
 calibration_speed=130
 tractive_effort=120
 copyright=Kieron

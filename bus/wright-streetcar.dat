@@ -13,6 +13,8 @@ speed=84
 power=298
 # Fuel: 450 mL per km at 84 km/h. Basis and sources: New/ai/fuel/road.md
 fuel_per_km=450
+range=904 # range: Wright Streetcar articulated (front unit); extrapolated; very low confidence; Measured-value route: Scope: the powered front unit only; the unpowered rear half-unit WrightStreetcar(Rear) is excluded from this pass (no fuel_per_km). Route: Wrightbus Streetcar specification data (Wrightbus; the chassis is a Volvo B7L/B9L hybrid-era product - find the Wrightbus body/chassis spec sheet). | Estimate rung 5; anchor: the modern articulated-bus tank band of 250-400 L Differentiated within the band by the class power/weight; still an estimate.
+replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=84
 tractive_effort=48
 gear=50
