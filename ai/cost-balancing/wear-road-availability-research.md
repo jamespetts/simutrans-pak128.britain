@@ -285,6 +285,11 @@ shape of the fall between overhauls.
 
 ## Recommended values
 
+**Applied 2026-11-30.** The points below already exclude the Aldenham overhaul, so nothing is netted
+and the points are the applied values. Every class with a value, and every interpolated class in the
+road area, is in `wear-availability-targets.csv`; the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 Field values, for `starting_availability` and `minimum_availability`. **Point** is the value at 30
 minutes of daily preparation; **low** and **high** are the ends of the preparation range, 45
 minutes and none, not a confidence interval. Every other component is the measured or stated one

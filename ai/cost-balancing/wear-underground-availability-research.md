@@ -268,6 +268,12 @@ budget and they bracket the result: the 2011 report's MDBF of 82,415-131,848 car
 
 ## 7. Recommended values
 
+**Applied 2026-11-30.** The points below include the lift and heavy overhaul. The `.dat` field
+excludes it, because the engine charges it separately through `overhaul_month_tenths`, so the
+applied value nets out the `Heavy` column of the table in section 5.2; the netted value for each
+class is in `wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 The proposed `starting_availability` and `minimum_availability` for each valued class, with the
 class scope and share. No value is applied by this report.
 

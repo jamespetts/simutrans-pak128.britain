@@ -7,7 +7,9 @@ verified: New ex-15 working tree, 2026-11-30; the ten area reports read 2026-11-
 **Covers**: the class values from the ten availability area reports, the interpolated values for
 classes with no measurement, the age-curve method, the engine mapping and the remaining gaps. The
 area reports hold the evidence, the component budgets and the class tables; this document is the
-single class-by-class view for review. No value has been written to a `.dat` file.
+single class-by-class view for review. The values were applied to the `.dat` files on 2026-11-30;
+the record of the pass, including the works-overhaul netting that moves every budget-sourced value,
+is [dat-pass-2026-11-30](dat-pass-2026-11-30.md).
 
 **Terms.** **Availability** is the share of active service time for which a vehicle is fit for
 revenue traffic; the engine's definition is in
@@ -17,6 +19,30 @@ group of like vehicles within a waytype and traction type, as defined in
 **interpolated**, **inherited** and **extrapolated** are the method hierarchy in the same document.
 The **anchor** is the life stage a value represents. **Confidence** is high for measured, medium for
 derived, low for interpolated and very low for inherited or extrapolated.
+
+## The applied values, and the works-overhaul netting
+
+The values in this document are the reports' class points, which include the scheduled works
+overhaul in the downtime. The `.dat` field must exclude it, because the engine charges that overhaul
+separately through `overhaul_month_tenths`; the convention is settled in
+[evidence-standards](../evidence-standards.md) under "Overhaul double counting". The applied value is
+therefore
+
+```
+applied = 100 × A / (A + D − W)
+```
+
+where `W` is the works component that each report states separately: the overhaul column `O` for
+steam, `Works` for rail traction, `works` for carriages, the four-yearly special survey for ships,
+the heavy overhaul for London Underground and the body overhaul for the Blackpool trams. Aircraft are
+applied whole, because the user directed on 2026-11-30 that a C check is routine work and the
+overhaul is a major check.
+
+Netting raises every budget-sourced value: steam by 0.9 to 4.9 points, rail traction by 0.3 to 2.4,
+carriages by 2.5 to 5.6, ships by −0.5 to +2.4, London Underground by 0 to 1, and the Blackpool
+trams by 2. The interpolated rows move with their anchors by the mean anchor movement. The applied
+value for every class, with its grade, method, confidence, scope and share, is in
+`wear-availability-targets.csv`; the class points in this document remain the research record.
 
 ## The reports
 
@@ -131,10 +157,17 @@ The file is [wear-ship-aircraft-curves-research](wear-ship-aircraft-curves-resea
 |---|---:|---|---|
 | Piston airliner | 90.8 | ESTIMATE | mid-life |
 | Large piston | 87.6 | ESTIMATE | mid-life |
-| Turboprop | 93.5 | ESTIMATE | mid-life |
-| Narrow-body jet, first generation | 91.8 | ESTIMATE | mid-life |
-| Narrow-body jet, modern | 97.2 | DERIVED | mid-life |
-| Wide-body jet | 92.7 | ESTIMATE | mid-life |
+| Turboprop | 94.6 | ESTIMATE | mid-life |
+| Narrow-body jet, first generation | 93.8 | ESTIMATE | mid-life |
+| Narrow-body jet, modern | 98.1 | DERIVED | mid-life |
+| Wide-body jet | 94.6 | ESTIMATE | mid-life |
+
+The budgets keep the base (C or A) check in the field and net only the heavy check, the D or
+structural visit, because the user directed on 2026-11-30 that the overhaul is a major works event
+and a C check is routine. The revision, its arithmetic and the IATA corroboration of the modern
+value are in [wear-aircraft-availability-research](wear-aircraft-availability-research.md) section
+10. The piston classes net nothing, because no source read gives a multi-year airframe visit for a
+1930s to 1950s piston airliner.
 
 No fitable aircraft curve exists: the three A380 points are dispatch reliability at age 0-1, fleet
 availability at age about 8 and operational reliability as a career average over ages 0-14, which are
@@ -261,7 +294,7 @@ names the classes and the age anchor.
 | Fast craft | 92 | diesel ferry 89-92 and motor cargo 97 | mid-life |
 | Hovercraft | 90 | diesel ferry 89-92, at the lower bound for the skirt and water-jet burden | mid-life |
 
-### Aircraft (range 87.6-97.2)
+### Aircraft (range 87.6-98.1)
 
 | Class | Value | Between | Anchor |
 |---|---:|---|---|
@@ -321,15 +354,18 @@ is a weak diesel-multiple-unit analogue and is not applied without a user direct
 ## The gaps
 
 - The road report records a convention question: service-day equivalents against the engine's
-  elapsed-hour active service. The London bus 89 becomes 87.0 on elapsed hours. The road values wait
-  for a uniform convention before they are written.
+  elapsed-hour active service. The convention is settled: the field uses **service-day equivalents**,
+  because a day off the road removes one service day, not twenty-four hours of service. The London
+  bus 89 is therefore the applied value; the elapsed-hour variant, 87.0, is recorded in the road
+  report as a rejected reading.
 - Steam, road, multiple unit, carriage, wagon, ship, aircraft and bio have no age series; their
   values are time-budget averages at an unstated age.
 - The availability time budgets and the BR stock-and-under-repair returns include the scheduled
-  overhaul. The engine charges the overhaul separately through `overhaul_month_tenths`, so the
-  convention in [evidence-standards](../evidence-standards.md) excludes it from the availability
-  field unless the overhaul duration is 0. No availability value is applied until the components are
-  netted accordingly.
+  overhaul. The convention in [evidence-standards](../evidence-standards.md) excludes it from the
+  availability field: the budget-sourced values are netted by the component each report states, and
+  the three fleet measures that cannot be split (Class 47, Class 66, and the BR returns behind EL1
+  and MU4) keep the measure with a double count below one point. The applied values are in
+  [dat-pass-2026-11-30](dat-pass-2026-11-30.md).
 - The only road age pair is the US AC Transit bus fleet (age 1 88 per cent, age 4 82 per cent); its
   curve is a low-confidence analogue, not a UK measurement. No horse or human availability age
   points exist; the sources give working-life anchors only.

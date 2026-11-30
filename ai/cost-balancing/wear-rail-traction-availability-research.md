@@ -305,6 +305,12 @@ as an input.
 
 ## 7. Recommended values
 
+**Applied 2026-11-30.** The points below include the works visit. The `.dat` field excludes it,
+because the engine charges it separately through `overhaul_month_tenths`, so the applied value nets
+out the `Works` column of the table in section 5.2; the netted value for each class is in
+`wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 The proposed `starting_availability` and `minimum_availability` for each valued class, with the
 class scope and share:
 

@@ -178,6 +178,14 @@ electric-specific normaliser; the observation must be recorded at its stated age
 
 ## 5. Rows added, and what remains unavailable
 
+**Applied 2026-11-30.** This report's own numeric additions are the TR4 Metrolink fleet-share rows
+and the BR stock-and-under-repair means behind EL1 (90.7) and MU4 (92.5). TR4 takes 89 from the
+rail-traction time budget, which is the class value; EL1 takes the 90.7 as a nine-date fleet mean;
+MU4 keeps its time budget 91, with 92.5 recorded as a cross-check. The fleet measures cannot be
+netted of the works overhaul, so they carry a recorded double count. The applied rows are in
+`wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 [wear-electric-availability-rows.csv](wear-electric-availability-rows.csv) carries 22 rows: 3
 TR4 Metrolink outturn rows (2 MEASURED fleet-share windows, 1 contract target STATED), 1 TR4 peak
 statement (STATED), 1 U11 ARUC contract row (UNAVAILABLE, with the payment terms in the basis),

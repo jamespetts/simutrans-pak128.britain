@@ -2,10 +2,9 @@
 
 **Status**: the `.dat` pass is applied on branch `cost-pass-2026-11-29`. The workbooks carry the
 current treatments; the pass record, field mapping, way-only rebase, exceptions and the engine
-settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The wear policy is
-applied in [dat-pass-2026-11-30](dat-pass-2026-11-30.md); the availability values are withdrawn to
-the engine default pending the class proposal in
-[wear-availability-synthesis](wear-availability-synthesis.md).
+settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The wear policy and
+the class availability values are applied in [dat-pass-2026-11-30](dat-pass-2026-11-30.md); the class
+values behind them are in [wear-availability-synthesis](wear-availability-synthesis.md).
 
 ## Availability research (2026-11-30)
 
@@ -27,18 +26,27 @@ result is materially unsatisfactory. The OpenCode environment currently refuses 
 with `Subagent depth limit reached (1)`; when that happens, the research agent reports the
 unsatisfactory result and the parent session launches `general`.
 
-## Next: encode availability into the `.dat` files
+## Availability encoding: done 2026-11-30
 
-The availability values are not applied: every vehicle is at the engine default of 100. The encoding
-task is to settle the overhaul double-count convention (the availability field excludes the
-scheduled overhaul unless `overhaul_month_tenths` is 0). The road service-day convention is settled:
-a day off removes one service day, not 24 hours. The Class 66 interval is corrected to 21,027 game km
-(1.6 million historical km, 18 years). Then map every vehicle object to a class from the area class
-tables, compute the actual class
-counts and shares, generate the full-schema target CSV, run `validate_evidence.py --proposal`, get
-user approval for the `ESTIMATE` and interpolated rows, apply with `dat_pass.py --require-evidence`,
-rebuild with `mkpak.sh` and test with the debug engine, then update the pass record, the synthesis
-and the workbook. The class values, interpolations and gaps are in
+The availability values were applied on 2026-11-30: 5,958 fields over 2,979 sections in 1,291
+files, 144 classes, with 687 sections left at the engine default because their class is
+`UNAVAILABLE`. The record, including the works-overhaul netting that moves every budget-sourced
+value, is [dat-pass-2026-11-30](dat-pass-2026-11-30.md); the builder is
+`build_availability_targets.py` with the class table in `availability_classes.py`; the target file is
+`wear-availability-targets.csv`.
+
+The overhaul double-count convention is settled in
+[../evidence-standards](../evidence-standards.md) under "Overhaul double counting": the field excludes
+the scheduled works overhaul, each area's netted component is named, and the three fleet measures
+that cannot be split carry a recorded double count below one point. The road service-day convention
+is settled the same way: a day off removes one service day, not 24 hours. The Class 66 interval is
+21,027 game km (1.6 million historical km, 18 years).
+
+Two items remain open on this field. The aircraft values are applied from the research points but the
+user has directed that they are implausible and a re-research is running; and the pakset's
+`max_takeoffs` currently triggers the routine C check rather than the heavy structural check.
+
+The class values, interpolations and gaps are in
 [wear-availability-synthesis](wear-availability-synthesis.md); the field definition, class rule,
 target schema and gate are in [../evidence-standards](../evidence-standards.md).
 

@@ -135,6 +135,12 @@ in [cost-balancing/dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md); 
 and terminal buildings carry `replenish_enable=1`. The stage-coach horse takes the full rest of the
 same horse (5,400 seconds), because the engine cannot exchange the tractive unit at a stop.
 
+The 2026-12-01 pass completes the coverage: every fuelled vehicle (steam, diesel, petrol, turbine,
+battery and horse) carries a range derived from its fuel capacity and a dwell; sail, electric and
+hydrogen carry neither. Ships use full-bunker endurance, replacing the 30-400 km service intervals
+written before that date. The values are in
+[cost-balancing/range-replenishment-pass-2026-12-01](cost-balancing/range-replenishment-pass-2026-12-01.md).
+
 The engine has one `range` field per vehicle. Steam locomotives have a coal range; a separate water range is not modelled. The open question is recorded below.
 
 ## Depot maintenance capacity
@@ -184,11 +190,12 @@ For a building facility, search `New/stations/` for `replenish_enable` and read 
 
 ## Open questions
 
-- Does `starting_availability` include the scheduled overhaul? The engine charges the overhaul
-  separately through `overhaul_month_tenths`, so a fleet return that counts vehicles under overhaul
-  in the availability downtime double-counts it. The convention in
-  [evidence-standards](evidence-standards.md) excludes the scheduled overhaul from the availability
-  field unless `overhaul_month_tenths` is 0.
+- Does `starting_availability` include the scheduled overhaul? **Settled 2026-11-30: it does not.**
+  The engine charges the overhaul separately through `overhaul_month_tenths`, so a fleet return that
+  counts vehicles under overhaul in the availability downtime double-counts it. The convention is in
+  [evidence-standards](evidence-standards.md) under "Overhaul double counting", with the works
+  component each area nets and the three fleet measures that cannot be split. The applied values are
+  in [dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md).
 - Should the engine model a separate water range for steam locomotives, in addition to the coal range? The engine has one `range` field; the pakset has coal-range figures but no water-range source.
 - Should `replenishment_seconds` be a vehicle field, a facility field, or both? It is currently a vehicle field with a 60-second default.
 - Should a replenishment building have to be on the tile the convoy serves, or does any tile in the halt count? The current proposal counts any tile in the halt that carries a matching building.

@@ -179,8 +179,10 @@ added before it is researched.
 | `maintenance_interval_km` | vehicle | Distance between the first depot-level periodic examinations, not the daily check and not the annual rung. | Game km. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `max_distance_between_overhauls` | vehicle | Distance between heavy works events, converted from the historical interval at the class duty. | Game km. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `max_months_between_overhauls` | vehicle | Calendar interval between heavy works events, whether or not the vehicle is used. | Game months. | [engine-feature-gaps](engine-feature-gaps.md#time-based-overhaul-interval) |
+| `max_takeoffs` | vehicle | Takeoffs between heavy works events, for an aircraft: the structural cycle limit of the class, not the routine C-check cycle limit. | Takeoffs since the last overhaul. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls), [wear-report-aircraft-cycles](cost-balancing/wear-report-aircraft-cycles.md) |
 | `overhaul_month_tenths` | vehicle | Out-of-service time for one heavy works event. | Tenths of a game month. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `max_running_cost` | vehicle | Per-kilometre running cost at the end of the overhaul cycle, as an absolute value. | Raw cost per km; the base is `runningcost`. | [vehicle-cost-model](vehicle-cost-model.md), [maintenance-decomposition](vehicle-cost/maintenance-decomposition.md) |
+| `range` | vehicle | Maximum distance the vehicle can travel on one full load of its own fuel before it must replenish, at the calibrated service consumption. For a horse, the stage between rests, which is the distance the same animal can work before it must be fed and rested. | Game km; usable fuel capacity divided by `fuel_per_km`, both in the fuel's own unit (grammes of coal, millilitres of liquid or watt-hours). A horse row states its stage source instead of a capacity. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
 | `replenishment_seconds` | vehicle | Dwell at a range stop, including every part of the replenishment event the engine keeps with the same vehicle. | Seconds. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
 | `cost` | vehicle, way, building, etc. | Purchase or construction price of the object itself, excluding crew, fuel and station staff. | Raw cost; the cost scope is in [cost-balancing-register](cost-balancing-register.md). | [vehicle-cost-model](vehicle-cost-model.md) |
 | `fixed_cost` | vehicle | Monthly standing cost of the object itself. | Raw cost per game month. | [vehicle-cost-model](vehicle-cost-model.md) |
@@ -189,10 +191,78 @@ added before it is researched.
 **Overhaul double counting.** The engine charges the routine-maintenance wait through
 `vehicle_t::get_maintenance_duration()` and the scheduled overhaul through `overhaul_month_tenths`.
 A fleet return or time budget that includes overhauls in the availability downtime must state which
-component it covers. If it includes the overhaul, either set `overhaul_month_tenths` to 0 or net the
-overhaul out of the availability figure; otherwise the overhaul is charged twice. The current time
-budgets and the BR stock-and-under-repair returns include the overhaul, so their availability values
-are not applied until the convention is settled.
+component it covers, or the overhaul is charged twice.
+
+**The convention, settled 2026-11-30.** The availability field **excludes the scheduled works
+overhaul**. Each area report states its zero term as a column of its computed table, and the applied
+value is recomputed with that column removed:
+
+```
+applied = 100 x A / (A + D - W)
+```
+
+where `A` is active service, `D` the downtime the report charges and `W` the works overhaul. The
+component that is the works overhaul, by area:
+
+| Area | Netted component | Report column |
+|---|---|---|
+| Steam locomotive | the general overhaul and works time | `O` |
+| Rail traction and trams | the works visit, the F rung | `Works` |
+| Rail carriages | the works component (C1, C3, C4 and the GWR Swindon stay) | `works` |
+| Ships and canal craft | the four-yearly special survey | first component after any annual refit |
+| Aircraft | the D or structural heavy check; the C and A checks are routine and stay in | [wear-aircraft-availability-research](cost-balancing/wear-aircraft-availability-research.md) section 10.1 |
+| London Underground | the lift and heavy overhaul | `Heavy` |
+| Trams, 1950-1989 | the body overhaul; the bogie overhaul is a sub-assembly overhaul and stays | — |
+| Road | none: the road budgets already exclude the Aldenham overhaul | — |
+| Horse and human-powered | none: the overhaul is the replacement of the animal | — |
+
+The **waiting** or queueing term is retained in full. It is a named component of the field in the
+field register, and no report splits it between overhaul waiting and other waiting; where a report
+derives it as a multiple of the works time, the retained waiting makes the applied value a lower
+bound on routine availability, and the row states that.
+
+Two sources cannot be netted because the works overhaul is inside a single fleet measure with no
+split: the BR stock-and-under-repair returns behind EL1 and MU4, and the operator and guarantee
+figures behind the Class 47 and Class 66 curves. Those classes keep the measure and the double count
+is bounded by the engine's own overhaul time: 0.8 game months per 7-year cycle for the Class 47
+(0.95 per cent of calendar time) and per 18-year cycle for the Class 66 (0.37 per cent). Below one
+point, the double count is inside the rounding of the band.
+
+An **interpolated** row moves with its anchors: the applied value is the register point plus the
+mean movement of the anchor classes named in its basis, and the band shifts by the same amount. A
+class whose anchors have not moved keeps its register value.
+
+When `overhaul_month_tenths` is 0 the vehicle is never overhauled in game, so nothing is charged for
+the works event and the whole budget is used, netting nothing. The applied rows state which reading
+they take.
+
+**Range convention, settled 2026-12-01.** `range` is the distance on one full load of the vehicle's
+own fuel at the calibrated service consumption:
+
+```
+range_km = usable_fuel_capacity / fuel_per_km
+```
+
+The capacity is converted to the fuel unit that `fuel_per_km` already uses: tonnes of coal x
+1,000,000 = grammes; litres x 1,000 = millilitres; kWh x 1,000 = watt-hours. The value is the
+full-tank or full-bunker range, not the distance between routine service stops. A vehicle whose fuel
+system has no measured capacity keeps `range` 0 and the gap is recorded as `UNAVAILABLE`.
+
+The field is inert without a range: the engine starts a replenishment event only for a vehicle with
+`range > 0`, and the depot window shows the replenishment row only for such a vehicle. The dwell is
+therefore written with the range on the same object, never on its own.
+
+**Ships use the same full-bunker endurance.** The 30-400 km values written before 2026-12-01 were
+service intervals between bunkering ports, not full bunkers; they are replaced in this pass. A
+ship's replenishment dwell is the full-bunker time at the documented bunkering rate, not the
+top-up time the 2026-11-30 pass used. `[USER-DIRECTION:2026-12-01]`
+
+The pass excludes **sail**, **electric** and **hydrogen** traction because none buys a priced fuel
+that the capacity can be divided by, and excludes unpowered stock (carriages, wagons, tenders,
+trailers and holds) because it has no fuel system. Human-powered vehicles are excluded because they
+have no fuel event. A horse row is a stage between rests: the source is the stage evidence, the
+capacity arithmetic does not apply, and the anchor is the service stage.
+
 
 ## Target-row schema
 

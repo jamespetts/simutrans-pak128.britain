@@ -174,8 +174,11 @@ Each entry is a one-line record only; the research reports and patch scripts hol
   engine default of 100: they were fleet counts, spare ratios and analogues, not active-service
   time budgets. The engine's `vehicle_t::get_maintenance_duration()` is corrected to
   `active_service_time x (100 - availability) / availability`, so the field is the time share. The
-  ten area reports, the synthesis and the age curves replace the old values; no availability value
-  is applied until the class proposal is approved.
+  ten area reports, the synthesis and the age curves replace the old values.
+- **74**: the class availability pass. 5,958 fields over 2,979 sections take the class values from
+  the ten area reports, with the scheduled works overhaul netted out of every budget-sourced value
+  because the engine charges it separately. 687 sections keep the engine default because their class
+  is `UNAVAILABLE`. The record is [dat-pass-2026-11-30](dat-pass-2026-11-30.md).
 
 ## Link from current docs
 

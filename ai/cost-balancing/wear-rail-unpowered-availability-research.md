@@ -339,6 +339,12 @@ above.
 
 ## 7. Recommended values
 
+**Applied 2026-11-30.** The points below include the works component. The `.dat` field excludes it,
+because the engine charges it separately through `overhaul_month_tenths`, so the applied value nets
+out the `works` component of the table in section 5; the netted value for each class is in
+`wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 | Class | Era | Low | Point | High | Calendar point | Grade | Rung |
 |---|---|---:|---:|---:|---:|---|---:|
 | Grouping GWR main-line | 1923-1947 | 89.6 | **94.5** | 96.9 | 95.0 | ESTIMATE | 3 |

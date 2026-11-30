@@ -200,6 +200,11 @@ narrowboats 98; neither has a source, and neither is reproduced here.
 
 ## Recommended values
 
+**Applied 2026-11-30.** The horse budgets contain no works overhaul, because a horse's overhaul in
+the game is its replacement, so the points are applied unchanged. The four horse classes and the
+London horse-drawn omnibus are in `wear-availability-targets.csv`; the interpolated horse and human
+classes are beside them. The record is [dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 | Class | Era | Low | Point | High | Grade | Basis |
 |---|---|---:|---:|---:|---|---|
 | Heavy draught horse | 1750-1918 | 93.5 | 96.4 | 97.9 | ESTIMATE rung 5 | 310 days x 8 h; 10 assumed sick days |

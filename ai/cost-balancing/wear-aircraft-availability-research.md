@@ -1,7 +1,8 @@
 ---
 status: draft
 verified: New ex-15 working tree, 2026-11-30 (230 aircraft object names counted in `New/air/`);
-  external sources read 2026-11-30
+  external sources read 2026-11-30; second pass 2026-11-30 (IATA *Aircraft Operational Availability*
+  2nd edition read via text extraction; Exa HTTP 402 recorded)
 ---
 # Aircraft availability: active-service time budgets by class, 1909-2026
 
@@ -30,9 +31,16 @@ checks, calendar and cycle limits, unscheduled defects and aircraft-on-ground (A
 for spares or a hangar slot, and engine or component shop visits. A **service day** (also called an
 operating day) is one day of scheduled revenue work. A **service-day equivalent** is the unit in
 which downtime is charged: one day unavailable costs one scheduled service day, and an eight-hour
-check inside a service day of eight hours costs one service day. A **major check** is the check that
-terminates the maintenance cycle: the C or D check for a jet, the BEA check 4 for a piston
-airliner. **Flight hours (FH)** are hours in flight; **flight cycles (FC)** are flights, so one
+check inside a service day of eight hours costs one service day. A **base check** is the routine
+hangar check of systems and structure: the C check on a jet or turboprop, the BEA Check IV-type
+dock check on a piston airliner. It recurs every 12-24 months and its downtime is routine
+downtime, charged through the availability field. A **heavy check** is the deepest structural
+check: the D check or the C8/D heavy event on a jet, and the twelve-year structural check on the
+ATR family. It is the major works event that `overhaul_month_tenths` charges, so it is netted out
+of the availability budget. (The first version of this report called the cycle-terminating check
+the **major check** and treated the base check and the heavy check as one event; §10 splits them
+under the user direction of 2026-11-30, and the labels in §2, §4, §7 and §8 that say "major" or
+"Major or C check" are the first pass's.) **Flight hours (FH)** are hours in flight; **flight cycles (FC)** are flights, so one
 cycle is one takeoff. Turnaround at the stand is not downtime; it is replenishment and is modelled
 by `replenishment_seconds`.
 
@@ -162,6 +170,10 @@ therefore stand in for queueing as well as works time; no separate queue term is
 
 ## 4. Computed availability
 
+*Superseded for the applied values by §10 (revision of 2026-11-30): the budgets below charge the
+whole check ladder, including the heavy check, and the sensitivity figures in §8 use that first
+pass's budget. The rows below are kept as the record of the first pass.*
+
 Each row is `availability = D ÷ (D + N)`, where `D` is service days a year and `N` is downtime in
 service-day equivalents. In hours the same arithmetic is `active-service hours ÷ (active-service
 hours + downtime hours)`, with `downtime hours = N × hours per service day`. The low and high
@@ -274,6 +286,9 @@ one airship over one season, would replace the illustration.
 
 ## 7. Recommended values
 
+*Superseded by §10 (revision of 2026-11-30), which rebuilds the budgets so that only the heavy
+check is netted out and the base check stays in.*
+
 These are proposed values for `starting_availability` and `minimum_availability`. They are flat
 levels: the engine returns `starting_availability` for the whole cycle when `minimum_availability`
 is equal to it, and no source read gives a decay shape within the cycle. None is approved; the
@@ -331,14 +346,10 @@ ESTIMATE rows require user approval under [evidence-standards](../evidence-stand
 2. **Is 21 days the right C-check duration?** The applied programme says 21 days; the A320 guide's
    700 man-hours implies about 5 days; Qantas says three weeks for an A330. The choice moves the
    turboprop, first-generation and wide-body values by 1-3 points.
-3. **Should the D check be in the availability field at all?** The engine charges a separate
-   `overhaul_month_tenths` of 0.8 month (24.3 days) for the overhaul event. If that event is the D
-   check and the availability field also counts it, the D check is charged twice. Excluding the D
-   check would raise the wide-body value by about 1.9 points, the first-generation value by about
-   2.0, the turboprop value by 1.1 and the modern narrow-body value by 0.9. The field definition in
-   [evidence-standards](../evidence-standards.md) lists overhauls inside
-   downtime, so this report includes them; the double count with `overhaul_month_tenths` is a
-   question for the `.dat` pass.
+3. **Should the D check be in the availability field at all?** Resolved 2026-11-30 by §10: the
+   heavy check is the overhaul and is netted out of the availability budget; the base check
+   (C check, BEA Check IV) is routine work and stays in. The engine charges the overhaul through
+   `overhaul_month_tenths`, so the heavy check is charged once.
 4. **Are A checks a service-day loss?** This report treats an overnight A check as zero service
    days, with an overrun allowance in the range. If every A check costs a day, the modern
    narrow-body value falls from 97.2 to about 95.5.
@@ -356,12 +367,247 @@ ESTIMATE rows require user approval under [evidence-standards](../evidence-stand
    a target file, so the gate was not run on it. The target file will be checked before any value is
    written.
 
+## 10. Revision of 2026-11-30: routine downtime only (second pass)
+
+**Covers:** the revised class values in
+[wear-aircraft-availability-rows.csv](wear-aircraft-availability-rows.csv). This section supersedes
+the computed values of §4, the recommended values of §7 and the sensitivity figures in §8.
+
+**Why.** The user direction of 2026-11-30 `[USER-DIRECTION:2026-11-30]`: "Re-research aircraft
+because that's fundamentally implausible for aircraft. Overhauls represent *major* overhauls, not
+routine work." The engine charges a scheduled overhaul through `overhaul_month_tenths`, and that
+field carries a major works event. A base check (the C check, about every 12-24 months) is routine
+work, so its downtime belongs in the availability field; only the heavy check (the D check, or the
+equivalent heavy structural check) is the overhaul and is netted out of the budget. The pass that
+netted the whole "Major or C check" column produced 97, 96, 97, 96, 98 and 97 across the six
+classes: it removed the piston classes' annual base check from the budget entirely and flattened
+every class into 96-98 per cent. The user has rejected that result.
+
+### 10.1 What each class nets
+
+| Class | Base check (stays in) | Heavy check (netted) | Netted, days a year |
+|---|---|---|---:|
+| Piston airliner | BEA Check IV-type dock check, 21 days every 1,700 FH (about 12 months) | none evidenced in any source read | 0 |
+| Large piston | same ladder, 21 days every 2,000 FH (about 8.6 months) | none evidenced | 0 |
+| Turboprop | C check, 21 days every 4,000 FH (about 20 months) | ATR-family structural check, 42 days every 12 years | 3.5 |
+| Narrow-body jet, first generation | C check, 21 days every 18 months | D check, 42 days every 6 years | 7.0 |
+| Narrow-body jet, modern | C check, 7 days every 18 months | C8/D heavy event, 30 days every 9 years | 3.33 |
+| Wide-body jet | C check, 21 days every 18 months | D check, 42 days every 6 years | 7.0 |
+
+The piston classes net nothing because no source read gives a heavy airframe visit on a multi-year
+cycle for a 1930s-50s piston airliner. BEA's Check IV is "the major check, for which the aircraft
+goes into the specially designed dock" (Major 1956), but at 1,700 flight hours (about one year at
+the Elizabethan's measured 1,696 hours) and 2,000 flight hours (about 8.6 months at the class
+duty), it recurs at base-check frequency and is routine work under the user direction. The
+turboprop netting is evidenced for the ATR family only (zonal and structural checks at 2, 4, 8 and
+12 years; C8 at about 34,700 flight cycles); for the Viscount-era members no heavy visit is
+evidenced, and if none existed their value is the un-netted 93.5.
+
+### 10.2 The budgets and the arithmetic
+
+Every component is in service-day equivalents a year (the unit defined in Terms: one day
+unavailable costs one scheduled service day). The field value is
+`100 x active service hours / (active service hours + routine downtime hours)`, with
+`downtime hours = N x hours per service day`; the service-day and hours forms give the same
+percentage. The low and high cases take the low and high value of every routine component at once:
+base-check duration 14, 21 or 28 days (Wikipedia "1 to 4 weeks"; Qantas three weeks), or 5, 7 or 14
+days for the modern narrow-body (the Aircraft Commerce A320 guide's 700 man-hours is about five
+days for a crew of twenty); engine removal 0.25, 0.5 or 1.0 day per removal; unscheduled defects
+and AOG 2 days at the low and 12 at the high for the pre-modern classes (§3), and 1 and 5 for the
+modern narrow-body, whose complete source budget caps the whole year's downtime at ten days.
+
+| Class | Active service | Base check | Engines | Unscheduled | A and line | N routine | Value |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Piston airliner | 300 d x 5.7 h = 1,710 h | 21.0 | 4.3 | 5.0 | 0 | 30.3 (172.7 h) | **90.8** |
+| Large piston | 300 d x 9.3 h = 2,790 h | 29.3 | 7.0 | 6.0 | 0 | 42.3 (393.4 h) | **87.6** |
+| Turboprop | 300 d x 8.0 h = 2,400 h | 12.6 | 1.6 | 3.0 | 0 | 17.2 (137.6 h) | **94.6** |
+| Narrow-body jet, first generation | 300 d x 7.5 h = 2,250 h | 14.0 | 0.9 | 5.0 | 0 | 19.9 (149.3 h) | **93.8** |
+| Narrow-body jet, modern | 355 d x 7.9 h = 2,804 h | 4.67 | 0.1 | 2.0 | 0 | 6.77 (53.5 h) | **98.1** |
+| Wide-body jet | 320 d x 12 h = 3,840 h | 14.0 | 0.3 | 4.0 | 0 | 18.3 (219.6 h) | **94.6** |
+
+Worked example, piston airliner: 300 service days at 5.7 hours is 1,710 active-service hours. The
+base check is 21 days every 1,700 flight hours, which at 1,710 hours a year is 21.0 days a year.
+Engine removals are 4 engines x 2.14 overhauls a year (800-hour lives) x 0.5 day = 4.3 days.
+Unscheduled defects and AOG are 5 days; A and line checks are overnight and cost 0 service days.
+`N = 21.0 + 4.3 + 5.0 = 30.3` days, or 172.7 downtime hours.
+`1,710 / (1,710 + 172.7) = 90.8 per cent`. No heavy check is netted.
+
+Worked example, modern narrow-body: the Aircraft Commerce A320 budget states 355 operating days and
+10 days of downtime a year for base checks and other maintenance. The heavy check (C8/D at about
+nine years, 30 days) is the overhaul and is netted: 30 / 9 = 3.33 days a year. Routine downtime is
+`10 - 3.33 = 6.67` days by the stated total, or 6.77 by the components (C check 7 days every 18
+months = 4.67, engine removal 0.1, unscheduled 2). `2,804 / (2,804 + 53.5) = 98.1 per cent`.
+The 10-day total decomposes as 4.67 + 3.33 + 2.0, which is exactly consistent with the guide's own
+check figures.
+
+### 10.3 The proposed values
+
+| Class | Low | Point | High | Grade | Method | Confidence | Anchor |
+|---|---:|---:|---:|---|---|---|---|
+| Piston airliner | 86.1 | 90.8 | 94.3 | ESTIMATE rung 4 | derived | low | mid-life (fleet averages at unstated age) |
+| Large piston | 82.2 | 87.6 | 92.3 | ESTIMATE rung 4 | derived | low | mid-life (fleet averages at unstated age) |
+| Turboprop | 90.4 | 94.6 | 96.4 | ESTIMATE rung 4 | derived | low | mid-life (fleet averages at unstated age) |
+| Narrow-body jet, first generation | 90.2 | 93.8 | 96.2 | ESTIMATE rung 4 | derived | low | mid-life (fleet averages at unstated age) |
+| Narrow-body jet, modern | 96.1 | 98.1 | 98.8 | DERIVED | derived | medium for the A320-family members; low for the 737, BAE 146 and Embraer members | mid-life (fleet averages at unstated age) |
+| Wide-body jet | 91.1 | 94.6 | 96.5 | ESTIMATE rung 4 | derived | low | mid-life (fleet averages at unstated age) |
+| Pre-1945, light, airship | — | UNAVAILABLE | — | UNAVAILABLE | — | — | — |
+
+Method `derived` is the arithmetic route: each value is a budget computed with the stated
+conversion `100 x active / (active + routine downtime)`. Grade `ESTIMATE` marks the rows whose
+component durations are assumed (the evidence standard: a component budget with assumed durations
+is an `ESTIMATE`, not a `DERIVED` value); only the modern narrow-body row is arithmetic on a stated
+complete time budget. The within-cycle anchor is the cycle start and the pair is flat: no source
+read gives a decay shape within the cycle, so `starting_availability` and `minimum_availability`
+take the same value (the age question is in
+[wear-aircraft-age-escalation](wear-aircraft-age-escalation.md)). Values are per cent to one
+decimal place; the `.dat` pass rounds.
+
+### 10.4 Are the revised values plausible for aircraft?
+
+Yes. The revised set spans 87.6 to 98.1 and orders the classes as the evidence does: a modern
+narrow-body flying 355 days a year with a seven-day C check every 18 months and no heavy check
+inside the year is about 98 per cent available; a 1950s piston airliner carrying a 21-day dock
+check every twelve months, four piston engines on 800-hour lives and five days of unscheduled
+defects is about 91 per cent; the four-engined long-range piston types, with a 21-day check every
+8.6 months and the largest engine-removal term of any class, are about 88 per cent. The implausible
+result was the flattened 96-98 set: it deleted the older classes' routine check burden by netting a
+check that recurs every 8-15 months.
+
+A direct measure of the field quantity now exists and corroborates the modern value. IATA's
+*Aircraft Operational Availability* (2nd edition, 2022), co-authored by IATA's Maintenance Cost
+Technical Group with Airbus, Boeing, Embraer and nine airlines, defines **Technical Grounding (TG)**
+as "the time an aircraft is on ground in a non-airworthy condition (no valid certificate release to
+service) for technical reasons", covering planned and unplanned maintenance, and states availability
+as `Total time - Unavailability time` in days per year per aircraft, convertible to per cent
+`[LITERATURE:https://www.iata.org/contentassets/bf8ca67c8bcd4358b3d004b0d6d0916f/aoa-2nded-2022.pdf
+sections 2.1, 2.2]`. Its worked examples give **9 days of TG per aircraft-year over a 12-year
+period** and 5 days of Unplanned Technical Grounding (§6.2.1, §6.2.3). The TG figure nets to
+`9 - 3.33 = 5.67` routine days and 98.4 per cent for a modern type, against the Aircraft Commerce
+budget's 10 days and 98.1 per cent: two independent industry sources agree within one day a year.
+The document's own taxonomy separates Light maintenance (weekly and A checks), Base maintenance
+("typically C-check event") and Heavy maintenance ("structure checks driven by the MPD"), which is
+exactly the split the user direction applies: base in the availability field, heavy in
+`overhaul_month_tenths` (§3.1.2).
+
+The IATA figures are **not** applied as class values. The worked examples name no aircraft type,
+operator or fleet age: they are a modern-fleet example, and the class rule in
+[evidence-standards](../evidence-standards.md#what-a-class-is) forbids an untyped figure as a class
+value. They are recorded in the register as corroboration. If the user prefers the IATA example as
+the modern narrow-body's direct measure, the point becomes 98.4 instead of 98.1: a 0.3-point choice
+between two stated industry budgets. For the pre-1945, light and airship classes nothing changes:
+no source read measures their availability, and the aeroplane figures must not be carried across.
+
+### 10.5 `max_takeoffs` and the overhaul fields (the second question)
+
+If the overhaul event is the major check, then yes: `max_takeoffs` should carry the heavy
+structural cycle limit, and the other overhaul fields must move with it. The checked-out files
+today carry the C-check limbs: `airbus-a320.dat` has `max_takeoffs=4500`,
+`max_months_between_overhauls=20`, `overhaul_month_tenths=8`
+`[CODE New ex-15 working tree, 2026-11-30]`. The sources say:
+
+| Family | C-check limb (routine event) | Heavy-check limb (overhaul event) | `max_takeoffs` under the major-check overhaul |
+|---|---|---|---:|
+| A320 family | 6,000 FH / 4,500 FC / 20 months | structural multiples 4,500 / 9,000 / 18,000 FC; C8/D at about 26,000 FH or 9 years; 144 months under Revision 28A | 18,000 |
+| 737NG | 6,000 FH / 3,000 FC / 24 months | top structural group at 36,000 FC and 10 or 12 years | 36,000 |
+| ATR 42/72 | 4,000 FH multiples (1C, 2C, 4C) | C8 at about 34,700 FC; all groups due at 36,000 FC; zonal checks at 2, 4, 8, 12 years | 36,000 |
+| 737-200 | 3,000 FH (cycle terminating at C7) | D check at 20,000 FH; the 37,500-FC threshold is a supplemental structural inspection document trigger, not a D-check trigger | 0 (hour-driven) |
+| 737 Classic | 4,500 FH / 4,000 FC / 15 months | C6/D at 85-90 months and 18,000-19,000 FH; no heavy cycle limit stated | 0 (no cycle trigger) |
+| Comet 1 | — | about 1,000 FC pressurisation limit (C.A.P. 127) | 1,000 (unchanged) |
+
+Sources: Aircraft Commerce Issue 44 pp.18-22 (A320), Issue 70 pp.12-15 (737NG), Issue 49 pp.12-13
+(ATR), Issue 38 pp.11-13 (737-200), Issue 40 pp.14-15 (737 Classic), all as recorded in
+[wear-report-aircraft-cycles](wear-report-aircraft-cycles.md) §2; C.A.P. 127 for the Comet 1 as
+recorded in [research-pricing-report-40](research-pricing-report-40.md) §1.10.
+
+Four consequences. (1) The fields move together: `max_months_between_overhauls` goes from the
+C-check calendar limb (20 months on the A320) to the heavy limb (144 months), and
+`max_distance_between_overhauls` from the C-check hour limb (6,000 FH) to the heavy limb (26,000
+FH) at the class block speed. Moving `max_takeoffs` alone would leave the overhaul firing every 20
+months. (2) `overhaul_month_tenths` carries the heavy-check duration (21-42 days; the IATA
+collection template's sample "12Y check / Major" event is 12 days, suggesting the applied range may
+be high for modern types, but that row is illustrative template data). (3) The C-check limbs become
+the routine-maintenance event: `maintenance_interval_km` from 6,000 FH (or 4,500 FH on the 737
+Classic), and the C-check time is already paid inside the availability value through
+`vehicle_t::get_maintenance_duration()`, so nothing is double charged. (4) The advice in
+[wear-report-aircraft-cycles](wear-report-aircraft-cycles.md) §7 that "the C check is the better
+analogue" was written under the first pass's convention (overhaul = "the major or C check") and is
+superseded by the user direction of 2026-11-30. **Applied 2026-11-30** by
+`build_aircraft_overhaul_targets.py` / `wear-aircraft-overhaul-targets.csv`; the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
+### 10.6 The piston and Viscount-era members have no evidenced overhaul
+
+Under the corrected mapping the piston classes' overhaul fields have no source. Their pakset
+overhaul today is calibrated to Check IV (the applied fleet-wide interval converts a 1,700-hour
+check to about 1.19m game km, per
+[research-piston-turboprop-maintenance](research-piston-turboprop-maintenance.md)), and the
+checked-out files charge `overhaul_month_tenths=8` (0.8 game month, 24.3 days) on that interval. If
+that calibration stays while the availability budget charges Check IV as routine, the check is
+charged twice: about 16-21 days a year, far above the sub-one-point double counts recorded in
+[evidence-standards](../evidence-standards.md). The options are: (a) find the heavy airframe visit
+that followed Check IV on the piston types and calibrate the overhaul fields to it; (b) set
+`overhaul_month_tenths=0` for those classes until (a) is found, so the availability value carries
+the whole routine burden; or (c) net Check IV and accept the 97.0 and 95.9 values, which the user
+has rejected. Route for (a): BEA and BOAC engineering schedules in the British Airways archive, or
+CAA British Civil Airworthiness Requirements D-series files at The National Archives (the route
+named in [negative-findings](negative-findings.md) and
+[archive-visit-kew](archive-visit-kew.md)). The same question applies to the Viscount, Vanguard and
+Britannia members of the turboprop class.
+
+### 10.7 Class shares
+
+Recount 2026-11-30: `New/air/` contains exactly 230 `name=` lines across the air, air192 and air256
+folders, matching the class table above. The largest class is the modern narrow-body jet at 39
+objects (17.0 per cent); the widest combined type, the two narrow-body era classes, is 73 objects
+(31.7 per cent). No class reaches half of the type, so none is a type average
+([CODE New ex-15 working tree, 2026-11-30]).
+
+### 10.8 Access record and negative findings for this pass
+
+`websearch` returned HTTP 402, "You have exceeded your credits limit", at 2026-11-30 19:52 UTC, so
+the Exa API was unavailable for discovery. The DuckDuckGo HTML endpoint answered but returned no
+results for two broad queries. The in-app browser's DuckDuckGo search then located IATA's
+*Aircraft Operational Availability*; `webfetch` cannot parse PDFs (recorded failure), so the
+document was read through the r.jina.ai text-extraction reader, the same class of reader the
+earlier passes used. Every figure quoted above was read in the extracted text, with the printed
+page numbers from the PDF's own page footers. Negative findings: no source read in any pass gives
+class-level availability for piston, turboprop, first-generation jet or airship types; no source
+gives a piston-era heavy airframe-visit interval or duration; and the IATA worked examples name no
+aircraft type, so no direct measure replaces the component budgets for any class.
+
+### 10.9 Dependent documents (for the parent pass)
+
+- [wear-availability-synthesis](wear-availability-synthesis.md) records "Aircraft (range
+  87.6-97.2)" and interpolates pre-1945 at 88 and light at 92 between the first-pass class points.
+  The revised range is 87.6-98.1 and an interpolated row moves with its anchors: light, between the
+  piston airliner 90.8 and the turboprop 94.6, moves up by about one point; pre-1945, between the
+  large piston 87.6 and the piston airliner 90.8, is unchanged; the airship estimate is unchanged.
+- The convention table in [evidence-standards](../evidence-standards.md) nets "the major or C
+  check" for Aircraft; under this revision the netted component is the heavy check, report column
+  `D or structural check`. That file is outside this pass's write scope.
+- [wear-availability-targets](wear-availability-targets.csv) carries the first-pass values (91
+  piston, 94 turboprop, 97 modern narrow-body) with "less the 0.0 works overhaul" in the basis, and
+  its class counts differ from the class table above (37 turboprop objects at 16.1 per cent against
+  36 at 15.7). Both the values and the counts need regenerating from §10.3 and the class table.
+- The checked-out `.dat` files carry `starting_availability=97` on the A320 family
+  `[CODE New ex-15 working tree, 2026-11-30]`, the first-pass un-netted value.
+
+**Theory-of-mind audit (this section).** Performed on §10. It found and corrected: "routine" used
+before the base-check and heavy-check definitions were added to Terms; the netted column named
+without saying why the piston classes net nothing; the IATA example figures quoted without the
+warning that the examples name no type; and the `max_takeoffs` table given without the linked-field
+consequence. Every value in §10.2 and §10.3 is reproducible from the components, the duty and the
+formula stated in §10.2.
+
 ## Rows added
 
-[wear-aircraft-availability-rows.csv](wear-aircraft-availability-rows.csv) holds 38 rows: 19
+[wear-aircraft-availability-rows.csv](wear-aircraft-availability-rows.csv) holds 41 rows: 22
 `STATED`, 10 `DERIVED`, 5 `ESTIMATE` and 4 `UNAVAILABLE`. By quantity: 9
-`availability_start_pct`, 7 `works_days`, 6 `overhaul_interval_years`, 6 `mean_annual_km`, 6
-`trigger_basis`, 2 `routine_interval_months` and 2 `overhaul_interval_takeoffs`.
+`availability_start_pct`, 9 `works_days`, 6 `overhaul_interval_years`, 6 `mean_annual_km`, 6
+`trigger_basis`, 2 `routine_interval_months`, 2 `overhaul_interval_takeoffs` and 1
+`event_sequence`. The six class rows carry the second-pass routine-downtime values of §10.3; the
+three rows added by the second pass are the IATA Technical Grounding and Unplanned Technical
+Grounding worked examples and the IATA maintenance taxonomy.
 
 ## Sources
 
@@ -375,6 +621,11 @@ ESTIMATE rows require user approval under [evidence-standards](../evidence-stand
   https://www.ludovicomosca.com/wp-content/uploads/2017/10/BEA-1957-1958.pdf
 - IATA, *Maintenance Cost Data eXchange (MCX) — Executive Report, FY2024 Data*, January 2026.
   https://www.iata.org/contentassets/bf8ca67c8bcd4358b3d004b0d6d0916f/fy2024-mcx-report_public.pdf
+- IATA, *Aircraft Operational Availability*, 2nd Edition, November 2022 (definitions of Aircraft
+  Operating Time, Technical Grounding and Operational Technical Grounding; the 9-day Technical
+  Grounding and 5-day Unplanned Technical Grounding worked examples; the Light/Base/Heavy
+  maintenance taxonomy). Read 2026-11-30 through the r.jina.ai text-extraction reader.
+  https://www.iata.org/contentassets/bf8ca67c8bcd4358b3d004b0d6d0916f/aoa-2nded-2022.pdf
 - Wikipedia, "LZ 127 Graf Zeppelin", revision of 2026, oldid 1388598827.
   https://en.wikipedia.org/wiki/LZ_127_Graf_Zeppelin
 - Wikipedia, "LZ 127 Graf Zeppelin operational history", revision of 2026, oldid 1388598840.

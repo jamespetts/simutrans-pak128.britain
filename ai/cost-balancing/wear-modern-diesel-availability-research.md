@@ -300,6 +300,13 @@ that is what the missing operator figures would settle.
 
 ## 8. Recommended values
 
+**Applied 2026-11-30.** These are fleet measures, so the works overhaul cannot be netted out of them;
+the engine's own overhaul time is short relative to the cycle for the two classes the pakset
+models, so the double count is below one point. Class 47 takes the curve pair 76/71 and Class 66
+95/93; Class 59 and Class 69 have no pakset object. The rows are in
+`wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 The only value this pass proposes for application to a modern class is the Class 66. Every other
 modern class stays `UNAVAILABLE` at the engine default of 100.
 

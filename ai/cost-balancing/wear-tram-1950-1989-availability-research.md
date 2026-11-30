@@ -252,6 +252,12 @@ TR2's; both point to the lower half of the 89-95 band.
 
 ## Recommended values
 
+**Applied 2026-11-30.** The component budget includes a body overhaul and a bogie overhaul. The
+`.dat` field excludes the works overhaul, so the applied value nets out the 40-hour body overhaul and
+keeps the bogie overhaul and the examinations; the netted value is in
+`wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 | Class | Era | Low | Point | High | Grade | Basis |
 |---|---|---:|---:|---:|---|---|
 | Blackpool traditional electric fleet | 1950-1989 | 88 | 91 | 94 | ESTIMATE, rung 5 | Interpolation 92; component central 91.1; repair sensitivity 87.9-93.6 |

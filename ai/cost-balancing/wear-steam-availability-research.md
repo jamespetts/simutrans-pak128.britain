@@ -373,6 +373,12 @@ bracket. That is the consistency check the 86 per cent figure never had.
 
 ## 7. Recommended values
 
+**Applied 2026-11-30.** The points below include the scheduled general overhaul. The `.dat` field
+excludes it, because the engine charges it separately through `overhaul_month_tenths`, so the
+applied value nets out the overhaul column `O` of the table above; the netted value for each class
+is in `wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 The field value is the point. Low and high are the range produced by the component ranges in
 §8. No value is applied by this report; these are proposals for the target pass.
 

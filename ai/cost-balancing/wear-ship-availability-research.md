@@ -259,6 +259,12 @@ modern motor cargo ship is the highest at 97.2, which is a measured figure and i
 
 ## 6. Recommended values
 
+**Applied 2026-11-30.** The points below include the four-yearly special survey. The `.dat` field
+excludes it, because the engine charges it separately through `overhaul_month_tenths`, so the
+applied value nets out the special-survey component of the table in section 5; the netted value for
+each class is in `wear-availability-targets.csv` and the record is
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+
 The `.dat` fields are `starting_availability` and `minimum_availability`, set equal so that the
 engine returns a flat level (`minimum_availability >= starting_availability` gives no decay). Low and
 high are the ends of the component bands, not a confidence interval.

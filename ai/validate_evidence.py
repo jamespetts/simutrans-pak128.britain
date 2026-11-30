@@ -24,8 +24,8 @@ from pathlib import Path
 REGISTER = {
     'starting_availability', 'minimum_availability', 'availability_decay_start_km',
     'availability_decay_start_takeoffs', 'maintenance_interval_km',
-    'max_distance_between_overhauls', 'max_months_between_overhauls',
-    'overhaul_month_tenths', 'max_running_cost', 'replenishment_seconds',
+    'max_distance_between_overhauls', 'max_months_between_overhauls', 'max_takeoffs',
+    'overhaul_month_tenths', 'max_running_cost', 'replenishment_seconds', 'range',
     'cost', 'fixed_cost', 'runningcost', 'fixed_maintenance', 'maintenance',
     'upgrade_cost', 'upgrade_price', 'initial_overhaul_cost', 'max_overhaul_cost',
     'overhauls_before_max_cost', 'way_only_cost', 'signal_upgrade_cost',
