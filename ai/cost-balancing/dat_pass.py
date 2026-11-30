@@ -47,7 +47,14 @@ ANCHORS = {
     'max_overhaul_cost': ['initial_overhaul_cost', 'fixed_cost', 'runningcost', 'cost', 'name'],
     'overhauls_before_max_cost': ['max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
     'max_distance_between_overhauls': ['overhauls_before_max_cost', 'max_overhaul_cost', 'fixed_cost', 'name'],
-    'overhaul_month_tenths': ['max_distance_between_overhauls', 'overhauls_before_max_cost', 'max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
+    'max_months_between_overhauls': ['max_distance_between_overhauls', 'overhauls_before_max_cost', 'max_overhaul_cost', 'fixed_cost', 'name'],
+    'max_takeoffs': ['max_distance_between_overhauls', 'max_months_between_overhauls', 'overhaul_month_tenths', 'fixed_cost', 'name'],
+    'availability_decay_start_km': ['max_distance_between_overhauls', 'max_months_between_overhauls', 'max_takeoffs', 'max_overhaul_cost', 'fixed_cost', 'name'],
+    'starting_availability': ['availability_decay_start_km', 'max_distance_between_overhauls', 'max_months_between_overhauls', 'fixed_cost', 'name'],
+    'minimum_availability': ['starting_availability', 'availability_decay_start_km', 'max_distance_between_overhauls', 'fixed_cost', 'name'],
+    'max_running_cost': ['minimum_availability', 'starting_availability', 'runningcost', 'fixed_cost', 'name'],
+    'replenishment_seconds': ['range', 'speed', 'waytype', 'name'],
+    'overhaul_month_tenths': ['max_distance_between_overhauls', 'max_months_between_overhauls', 'overhauls_before_max_cost', 'max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
     'way_only_cost': ['cost', 'name'],
     'signal_upgrade_cost': ['cost', 'name'],
 }
@@ -57,6 +64,9 @@ INTEGER_FIELDS = {
     'cost', 'maintenance', 'runningcost', 'fixed_cost', 'fixed_maintenance',
     'upgrade_cost', 'upgrade_price', 'initial_overhaul_cost', 'max_overhaul_cost',
     'overhauls_before_max_cost', 'max_distance_between_overhauls',
+    'max_months_between_overhauls', 'max_takeoffs', 'availability_decay_start_km',
+    'starting_availability', 'minimum_availability', 'max_running_cost',
+    'replenishment_seconds', 'range', 'replenish_enable',
     'way_only_cost', 'signal_upgrade_cost',
 }
 
@@ -160,7 +170,7 @@ class DatFile:
             raise ValueError(f'{self.path}: duplicate Name={base_name!r} ({len(matches)} sections)')
         return None
 
-    def set_field(self, section: Section, key: str, value: str) -> bool:
+    def set_field(self, section: Section, key: str, value: str, comment: str = '') -> bool:
         """Replace `key` in the section, or insert it. Returns True if changed."""
         key_l = key.lower()
         for i in range(section.start, section.end):
@@ -172,7 +182,8 @@ class DatFile:
                 newline = ''
             else:
                 newline = m.group('eol')
-            new_line = f"{m.group('indent')}{m.group('key')}{m.group('sep')}{value}{m.group('tail')}{newline}"
+            tail = f' # {comment}' if comment else m.group('tail')
+            new_line = f"{m.group('indent')}{m.group('key')}{m.group('sep')}{value}{tail}{newline}"
             if new_line == self.lines[i]:
                 return False
             self.lines[i] = new_line
@@ -192,7 +203,8 @@ class DatFile:
         if insert_at is None:
             insert_at = section.start + 1
         eol = self.lines[insert_at - 1][-2:] if self.lines[insert_at - 1].endswith('\r\n') else '\n'
-        self.lines.insert(insert_at, f'{key}={value}{eol}')
+        tail = f' # {comment}' if comment else ''
+        self.lines.insert(insert_at, f'{key}={value}{tail}{eol}')
         # Keep section bounds consistent for any later field in the same section.
         for s in self.sections:
             if s.start >= insert_at:
@@ -222,8 +234,32 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('targets', type=Path)
     ap.add_argument('--write', action='store_true', help='apply the changes; default is a dry run')
+    ap.add_argument('--require-evidence', action='store_true',
+                    help='run New/ai/validate_evidence.py first and refuse the file if it fails')
+    ap.add_argument('--check-variants', action='store_true',
+                    help='simulate the target and refuse it if it leaves two fits of one asset disagreeing')
     ap.add_argument('--root', type=Path, default=NEW, help='pakset source root (default: New/)')
     args = ap.parse_args()
+
+    if args.require_evidence:
+        import subprocess
+        validator = Path(__file__).resolve().parents[1] / 'validate_evidence.py'
+        print(f'evidence gate: {validator}')
+        result = subprocess.run([sys.executable, str(validator), str(args.targets)])
+        if result.returncode != 0:
+            print('evidence gate failed; no .dat file was written')
+            return result.returncode
+
+    if args.check_variants:
+        import subprocess
+        validator = Path(__file__).resolve().parent / 'validate_vehicle_families.py'
+        print(f'variant gate: {validator}')
+        result = subprocess.run([sys.executable, str(validator),
+                                 '--root', str(args.root),
+                                 '--targets', str(args.targets)])
+        if result.returncode != 0:
+            print('variant gate failed; no .dat file was written')
+            return result.returncode
 
     rows = load_targets(args.targets)
     by_file: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -246,12 +282,16 @@ def main() -> int:
         for row in file_rows:
             field_name = row['field'].strip()
             value = row['value'].strip()
+            comment = (row.get('comment') or '').strip()
             if not field_name:
                 problems.append(f'{rel}: empty field for {row.get("base_name", "")}')
                 stats['empty_field'] += 1
                 continue
             if value == '':
                 stats['blank_value'] += 1
+                continue
+            if (row.get('status') or '').strip().lower() in ('withdrawn', 'rejected'):
+                stats['withdrawn'] += 1
                 continue
             if field_name.lower() in INTEGER_FIELDS:
                 value = parse_number(value)
@@ -268,7 +308,7 @@ def main() -> int:
                 problems.append(f'{rel}: no section Name={row["base_name"]!r}')
                 stats['missing_section'] += 1
                 continue
-            if dat.set_field(section, field_name, value):
+            if dat.set_field(section, field_name, value, comment):
                 file_changed = True
                 changed_fields += 1
                 stats['changed'] += 1

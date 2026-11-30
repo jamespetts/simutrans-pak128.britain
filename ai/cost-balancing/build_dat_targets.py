@@ -130,6 +130,34 @@ def valid_row(r):
     return True
 
 
+def check_capital_targets(cap_wb):
+    """The Overhauls sheet's capital base must be the capital the vehicle sheet selects.
+
+    This is the invariant the 2026-11-30 water defect broke: the vehicle sheet was
+    re-based to the per-gross-ton capital, but the Overhauls sheet kept the old
+    per-payload capital. The overhaul event is a share of that base, so the two must
+    be the same number.
+    """
+    overhaul = {}
+    for r in read_sheet(cap_wb, 'Overhauls & upgrades'):
+        name = cell(r, 2)
+        if name:
+            overhaul[str(name).strip()] = num(cell(r, 13))
+    problems = []
+    for sheet in VEHICLE_SHEETS:
+        for r in read_sheet(cap_wb, sheet):
+            if not valid_row(r):
+                continue
+            name = str(cell(r, 2)).strip()
+            selected = first_num(cell(r, 18), cell(r, 25))
+            target = overhaul.get(name)
+            if selected is None or selected <= 0 or target is None:
+                continue
+            if abs(selected - target) > max(0.5, 0.005 * abs(selected)):
+                problems.append((sheet, name, selected, target))
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--capital', type=Path, default=Path('ai/temp/lo-recalc/cost-balancing-capital.xlsx'))
@@ -139,6 +167,16 @@ def main():
 
     cap = openpyxl.load_workbook(args.capital, read_only=True, data_only=True)
     maint = openpyxl.load_workbook(args.maintenance, read_only=True, data_only=True)
+
+    capital_problems = check_capital_targets(cap)
+    if capital_problems:
+        print('capital-base check failed: %d vehicle rows' % len(capital_problems))
+        for sheet, name, selected, target in capital_problems[:40]:
+            print('  %-18s %-42s selected=%-12.2f overhaul-base=%-12.2f'
+                  % (sheet, name, selected, target))
+        print('The Overhauls sheet base must equal the selected vehicle capital.')
+        return 1
+
     targets = []
     stats = Counter()
     missing = []
