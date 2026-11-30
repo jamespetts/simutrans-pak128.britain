@@ -1,3 +1,26 @@
+# Source: http://www.cambridge.org/gb/academic/subjects/history/economic-history/british-economic-growth-12701870?format=PB
+# Broadberry, Stephen, Bruce M.S. Campbell, Alexander Klein, Mark Overton and Bas van Leeuwen (2015), British Economic Growth, 1270-1870, Cambridge: Cambridge University Press
+# This gives figures for the British bookbinding industry from 1270-1870 in relative values to 1700.
+# Assuming British book consumption in much of the 19th century is ~equal to book production, this shows book consumption relatively flat 1750-1800 and then rising steeply 1800-1860.
+# We'll split this into either 1820 or before (in which case Bookshop1750 is relevant) or after 1820 (in which case Bookshop1860 is relevant)
+# Bookshop1750: Median population-adjusted relative book consumption 1750-1820, from the dataset, is ~67
+# Bookshop1860: Median pop-adjusted relative consumption 1820-1870, is ~180
+# Therefore: there should be at least 2.64x as much book consumption for Bookshop1860 vs Bookshop1750.
+# Adjusted distribution_weight for Bookshop1860 is therefore 5 instead of 4, and adjust consumption down slightly to 5 instead of 6.
+#
+# TODO: 
+# Get realistic values for Bookshop1920, Bookshop1950, Bookshop1970.
+# Bookshop1970 seems a bit high in consumption.
+# Also consider adding an intermediate Bookshop1820, since it's a 110 year gap between Bookshop industries, to smooth out the overall increase.
+# 
+# Bookshop1970 distribution weight
+# Source: https://publications.gc.ca/collections/Collection-R/Statcan/63-210-XIB/0009863-210-XIB.pdf
+# StatsCan report on the retail industry, 1998
+# Reference value is ClothingShop1990 at ~100 dist. weight
+# Total clothing shop floor area, 1998: 2,977,703 m2
+# Total bookstore floor area, 1998: 325,108 m2
+# Ratio: 325108 / 2977703 = 0.109 -> distribution weight of 11
+
 Obj=factory
 name=Bookshop1750
 copyright=James
@@ -21,12 +44,12 @@ class_proportion_jobs[4]=0
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
 Location=city
 distributionweight=2
-Productivity=4  
-Range=3  
+Productivity=1 
+Range=1
 MapColor=7
 InputGood[0]=Bucher
-InputCapacity[0]=17 
-InputFactor[0]=100  
+InputCapacity[0]=324 
+InputFactor[0]=108
 #InputSupplier[0]=1
 needs_ground=1
 Dims=1,1,4
@@ -66,16 +89,16 @@ class_proportion_jobs[4]=0
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
 Location=city
 distributionweight=4
-Productivity=6
+Productivity=1
+Range=1  
 electricity_amount=1
 electricity_boost=320
-Range=2  
 passenger_boost=750
 mail_boost=250
 MapColor=7
 InputGood[0]=Bucher
 InputCapacity[0]=25 
-InputFactor[0]=100  
+InputFactor[0]=108  
 #InputSupplier[0]=1
 needs_ground=1
 Dims=1,1,4
@@ -115,17 +138,17 @@ class_proportion_jobs[3]=3
 class_proportion_jobs[4]=0
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
 Location=city
-distributionweight=7
-Productivity=6
+distributionweight=2
+Productivity=1
+Range=1
 electricity_amount=1
 electricity_boost=600
-Range=3
 passenger_boost=750
 mail_boost=250
 MapColor=7
 InputGood[0]=Bucher
 InputCapacity[0]=40 
-InputFactor[0]=100  
+InputFactor[0]=119  
 #InputSupplier[0]=1
 needs_ground=1
 Dims=1,1,4
@@ -165,17 +188,17 @@ class_proportion_jobs[3]=15
 class_proportion_jobs[4]=0
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
 Location=city
-distributionweight=12
+distributionweight=5
 electricity_amount=1
 electricity_boost=1000
-Productivity=6 
-Range=7 
+Productivity=1 
+Range=1 
 passenger_boost=750
 mail_boost=250
 MapColor=7
 InputGood[0]=Bucher
-InputCapacity[0]=80 
-InputFactor[0]=100  
+InputCapacity[0]=390 
+InputFactor[0]=129 
 #InputSupplier[0]=1
 needs_ground=1
 Dims=1,1,4
@@ -208,17 +231,17 @@ class_proportion_jobs[3]=25
 class_proportion_jobs[4]=0
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
 Location=city
-distributionweight=6
-Productivity=10  
-Range=12  
+distributionweight=12
+Productivity=4  
+Range=2
 passenger_boost=750
 mail_boost=250
 electricity_amount=1
 electricity_boost=1125
 MapColor=7
 InputGood[0]=Bucher
-InputCapacity[0]=160 
-InputFactor[0]=100  
+InputCapacity[0]=270 
+InputFactor[0]=89  
 #InputSupplier[0]=1
 needs_ground=1
 Dims=1,1,4

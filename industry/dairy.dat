@@ -152,9 +152,9 @@ class_proportion_jobs[4]=0
 needs_ground=1
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
-distributionweight=10
+distributionweight=15
 Productivity=15
-Range=6
+Range=9
 passenger_boost=600
 mail_boost=150
 electricity_amount=3
@@ -214,19 +214,20 @@ class_proportion_jobs[4]=0
 needs_ground=1
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
-distributionweight=5
-Productivity=20
-Range=8
+distributionweight=19
+Productivity=64
+Range=32
 passenger_boost=600
 mail_boost=150
 electricity_amount=4
 electricity_boost=1250
 MapColor=175
+# Bulk milk is delivered to households by milk float; the dairy is a consumer
+# sink, not a shop, and has no visitor demand. Packaged milk starts in 1985.
 InputGood[0]=milk
-InputCapacity[0]=192
+InputCapacity[0]=48
+InputFactor[0]=25
 #InputSupplier[0]=1
-# When the supermarket chain is completed, diaries of this age out output packaged food (we now have supermarkets but not food packaging plants or packaged food).
-
 expand_probability=10
 expand_minimum=18
 expand_range=6
@@ -252,10 +253,17 @@ BackImage[3][1][0][0][0][0]=dairy-modern.3.1
 BackImage[3][0][0][0][0][1]=dairy-modern.3.2
 BackImage[3][1][0][0][0][1]=dairy-modern.3.3
 --------------------
+# Pre-1985 dairies are consumer sinks for bulk milk delivered to households by
+# milk float. From 1985 the dairy bottles bulk milk and sells it as packaged
+# food; the 1985 dairy uses a 5:1 milk-to-packaged-food unit ratio, not the
+# 16:1 cheese ratio used in the earlier draft of this rebalance.
+
 Obj=factory
 name=Dairy1975
 intro_year=1975
 intro_month=12
+retire_year=1985
+retire_month=1
 copyright=James
 level=2
 population_and_visitor_demand_capacity=0
@@ -274,19 +282,81 @@ class_proportion_jobs[4]=0
 needs_ground=1
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
-distributionweight=2
-Productivity=25 
-Range=12
+distributionweight=7
+Productivity=50
+Range=24
 passenger_boost=600
 mail_boost=150
 electricity_amount=5
 electricity_boost=1320
 MapColor=175
 InputGood[0]=milk
-InputCapacity[0]=384
+InputCapacity[0]=150
+InputFactor[0]=90
 #InputSupplier[0]=1
-# When the supermarket chain is completed, diaries of this age out output packaged food (we now have supermarkets but not food packaging plants or packaged food).
+expand_probability=9
+expand_minimum=20
+expand_range=8
+expand_times=6
 
+upgrade[0]=Dairy1985
+
+Dims=2,1,4
+BackImage[0][0][0][0][0][0]=dairy-modern.0.0
+BackImage[0][0][1][0][0][0]=dairy-modern.0.1
+BackImage[0][0][0][0][0][1]=dairy-modern.0.2
+BackImage[0][0][1][0][0][1]=dairy-modern.0.3
+BackImage[1][0][0][0][0][0]=dairy-modern.1.0
+BackImage[1][1][0][0][0][0]=dairy-modern.1.1
+BackImage[1][0][0][0][0][1]=dairy-modern.1.2
+BackImage[1][1][0][0][0][1]=dairy-modern.1.3
+BackImage[2][0][0][0][0][0]=dairy-modern.2.0
+BackImage[2][0][1][0][0][0]=dairy-modern.2.1
+BackImage[2][0][0][0][0][1]=dairy-modern.2.2
+BackImage[2][0][1][0][0][1]=dairy-modern.2.3
+BackImage[3][0][0][0][0][0]=dairy-modern.3.0
+BackImage[3][1][0][0][0][0]=dairy-modern.3.1
+BackImage[3][0][0][0][0][1]=dairy-modern.3.2
+BackImage[3][1][0][0][0][1]=dairy-modern.3.3
+--------------------
+Obj=factory
+name=Dairy1985
+intro_year=1985
+intro_month=1
+copyright=James
+level=2
+# Modern dairy: bulk milk is bottled and sold as packaged food.
+population_and_visitor_demand_capacity=0
+employment_capacity=36
+mail_demand=10
+class_proportion[0]=25
+class_proportion[1]=25
+class_proportion[2]=25
+class_proportion[3]=15
+class_proportion[4]=10
+class_proportion_jobs[0]=20
+class_proportion_jobs[1]=55
+class_proportion_jobs[2]=22
+class_proportion_jobs[3]=3
+class_proportion_jobs[4]=0
+needs_ground=1
+climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
+Location=City
+distributionweight=2
+Productivity=150
+Range=30
+passenger_boost=600
+mail_boost=150
+electricity_amount=5
+electricity_boost=1320
+MapColor=175
+InputGood[0]=milk
+InputCapacity[0]=450
+InputFactor[0]=100
+#InputSupplier[0]=1
+OutputGood[0]=canned_food
+OutputCapacity[0]=96
+OutputFactor[0]=20
 expand_probability=9
 expand_minimum=20
 expand_range=8
@@ -309,4 +379,3 @@ BackImage[3][0][0][0][0][0]=dairy-modern.3.0
 BackImage[3][1][0][0][0][0]=dairy-modern.3.1
 BackImage[3][0][0][0][0][1]=dairy-modern.3.2
 BackImage[3][1][0][0][0][1]=dairy-modern.3.3
---

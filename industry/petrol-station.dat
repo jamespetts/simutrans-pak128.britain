@@ -2,6 +2,16 @@
 # File created with TileCutter version 0.3d.1
 # For more information see http://simutrans.entropy.me.uk/tilecutter/
 #
+# Distribution weight for PetrolStation1975:
+# StatsCan does not apply here as the UK has very different patterns of car usage from Canada so we will go off modern figures from the UK.
+# There are ~11,500 petrol stations in the UK, vs. ~23,800 supermarkets.
+# There are 25 supermarkets per Supermarket1980 building (given sizes), and 31.25 petrol stations per PetrolStation1975 building.
+# In addition there is a ratio of 14:41 Supermarket1960:Supermarket1980, where Supermarket1960 is 8.33 supermarkets
+# Meaning the average supermarket is combined (footprint * distributionweight) = 1141.66
+# 1141.66 * (11500 / 23800) = 551 combined distweight of PetrolStation1975 -> 551/31.25 = 17.65 ~ 18 distributionweight of PetrolStation1975.
+#
+# TODO: Figure out distributionweight working backwards for other PetrolStation industries.
+
 Obj=factory
 name=PetrolStation1910
 copyright=Kieron/WLindley
@@ -25,17 +35,17 @@ class_proportion_jobs[4]=0
 level=1   
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
-distributionweight=10  
+distributionweight=5  
 Productivity=9  
-Range=2  
+Range=4
 passenger_boost=800
 mail_boost=200
 electricity_amount=1
 electricity_boost=1000
 MapColor=250
 InputGood[0]=Gasoline
-InputCapacity[0]=80  
-InputFactor[0]=100  
+InputCapacity[0]=208 
+InputFactor[0]=104  
 #InputSupplier[0]=1  
 Dims=1,1,4
 BackImage[2][0][0][0][0][0]=1910-petrol-station.0.0
@@ -72,17 +82,17 @@ class_proportion_jobs[4]=0
 level=1   
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
-distributionweight=7  
-Productivity=18  
-Range=5 
+distributionweight=9 
+Productivity=15  
+Range=7
 passenger_boost=800
 mail_boost=200
 electricity_amount=1
 electricity_boost=1115
 MapColor=250
 InputGood[0]=Gasoline
-InputCapacity[0]=160  
-InputFactor[0]=100  
+InputCapacity[0]=200  
+InputFactor[0]=99  
 #InputSupplier[0]=1  
 
 upgrade[0]=PetrolStation1955
@@ -123,8 +133,8 @@ level=1
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
 distributionweight=15  
-Productivity=20 
-Range=10  
+Productivity=23 
+Range=11  
 passenger_boost=800
 mail_boost=200
 electricity_amount=1
@@ -132,12 +142,12 @@ electricity_boost=1250
 MapColor=250
 InputGood[0]=Gasoline
 InputCapacity[0]=180  
-InputFactor[0]=100  
+InputFactor[0]=102 
 #InputSupplier[0]=1  
 InputGood[1]=newspaper
-InputCapacity[1]=8
+InputCapacity[1]=10
 #InputSupplier[1]=1
-InputFactor[1]=20
+InputFactor[1]=10
 Dims=1,2,4
 
 upgrade[0]=PetrolStation1975
@@ -181,8 +191,8 @@ class_proportion_jobs[4]=0
 level=1   
 climates=rocky,tundra,temperate,desert,mediterran,arctic,tropic
 Location=City
-distributionweight=25  
-Productivity=32
+distributionweight=18  
+Productivity=31
 Range=15  
 passenger_boost=800
 mail_boost=200
@@ -190,25 +200,25 @@ electricity_amount=1
 electricity_boost=1500
 MapColor=250
 InputGood[0]=Gasoline
-InputCapacity[0]=200  
-InputFactor[0]=100  
-#InputSupplier[0]=1  
+InputCapacity[0]=202  
+InputFactor[0]=101  
+#InputSupplier[0]=1 
 InputGood[1]=beer
-InputCapacity[1]=64
+InputCapacity[1]=128
 #InputSupplier[1]=1
-InputFactor[1]=10
+InputFactor[1]=5
 InputGood[2]=pharmaceuticals
-InputCapacity[2]=64
+InputCapacity[2]=30
 #InputSupplier[2]=1
-InputFactor[2]=5
+InputFactor[2]=6
 InputGood[3]=newspaper
 InputCapacity[3]=25
 #InputSupplier[3]=1
-InputFactor[3]=20
+InputFactor[3]=10
 InputGood[4]=canned_food
-InputCapacity[4]=30
+InputCapacity[4]=50
 #InputSupplier[4]=1
-InputFactor[4]=30
+InputFactor[4]=2
 Dims=1,2,4
 BackImage[0][0][0][0][0][0]=petrol-station.0.0
 BackImage[0][1][0][0][0][0]=petrol-station.0.1

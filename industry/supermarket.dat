@@ -1,7 +1,32 @@
+# Supermarket distribution (WIP, BASED OFF CLOTHING SHOPS - ClothesShop1990 = 100 distweight)
+#
+# https://publications.gc.ca/collections/Collection-R/Statcan/63-210-XIB/0009863-210-XIB.pdf
+# https://publications.gc.ca/collections/collection_2018/statcan/63-210/CS63-210-1978.pdf
+# StatsCan reports for 1978 and 1998 giving floor areas for supermarkets ('combination grocery stores' in 1978)
+#
+# https://assets.publishing.service.gov.uk/media/5a7f0f7740f0b62305b84d2e/Domestic_Food_Consumption_and_Expenditure_1970_and_1971.pdf
+# UK gov. report for total food consumption, 1970 (use as reference for Supermarket1960 consumption)
+# https://webarchive.nationalarchives.gov.uk/ukgwa/20130103031008mp_/http://www.defra.gov.uk/statistics/files/defra-stats-food-family-annual-2002.pdf
+# UK gov. report for total food consumption, 2002 (use as reference for Supermarket1980 consumption)
+#
+# of note: since Supermarket1960 is present in modern day, calculations take this into account
+# Comparing Canadian figures for supermarket floor area in 1998 and 1978 to clothing store floor area for the same returns:
+# Supermarket1960 = 14 (for ClothingStore1960 = 40)
+# Supermarket1980 = 40 (for ClothingStore1980 = 100)
+# for Supermarket1950, we use 'general stores' in 1978 to get average floor area of 14433 ft2 -> 1340 m2 -> 11.66 stores/tile
+# Then refer to StatsCan Retail Chain Stores, 1962, for overall store count & compare with clothing store count
+# -> 146 general stores in Canada in 1962 -> 2,107,218 ft2 total
+# Compare to clothing stores - in 1978 avg square footage of 10,188,621 for 2723 stores -> avg 3741 ft2/store
+# In 1962, 1297 stores * 3741 ft2 = 4,852,077 ft2
+# = 2107218/4852077 = 0.434 ratio of tiles in-game of Supermarket1950 to ClothesStore1945
+# ClothesStore1945 dist weight of 20 -> Supermarket1950 dist weight of 8.68 -> round to 9
+# 
+# TODO: Add calculations later showing work for Supermarket1960 + Supermarket1980
+
 Obj=factory
 Name=Supermarket1950
 # 1950 supermarket (1x1 convenience store)
-population_and_visitor_demand_capacity=720
+population_and_visitor_demand_capacity=324
 employment_capacity=110
 mail_demand=24
 class_proportion[0]=23
@@ -18,33 +43,33 @@ intro_year=1950
 intro_month=9
 retire_year=1975
 retire_month=2
-distributionweight=2
+distributionweight=18
 Location=City
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
-Productivity=7
-Range=10
+Productivity=1
+Range=1
 MapColor=135
 InputGood[0]=meat
-InputCapacity[0]=175 
-InputFactor[0]=100 
+InputCapacity[0]=84
+InputFactor[0]=42 
 InputGood[1]=flour
-InputCapacity[1]=175 
-InputFactor[1]=100 
+InputCapacity[1]=35
+InputFactor[1]=17 
 InputGood[2]=pharmaceuticals
-InputCapaCity[2]=75 
-InputFactor[2]=100  
+InputCapacity[2]=30 
+InputFactor[2]=5  
 InputGood[3]=fish
-InputCapacity[3]=250 
-InputFactor[3]=100  
+InputCapacity[3]=38
+InputFactor[3]=19
 InputGood[4]=fruit
-InputCapacity[4]=250 
-InputFactor[4]=100  
+InputCapacity[4]=44
+InputFactor[4]=22
 InputGood[5]=vegetables
-InputCapacity[5]=250 
-InputFactor[5]=100  
+InputCapacity[5]=280
+InputFactor[5]=139
 InputGood[6]=canned_food
-InputCapacity[6]=250 
-InputFactor[6]=100  
+InputCapacity[6]=98
+InputFactor[6]=49
 pier_sub_1_mask=0x01
 pier_sub_2_mask=0x01
 passenger_boost=800
@@ -62,7 +87,7 @@ BackImage[3][0][0][0][0]=1950shops.2.3
 Obj=factory
 Name=Supermarket1960
 # 1960 supermarket (2x2)
-population_and_visitor_demand_capacity=900
+population_and_visitor_demand_capacity=1300
 employment_capacity=95
 mail_demand=14
 class_proportion[0]=25
@@ -76,34 +101,35 @@ class_proportion_jobs[2]=27
 class_proportion_jobs[3]=1
 class_proportion_jobs[4]=1
 intro_year=1960
-#no retire year as this counts as a mid-sized modern supermarket too...
-distributionweight=9
+retire_year=1989
+retire_month=11
+distributionweight=38
 Location=City
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
-Productivity=80 
-Range=40
+Productivity=8 
+Range=4
 MapColor=135
 InputGood[0]=meat
-InputCapacity[0]=175 
-InputFactor[0]=100 
+InputCapacity[0]=74
+InputFactor[0]=37
 InputGood[1]=flour
-InputCapacity[1]=175 
-InputFactor[1]=100 
+InputCapacity[1]=42
+InputFactor[1]=21 
 InputGood[2]=pharmaceuticals
-InputCapaCity[2]=75 
-InputFactor[2]=100  
+InputCapacity[2]=50 
+InputFactor[2]=5  
 InputGood[3]=fish
-InputCapacity[3]=250 
-InputFactor[3]=100  
+InputCapacity[3]=9
+InputFactor[3]=3
 InputGood[4]=fruit
-InputCapacity[4]=250 
-InputFactor[4]=100  
+InputCapacity[4]=12
+InputFactor[4]=3  
 InputGood[5]=vegetables
-InputCapacity[5]=250 
-InputFactor[5]=100  
+InputCapacity[5]=42
+InputFactor[5]=21  
 InputGood[6]=canned_food
-InputCapacity[6]=350 
-InputFactor[6]=100  
+InputCapacity[6]=98
+InputFactor[6]=49
 pier_sub_1_mask=0x01
 pier_sub_2_mask=0x01
 
@@ -151,12 +177,12 @@ Obj=factory
 Name=Supermarket1980
 # 1980 supermarket (3x4)
 intro_year=1985
-distributionweight=8 
+distributionweight=10 
 Location=City
 climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
-Productivity=125 
-Range=95 
-population_and_visitor_demand_capacity=1100
+Productivity=17
+Range=8
+population_and_visitor_demand_capacity=3895
 employment_capacity=100
 mail_demand=15
 class_proportion[0]=25
@@ -171,34 +197,33 @@ class_proportion_jobs[3]=6
 class_proportion_jobs[4]=1
 MapColor=135
 InputGood[0]=meat
-InputCapacity[0]=300 
-InputFactor[0]=100 
+InputCapacity[0]=88
+InputFactor[0]=44
 InputGood[1]=flour
-InputCapacity[1]=300 
-InputFactor[1]=100 
+InputCapacity[1]=74
+InputFactor[1]=37
 InputGood[2]=pharmaceuticals
-InputCapaCity[2]=150 
-InputFactor[2]=100  
+InputCapacity[2]=150 
+InputFactor[2]=5  
 InputGood[3]=fish
-InputCapacity[3]=200 
-InputFactor[3]=100  
+InputCapacity[3]=21
+InputFactor[3]=7
 InputGood[4]=fruit
-InputCapacity[4]=400 
-InputFactor[4]=100  
+InputCapacity[4]=36
+InputFactor[4]=18
 InputGood[5]=vegetables
-InputCapacity[5]=400 
-InputFactor[5]=100  
+InputCapacity[5]=108
+InputFactor[5]=54  
 InputGood[6]=Gasoline
-InputCapacity[6]=500 
-InputFactor[6]=100  
+InputCapacity[6]=300 
+InputFactor[6]=129  
 InputGood[7]=beer
-InputCapacity[7]=100
+InputCapacity[7]=27
 #InputSupplier[7]=1
-InputFactor[7]=12
+InputFactor[7]=9
 InputGood[8]=canned_food
-InputCapacity[8]=500 
-InputFactor[8]=100  
-
+InputCapacity[8]=120
+InputFactor[8]=41
 passenger_boost=750
 mail_boost=500
 electricity_amount=2
@@ -306,3 +331,91 @@ BackImage[3][2][1][0][0][1]=supermarket-1980.9.3
 BackImage[3][2][2][0][0][1]=supermarket-1980.9.4
 BackImage[3][2][3][0][0][1]=supermarket-1980.9.5
 --
+Obj=factory
+Name=SupermarketSmall1990
+# 1990 supermarket (2x2)
+population_and_visitor_demand_capacity=1300
+employment_capacity=95
+mail_demand=14
+class_proportion[0]=25
+class_proportion[1]=25
+class_proportion[2]=20
+class_proportion[3]=15
+class_proportion[4]=15
+class_proportion_jobs[0]=15
+class_proportion_jobs[1]=55
+class_proportion_jobs[2]=27
+class_proportion_jobs[3]=1
+class_proportion_jobs[4]=1
+intro_year=1990
+#no retire year as this counts as a mid-sized modern supermarket too...
+distributionweight=15
+Location=City
+climates=rocky,tundra,temperate,mediterran,desert,arctic,tropic
+Productivity=6
+Range=3
+MapColor=135
+InputGood[0]=meat
+InputCapacity[0]=82
+InputFactor[0]=41
+InputGood[1]=flour
+InputCapacity[1]=70
+InputFactor[1]=35
+InputGood[2]=pharmaceuticals
+InputCapacity[2]=50 
+InputFactor[2]=5  
+InputGood[3]=fish
+InputCapacity[3]=21
+InputFactor[3]=7 
+InputGood[4]=fruit
+InputCapacity[4]=54
+InputFactor[4]=18  
+InputGood[5]=vegetables
+InputCapacity[5]=100
+InputFactor[5]=50  
+InputGood[6]=canned_food
+InputCapacity[6]=126
+InputFactor[6]=42
+pier_sub_1_mask=0x01
+pier_sub_2_mask=0x01
+
+passenger_boost=750
+mail_boost=500
+electricity_amount=2
+electricity_boost=1500
+
+copyright=James
+dims=2,2,4
+BackImage[0][0][0][0][0][0]=supermarket-1960.0.0
+BackImage[0][0][1][0][0][0]=supermarket-1960.0.1
+BackImage[0][1][0][0][0][0]=supermarket-1960.0.2
+BackImage[0][1][1][0][0][0]=supermarket-1960.0.3
+BackImage[0][0][0][0][0][1]=supermarket-1960.0.4
+BackImage[0][0][1][0][0][1]=supermarket-1960.0.5
+BackImage[0][1][0][0][0][1]=supermarket-1960.1.0
+BackImage[0][1][1][0][0][1]=supermarket-1960.1.1
+BackImage[1][0][0][0][0][0]=supermarket-1960.1.2
+BackImage[1][0][1][0][0][0]=supermarket-1960.1.3
+BackImage[1][1][0][0][0][0]=supermarket-1960.1.4
+BackImage[1][1][1][0][0][0]=supermarket-1960.1.5
+BackImage[1][0][0][0][0][1]=supermarket-1960.2.0
+BackImage[1][0][1][0][0][1]=supermarket-1960.2.1
+BackImage[1][1][0][0][0][1]=supermarket-1960.2.2
+BackImage[1][1][1][0][0][1]=supermarket-1960.2.3
+BackImage[2][0][0][0][0][0]=supermarket-1960.2.4
+BackImage[2][0][1][0][0][0]=supermarket-1960.2.5
+BackImage[2][1][0][0][0][0]=supermarket-1960.3.0
+BackImage[2][1][1][0][0][0]=supermarket-1960.3.1
+BackImage[2][0][0][0][0][1]=supermarket-1960.3.2
+BackImage[2][0][1][0][0][1]=supermarket-1960.3.3
+BackImage[2][1][0][0][0][1]=supermarket-1960.3.4
+BackImage[2][1][1][0][0][1]=supermarket-1960.3.5
+BackImage[3][0][0][0][0][0]=supermarket-1960.4.0
+BackImage[3][0][1][0][0][0]=supermarket-1960.4.1
+BackImage[3][1][0][0][0][0]=supermarket-1960.4.2
+BackImage[3][1][1][0][0][0]=supermarket-1960.4.3
+BackImage[3][0][0][0][0][1]=supermarket-1960.4.4
+BackImage[3][0][1][0][0][1]=supermarket-1960.4.5
+BackImage[3][1][0][0][0][1]=supermarket-1960.5.0
+BackImage[3][1][1][0][0][1]=supermarket-1960.5.1
+---
