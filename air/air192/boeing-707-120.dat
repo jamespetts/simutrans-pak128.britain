@@ -23,15 +23,18 @@ payload[4]=32
 weight=84
 #length=8
 cost=767257023
-upgrade_cost=401402939
+upgrade_cost=383628512 # family recomputation: boeing-707-120
 upgrade_price=401402939
 # Turbojets are less fuel efficient than turbofans.
 runningcost=0
-fixed_cost=5973377
-initial_overhaul_cost=20070096
-max_overhaul_cost=40140395
+fixed_cost=4379801 # family recomputation: boeing-707-120
+initial_overhaul_cost=2301771 # family recomputation: boeing-707-120
+max_overhaul_cost=19181426 # family recomputation: boeing-707-120
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1958
 intro_month=10
@@ -55,6 +58,7 @@ catering_level=4
 
 sound=robin-pinnock-bac-1-11.wav
 range=5037
+replenishment_seconds=2100
 
 upgrade[0]=boeing-707-120-high-density
 
@@ -117,15 +121,18 @@ payload[2]=174
 weight=84
 #length=8
 cost=767257023
-upgrade_cost=493855583
+upgrade_cost=383628512 # family recomputation: boeing-707-120
 upgrade_price=493855583
 # Turbojets are less fuel efficient than turbofans.
 runningcost=0
-fixed_cost=7349188
-initial_overhaul_cost=24692729
-max_overhaul_cost=49385659
+fixed_cost=4379801 # family recomputation: boeing-707-120
+initial_overhaul_cost=2301771 # family recomputation: boeing-707-120
+max_overhaul_cost=19181426 # family recomputation: boeing-707-120
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1958
 intro_month=10
@@ -147,6 +154,7 @@ catering_level=4
 
 sound=robin-pinnock-bac-1-11.wav
 range=5037
+replenishment_seconds=2100
 
 upgrade[0]=Boeing_707_120
 

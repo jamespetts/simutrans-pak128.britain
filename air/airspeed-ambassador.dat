@@ -27,7 +27,9 @@ fixed_cost=639939
 initial_overhaul_cost=2150231
 max_overhaul_cost=4300259
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=8
 intro_year=1951
 intro_month=2
@@ -48,6 +50,7 @@ minimum_runway_length=1100
 
 sound=ylearkisto-dc-3.wav
 range=885
+replenishment_seconds=2400
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

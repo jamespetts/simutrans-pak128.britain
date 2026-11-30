@@ -13,13 +13,15 @@ calibration_speed=40
 weight=13000
 length=14
 cost=1714801113
-upgrade_cost=194162665
+upgrade_cost=857400557 # family recomputation: posupereuropean
 runningcost=0
-fixed_cost=928847
-initial_overhaul_cost=34295692
+fixed_cost=928851 # family recomputation: posupereuropean
+initial_overhaul_cost=34296096 # family recomputation: posupereuropean
 max_overhaul_cost=85740138
 overhauls_before_max_cost=6
-max_distance_between_overhauls=575000
+max_distance_between_overhauls=7557
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=4
 intro_year=1991
 intro_month=9
@@ -29,6 +31,7 @@ is_tall=1
 min_loading_time=2400
 max_loading_time=2700
 range=360
+replenishment_seconds=1800
 
 upgrade[0]=POSuperEuropeanMixed
 

@@ -34,7 +34,10 @@ fixed_cost=226016
 initial_overhaul_cost=181716884
 max_overhaul_cost=181716884
 overhauls_before_max_cost=1
-max_distance_between_overhauls=1790000
+max_distance_between_overhauls=23524
+starting_availability=100
+minimum_availability=100
+max_takeoffs=1000
 overhaul_month_tenths=8
 intro_year=1952
 intro_month=5
@@ -58,6 +61,7 @@ minimum_runway_length=2012
 
 sound=robin-pinnock-bac-1-11.wav
 range=2414
+replenishment_seconds=2100
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

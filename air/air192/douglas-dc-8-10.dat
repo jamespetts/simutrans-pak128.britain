@@ -34,7 +34,10 @@ fixed_cost=6306344
 initial_overhaul_cost=21188814
 max_overhaul_cost=42377830
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1959
 intro_month=9
@@ -58,6 +61,7 @@ sound=robin-pinnock-bac-1-11.wav
 # 3,760 nmi
 # https://en.wikipedia.org/wiki/Douglas_DC-8
 range=6960
+replenishment_seconds=2100
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

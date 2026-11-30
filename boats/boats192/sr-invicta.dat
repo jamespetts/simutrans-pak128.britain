@@ -19,16 +19,105 @@ payload[1]=1004
 payload[2]=0
 payload[3]=300
 cost=308121107
+# Estimated oil-conversion cost: 7.1 per cent of the 308,121,107 cost; no conversion invoice found.
 upgrade_cost=21987782
+upgrade[0]=SRInvictaOil
+auto_upgrade_index=0
 runningcost=0
 fixed_cost=166902
 initial_overhaul_cost=6162433
 max_overhaul_cost=15405275
 overhauls_before_max_cost=6
-max_distance_between_overhauls=575000
+max_distance_between_overhauls=7557
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=4
 intro_year=1940
 intro_month=6
+# Retired after January 1946, one month after the oil version becomes available.
+retire_year=1946
+retire_month=2
+is_tall=1
+
+comfort[0]=0
+comfort[1]=154
+comfort[2]=0
+comfort[3]=179
+catering_level=4
+# 40-60 minutes
+min_loading_time=2400
+max_loading_time=3600
+range=250
+replenishment_seconds=2700
+
+# This is slightly fudged, as, of course, the ship was introduced before
+# the BTC was founded. Contemporary photographs, however, show an almost
+# indistinguishable livery.
+liverytype[0]=BTC
+liverytype[1]=BR-ferries
+
+way_constraint_prohibitive[6]=6 # Large ship
+
+Constraint[Next][0]=SRInvictaAddMail
+Constraint[Prev][0]=none
+
+staff[7]=11
+staff[8]=19
+staff[9]=28
+
+EmptyImage[E][0]=../images/sr-invicta_E.0.0,-31,-46
+EmptyImage[SE][0]=../images/sr-invicta_SE.0.0,-31,-46
+EmptyImage[S][0]=../images/sr-invicta_S.0.0,-31,-46
+EmptyImage[SW][0]=../images/sr-invicta_SW.0.0,-31,-46
+EmptyImage[W][0]=../images/sr-invicta_W.0.0,-31,-46
+EmptyImage[NW][0]=../images/sr-invicta_NW.0.0,-31,-46
+EmptyImage[N][0]=../images/sr-invicta_N.0.0,-31,-46
+EmptyImage[NE][0]=../images/sr-invicta_NE.0.0,-31,-46
+
+EmptyImage[E][1]=../images/sr-invicta-sealink_E.0.0,-31,-46
+EmptyImage[SE][1]=../images/sr-invicta-sealink_SE.0.0,-31,-46
+EmptyImage[S][1]=../images/sr-invicta-sealink_S.0.0,-31,-46
+EmptyImage[SW][1]=../images/sr-invicta-sealink_SW.0.0,-31,-46
+EmptyImage[W][1]=../images/sr-invicta-sealink_W.0.0,-31,-46
+EmptyImage[NW][1]=../images/sr-invicta-sealink_NW.0.0,-31,-46
+EmptyImage[N][1]=../images/sr-invicta-sealink_N.0.0,-31,-46
+EmptyImage[NE][1]=../images/sr-invicta-sealink_NE.0.0,-31,-46
+--
+obj=vehicle
+name=SRInvictaOil
+copyright=James
+waytype=water
+engine_type=diesel
+smoke=Steam
+sound=ship-horn_a.wav
+speed=41
+power=8200
+# Oil-fired from 1946. 11,000 shp x 0.75 x 0.90 lb oil/shp-h x 453.6 / 0.84 / 41 km/h = 97,793 mL/km.
+# Basis and sources: New/ai/fuel/water.md, water-derivation.md.
+fuel_per_km=97793
+calibration_speed=41
+weight=1982
+length=10
+freight=Passagiere
+payload[0]=0
+payload[1]=1004
+payload[2]=0
+payload[3]=300
+cost=308121107
+# Estimated oil-conversion cost: 7.1 per cent of the ship's cost; no conversion invoice found.
+upgrade_cost=21987782
+upgrade_price=21987782
+runningcost=0
+fixed_cost=166902
+initial_overhaul_cost=6162433
+max_overhaul_cost=15405275
+overhauls_before_max_cost=6
+max_distance_between_overhauls=7557
+starting_availability=100
+minimum_availability=100
+overhaul_month_tenths=4
+intro_year=1946
+intro_month=1
 retire_year=1952
 retire_month=8
 is_tall=1
@@ -42,10 +131,8 @@ catering_level=4
 min_loading_time=2400
 max_loading_time=3600
 range=250
+replenishment_seconds=2700
 
-# This is slightly fudged, as, of course, the ship was introduced before
-# the BTC was founded. Contemporary photographs, however, show an almost
-# indistinguishable livery.
 liverytype[0]=BTC
 liverytype[1]=BR-ferries
 

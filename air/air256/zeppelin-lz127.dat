@@ -35,7 +35,9 @@ fixed_cost=387104
 initial_overhaul_cost=1300595
 max_overhaul_cost=2601391
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=8
 intro_year=1928
 intro_month=9
@@ -62,6 +64,7 @@ minimum_runway_length=0
 #sound=planelow.wav
 # Guessed
 range=12000
+replenishment_seconds=900
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

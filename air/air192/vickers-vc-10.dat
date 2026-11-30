@@ -24,14 +24,17 @@ payload[4]=12
 weight=123.2
 #length=8
 cost=935103369
-upgrade_cost=390066387
+upgrade_cost=467551685 # family recomputation: vickers-vc10
 upgrade_price=390066387
 runningcost=0
-fixed_cost=6454787
-initial_overhaul_cost=19503269
-max_overhaul_cost=39006740
+fixed_cost=5337934 # family recomputation: vickers-vc10
+initial_overhaul_cost=2805310 # family recomputation: vickers-vc10
+max_overhaul_cost=23377584 # family recomputation: vickers-vc10
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1964
 intro_month=4
@@ -52,6 +55,7 @@ minimum_runway_length=2524
 
 sound=robin-pinnock-bac-1-11.wav
 range=8112
+replenishment_seconds=2100
 
 upgrade[0]=vickers-vc10-high-density
 
@@ -105,14 +109,17 @@ payload[2]=135
 weight=123.2
 #length=8
 cost=935103369
-upgrade_cost=469557494
+upgrade_cost=467551685 # family recomputation: vickers-vc10
 upgrade_price=469557494
 runningcost=0
-fixed_cost=7770193
-initial_overhaul_cost=23477925
-max_overhaul_cost=46955850
+fixed_cost=5337934 # family recomputation: vickers-vc10
+initial_overhaul_cost=2805310 # family recomputation: vickers-vc10
+max_overhaul_cost=23377584 # family recomputation: vickers-vc10
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1964
 intro_month=4
@@ -131,6 +138,7 @@ minimum_runway_length=2524
 
 sound=robin-pinnock-bac-1-11.wav
 range=8112
+replenishment_seconds=2100
 
 upgrade[0]=vickers-vc10
 

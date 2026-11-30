@@ -32,7 +32,11 @@ fixed_cost=6920059
 initial_overhaul_cost=23250831
 max_overhaul_cost=46501863
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3000
+max_months_between_overhauls=24
 overhaul_month_tenths=8
 intro_year=1998
 intro_month=4
@@ -51,6 +55,7 @@ minimum_runway_length=2780
 
 sound=laxspotter97-boeing737-800.wav
 range=5436
+replenishment_seconds=2100
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none
@@ -104,7 +109,11 @@ fixed_cost=7811505
 initial_overhaul_cost=26246054
 max_overhaul_cost=52492310
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3000
+max_months_between_overhauls=24
 overhaul_month_tenths=8
 intro_year=1998
 intro_month=4
@@ -120,6 +129,7 @@ minimum_runway_length=2780
 
 sound=laxspotter97-boeing737-800.wav
 range=5436
+replenishment_seconds=2100
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

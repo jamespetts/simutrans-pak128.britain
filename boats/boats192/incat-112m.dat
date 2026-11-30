@@ -21,7 +21,9 @@ fixed_cost=382615
 initial_overhaul_cost=14127289
 max_overhaul_cost=35318929
 overhauls_before_max_cost=6
-max_distance_between_overhauls=575000
+max_distance_between_overhauls=7557
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=4
 intro_year=2009
 intro_month=2
@@ -33,6 +35,7 @@ catering_level=4
 min_loading_time=1800
 max_loading_time=2400
 range=350
+replenishment_seconds=600
 
 Constraint[Next][0]=Incat112m(AddMail)
 Constraint[Prev][0]=none
@@ -52,6 +55,8 @@ EmptyImage[NE]=../images/incat-112m.1.7,-31,-46
 ----
 obj=vehicle
 name=Incat112m(AddMail)
+starting_availability=100
+minimum_availability=100
 copyright=James
 waytype=water
 speed=80

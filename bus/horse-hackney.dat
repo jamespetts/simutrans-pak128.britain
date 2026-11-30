@@ -25,7 +25,8 @@ fixed_cost=3785
 initial_overhaul_cost=111024
 max_overhaul_cost=111024
 overhauls_before_max_cost=1
-max_distance_between_overhauls=70000
+max_distance_between_overhauls=0
+max_months_between_overhauls=84
 overhaul_month_tenths=1
 
 sound=ylearkisto-horse.wav
@@ -35,6 +36,7 @@ sound=ylearkisto-horse.wav
 # was the same as that of the Fresian at 30km. 
 # http://www.dailymail.co.uk/news/article-2120454/End-road-original-Hackney-carriage-Breed-horse-pulled-London-cabs-faces-wiped-century-motors-took-over.html
 range=20
+replenishment_seconds=5400
 
 Constraint[Prev][0]=road-horse-cleveland-bay-double
 Constraint[Prev][1]=road-horse-clydesdale-single
@@ -88,11 +90,13 @@ fixed_cost=7570
 initial_overhaul_cost=222048
 max_overhaul_cost=222048
 overhauls_before_max_cost=1
-max_distance_between_overhauls=70000
+max_distance_between_overhauls=0
+max_months_between_overhauls=84
 overhaul_month_tenths=1
 
 sound=ylearkisto-horses.wav
 range=20
+replenishment_seconds=5400
 
 Constraint[Prev][0]=road-horse-cleveland-bay-double
 Constraint[Prev][1]=road-horse-clydesdale-single

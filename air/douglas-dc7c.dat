@@ -22,13 +22,15 @@ weight=33.0
 #length=8
 # £800,000 in 1956; £930,000 in 1958
 cost=390070858
-upgrade_cost=88450737
+upgrade_cost=195035429 # family recomputation: douglas-dc7c
 runningcost=0
-fixed_cost=1316264
-initial_overhaul_cost=4422587
-max_overhaul_cost=8845175
+fixed_cost=1332144 # family recomputation: douglas-dc7c
+initial_overhaul_cost=29255314 # family recomputation: douglas-dc7c
+max_overhaul_cost=58510629 # family recomputation: douglas-dc7c
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=13799 # family recomputation: douglas-dc7c
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=8
 intro_year=1956
 intro_month=4
@@ -51,6 +53,7 @@ minimum_runway_length=1325
 sound=kubanskiloewe-dc-6.wav
 
 range=9012
+replenishment_seconds=3600
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none
@@ -91,13 +94,15 @@ weight=33.0
 #length=8
 # £800,000 in 1956; £930,000 in 1958
 cost=390070858
-upgrade_cost=125711373
+upgrade_cost=195035429 # family recomputation: douglas-dc7c
 runningcost=0
-fixed_cost=1870742
-initial_overhaul_cost=6285569
-max_overhaul_cost=12571137
+fixed_cost=1332144 # family recomputation: douglas-dc7c
+initial_overhaul_cost=29255314 # family recomputation: douglas-dc7c
+max_overhaul_cost=58510629 # family recomputation: douglas-dc7c
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=13799 # family recomputation: douglas-dc7c
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=8
 intro_year=1956
 intro_month=4
@@ -120,6 +125,7 @@ minimum_runway_length=1325
 sound=kubanskiloewe-dc-6.wav
 
 range=9012
+replenishment_seconds=3600
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

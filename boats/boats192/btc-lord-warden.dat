@@ -2,15 +2,15 @@ obj=vehicle
 name=BTCLordWarden
 copyright=James
 waytype=water
-engine_type=steam
+engine_type=diesel
 smoke=Steam
 sound=ship-horn_a.wav
 speed=36
 power=11900
-# Fuel: 184600 g of coal-equivalent per km at 36 km/h. The ship burned oil, 150799 mL/km;
-# converted at 42.7 MJ/kg oil and 29.3 MJ/kg coal because turbine steamers are coded steam.
-# Basis and sources: New/ai/fuel/water.md
-fuel_per_km=184600
+# Fuel: 150799 mL of oil per km at 36 km/h. The ship burned oil and is coded diesel
+# so that the fuel is priced against the oil series. The earlier coal-equivalent
+# value (184600 g/km) is retired. Basis and sources: New/ai/fuel/water.md
+fuel_per_km=150799
 calibration_speed=36
 weight=6500
 length=10
@@ -26,7 +26,9 @@ fixed_cost=136187
 initial_overhaul_cost=5028374
 max_overhaul_cost=12571137
 overhauls_before_max_cost=6
-max_distance_between_overhauls=575000
+max_distance_between_overhauls=7557
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=4
 intro_year=1951
 intro_month=12
@@ -43,6 +45,7 @@ catering_level=4
 min_loading_time=2400
 max_loading_time=3600
 range=400
+replenishment_seconds=1800
 
 way_constraint_prohibitive[6]=6 # Large ship
 

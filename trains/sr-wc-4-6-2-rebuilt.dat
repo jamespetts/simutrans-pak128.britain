@@ -10,6 +10,7 @@ power=548
 fuel_per_km=15790
 calibration_speed=155
 range=323
+replenishment_seconds=5400
 tractive_effort=123
 copyright=Kieron/JamesPetts
 # http://www.semgonline.com/steam/blp_dat.html
@@ -32,12 +33,15 @@ way_wear_factor=127325
 cost=13256256
 upgrade_cost=4308334
 upgrade_price=4308334
-runningcost=30
+runningcost=27
 fixed_cost=15727
 initial_overhaul_cost=598520
 max_overhaul_cost=1795156
 overhauls_before_max_cost=2
-max_distance_between_overhauls=195223
+max_distance_between_overhauls=2566
+starting_availability=100
+minimum_availability=100
+max_running_cost=33
 overhaul_month_tenths=15
 sound=the-mart-ban-rebuilt-wc.wav
 

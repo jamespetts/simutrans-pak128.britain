@@ -20,14 +20,17 @@ payload[4]=18
 weight=234
 #length=8
 cost=3355622554
-upgrade_cost=1404968320
+upgrade_cost=1677811277 # family recomputation: boeing-747-100
 upgrade_price=1404968320
 runningcost=0
-fixed_cost=20907683
-initial_overhaul_cost=70248466
-max_overhaul_cost=140496933
-overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+fixed_cost=4294498 # family recomputation: boeing-747-100
+initial_overhaul_cost=10066868 # family recomputation: boeing-747-100
+max_overhaul_cost=40267471 # family recomputation: boeing-747-100
+overhauls_before_max_cost=6 # family recomputation: boeing-747-100
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1970
 intro_month=1
@@ -51,6 +54,7 @@ minimum_runway_length=4200
 
 sound=alessandro-camilo-boeing-707.wav
 range=9800
+replenishment_seconds=6300
 
 upgrade[0]=boeing-747-100-high-density
 
@@ -90,14 +94,17 @@ payload[4]=32
 weight=234
 #length=8
 cost=3355622554
-upgrade_cost=1637461489
+upgrade_cost=1677811277 # family recomputation: boeing-747-100
 upgrade_price=1637461489
 runningcost=0
-fixed_cost=24367474
-initial_overhaul_cost=81873074
-max_overhaul_cost=163746149
-overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+fixed_cost=4294498 # family recomputation: boeing-747-100
+initial_overhaul_cost=10066868 # family recomputation: boeing-747-100
+max_overhaul_cost=40267471 # family recomputation: boeing-747-100
+overhauls_before_max_cost=6 # family recomputation: boeing-747-100
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=3500
 overhaul_month_tenths=8
 intro_year=1970
 intro_month=1
@@ -121,6 +128,7 @@ minimum_runway_length=4200
 
 sound=alessandro-camilo-boeing-707.wav
 range=9800
+replenishment_seconds=6300
 
 upgrade[0]=boeing-747-100
 

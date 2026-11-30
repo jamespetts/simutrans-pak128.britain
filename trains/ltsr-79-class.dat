@@ -10,6 +10,7 @@ power=287
 fuel_per_km=10070
 calibration_speed=130
 range=277
+replenishment_seconds=5400
 tractive_effort=77
 copyright=JamesPetts
 intro_year=1909
@@ -27,12 +28,15 @@ axle_load=20
 weight=72.7
 cost=8371203
 upgrade_cost=2929820
-runningcost=17
+runningcost=15
 fixed_cost=5574
 initial_overhaul_cost=425121
 max_overhaul_cost=1274555
 overhauls_before_max_cost=2
-max_distance_between_overhauls=210000
+max_distance_between_overhauls=2760
+starting_availability=100
+minimum_availability=100
+max_running_cost=19
 overhaul_month_tenths=15
 
 

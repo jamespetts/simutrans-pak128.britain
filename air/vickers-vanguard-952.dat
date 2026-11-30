@@ -35,7 +35,10 @@ fixed_cost=3458670
 initial_overhaul_cost=11620974
 max_overhaul_cost=23241747
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=25000
 overhaul_month_tenths=8
 intro_year=1960
 intro_month=12
@@ -64,6 +67,7 @@ air_resistance=45
 
 sound=robin-pinnock-vickers-viscount.wav
 range=2945
+replenishment_seconds=1800
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none
@@ -104,15 +108,18 @@ payload=17
 weight=55
 #length=8
 cost=450584083
-upgrade_cost=4065090
+upgrade_cost=225292042 # family recomputation: vickers-vanguard-952-2
 upgrade_price=4065090
 # 710 gal/hour
 runningcost=0
-fixed_cost=604937
-initial_overhaul_cost=2032545
-max_overhaul_cost=4065090
+fixed_cost=1538805 # family recomputation: vickers-vanguard-952-2
+initial_overhaul_cost=33793806 # family recomputation: vickers-vanguard-952-2
+max_overhaul_cost=67587612 # family recomputation: vickers-vanguard-952-2
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=13799 # family recomputation: vickers-vanguard-952-2
+starting_availability=100
+minimum_availability=100
+max_takeoffs=25000
 overhaul_month_tenths=8
 intro_year=1960
 intro_month=12
@@ -135,6 +142,7 @@ minimum_runway_length=2591
 
 sound=robin-pinnock-vickers-viscount.wav
 range=2945
+replenishment_seconds=1800
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none
@@ -172,15 +180,18 @@ payload=34
 weight=55
 #length=8
 cost=450584083
-upgrade_cost=7414177
+upgrade_cost=225292042 # family recomputation: vickers-vanguard-952-2
 upgrade_price=7414177
 # 710 gal/hour
 runningcost=0
-fixed_cost=1103321
-initial_overhaul_cost=3707190
-max_overhaul_cost=7414177
+fixed_cost=1538805 # family recomputation: vickers-vanguard-952-2
+initial_overhaul_cost=33793806 # family recomputation: vickers-vanguard-952-2
+max_overhaul_cost=67587612 # family recomputation: vickers-vanguard-952-2
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=13799 # family recomputation: vickers-vanguard-952-2
+starting_availability=100
+minimum_availability=100
+max_takeoffs=25000
 overhaul_month_tenths=8
 intro_year=1960
 intro_month=12
@@ -203,6 +214,7 @@ minimum_runway_length=2591
 
 sound=robin-pinnock-vickers-viscount.wav
 range=2945
+replenishment_seconds=1800
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

@@ -37,7 +37,7 @@ cost=4828056
 upgrade_cost=1804441
 # Estimated at 1d/mile for repairs,
 # minus the fixed cost (so, 90%)
-runningcost=14
+runningcost=12
 # 1/10th of the running cost, * 166km * 4
 fixed_cost=4702
 sound=lwalker-br-4mt-tank.wav
@@ -53,14 +53,14 @@ staff[1]=1
 initial_overhaul_cost=493754
 max_overhaul_cost=1481059
 overhauls_before_max_cost=2
-max_distance_between_overhauls=260000 # 166km/month * 60% availability * 4 years
+max_distance_between_overhauls=3417 # 166km/month * 60% availability * 4 years
 max_takeoffs=0
 availability_decay_start_takeoffs=0
-availability_decay_start_km=5000
-starting_availability=65
-minimum_availability=40
+availability_decay_start_km=0
+starting_availability=100
+minimum_availability=100
 replenishment_seconds=600 # 10 minutes for coaling
-max_running_cost=110
+max_running_cost=16
 auto_upgrade_index=255
 maintenance_interval_km=0 # Use default yearly interval
 overhaul_month_tenths=15

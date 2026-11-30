@@ -12,6 +12,7 @@ power=386
 fuel_per_km=13040
 calibration_speed=115
 range=314
+replenishment_seconds=5400
 tractive_effort=118
 copyright=Kieron/JamesPetts
 # http://www.semgonline.com/steam/kclass_dat.html
@@ -29,12 +30,15 @@ weight=64
 axle_load=18
 cost=9198836
 upgrade_cost=3219492
-runningcost=18
+runningcost=16
 fixed_cost=5991
 initial_overhaul_cost=291488
 max_overhaul_cost=874061
 overhauls_before_max_cost=2
-max_distance_between_overhauls=140000
+max_distance_between_overhauls=1840
+starting_availability=100
+minimum_availability=100
+max_running_cost=20
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
@@ -119,7 +123,9 @@ fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=2
-max_distance_between_overhauls=260000
+max_distance_between_overhauls=3417
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=15
 
 

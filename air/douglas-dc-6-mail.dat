@@ -17,13 +17,15 @@ payload[1]=12800
 weight=28.6
 #length=8
 cost=193737206
-upgrade_cost=142816122
+upgrade_cost=96868603 # family recomputation: douglas-dc-6a
 runningcost=0
-fixed_cost=2125289
-initial_overhaul_cost=7140857
-max_overhaul_cost=14281713
+fixed_cost=661638 # family recomputation: douglas-dc-6a
+initial_overhaul_cost=14530290 # family recomputation: douglas-dc-6a
+max_overhaul_cost=29060581 # family recomputation: douglas-dc-6a
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=13799 # family recomputation: douglas-dc-6a
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=8
 intro_year=1952
 intro_month=1
@@ -39,6 +41,7 @@ max_loading_time=2600
 minimum_runway_length=1200
 
 range=5460
+replenishment_seconds=3600
 
 sound=kubanskiloewe-dc-6.wav
 

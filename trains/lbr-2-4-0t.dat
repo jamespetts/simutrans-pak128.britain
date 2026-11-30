@@ -31,17 +31,21 @@ weight=17
 axle_load=7
 cost=2468768
 upgrade_cost=863968
-runningcost=14
+runningcost=12
 fixed_cost=4702
 initial_overhaul_cost=493956
 max_overhaul_cost=1480655
 overhauls_before_max_cost=2
-max_distance_between_overhauls=260000
+max_distance_between_overhauls=3417
+starting_availability=100
+minimum_availability=100
+max_running_cost=16
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 # Rough range based on 2 hours between coal/water stops. Someone with good steam knowledge should make a better value.
 range=140
+replenishment_seconds=5400
 
 can_lead_from_rear=0
 bidirectional=1

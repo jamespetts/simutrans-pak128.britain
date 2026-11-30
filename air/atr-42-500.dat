@@ -21,7 +21,10 @@ fixed_cost=1271617
 initial_overhaul_cost=4272604
 max_overhaul_cost=8545208
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=36000
 overhaul_month_tenths=8
 intro_year=1994
 intro_month=9
@@ -38,6 +41,7 @@ minimum_runway_length=1250
 
 sound=bigpickle51-turboprop.wav
 range=1555
+replenishment_seconds=1800
 
 Constraint[Next][0]=none
 Constraint[Prev][0]=none

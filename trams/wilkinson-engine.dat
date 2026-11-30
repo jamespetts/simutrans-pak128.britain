@@ -16,6 +16,7 @@ calibration_speed=16
 # Coal space: rear bunker, about 0.97 cubic metres for a three-unit body, 470 kg/m3 of lump coke.
 # Capacity 410 kg gives a coal range of 230 km at 1780 g/km. See New/ai/fuel/steam-tram.md.
 range=230
+replenishment_seconds=0
 tractive_effort=9
 copyright=jamespetts
 intro_year=1881
@@ -36,7 +37,10 @@ fixed_cost=1307
 initial_overhaul_cost=59347
 max_overhaul_cost=127173
 overhauls_before_max_cost=3
-max_distance_between_overhauls=96000
+max_distance_between_overhauls=1262
+starting_availability=100
+minimum_availability=100
+max_running_cost=6
 overhaul_month_tenths=4
 sound=laurie-barclay-0-4-0.wav
 

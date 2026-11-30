@@ -25,11 +25,13 @@ fixed_cost=3785
 initial_overhaul_cost=50465
 max_overhaul_cost=50465
 overhauls_before_max_cost=1
-max_distance_between_overhauls=70000
+max_distance_between_overhauls=0
+max_months_between_overhauls=84
 overhaul_month_tenths=1
 
 sound=ylearkisto-horse.wav
 range=25
+replenishment_seconds=5400
 
 Constraint[Prev][0]=road-horse-cleveland-bay-double
 Constraint[Prev][1]=road-horse-clydesdale-single
@@ -83,11 +85,13 @@ fixed_cost=7570
 initial_overhaul_cost=100931
 max_overhaul_cost=100931
 overhauls_before_max_cost=1
-max_distance_between_overhauls=70000
+max_distance_between_overhauls=0
+max_months_between_overhauls=84
 overhaul_month_tenths=1
 
 sound=ylearkisto-horses.wav
 range=25
+replenishment_seconds=5400
 
 Constraint[Prev][0]=road-horse-cleveland-bay-double
 Constraint[Prev][1]=road-horse-clydesdale-single

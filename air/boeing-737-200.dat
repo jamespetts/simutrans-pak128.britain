@@ -24,13 +24,16 @@ payload[4]=24
 weight=27.4
 #length=8
 cost=545997753
-upgrade_cost=12982531
+upgrade_cost=272998876 # family recomputation: boeing-737-200
 runningcost=0
-fixed_cost=3219922
-initial_overhaul_cost=10818776
-max_overhaul_cost=21637552
+fixed_cost=3116768 # family recomputation: boeing-737-200
+initial_overhaul_cost=1637993 # family recomputation: boeing-737-200
+max_overhaul_cost=13649944 # family recomputation: boeing-737-200
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=37500
 overhaul_month_tenths=8
 intro_year=1968
 intro_month=2
@@ -53,6 +56,7 @@ minimum_runway_length=2189
 
 sound=laxspotter97-boeing737-200.wav
 range=3520
+replenishment_seconds=2100
 
 upgrade[0]=boeing-737-200-high-density
 
@@ -93,13 +97,16 @@ payload[2]=115
 weight=27.4
 #length=8
 cost=545997753
-upgrade_cost=15046971
+upgrade_cost=272998876 # family recomputation: boeing-737-200
 runningcost=0
-fixed_cost=3731976
-initial_overhaul_cost=12539243
-max_overhaul_cost=25078486
+fixed_cost=3116768 # family recomputation: boeing-737-200
+initial_overhaul_cost=1637993 # family recomputation: boeing-737-200
+max_overhaul_cost=13649944 # family recomputation: boeing-737-200
 overhauls_before_max_cost=4
-max_distance_between_overhauls=4200000
+max_distance_between_overhauls=55197
+starting_availability=100
+minimum_availability=100
+max_takeoffs=37500
 overhaul_month_tenths=8
 intro_year=1968
 intro_month=2
@@ -120,6 +127,7 @@ minimum_runway_length=2189
 
 sound=laxspotter97-boeing737-200.wav
 range=3520
+replenishment_seconds=2100
 
 upgrade[0]=boeing-737-200
 

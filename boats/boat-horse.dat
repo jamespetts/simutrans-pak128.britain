@@ -20,7 +20,8 @@ fixed_cost=2607
 initial_overhaul_cost=141303
 max_overhaul_cost=141303
 overhauls_before_max_cost=1
-max_distance_between_overhauls=70000
+max_distance_between_overhauls=0
+max_months_between_overhauls=84
 overhaul_month_tenths=1
 
 sound=arnaud-coutancier-canal-horses.wav
@@ -109,11 +110,13 @@ fixed_cost=5215
 initial_overhaul_cost=282606
 max_overhaul_cost=282606
 overhauls_before_max_cost=1
-max_distance_between_overhauls=70000
+max_distance_between_overhauls=0
+max_months_between_overhauls=84
 overhaul_month_tenths=1
 
 sound=arnaud-coutancier-canal-horses.wav
 range=24
+replenishment_seconds=32400
 
 way_constraint_permissive[4]=4  # Waterway
 way_constraint_prohibitive[2]=2 # Barge

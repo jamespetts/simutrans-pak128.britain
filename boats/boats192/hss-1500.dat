@@ -21,7 +21,9 @@ fixed_cost=672000
 initial_overhaul_cost=24812231
 max_overhaul_cost=62030880
 overhauls_before_max_cost=6
-max_distance_between_overhauls=575000
+max_distance_between_overhauls=7557
+starting_availability=100
+minimum_availability=100
 overhaul_month_tenths=4
 intro_year=1995
 intro_month=10
@@ -34,6 +36,7 @@ catering_level=4
 min_loading_time=1500
 max_loading_time=1800
 range=300
+replenishment_seconds=600
 
 Constraint[Next][0]=HSS-1500(AddMail)
 Constraint[Prev][0]=none
@@ -53,6 +56,8 @@ EmptyImage[NE]=../images/hss-1500.1.7,-31,-46
 ----
 obj=vehicle
 name=HSS-1500(AddMail)
+starting_availability=100
+minimum_availability=100
 copyright=James
 waytype=water
 speed=70
