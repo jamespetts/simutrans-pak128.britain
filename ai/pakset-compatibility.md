@@ -1,7 +1,7 @@
 ---
 status: draft
 verified: New ex-15 working tree, 2026-11-28; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873
-  plus the 2026-11-28 working tree
+  plus the 2026-11-28 working tree; vehicle extended version 14 read 2026-11-30
 ---
 # Pakset compatibility
 
@@ -53,6 +53,18 @@ compatibility, and the restrictions on changing them.
   includes `base_cost`. `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
 - Build with a makeobj from the current ex-15 engine; an older makeobj writes only the 32-bit field.
   `[CODE simutrans-extended ex-15 working tree, 2026-11-28]`
+
+## Vehicle extended version 14 and the months overhaul field
+
+- `max_months_between_overhauls` is appended to the vehicle descriptor after the version 13 cost
+  tail; the presence of the field makes the descriptor extended version 14. An engine that predates
+  the field loads the pak and ignores the trailing `uint16`, so the time trigger is inert on that
+  engine. An engine that reads version 14 applies the trigger. `[CODE simutrans-extended ex-15
+  working tree, 2026-11-30]`
+- The savegame does not gain or lose a field: `overhaul_time` and `last_overhaul_month` were already
+  serialised, and `overhaul_time` is the clock for the months trigger. A vehicle bought before the
+  pakset change therefore carries its existing `overhaul_time` into the new trigger. Network peers
+  need the same engine and pakset. `[CODE simutrans-extended ex-15 working tree, 2026-11-30]`
 
 ## Planned sections
 

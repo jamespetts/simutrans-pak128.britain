@@ -1,8 +1,9 @@
-# Ship fuel consumption - water sector (341 objects, 75 models)
+# Ship fuel consumption - water sector (342 objects, 75 models)
 
-Researched for the `fuel_per_km` / `calibration_speed` / `cut_off_speed` fields. Nothing in
-`New/` was modified. Every figure below is either taken from a named source, derived by the
-arithmetic shown, or labelled `ESTIMATE` with its anchor.
+Researched for the `fuel_per_km` / `calibration_speed` / `cut_off_speed` fields. The
+`BTCLordWarden` recode in §4.1 is applied; otherwise nothing in `New/` was modified by the
+research. Every figure below is either taken from a named source, derived by the arithmetic
+shown, or labelled `ESTIMATE` with its anchor.
 
 ## 1. Method
 
@@ -104,18 +105,17 @@ This method gives 59,990 g/km x 20 km/h x 24 / 1,016,000 = **28.3 t/day**. Agree
 
 ### 1.4 Oil-fired steam - flagged separately
 
-One object is an oil-fired steam turbine coded `steam`: **`BTCLordWarden`** (1951, 11,900 kW of
-Parsons turbines). A second, `SRInvicta`, was coal-fired when built in 1939 and converted to oil
-in 1946; it is modelled as coal because that is what it burned for most of its life, but the
-orchestrator should be aware.
+One object is an oil-fired steam turbine, **`BTCLordWarden`** (1951, 11,900 kW of Parsons
+turbines). It is now coded `engine_type=diesel` with `fuel_per_km=150,799` millilitres of oil per
+kilometre, so the fuel is priced against the oil (diesel) series. A second, `SRInvicta`, was
+coal-fired when built in 1939 and converted to oil in 1946; the coal object remains, and the oil
+period is a separate `SRInvictaOil` object introduced in 1946 and reached by auto-upgrade.
 
 `BTCLordWarden` is given in **millilitres of oil per km**, not grams of coal:
 `shp x LF x 0.90 lb oil/shp-h x 453.6 / 0.84 kg/l / speed`. 0.90 lb/shp-h is the mid-point of the
-0.8-1.0 lb/shp-h band for oil-fired marine steam plant. **Its `fuel_per_km` is on a different
-unit from the other 34 steam models.** If it is applied with `engine_type=steam` the engine will
-price the millilitres against the coal series and undercharge by a wide margin; either recode
-the object as `diesel` (it burns oil, and the diesel series is a per-litre series) or accept a
-wrong price. Flagged in section 4 as well.
+0.8-1.0 lb/shp-h band for oil-fired marine steam plant. The object is on the diesel series, which
+is per litre; the earlier coal-equivalent treatment (`engine_type=steam`, 184,600 g/km) is
+retired.
 
 ### 1.5 Diesel
 
@@ -263,6 +263,7 @@ is stated in the same cell.
 | SSGreatWestern | 59990 | 20 | 10 | | 750 ihp x 0.60 x 5.88 lb/ihp-h x 453.6 / 20 km/h = 1199796 g coal/h -> 59990 g/km; 750 hp (Wikipedia) | power en.wikipedia.org/wiki/SS_Great_Western (which also gives 400 t of coal in 15 d 5 h); C3 |
 | SSGreatEastern | 303325 | 26 | 13 | | 8,000 ihp x 0.60 x 3.62 lb/ihp-h x 453.6 / 26 km/h = 7886453 g coal/h -> 303325 g/km; 8,000 hp total (Wikipedia) | power en.wikipedia.org/wiki/SS_Great_Eastern; C3; C1 |
 | SRInvicta | 114089 | 41 | 20 | 250 | 11,000 ihp x 0.75 x 1.25 lb/ihp-h x 453.6 / 41 km/h = 4677668 g coal/h -> 114089 g/km; 11,000 shp turbines (Wikipedia) | power en.wikipedia.org/wiki/SS_Invicta_(1939); C1 |
+| SRInvictaOil | 97793 | 41 | 20 | 250 | 11,000 shp x 0.75 x 0.90 lb oil/shp-h x 453.6 / 0.84 / 41 km/h = 97,793 mL/km; oil-fired from 1946, coded diesel | 0.8-1.0 lb oil/shp-h band ESTIMATE |
 | SRIsleOfThanet | 95808 | 40 | 20 | 200 | 8,502 ihp x 0.75 x 1.33 lb/ihp-h x 453.6 / 40 km/h = 3832336 g coal/h -> 95808 g/km; pakset 6,340 kW = 8,502 ihp | C1; C2 |
 | SteamBargeTug | 8611 | 8 | 4 | | 60 ihp x 0.50 x 5.06 lb/ihp-h x 453.6 / 8 km/h = 68889 g coal/h -> 8611 g/km; ESTIMATE 60 ihp (pakset 100 kW = 134 ihp) | C1; C2 |
 | SteamNarrowboatTug | 5634 | 8 | 4 | | 40 ihp x 0.50 x 4.97 lb/ihp-h x 453.6 / 8 km/h = 45076 g coal/h -> 5634 g/km; ESTIMATE 40 ihp (pakset 60 kW = 80 ihp) | C1; C2 |
@@ -271,7 +272,7 @@ is stated in the same cell.
 | TSSQueenMary | 29816 | 39 | 20 | 140 | 2,660 ihp x 0.75 x 1.29 lb/ihp-h x 453.6 / 39 km/h = 1162817 g coal/h -> 29816 g/km; pakset 1,984 kW = 2,660 ihp | C1; C2 |
 | WoodenPaddleTug | 5880 | 15 | 8 | | 50 ihp x 0.50 x 7.78 lb/ihp-h x 453.6 / 15 km/h = 88198 g coal/h -> 5880 g/km; ESTIMATE 50 ihp (pakset 100 kW = 134 ihp) | C1; C2 |
 | IronSteamTug | 6698 | 20 | 10 | | 100 ihp x 0.50 x 5.91 lb/ihp-h x 453.6 / 20 km/h = 133951 g coal/h -> 6698 g/km; ESTIMATE 100 ihp (pakset 200 kW = 268 ihp) | C1; C2 |
-| BTCLordWarden | 150799 | 36 | 18 | 400 | 15,958 shp x 0.70 x 0.90 lb/shp-h x 453.6 / 0.84 / 36 km/h = 150799 ml/km; oil-fired steam turbine coded 'steam' in the pakset | 0.8-1.0 lb oil/shp-h band ESTIMATE |
+| BTCLordWarden | 150799 | 36 | 18 | 400 | 15,958 shp x 0.70 x 0.90 lb/shp-h x 453.6 / 0.84 / 36 km/h = 150799 ml/km; oil-fired steam turbine coded `diesel`; oil series | 0.8-1.0 lb oil/shp-h band ESTIMATE |
 | BantamPusher | 1860 | 8 | 4 | | 100 kW x 0.50 x 250 g/kWh = 12,500 g/h / 0.84 kg/l / 8 km/h = 1860 ml/km; small harbour pusher | D1; D3 |
 | Handysize | 39214 | 25 | 12 | | 6,100 kW x 0.75 x 180 g/kWh = 823,500 g/h / 0.84 kg/l / 25 km/h = 39214 ml/km; 6,100 kW = one MAN 6S50MC-class slow-speed | power pakset 6,100 kW = one MAN 6S50MC; D1; D2 |
 | HSS-1500 | 172891 | 70 | 35 | 300 | 68,000 kW x 0.65 x 230 g/kWh = 10,166,000 g/h / 0.84 kg/l / 70 km/h = 172891 ml/km; 68,000 kW of gas turbines | power 68,000 kW installed; gas-turbine SFOC 230 g/kWh ESTIMATE, cf. D1 |
@@ -361,6 +362,7 @@ this column are the ones used in section 2. Four objects are worth reading secti
 | MDV-1200(AddMail) | UNPOWERED |
 | SealinkHorsa | SealinkHorsa |
 | SRInvicta | SRInvicta |
+| SRInvictaOil | SRInvicta |
 | SRIsleOfThanet | SRIsleOfThanet |
 | SSGreatBritain | SSGreatBritain |
 | SSGreatBritainAddMail | UNPOWERED |
@@ -668,16 +670,12 @@ this column are the ones used in section 2. Four objects are worth reading secti
 
 ### 4.1 Unit mixing - must be resolved before applying
 
-1. **`BTCLordWarden`** is oil-fired (1951 steam turbine) and is coded `engine_type=steam`. Its
- figure, **150,799**, is **millilitres of oil per km**, not grams of coal. Applied against the
- coal series it will be charged as if the number were grams of coal and will be far too cheap.
- Recommended fix: recode to `diesel` (the diesel series is per litre, which is what it burns).
- On the coal series it is about 15x too cheap over 1951-72 (coal 47 units in 1951 against
- diesel 739). If it must stay `steam`, convert the oil to the coal of equal energy first:
- 150,799 ml/km x 0.84 kg/l = 126.7 kg oil/km x 42.7 MJ/kg = 5,410 MJ/km, and coal at
- 29.3 MJ/kg gives 184,600 g/km. That is a fudge and I do not recommend it.
-2. `SRInvicta` burned coal 1939-46 and oil 1946-52. Given in grams of coal for the whole life.
- If the pakset wants period fidelity it needs two objects, not one.
+1. **`BTCLordWarden`** is oil-fired (1951 steam turbine). It is now coded `engine_type=diesel` with **`fuel_per_km=150,799` millilitres of oil per km**, so the fuel is priced against the diesel (oil) series. The earlier coal-equivalent treatment (184,600 g/km, `engine_type=steam`) is retired; it charged the right sum by energy normalisation but anchored the object to the coal series, which is the wrong price series.
+2. `SRInvicta` burned coal 1939-46 and oil 1946-52. The coal object remains as the 1939-46 ship
+ and retires after January 1946, with a one-month overlap with the oil object; the oil period is a
+ separate `SRInvictaOil` object introduced in January 1946 and reached by auto-upgrade. Its `fuel_per_km` is 97,793 mL/km (11,000 shp x 0.75 x 0.90 lb oil/shp-h x 453.6
+ / 0.84 / 41 km/h). The conversion cost is estimated at 21,987,782, 7.1 per cent of the ship's
+ 308,121,107 cost; no conversion invoice was found.
 
 ### 4.2 Objects whose `engine_type` looks like a slip in the `.dat`
 

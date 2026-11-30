@@ -12,6 +12,10 @@ be economically and historically realistic.
 - Balancing is a stated long-term priority, and the ex-15 engine work is critical for balancing
   to work ([../../AGENTS.md](../../AGENTS.md)). Read this doc before tuning any value, and read
   [high-level-design-goals](high-level-design-goals.md) first.
+- **Binding evidence rule**: every balancing value measures the quantity its field represents. Read
+  [evidence-standards](evidence-standards.md) before any research or `.dat` pass; a proxy, analogue,
+  fleet ratio, single-date count or type average is not a class value. The class definition and the
+  application gate are in the same document.
 - Passenger, mail and accommodation classes: [class](class.md).
 - Year-indexed prices: `config/prices.tab`, its price types and the research still outstanding
   for them: [prices-config](prices-config.md).

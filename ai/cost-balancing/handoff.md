@@ -2,8 +2,77 @@
 
 **Status**: the `.dat` pass is applied on branch `cost-pass-2026-11-29`. The workbooks carry the
 current treatments; the pass record, field mapping, way-only rebase, exceptions and the engine
-settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The availability
-and wear policy is the next session's item.
+settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The wear policy is
+applied in [dat-pass-2026-11-30](dat-pass-2026-11-30.md); the availability values are withdrawn to
+the engine default pending the class proposal in
+[wear-availability-synthesis](wear-availability-synthesis.md).
+
+## Availability research (2026-11-30)
+
+The availability field is the share of active service time for which a vehicle is fit for revenue
+traffic, not a fleet percentage. The ten area reports (`wear-*-availability-research.md`) and their
+registers give the class values on that definition. The consolidated class table, the interpolated
+values, the age curves and the gaps are in
+[wear-availability-synthesis](wear-availability-synthesis.md),
+[wear-availability-curves](wear-availability-curves.md) and
+[wear-diesel-availability-curves](wear-diesel-availability-curves.md). The interpolated rows are in
+[wear-availability-interpolations.csv](wear-availability-interpolations.csv); the workbook
+`New/cost-balancing-wear.xlsx` carries them in its `Availability` sheet. No availability value is
+written to a `.dat` file; the fields are at the engine default of 100.
+
+The deep-research subagent is defined in
+`C:\Users\James E. Petts\.config\opencode\agents\research.md`: MiMo V2.6 Pro on Novita, write access
+only to `New/ai/**` and `ai/temp/**`, and permission to call the `general` subagent when its own
+result is materially unsatisfactory. The OpenCode environment currently refuses nested subagents
+with `Subagent depth limit reached (1)`; when that happens, the research agent reports the
+unsatisfactory result and the parent session launches `general`.
+
+## Next: encode availability into the `.dat` files
+
+The availability values are not applied: every vehicle is at the engine default of 100. The encoding
+task is to settle the overhaul double-count convention (the availability field excludes the
+scheduled overhaul unless `overhaul_month_tenths` is 0). The road service-day convention is settled:
+a day off removes one service day, not 24 hours. The Class 66 interval is corrected to 21,027 game km
+(1.6 million historical km, 18 years). Then map every vehicle object to a class from the area class
+tables, compute the actual class
+counts and shares, generate the full-schema target CSV, run `validate_evidence.py --proposal`, get
+user approval for the `ESTIMATE` and interpolated rows, apply with `dat_pass.py --require-evidence`,
+rebuild with `mkpak.sh` and test with the debug engine, then update the pass record, the synthesis
+and the workbook. The class values, interpolations and gaps are in
+[wear-availability-synthesis](wear-availability-synthesis.md); the field definition, class rule,
+target schema and gate are in [../evidence-standards](../evidence-standards.md).
+
+The first curve report is [wear-road-bio-curves-research](wear-road-bio-curves-research.md): the only
+same-fleet age pair is the US AC Transit bus fleet (age 1 88 per cent, age 4 82 per cent), giving
+`A(age) = 90 − 2.0 × age`, or `89 − 1.7 × age` on the service-day basis. It is a low-confidence US
+analogue and is not applied to the UK classes. No horse or human availability age points exist; the
+sources give working-life anchors only.
+
+The second curve report is [wear-rail-urban-curves-research](wear-rail-urban-curves-research.md): no
+powered-rail, Underground or tram class has two same-measure age points, so the within-cycle pairs
+use the Class 47 slope (-0.274) for pre-1990 and the Class 66 slope (-0.12) for post-1990. The pairs
+are in the report and in [wear-availability-curves](wear-availability-curves.md); they are low to
+very low confidence. The report also records a second `Subagent depth limit reached (1)` refusal.
+**Correction 2026-11-30:** the diesel donor is withdrawn for electric locomotives, EMUs, Underground
+stock and trams, because a diesel regime is not evidence for electric traction; their flat
+electric-specific values remain. MU2 (DMU) is a weak analogue and is not applied without a user
+direction. The report carries the correction section.
+
+The electric-specific pass is [wear-electric-availability-research](wear-electric-availability-research.md):
+it found a measured Metrolink M5000 fleet-share return of 88.5 per cent over two pandemic 12-month
+periods, a 90 per cent contract target and "over 90 per cent" peak availability in 2026. It is a
+fleet-share measure, not a time budget, and gives a flat pair, not a slope. The BR-era electric
+locomotive and EMU classes remain without numeric availability points; the ARUC Schedules 9-11 for
+the 1995/96 stock contain no availability target. The general escalation on BRB annual reports,
+*Railway Statistics* and the *Modern Railways* motive-power surveys is running.
+
+The BR electric era escalation completed: stock-and-under-repair returns give EL1 90.7 (mean of four
+pre-AC locomotive returns, nine dates 1956-61) and MU4 92.5 (five EMU returns 1959-61). EL2-EL4, MU5
+and MU6 remain `UNAVAILABLE`; the returns do not split DC/AC or build, and the 1961 points are AC
+commissioning flux. The returns include works overhauls, so the values are not applied until the
+overhaul double-count convention is settled: the engine charges the overhaul through
+`overhaul_month_tenths`, and the availability field must exclude it unless the duration is 0. The
+file is [wear-electric-era-escalation](wear-electric-era-escalation.md).
 
 ## Next session: read this first
 

@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 @ 70a098c64 (working tree)
+verified: New ex-15 working tree, 2026-11-30 (wear pass); the measured revisions are recorded but
+  not applied
 ---
 # Mean annual distance
 
@@ -64,6 +65,22 @@ distance itself is not deflated. The grade describes the distance evidence, not 
 | Ships | 1900-2026 | 115,000 | ESTIMATE | 575,000 km at the five-year special survey. The five-year survey is measured; the annual distance is an assumption. |
 | Aircraft | 1900-2026 | 4,200,000 km per C-check | ESTIMATE | C-check every 4,000-6,000 flight hours at cruise. The table gives the event distance; annual utilisation varies by route and is not stated. |
 | Maglev | 1900-2026 | 300,000 | ESTIMATE | Pass 50's assumed annual distance a vehicle. |
+
+### Measured revisions not yet applied to the table
+
+The 2026-11-29 distance-trigger research measured four of the table's values against primary
+sources. They are recorded here but are **not** applied to the table or to the workbook passes: the
+fixed/per-kilometre split reference is a separate costing question, and changing it moves the
+per-kilometre rate. `[CODE New ex-15 working tree, 2026-11-30]` The evidence and the full
+arithmetic are in
+[wear-report-distance-trigger](../cost-balancing/wear-report-distance-trigger.md) §1 and §5.
+
+| Row | Table value | Measured revision | Basis |
+|---|---|---|---|
+| Rail locomotives, 1948-1960 | 65,000 | 48,600 | Bond Table IV mileage divided by Bond's months between shop repairs; five classes, mean 48,600 km (range 38,300-58,400). The express classes are a separate 155,600-168,000 km band. |
+| Rail locomotives, 1990-2026 | 150,000 | 88,900 for the Class 66 freight fleet | 1.6 million km between major rebuilds at about 18 years. A separate express value is still needed. |
+| Multiple units, 1960-1999 | 120,000 | 131,000 | C4 coded repair at four years: Class 150 130,800, Class 153/156 140,800, Class 357 181,100 km a car-year. |
+| Vans, 1900-2026 | 40,000 (25,000 short-duty) | 19,400 | DfT 2025 road-traffic estimates: 58.8 billion van miles over 4,880,000 licensed vans. The short-duty value would become about 25,000 only as a deliberate upper band. |
 
 ## Where the table is applied
 

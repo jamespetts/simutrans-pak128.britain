@@ -23,6 +23,8 @@ the base-level evidence by vehicle type belongs in a vehicle evidence doc, along
 
 ## The money fields
 
+The unit of estimation is the **physical asset family**, not the individual `Obj=vehicle` section. A hull, airframe or body sold in several cargo or livery fits has one capital, one annual maintenance figure and one overhaul profile; every fit carries those values. The registry, the recomputation and the convergence gate are in [asset-families](vehicle-cost/asset-families.md).
+
 | `.dat` key | Engine member | Default if omitted | Charged as |
 |---|---|---|---|
 | `cost` | `base_cost` | 0 | One-off purchase price; basis of the resale value |

@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
+verified: New ex-15 working tree, 2026-11-30 (wear pass); the wear-ramp formula check is against
+  simutrans-extended ex-15 working tree, 2026-11-30
 ---
 # Vehicle maintenance decomposition
 
@@ -21,6 +22,8 @@ is stated to contain, and the treatment each composition requires. Read
 archive visit (Kew, library, Chasewater, HMRS) to close one of the maintenance or overhaul gaps
 this doc flags: it carries the orderable references, the transcription spec per document and the
 what-it-adds table.
+
+The unit of estimation is the **physical asset family**, not the individual `Obj=vehicle` section. Every cargo, passenger, mail or livery fit of one hull, airframe or body carries the same capital, annual maintenance figure and overhaul profile; the fit determines capacity, not cost. The registry and the convergence gate are in [asset-families](asset-families.md). This document's per-class values are the rates that the family recomputation applies; they are not separate estimates for each fit.
 
 **Terms.** The **combined source figure** (the envelope) is one source figure that covers several
 cost fields of an asset object; the object's cost fields must together charge it. The
@@ -95,9 +98,11 @@ workbook patch script in [cost-balancing](../cost-balancing/);
   split entered in the fields is not the split the player experiences (vehicle-cost-model
   "Consequences for calibration").
 - **Wear ramp**: between overhauls the charged running cost rises from the base toward
-  `max_running_cost` (default 3x base) as kilometres accumulate, and the ramp reaches the monthly
-  charge too. **Obsolescence ramp**: from the retirement date, running and fixed charges rise to
-  `increase_maintenance_by_percent` (default 400%) over 20 years.
+  `max_running_cost` (default 3x base) as kilometres accumulate, over the distance from
+  `availability_decay_start_km` to `max_distance_between_overhauls`. The ramp applies to the
+  per-kilometre `runningcost` only; the monthly `fixed_cost` is not wear-ramped. **Obsolescence ramp**:
+  from the retirement date, running and fixed charges rise to `increase_maintenance_by_percent`
+  (default 400%) over 20 years.
 - **Overhauls**: charged as events when `km_since_last_overhaul` exceeds
   `max_distance_between_overhauls` (0 disables); cost from `initial_overhaul_cost` rising on a
   sigmoid to `max_overhaul_cost` over `overhauls_before_max_cost`; booked as vehicle maintenance.
@@ -155,20 +160,32 @@ inside the figure; assuming containment is not acceptable, because the assumptio
 between fields and cannot be checked. Where the composition is unrecorded, the class figure is
 written whole and the row records the passage that would resolve it. `[USER-DIRECTION:2026-11-25]`
 
-**Wear-ramp correction.** The engine ramps the charged figures from base toward
-`max_running_cost` over the overhaul cycle and the ramp reaches the monthly charge. If the fields
-are entered at the fixed part F and the per-km part V, the charged life-average is `m x (12 x F + V x k, F the fixed part and V the per-km part)` where m is the mean ramp
-multiplier over the cycle (m = 2 at the default linear 1-to-3 ramp). Therefore either:
+**Wear-ramp correction.** The engine applies the wear ramp in `vehicle_t::get_running_cost` to the
+per-kilometre `runningcost` only; `vehicle_t::get_fixed_cost` applies the separate obsolescence
+ramp, not the wear ramp. The ramp is the cubic smoothstep `t²(3 − 2t)` from
+`vehicle_t::get_availability`'s shape, whose mean over its range is exactly half the range. If the
+fields are entered at the fixed part F (monthly) and the per-kilometre part V, and the ramp ceiling is
+M times V, the charged life-average is:
 
-- **(a) Enter the mid-cycle level**: base fields = the two parts / m with `max_running_cost` at the
-  default 3x, keeping the ramp as the in-game deterioration shape; or
+```
+12 x F + m x V x k,  where m = (1 + M) / 2
+```
+
+The fixed part F is not multiplied by m. Therefore either:
+
+- **(a) Enter the base and set the ceiling**: `V_base = V_target / m` and
+  `max_running_cost = M x V_base`, leaving F unchanged. The life-average is the measured target and
+  the in-game shape rises to the class's measured end-of-cycle multiple; or
 - **(b) Enter the life-average and set `max_running_cost = runningcost`** (flat within a cycle),
   leaving all deterioration to the overhaul events and the obsolescence ramp.
 
 Which option a class takes is recorded per class below; where a class has measured intra-cycle
 deterioration (locomotives rise sharply into a heavy general), (a) is preferred; where the
 intra-cycle shape is unknown, (b) is the conservative choice because it cannot misstate the
-average. `[USER-DIRECTION: pending]` — this choice is open for the costing pass.
+average. The applied values are in [dat-pass-2026-11-30](../cost-balancing/dat-pass-2026-11-30.md);
+the per-class ceilings are in
+[wear-ramp-research](../cost-balancing/wear-ramp-research.md). `[CODE simutrans-extended ex-15
+working tree, 2026-11-30]`
 
 ## Estimation protocol (used when no measured split exists)
 
@@ -205,7 +222,7 @@ The class and era values, their evidence and the rows they apply to are in
 | Lorries | engine exchange 100,000-250,000 mi; complete overhaul 250,000 mi | 10% -> 30% | CM 1960/61/69: Cummins ReCon £394-473, Ford £39 exchange units (measured) | maker overhaul schemes (Gardner scheme unpriced) |
 | Trams | 2 yr pre-1950; 3 yr 1950-90; 12 yr modern | Pre-1950 28% of gross A, event 0.35A rising to 0.75A; 1950-90 28% of the repairs-only rung, event 0.54A rising to 1.15A; modern 6%, one event of 0.75A; upgrade 22-50% of the new price by introduction year | research passes 47 and 49: measured municipal car-only returns 1923-33, Sheffield repairs 1938-50, estimate 1950-90; measured 1934 LCC E/1 rebuild and 2026 Supertram life extension for the upgrade | a measured municipal tramcar repairs figure after 1950 and a measured works-overhaul price |
 | Ships | 5 yr special survey | 2% -> 5% (bare survey + dock under 1.5%; with steel renewal 3-9%) | US National Academies tanker data; Hellenic Chamber provision (report 40 §1.5); "Earl of Essex" overhauled with new boilers £1,100 against £4,154 new (1877, ≈26%) | Drewry/Lloyd's repair records (paywalled) |
-| Aircraft | heavy check in a 6-check cycle; 6-10 yr | 2.5% -> 5% (airframe heavy check 0.8-1.1%; with engines and gear 2-5%) | Aircraft Commerce 777 guide; D-check 50,000+ man-hours (report 40 §1.5) | engine shop-visit prices in lessor filings |
+| Aircraft | light C-check at 4.2m km; heavy check 6-12 yr | 0.3% -> 2.5% narrow-body / 1.2% wide-body; annual maintenance 13-16% early jet, 4-7% narrow-body, 2.3-4.7% wide-body of measured capital; piston/turboprop `UNAVAILABLE` | [research-aircraft-maintenance-rate](../cost-balancing/research-aircraft-maintenance-rate.md); Aircraft Commerce C-check budgets; BOAC VC10 engineering pair | a measured piston/turboprop pair; a verified A320 price; a verified wide-body price |
 | **Comet 1** (special case) | replacement of the fatigue-doomed airframe ≈1,000 pressurisation cycles | 1,790,000 km = 1,000 cycles × the measured BOAC mean sector 1,790 km (sector-dependent: shorter sectors reach the limit sooner per km) | **67% -> 67%** (band 65-75; engines, avionics and interior are salvaged — user direction 2026-11-24 revised) | measured + estimate: fatigue failures at 903-1,286 pressurisations (C.A.P. 127; FAA ≈1,000; design assumption 10,000); salvage = engines 25-30% + avionics 8-10% + interior 7-10% less 8-12% extraction and refit. **Comet 4 and 1XB excluded** (report 40 §1.10). Direction: a Ghost engine unit price |
 | Narrow gauge, maglev | analogue of nearest class | analogue | rung 5 | any measured narrow-gauge overhaul |
 | Horses (the animals) | 7 yr (Leeds renewal cadence) | 70,000 km at an assumed 10,000 km/yr | **100% -> 100%** — the overhaul is the replacement at the end of working life | M: renewed about once every 7 years at cost = purchase price (1894-5 accounts, forum 6521 #116) |

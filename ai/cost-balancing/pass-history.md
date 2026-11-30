@@ -163,6 +163,19 @@ Each entry is a one-line record only; the research reports and patch scripts hol
   overhaul events are re-sized to the provision at five years, not to the whole annual figure; the
   pass 69 suffix on 68 locomotive notes states the true inherited distance and the marker is
   restored on Classes 89/90/91; and three narrow-gauge locomotives leave the 109,000 km default.
+- **72**: the maintenance-and-wear pass. Every historical `max_distance_between_overhauls` is
+  converted by 76.0917; horses take 84 months and a zero distance trigger; the A320, 737 Classic
+  and 737NG families take their C-check calendar and cycle limits; every vehicle with a range takes
+  its class replenishment dwell; the airport aprons and terminals take `replenish_enable`; the
+  availability fields take the flat class policy; and the wear ramp takes the per-class M from
+  `wear-ramp-research.md`, with `runningcost` re-based so the life-average is unchanged. The record
+  is [dat-pass-2026-11-30](dat-pass-2026-11-30.md).
+- **73**: the availability correction. The pass 72 availability percentages are withdrawn to the
+  engine default of 100: they were fleet counts, spare ratios and analogues, not active-service
+  time budgets. The engine's `vehicle_t::get_maintenance_duration()` is corrected to
+  `active_service_time x (100 - availability) / availability`, so the field is the time share. The
+  ten area reports, the synthesis and the age curves replace the old values; no availability value
+  is applied until the class proposal is approved.
 
 ## Link from current docs
 

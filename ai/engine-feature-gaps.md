@@ -1,7 +1,8 @@
 ---
 status: draft
 verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29; simutrans-extended ex-15
-  working tree, 2026-11-29 for the per-object depot price section
+  working tree, 2026-11-29 for the per-object depot price section; the time-based overhaul interval
+  and the wear-ramp fields read 2026-11-30
 ---
 # Engine feature gaps
 
@@ -25,18 +26,19 @@ Derive current coverage from the `.dat` files with the check in [Checking covera
 
 ## Routine maintenance and overhauls
 
-**Availability** is the percentage of its working life for which a vehicle is available for transport service rather than being maintained. **Routine maintenance** is the periodic depot work derived from availability. **Overhaul** is the less frequent major work that resets the overhaul counters and returns availability to its starting value.
+**Availability** is the percentage of its working life for which a vehicle is available for transport service rather than being maintained. The engine's denominator is **active service time**: the time a vehicle spends in a convoy in revenue service, excluding depot storage, layover, maintenance and overhaul. `vehicle_t::get_maintenance_duration()` returns `active_service_time × (100 − availability) / availability`, with availability clamped to 1-100, so the field is the share of active-service-plus-maintenance time spent in service. `[CODE simutrans-extended ex-15 working tree, 2026-11-30]` A fleet percentage of vehicles not under repair on a given date is a different quantity: it counts idle vehicles as available and therefore overstates the percentage. **Routine maintenance** is the periodic depot work derived from availability. **Overhaul** is the less frequent major work that resets the overhaul counters and returns availability to its starting value.
 
 These fields drive `vehicle_t::is_maintenance_needed()`, `vehicle_t::get_availability()`, `vehicle_t::get_running_cost()`, `vehicle_t::get_maintenance_duration()` and `vehicle_t::overhaul()`. The cost fields are described in [vehicle-cost-model](vehicle-cost-model.md).
 
 | Field | Type | Default when omitted | Effect |
 |---|---|---|---|
 | `maintenance_interval_km` | uint32 | 0 | 0 means use `maintenance_interval_months` from `config/simuconf.tab`. A non-zero value is the distance between routine maintenance visits. |
-| `availability_decay_start_km` | uint32 | 0 | Distance after the last overhaul at which availability begins to fall and the running cost begins to rise. 0 means no decay. |
-| `max_distance_between_overhauls` | uint32 | 0 | Distance after the last overhaul at which an overhaul is due. 0 means no overhauls. |
+| `availability_decay_start_km` | uint32 | 0 | Distance after the last overhaul at which availability begins to fall and the running cost begins to rise. 0 starts the ramp at the last overhaul, so it covers the whole cycle; for a flat level set `minimum_availability` equal to `starting_availability`. |
+| `max_distance_between_overhauls` | uint32 | 0 | Distance after the last overhaul at which an overhaul is due. 0 means no distance-based overhauls. |
+| `max_months_between_overhauls` | uint16 | 0 | Game months after the last overhaul at which an overhaul is due, whether or not the vehicle is used. 0 means no time-based overhauls. The overhaul is due when either this or `max_distance_between_overhauls` is reached. |
 | `starting_availability` | uint8 | 100 | Percentage availability when the vehicle is new. |
-| `minimum_availability` | uint8 | 100 | Percentage availability at `max_distance_between_overhauls`. |
-| `max_running_cost` | uint16 | 65535 sentinel | The reader replaces 65535 with `runningcost * 3`. This is the running cost at maximum wear. |
+| `minimum_availability` | uint8 | 100 | Percentage availability at `max_distance_between_overhauls`. The engine returns `starting_availability` unchanged when this is at or above it. |
+| `max_running_cost` | uint16 | 65535 sentinel | The reader replaces 65535 with `runningcost * 3`. This is the running cost at maximum wear. With the default `availability_decay_start_km` of 0 the ramp is active from the first kilometre, so the life-average charge is (1 + `max_running_cost`/`runningcost`) / 2 times the base. |
 | `initial_overhaul_cost` | sint64 | The vehicle's base cost (`base_cost`) / 5 | Overhaul price before the escalation in `overhauls_before_max_cost`. |
 | `max_overhaul_cost` | sint64 | `initial_overhaul_cost` | Overhaul price at and after `overhauls_before_max_cost`. |
 | `overhauls_before_max_cost` | uint16 | 0 | Number of overhauls over which the price rises from `initial_overhaul_cost` to `max_overhaul_cost`. 0 means no rise. |
@@ -47,6 +49,57 @@ These fields drive `vehicle_t::is_maintenance_needed()`, `vehicle_t::get_availab
 A vehicle that omits all of these keeps 100% availability, pays its base running cost and never needs an overhaul. The maintenance feature has no effect on it. The pakset decision is a per-class policy: the two availability endpoints, the distance range over which they apply, the running-cost range, and the overhaul visit duration and price.
 
 `maintenance_interval_km` is independent of the overhaul fields. A vehicle can need routine maintenance on the yearly interval while never needing an overhaul.
+
+### Time-based overhaul interval
+
+**The field.** `max_months_between_overhauls` is a vehicle `uint16`, read from the `.dat` key of the
+same name, default 0. Zero disables the months trigger. A non-zero value is the number of game
+months between overhauls, counted from the last overhaul. The overhaul is due when either the
+distance trigger or the months trigger is reached, whichever comes first.
+
+**The clock.** `vehicle_t::get_months_since_last_overhaul()` returns `welt->get_current_month() -
+overhaul_time` (zero when the current month is not later than `overhaul_time`). `overhaul_time` is
+initialised to the current month in both `vehicle_t` constructors and is reset by
+`vehicle_t::overhaul()`. `last_overhaul_month` is also serialised and updated by `overhaul()`, but
+it is not the trigger clock. A new vehicle therefore counts its first interval from its build
+month, not from month zero.
+
+**Semantics.** `vehicle_t::is_overhaul_needed()` returns true when
+`get_months_since_last_overhaul() > desc->get_max_months_between_overhauls()`.
+`vehicle_t::is_overhaul_nearly_due(percentage)` uses the same comparison on a percentage basis, so
+the depot warning and the "nearly due" display agree. `do_not_overhaul` continues to suppress the
+event. `air_vehicle_t::is_overhaul_needed()` ORs `max_takeoffs` with the base check, so an aircraft
+carrying both fields overhauls on whichever is reached first.
+
+**Code locations.** `descriptor/vehicle_desc.h` (field and getter), `descriptor/reader/vehicle_reader.cc`
+(reader, extended vehicle version 14), `descriptor/writer/vehicle_writer.cc` (writer, version 14),
+`vehicle/vehicle.h` (`get_months_since_last_overhaul`), `vehicle/vehicle.cc` (`is_overhaul_needed`,
+`is_overhaul_nearly_due`, the constructors and `overhaul()`). `[CODE simutrans-extended ex-15
+working tree, 2026-11-30]`
+
+**Pakset use.** Horses: `max_months_between_overhauls = 84` with
+`max_distance_between_overhauls = 0`. The aircraft C-checks carry their calendar limbs (A320 family
+20 months, 737 Classic 15, 737NG 24). Every other class keeps 0 and its distance trigger. The
+applied values are in [cost-balancing/dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md).
+
+**Compatibility.** The key is appended after the version 13 cost tail, so the vehicle descriptor
+gains extended version 14. An engine that predates the field loads the pak and ignores the trailing
+`uint16`, so the time trigger is inert on that engine. An engine that reads version 14 applies the
+trigger. The savegame layout does not change because `overhaul_time` and `last_overhaul_month` are
+already serialised.
+
+**Acceptance tests.**
+
+- A horse with 84 months and no distance trigger overhauls in month 85, not before.
+- A locomotive with 0 months and a distance trigger is unaffected.
+- An aircraft with `max_takeoffs` and 0 months still overhauls on the takeoff count.
+- An aircraft with both fields overhauls on whichever comes first.
+- A vehicle with `do_not_overhaul` set does not overhaul on the months trigger.
+- A new vehicle's first interval counts from its build month, not month 0.
+
+**Migration.** A savegame written before `overhaul_time` existed initialises it from the serialised
+value; the existing constructor sets it to the current month for a new vehicle. There is no separate
+migration for the months trigger beyond that constructor initialisation.
 
 ## Range stops and replenishment
 
@@ -74,6 +127,13 @@ The range-stop design replenishes every vehicle in the convoy with `range > 0` w
 - keep the spacing between replenishment points within the smallest range of the vehicles that serve the route.
 
 Where a pakset places `replenish_enable` is a realism decision. Road and rail refuelling is normally a depot or garage operation, so a pakset that follows the normal practice does not put the flag on road or rail station buildings; a convoy that needs to replenish visits a depot, which costs time and discards the load. Aircraft and ship replenishment normally happens at the stand or berth, so airports and ports carry the flag and passengers stay aboard. A road or rail halt facility is a deliberate service stop; its cost is the `replenishment_seconds` dwell, and the player chooses whether to use it. `replenish_enable` does not force the payload off; `discharge_payload` is the separate schedule flag for that.
+
+The measured replenishment times are in
+[cost-balancing/wear-report-replenishment](cost-balancing/wear-report-replenishment.md). The pakset
+sets `replenishment_seconds` on every vehicle with a non-zero range, using the class range-stop dwell
+in [cost-balancing/dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md); the airport aprons
+and terminal buildings carry `replenish_enable=1`. The stage-coach horse takes the full rest of the
+same horse (5,400 seconds), because the engine cannot exchange the tractive unit at a stop.
 
 The engine has one `range` field per vehicle. Steam locomotives have a coal range; a separate water range is not modelled. The open question is recorded below.
 
@@ -124,6 +184,11 @@ For a building facility, search `New/stations/` for `replenish_enable` and read 
 
 ## Open questions
 
+- Does `starting_availability` include the scheduled overhaul? The engine charges the overhaul
+  separately through `overhaul_month_tenths`, so a fleet return that counts vehicles under overhaul
+  in the availability downtime double-counts it. The convention in
+  [evidence-standards](evidence-standards.md) excludes the scheduled overhaul from the availability
+  field unless `overhaul_month_tenths` is 0.
 - Should the engine model a separate water range for steam locomotives, in addition to the coal range? The engine has one `range` field; the pakset has coal-range figures but no water-range source.
 - Should `replenishment_seconds` be a vehicle field, a facility field, or both? It is currently a vehicle field with a 60-second default.
 - Should a replenishment building have to be on the tile the convoy serves, or does any tile in the halt count? The current proposal counts any tile in the halt that carries a matching building.

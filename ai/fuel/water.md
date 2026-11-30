@@ -1,10 +1,10 @@
 ---
 status: draft
-verified: New ex-15 working tree @ 6d28e20d5
+verified: New ex-15 working tree, 2026-11-30 (BTCLordWarden recoded to diesel; SRInvictaOil added; see water-derivation §4.1)
 ---
 # Fuel consumption: water
 
-**Covers**: the `fuel_per_km` and `calibration_speed` values of the 341 objects in `New/boats/`,
+**Covers**: the `fuel_per_km` and `calibration_speed` values of the 342 objects in `New/boats/`,
 `New/boats/holds/`, `New/boats/boats192/` and `New/boats/boats224/`. Engine semantics and the unit
 convention: [fuel-consumption](../fuel-consumption.md).
 
@@ -12,12 +12,12 @@ convention: [fuel-consumption](../fuel-consumption.md).
 `diesel`, `petrol` and `bio`. `calibration_speed` is the object's own service speed, which is the
 pakset `speed` field. `range` is already set on many vessels and was not touched.
 
-## What the 341 objects are
+## What the 342 objects are
 
-They are not 341 ships. 156 are self-propelled hulls and ships, 134 are payload hold modules
+They are not 342 ships. 157 are self-propelled hulls and ships, 134 are payload hold modules
 (70 with no engine type and 64 sail-rigged holds such as `BrigAdd*` and `CarferryAdd*`), and 51 are
 independent unpowered or towed craft — dumb barges, tub boats, flyboats and the `TugBarge*` family.
-Fuel goes only on the 122 objects that have their own engine; the other 219 are zero, which is
+Fuel goes only on the 123 objects that have their own engine; the other 219 are zero, which is
 correct, because a dumb barge burns nothing.
 
 ## Method
@@ -48,7 +48,7 @@ mapping: [water-derivation](water-derivation.md).
 | Traction | Objects | Range of `fuel_per_km` |
 |---|---:|---|
 | coal steam | 53 | 1,990 g/km (steam narrowboat) to 303,325 g/km (SS *Great Eastern*) |
-| diesel | 61 | 500 mL/km (diesel narrowboat) to 172,891 mL/km (HSS 1500) |
+| diesel | 62 | 500 mL/km (diesel narrowboat) to 172,891 mL/km (HSS 1500) |
 | petrol | 6 | 3,423-3,446 mL/km |
 
 The two extremes are not errors: a narrowboat moves a few tonnes at walking pace and an ocean liner
@@ -56,20 +56,21 @@ of 18,900 tons displaces at 25 km/h.
 
 ## Two corrections made while applying the figures
 
-- **`BTCLordWarden`**, a 1951 oil-fired steam turbine, is coded `engine_type=steam` because the
-  pakset's convention codes turbine steamers as steam. Its researched figure is millilitres of oil
-  per kilometre, which would be priced against the coal series and come out about fifteen times too
-  cheap. It is stored as **184,600 g of coal-equivalent per km**, converted at 42.7 MJ/kg for oil and
-  29.3 MJ/kg for coal. That is the energy normalisation that the comment at the head of
-  `config/fuel.tab` already sanctions, and it charges the right sum while keeping the object's
-  identity.
+- **`BTCLordWarden`**, a 1951 oil-fired steam turbine, is now coded `engine_type=diesel` with
+  `fuel_per_km=150,799` millilitres of oil per kilometre. The diesel series is the oil series, so
+  the fuel is priced against oil rather than coal. The earlier treatment kept `engine_type=steam`
+  and stored 184,600 g of coal-equivalent per km; that charged the right sum by energy
+  normalisation but anchored the object to the coal series, which is the wrong price series for an
+  oil-fired ship. `SRInvicta` (coal 1939-46, oil 1946-52) remains coded as coal for the majority of
+  its life; a separate oil object would be needed for 1946-52.
 - **Three cargo variants of diesel craft carried `engine_type=steam`** — `LightweightDieselBargeOil`,
   `DieselNarrowboatOil` and `SemiDieselNarrowboatOil` — while all their siblings are diesel. The two
   lower-case ones are corrected to `diesel`; the third was `Diesel` with a capital D and is now lower
   case. Without the correction a diesel barge was priced as coal.
 
-`SRInvicta` burned coal from 1939 to 1946 and oil from 1946 to 1952. It is modelled as coal, which is
-what it burned for most of its life; period fidelity would need two objects.
+`SRInvicta` burned coal from 1939 to 1946 and oil from 1946 to 1952. The coal object remains as the
+1939-46 ship and retires after January 1946, with a one-month overlap with the oil object; the oil
+period is a separate object, `SRInvictaOil`, introduced in January 1946 and reached by auto-upgrade.
 
 ## Gaps and doubts
 

@@ -1,0 +1,316 @@
+---
+status: draft
+verified: New ex-15 working tree, 2026-11-30; the engine definitions read at
+  simutrans-extended ex-15 working tree, 2026-11-30
+---
+# Evidence standards for balancing data
+
+**Covers**: the binding rule for every value written to a pakset `.dat` file for balancing: the
+definition of the field quantity, the evidence that may support it, the target-row schema, the
+application gate and the review checklist. It applies to cost, maintenance, availability, wear,
+replenishment, capacity, speed and every other field that changes the game's behaviour.
+
+**Why the rule exists.** A field represents one quantity. A value that measures a different quantity
+cannot be applied as if it measured the field, and an analogue borrowed from another class or era is
+not evidence for the class it is written to. The 2026-11-30 availability pass is the worked failure:
+a spare ratio, two single-date counts of locomotives under repair and one modern fleet figure were
+averaged or copied into `starting_availability`, a field that represents the proportion of active
+service time a vehicle is fit for revenue traffic. None of those observations measures that
+proportion. The result was a set of numbers that looked precise and meant nothing. The research
+record is [wear-report-availability](cost-balancing/wear-report-availability.md); the applied pass is
+[dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md).
+
+## Terms
+
+- **Field quantity**: the exact physical or operational quantity an engine field represents, with
+  its unit, numerator and denominator. The canonical definition is in the field register below and
+  in [engine-feature-gaps](engine-feature-gaps.md).
+- **Direct observation**: a measurement of the field quantity itself, over the population and period
+  to which the value will be applied.
+- **Proxy**: an observation of a different quantity, converted to the field quantity by a stated
+  function whose assumptions can be checked.
+- **Analogue**: a value borrowed from another class, era, mode or vehicle because the target has no
+  observation. An analogue is a note about where to search next; it is not a value for the target.
+- **Comparable observations**: observations of the same field quantity, over the same population and
+  the same period. Observations of different quantities or populations are not comparable.
+- **Class**: a group of like vehicles within a waytype and traction type that share the maintenance
+  regime, duty, era and technology that determine the field quantity. A class is a subset of the
+  waytype/traction type, not the whole type. A value that covers most of a waytype/traction type is
+  a type average, not a class estimate.
+- **Applied value**: the number written to the `.dat` file.
+- **Evidence grade**: the claim tag from [claim-tags](claim-tags.md): `MEASURED`, `STATED`,
+  `DERIVED`, `ESTIMATE` or `UNAVAILABLE`.
+- **Target row**: one object, field and value in a target CSV read by the `.dat` pass.
+- **Application gate**: the automated check that refuses a target row that does not meet this
+  standard.
+
+## The standard
+
+1. **Define the field quantity before any research.** The definition states the quantity, its unit,
+   its numerator, its denominator and the population and period it covers. A field without a
+   registered definition is not researched or applied.
+2. **Measure the field quantity.** A direct observation of the field quantity is the only evidence
+   that can carry a `MEASURED` grade.
+3. **A proxy must state its conversion.** A proxy is admissible only when the conversion from the
+   observed quantity to the field quantity is written down, its assumptions are testable, and the
+   row carries `DERIVED` with the arithmetic. A proxy without a conversion is `UNAVAILABLE`.
+4. **An analogue is never a class value.** An analogue may be recorded in the notes as a route to
+   evidence. It may be applied only with a recorded `[USER-DIRECTION:date]` that names the analogue
+   and accepts it. The target row then carries `ESTIMATE` with the analogue named in the basis, and
+   the application gate still refuses it unless the user direction is recorded.
+5. **Do not average incomparable observations.** Two fleet counts from different companies, a
+   backlog year and a normal year, or a guarantee and an outturn are not a sample of one quantity.
+   Report the range, state which observation the chosen point represents and why, or leave the
+   field `UNAVAILABLE`. A mean of incomparable numbers is not a central estimate.
+6. **Disaggregate to the class.** A value applies only to a class of like vehicles: the same
+   maintenance regime, duty, era and technology. A class is a minority of its waytype/traction type.
+   A value that covers most of a waytype/traction type is a type average, not a class estimate, and
+   is refused unless the research shows that every member of the type shares the regime. When the
+   regimes differ, compute separate values or leave the field `UNAVAILABLE`.
+7. **Show the arithmetic.** Every `DERIVED` or `ESTIMATE` row states its components, their sources
+   and the formula. A reader must be able to reproduce the applied value from the row.
+8. **Grade every row and state what would move it.** `ESTIMATE` carries the rung from
+   [wear-research-brief](cost-balancing/wear-research-brief.md) and a direction. `UNAVAILABLE` is a
+   valid research result and cannot be applied.
+9. **Carry the provenance chain.** A target row names the field definition, the observed quantity,
+   the source, the conversion, the grade, the approver and the date. A value with no chain is not
+   applied.
+10. **Pass the application gate.** The `.dat` pass runs `validate_evidence.py` and
+    `dat_pass.py --require-evidence`; a row that fails is corrected or withdrawn. The gate is
+    mandatory for every balancing pass.
+11. **Audit after application.** A sample of the applied values is checked against the field
+    definition. A mismatch is a defect in the research or the pass, fixed at the source; it is not
+    relabelled as a calibration choice.
+12. **A defect in the evidence is a defect in the value.** When a value is found not to measure the
+    field quantity, the value is withdrawn. The correction is a new observation or a stated
+    conversion, not a new word for the old value.
+
+## What a class is
+
+A class is a group of like vehicles inside a waytype and traction type. The group is defined by the
+factors that determine the field quantity: the maintenance regime, the duty, the era and the
+technology. A class estimate is a value for that group, not for every vehicle of the waytype or
+traction type.
+
+The distinction matters because a waytype/traction type contains several regimes. Steam locomotives
+include express 4-6-0s, heavy freight 2-8-0s, shunting tanks, industrial locomotives and narrow-gauge
+engines. Their washout intervals, preparation times, overhaul intervals and failure rates differ.
+A single value for "steam locomotive" is a type average; it is not a class estimate for any of those
+groups. The same applies to diesel locomotives (Type 1 to Type 5, pre-1960 to modern), electric
+locomotives (AC and DC, express and freight), multiple units (first generation, BR era, modern; DMU
+and EMU), carriages (Victorian to modern, suburban to express), wagons (wooden, steel, hopper,
+container), trams (horse, steam, early electric, modern light rail), road vehicles (early petrol,
+diesel, modern; stage, city, express), ships (coastal, deep-sea, motor, sail, ferry, fast craft,
+canal) and aircraft (piston, turboprop, narrow-body, wide-body, pre-1945, light, airship).
+
+A research pass therefore produces a **class table**: class name, era, duty and technology, the
+member objects or matching rule, the count of members, the share of the waytype/traction type, and
+the value with its components. A class that covers most of its waytype/traction type is a type
+average and is refused unless the research demonstrates that every member shares the regime. The
+application gate treats a class covering more than half of its type as a type average and rejects
+it; a class covering more than a quarter is reviewed against the regime test.
+
+The 2026-11-30 pass failed this test. It applied one steam value to 428 locomotives across express,
+freight, shunting, industrial and narrow-gauge groups and three eras, and one road value to 689
+vehicles across buses, coaches, lorries, vans and trailers. Those were type averages presented as
+class values.
+
+## Interpolation, extrapolation and inheritance
+
+A class with no measurement may still take a value when its type or subtype has a measured trend. The
+user has directed this for the availability research (2026-11-30). The method hierarchy is:
+
+1. **Measured**: a direct observation of the field quantity for the class.
+2. **Derived**: a proxy with a stated conversion, or arithmetic on measured components.
+3. **Interpolated**: a value between two known classes of the same type or subtype, placed by
+   introduction date. The trend is monotonic: a newer class has equal or better availability unless
+   the qualitative evidence says otherwise.
+4. **Inherited**: a value taken from a contemporary class with the same maintenance regime, duty and
+   era, where the class has no figure of its own and the research has no basis for an interpolation.
+5. **Extrapolated**: a value beyond the known range of the type or subtype, with a stated bound.
+6. **Unavailable**: no value is written; the engine default applies and the gap is recorded.
+
+The rules:
+
+- Every observed value records its **anchor**: the life stage it represents, as `new`, `mid-life`,
+  `end-of-life` or a fleet average with its year range. An end-of-life fleet average is a lower
+  bound for the class, not the value at the start of a cycle. An interpolation uses values from the
+  same anchor; mixing a new-build figure with an end-of-life figure is not an interpolation.
+- The applied `starting_availability` uses the anchor that matches the object's service role, and
+  the basis names the anchor and its years. The engine's `starting_availability` is the value at the
+  start of an overhaul cycle; a whole-life average is used as both endpoints only under the flat
+  policy, which the row states.
+- An interpolated value lies within the known low-high range of its type or subtype. A value outside
+  that range is an extrapolation and needs a stated bound and a direction.
+- A qualitative or anecdotal adjustment may move a class off the trend line within the range. The
+  basis names the evidence, the direction and the amount.
+- An inherited value requires the same maintenance regime, duty and era in the source class; the
+  basis names the source class and the user direction that permits the inheritance.
+- Every interpolated, inherited or extrapolated value carries a confidence level: `high` for a
+  measured value, `medium` for a derived value, `low` for an interpolated value, `very low` for an
+  inherited or extrapolated value.
+- The method and confidence are recorded in three places: the synthesis document, the target CSV, and
+  the `.dat` trailing comment on the field line. The comment names the method and the classes between
+  which the value was placed.
+- The application gate requires `method` and `confidence` for an availability row and rejects a value
+  outside the row's stated low-high band.
+
+### Age curves
+
+An availability observation records the age of the vehicle it measures. Observations at different
+ages are not comparable until they are normalised with a class or type curve. Where two or more age
+points exist, a class curve is fitted; where one exists, a donor slope from the same type and
+generation is used and the row is marked `interpolated`. The curve sets `starting_availability` at
+the cycle start and `minimum_availability` at the overhaul interval; `availability_decay_start_km`
+is 0 unless a flat period is measured. The lifetime decline across overhauls is not representable by
+the current fields and is recorded as an engine gap. The method and the per-type data are in
+[wear-availability-curves](cost-balancing/wear-availability-curves.md).
+
+## Field register
+
+The register is the canonical list of field quantities. A research brief quotes the definition of
+every field it researches. This table covers the fields in current balancing use; a new field is
+added before it is researched.
+
+| Field | Object | Quantity | Unit and denominator | Definition |
+|---|---|---|---|---|
+| `starting_availability`, `minimum_availability` | vehicle | Share of active service time for which the vehicle is fit for revenue traffic. Downtime includes washouts, preparation and disposal, examinations, unscheduled repairs and waiting. The scheduled overhaul is carried by `overhaul_month_tenths` and is excluded from this field unless that field is set to 0. | Per cent; `active service hours / (active service hours + downtime hours)`. The engine's denominator excludes depot storage, layover, maintenance and overhaul (`vehicle_t::get_maintenance_duration`). | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
+| `availability_decay_start_km`, `availability_decay_start_takeoffs` | vehicle | Point in the overhaul cycle at which availability begins to fall. | Game km or takeoffs from the last overhaul. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
+| `maintenance_interval_km` | vehicle | Distance between the first depot-level periodic examinations, not the daily check and not the annual rung. | Game km. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
+| `max_distance_between_overhauls` | vehicle | Distance between heavy works events, converted from the historical interval at the class duty. | Game km. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
+| `max_months_between_overhauls` | vehicle | Calendar interval between heavy works events, whether or not the vehicle is used. | Game months. | [engine-feature-gaps](engine-feature-gaps.md#time-based-overhaul-interval) |
+| `overhaul_month_tenths` | vehicle | Out-of-service time for one heavy works event. | Tenths of a game month. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
+| `max_running_cost` | vehicle | Per-kilometre running cost at the end of the overhaul cycle, as an absolute value. | Raw cost per km; the base is `runningcost`. | [vehicle-cost-model](vehicle-cost-model.md), [maintenance-decomposition](vehicle-cost/maintenance-decomposition.md) |
+| `replenishment_seconds` | vehicle | Dwell at a range stop, including every part of the replenishment event the engine keeps with the same vehicle. | Seconds. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
+| `cost` | vehicle, way, building, etc. | Purchase or construction price of the object itself, excluding crew, fuel and station staff. | Raw cost; the cost scope is in [cost-balancing-register](cost-balancing-register.md). | [vehicle-cost-model](vehicle-cost-model.md) |
+| `fixed_cost` | vehicle | Monthly standing cost of the object itself. | Raw cost per game month. | [vehicle-cost-model](vehicle-cost-model.md) |
+| `runningcost` | vehicle | Per-kilometre cost of the object itself at the start of the overhaul cycle. | Raw cost per km. | [vehicle-cost-model](vehicle-cost-model.md) |
+
+**Overhaul double counting.** The engine charges the routine-maintenance wait through
+`vehicle_t::get_maintenance_duration()` and the scheduled overhaul through `overhaul_month_tenths`.
+A fleet return or time budget that includes overhauls in the availability downtime must state which
+component it covers. If it includes the overhaul, either set `overhaul_month_tenths` to 0 or net the
+overhaul out of the availability figure; otherwise the overhaul is charged twice. The current time
+budgets and the BR stock-and-under-repair returns include the overhaul, so their availability values
+are not applied until the convention is settled.
+
+## Target-row schema
+
+A target CSV carries these columns:
+
+| Column | Content |
+|---|---|
+| `dat_file`, `base_name`, `obj`, `field`, `value` | The target, as today. |
+| `grade` | `MEASURED`, `STATED`, `DERIVED`, `ESTIMATE`. `UNAVAILABLE` is allowed in a research register and refused in a target file. |
+| `basis` | The quantity observed, the population and period, and the arithmetic. An analogue is named as an analogue and is not a basis. |
+| `source` | The source title, reference, date and URL. |
+| `conversion` | How the observed quantity becomes the field quantity. `direct` for a direct observation. |
+| `method` | `measured`, `derived`, `interpolated`, `inherited` or `extrapolated`. |
+| `confidence` | `high`, `medium`, `low` or `very low`. |
+| `anchor` | `new`, `mid-life`, `end-of-life` or `fleet-average`. The life stage the value represents. |
+| `anchor_years` | The years or age range the anchor covers, for example `1965-1975` or `0-10 years`. |
+| `comment` | The trailing `.dat` comment that records the method, the confidence and the classes used. |
+| `class` | The class name from the research class table. |
+| `class_scope` | The member objects or the matching rule that identifies the class. |
+| `class_share` | The percentage of the waytype/traction type that the class covers. |
+| `status` | `proposed`, `approved` or `applied`. |
+| `approved_by`, `approved_date` | The user direction that approved the value, where the grade is `ESTIMATE` or an analogue is used. |
+
+The existing cost and wear target files predate the schema. New passes use it; a pass that touches
+a field in the register is migrated to it before the values are changed again.
+
+## Application gate
+
+`validate_evidence.py` reads a target CSV and refuses it when:
+
+- the field is absent from the register;
+- the grade is `UNAVAILABLE` or missing;
+- `basis` is empty, or is only an analogue or a fleet ratio;
+- `conversion` is empty for `DERIVED` or `ESTIMATE`;
+- an availability row does not state a time budget (active service hours and downtime hours) or a
+  direct time measurement;
+- an availability row does not name its class, class scope and class share, or the class covers
+  more than half of its waytype/traction type;
+- an availability row has no `method` or `confidence`, or its value lies outside its stated low-high
+  band;
+- a value is applied to a class whose subclasses have different maintenance regimes and the row
+  does not name the subclass or regime;
+- `approved_by` is empty for an `ESTIMATE` or an analogue.
+
+`dat_pass.py --require-evidence` applies the same checks at write time and refuses the whole file
+if any row fails. A research proposal may be checked with `validate_evidence.py --proposal`, which
+reports a missing approval as a warning; the write gate uses the strict mode and requires the
+approval. The gate is a floor, not a substitute for the review checklist.
+
+## Review checklist
+
+Before a pass:
+
+- [ ] Every field has a registered quantity and the research brief quotes it.
+- [ ] Every target row has a grade, a basis, a source, a conversion, a method, a confidence and a status.
+- [ ] No `UNAVAILABLE` row and no unapproved analogue is present.
+- [ ] The class table lists each class, its members, its count and its share of the waytype/traction
+  type; no class is a type average.
+- [ ] The regime table shows that each value's population matches the objects it is applied to.
+- [ ] The arithmetic in every `DERIVED` or `ESTIMATE` row reproduces the value.
+- [ ] `validate_evidence.py` and a `dat_pass.py` dry run pass.
+- [ ] The intended change is presented to the user under [pakset-compatibility](pakset-compatibility.md)
+  before it is written.
+
+After a pass:
+
+- [ ] The applied values match the target file.
+- [ ] A sample audit checks the applied values against the field definition.
+- [ ] The pass document records the values, the grades, the conversions and the open gaps.
+- [ ] The provenance records of the affected docs are updated.
+
+## Worked example: availability
+
+The field quantity is the share of active service time for which a vehicle is fit for revenue
+traffic. The engine's denominator excludes depot storage, layover, maintenance and overhaul. A steam
+locomotive's downtime includes boiler washouts, daily preparation and disposal, shed examinations,
+the general overhaul, unscheduled repairs and waiting. A time budget states each component in hours
+a year and divides active service hours by active service hours plus downtime.
+
+The value is for a class, not for every steam locomotive. A class such as GWR Halls on express work,
+LMS Black Fives on mixed traffic, WD Austerity 2-8-0s on freight, industrial tank engines on
+shunting, or narrow-gauge engines on a light railway has its own washout interval, preparation time,
+overhaul interval and duty. The class shares those components; the next class does not. A pass that
+gives all steam locomotives one value has produced a type average.
+
+The observations that do **not** measure that quantity, and are therefore not admissible as the
+applied value:
+
+- a spare ratio, which is the share of a fleet held above peak requirement;
+- a single-date count of vehicles under repair, which is a stock of unavailable vehicles and counts
+  idle vehicles as available;
+- a guarantee or specification forecast, which is not an outturn;
+- a fleet-average percentage with no time accounting;
+- an analogue from another class, era or mode.
+
+The correction is a component time budget with each component sourced, or `UNAVAILABLE` with the
+route to the missing component. The time-budget reports are being prepared in
+`New/ai/cost-balancing/`: `wear-steam-availability-research.md`,
+`wear-road-availability-research.md`, `wear-rail-traction-availability-research.md`,
+`wear-rail-unpowered-availability-research.md`, `wear-ship-availability-research.md`,
+`wear-aircraft-availability-research.md` and `wear-bio-availability-research.md`. The consolidated
+class values and interpolations are in
+[wear-availability-synthesis](cost-balancing/wear-availability-synthesis.md); the age-curve method is
+in [wear-availability-curves](cost-balancing/wear-availability-curves.md).
+
+## Enforcement
+
+- Project hard rule 12 in `AGENTS.md` binds every session to this standard.
+- Every research brief in [cost-balancing](cost-balancing/handoff.md) quotes the field quantity and
+  links this document.
+- `validate_evidence.py` and `dat_pass.py --require-evidence` are the automated gate.
+- A pass without the review checklist is not applied.
+
+## Open questions
+
+- Should the gate apply to capacity and speed changes, which use the existing object fields rather
+  than the balancing cost fields? The same definition-first rule applies; the register needs their
+  quantities.
+- How should a field with no possible source be handled: the engine default plus a recorded
+  `UNAVAILABLE`, or a user-directed convention? The current practice is the engine default plus a
+  recorded gap.

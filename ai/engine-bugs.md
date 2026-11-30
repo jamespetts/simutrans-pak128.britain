@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ 9fdefa153
+verified: simutrans-extended ex-15 @ 9fdefa153; get_maintenance_duration read in the ex-15
+  working tree, 2026-11-30
 ---
 # Engine bugs
 
