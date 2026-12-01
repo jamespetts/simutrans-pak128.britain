@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ bdfdc8311; New ex-15 @ 8d0603d81
+verified: simutrans-extended ex-15 @ f230ac0e15; New ex-15 @ 8d0603d81
 ---
 # Cost of capital
 
@@ -66,8 +66,12 @@ The engine roadmap sets out, in substance:
 
 Two things, neither of them the feature.
 
-- **A starting windfall.** `starting_money` in `config/simuconf.tab`, inflation-adjusted through
-  the `general` index, is granted at the start. `[CODE simutrans-extended ex-15 @ bdfdc8311]`
+- **A starting windfall.** `finance_t` grants the player the figure from
+  `settings_t::get_starting_money` at company founding. A positive `starting_money` in
+  `config/simuconf.tab` applies to every year. When `starting_money` is zero,
+  `settings_t::get_starting_money` returns the entry for the starting year from the
+  `starting_money[]` table. `config/prices.tab` does not index either figure.
+  `[CODE simutrans-extended ex-15 @ f230ac0e15]`
 - **An overdraft.** `finance_t::book_interest_monthly` charges interest each month on a negative
   balance at `get_overdraft_rate_percent()` over twelve months, which is the `base rate` series
   plus `overdraft_percent_above_base_rate`, default 2. `finance_t::can_afford` lets a player spend
