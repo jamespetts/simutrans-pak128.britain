@@ -821,12 +821,16 @@ auto_connect_industries_and_attractions_by_road = 4
 
 ################################## Finance settings #################################
 
-# Starting money of the player. Given in Credit cents (1/100 Cr)
-# This varies by year: more starting money is available in later years.
-# The figures are not indexed through config/prices.tab.
-starting_money[0]=1750,25000000,1
-starting_money[1]=1900,30000000,1
-starting_money[2]=2000,40000000,1
+# Starting money is a per-year series in nominal Simucents. The engine interpolates
+# linearly and does not index it (engine commit f230ac0e15), so the nominal values must
+# be written here. The 1900 anchor is 2,500,000 Simucents = 25,000 Simucredits, the cost
+# of the smallest viable business: one road depot and two small lorries, with working
+# capital. The full fourteen-point series is in New/ai/equity-finance-engine.md; the
+# engine's array holds ten entries, so this interim uses the three principal anchors
+# until the array is enlarged.
+starting_money[0]=1750,1400000,1
+starting_money[1]=1900,2500000,1
+starting_money[2]=2000,182550000,1
 
 # Maintenance costs of buildings
 # This is also in credit cents

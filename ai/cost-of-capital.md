@@ -1,11 +1,12 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ f230ac0e15; New ex-15 @ 8d0603d81
+verified: simutrans-extended ex-15 @ f230ac0e15; New ex-15 working tree, 2026-12-01
 ---
 # Cost of capital
 
 **Covers**: the planned borrowing and equity mechanism, what exists in the engine today, the gap
-between the two, and the pakset-side evidence and settings the feature will need.
+between the two, and the pakset-side evidence and settings the feature will need. The equity
+layer and the dividend policy are specified in [equity-finance-design](equity-finance-design.md).
 
 The design is recorded in the engine's own roadmap, `ai/project-roadmap.md`, section "Cost of
 capital". This document does not replace it; it records the state of play and what the pakset must
@@ -109,6 +110,23 @@ historical evidence belongs, and it is the pakset's job to say what a railway pa
   balance test.
 - Ship dividends of 5 to 8 per cent in 1910 and 1912, from two tramp companies, recorded in
   [ship-maintenance](vehicle-cost/ship-maintenance.md).
+- Founding capital and time-to-dividend for the two British pioneer main lines, recorded in
+  [railway-founding-capital](railway-founding-capital.md): the Liverpool and Manchester spent
+  £739,185 by May 1830 (about £12,152 per route km in 1900 money) and first declared a
+  dividend for the half-year to June 1831, within about ten months of opening; the Great Western
+  spent £4.5-6.15m to its 1841 through opening (about £19,621-27,215 per route km in 1900
+  money) and first paid a dividend in 1843. Both raised roughly twice as much share capital
+  as loan capital, the loans capped at one third of the shares. That evidence sizes the
+  facility against months of operating loss and construction overrun (both lines overspent
+  their estimates 1.8-2.5 times), and prices the first line at the L&M level.
+- Why that share/loan split existed, and what it implies for the feature, recorded in
+  [railway-finance-structure](railway-finance-structure.md): the equity dominance was
+  fundamental during construction (no revenue to service a fixed charge; overruns of 1.3-2.5
+  times absorbed by calls) and institutional in its detail (the statutory one-third loan cap
+  with the half-paid-up condition; no railway debenture market at the L&M's 1826 promotion,
+  £1.375m of L&B mortgages placed at 4 per cent by 1840; the Exchequer Bill Loan Commissioners
+  as the lender of last resort at 5 per cent above market). The design routes for a single
+  player — pooled grant, profit-linked share instrument, cheap long bonds — are set out there.
 
 None of these is a lending rate. A research task is needed before the feature can be calibrated.
 
