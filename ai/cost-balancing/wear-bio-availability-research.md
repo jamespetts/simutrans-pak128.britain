@@ -219,12 +219,15 @@ classes are beside them. The record is [dat-pass-2026-11-30](dat-pass-2026-11-30
 Every horse figure is an `ESTIMATE` at rung 5 whose value is set by an assumed sick-day count.
 Under [evidence-standards](../evidence-standards.md) rule 8 an `ESTIMATE` carries the rung and
 cannot be applied without a recorded user direction, and rule 4 refuses an analogue outright. The
-applied value on all 35 horses and all 9 human-powered objects is therefore the engine default of
-100, which is not a measurement either. The omnibus value is the only class value in this area that
+applied value is 96 or 95 on the 35 horses and 97/93 on the three human-powered classes. The horse
+values are flat pairs and are the standing policy in
+[horse-availability-policy-2026-12-01](horse-availability-policy-2026-12-01.md); the levels here are the time budgets
+that policy uses. The omnibus value is the only class value in this area that
 is derived from a measurement of the field's neighbourhood rather than from an analogue.
 
 **What this would change in play.** At 96.4 the engine charges 3.7 per cent of active service time
-as maintenance, against nil today; at 80 the horse-drawn omnibus is charged 25 per cent. Both are
+As maintenance, the engine now charges 3.7 per cent of active service time at 96.4; at 80 the
+horse-drawn omnibus is charged 25 per cent. Both are
 small beside the 84-month replacement cost already applied to every horse.
 
 ## What would move each row

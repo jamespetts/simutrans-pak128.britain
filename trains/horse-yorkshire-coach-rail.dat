@@ -26,9 +26,10 @@ fixed_cost=3785
 initial_overhaul_cost=181676
 max_overhaul_cost=181676
 overhauls_before_max_cost=1
-max_distance_between_overhauls=0
-starting_availability=96 # availability: interpolated 96%; Rail shunting horse; low confidence
-minimum_availability=96 # availability: interpolated 96%; Rail shunting horse; low confidence
+max_distance_between_overhauls=0 # overhaul: distance trigger 0; a horse's overhaul is its death and replacement, time-based at 84 months; DERIVED, user direction 2026-12-01
+starting_availability=96 # availability: flat 96%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
+minimum_availability=96 # availability: flat 96%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
+max_running_cost=0 # running cost: cap 0 = runningcost; the animal rule has no distance-based maintenance; DERIVED, very low confidence
 max_months_between_overhauls=84
 overhaul_month_tenths=1
 

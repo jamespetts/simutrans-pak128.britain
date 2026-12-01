@@ -27,9 +27,10 @@ fixed_cost=3785
 initial_overhaul_cost=272513
 max_overhaul_cost=272513
 overhauls_before_max_cost=1
-max_distance_between_overhauls=0
-starting_availability=95 # availability: derived 95%; Tram horse; very low confidence
-minimum_availability=95 # availability: derived 95%; Tram horse; very low confidence
+max_distance_between_overhauls=0 # overhaul: distance trigger 0; a horse's overhaul is its death and replacement, time-based at 84 months; DERIVED, user direction 2026-12-01
+starting_availability=95 # availability: flat 95%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
+minimum_availability=95 # availability: flat 95%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
+max_running_cost=0 # running cost: cap 0 = runningcost; the animal rule has no distance-based maintenance; DERIVED, very low confidence
 max_months_between_overhauls=84
 overhaul_month_tenths=1
 sound=colin-taft-horse-tram.wav
@@ -92,9 +93,10 @@ fixed_cost=7570
 initial_overhaul_cost=545027
 max_overhaul_cost=545027
 overhauls_before_max_cost=1
-max_distance_between_overhauls=0
-starting_availability=95 # availability: derived 95%; Tram horse; very low confidence
-minimum_availability=95 # availability: derived 95%; Tram horse; very low confidence
+max_distance_between_overhauls=0 # overhaul: distance trigger 0; a horse's overhaul is its death and replacement, time-based at 84 months; DERIVED, user direction 2026-12-01
+starting_availability=95 # availability: flat 95%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
+minimum_availability=95 # availability: flat 95%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
+max_running_cost=0 # running cost: cap 0 = runningcost; the animal rule has no distance-based maintenance; DERIVED, very low confidence
 max_months_between_overhauls=84
 overhaul_month_tenths=1
 sound=colin-taft-horse-tram.wav

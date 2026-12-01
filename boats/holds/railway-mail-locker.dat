@@ -46,6 +46,7 @@ FreightImage[N]=../images/holds.1.1,56,48
 FreightImage[NE]=../images/holds.1.1,64,48
 
 runningcost=0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 fixed_cost=148
 initial_overhaul_cost=0
 max_overhaul_cost=0
@@ -96,6 +97,7 @@ FreightImage[NW]=../images/holds.1.1,48,40
 FreightImage[N]=../images/holds.1.1,56,48
 FreightImage[NE]=../images/holds.1.1,64,48
 runningcost=0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0

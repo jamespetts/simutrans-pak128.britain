@@ -19,8 +19,9 @@ initial_overhaul_cost=44006
 max_overhaul_cost=87810
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
-starting_availability=80 # availability: derived 80%; Horse-drawn omnibus; medium confidence
-minimum_availability=80 # availability: derived 80%; Horse-drawn omnibus; medium confidence
+starting_availability=87 # availability: 87/74 within-cycle pair; defect-ramp on the 80 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
+minimum_availability=74 # availability: 87/74 within-cycle pair; defect-ramp on the 80 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=5
 intro_year=1881
 intro_month=8

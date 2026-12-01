@@ -22,8 +22,9 @@ initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=64 # availability: 64/58 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
+minimum_availability=58 # availability: 64/58 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=30

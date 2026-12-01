@@ -1,5 +1,6 @@
 obj=vehicle
 name=SealinkHorsaAddMail
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=40
@@ -47,6 +48,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 -------------
 obj=vehicle
 name=SealinkHorsaAddPiece
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=40
@@ -94,6 +96,7 @@ FreightImage[NE]=../images/holds.1.7,64,64
 -------------
 obj=vehicle
 name=SealinkHorsaAddCool
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=40

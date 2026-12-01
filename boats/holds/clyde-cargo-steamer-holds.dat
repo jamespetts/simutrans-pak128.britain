@@ -1,6 +1,7 @@
 # See http://www.gjenvick.com/SteamshipArticles/ShipTonnage/1920-CargoAndCarryingCapacity.html#axzz37TvMXPau for capacities
 obj=vehicle
 name=ClydeCargoSteamerAddMail
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=25
@@ -56,6 +57,7 @@ FreightImage[NE]=../images/holds.1.1,64,0
 -------------
 obj=vehicle
 name=ClydeCargoSteamerAddBulk
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=25
@@ -152,6 +154,7 @@ FreightImage[0][NE]=../images/holds.1.3,64,0
 -------------
 obj=vehicle
 name=ClydeCargoSteamerAddLong
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=25
@@ -218,6 +221,7 @@ FreightImage[0][NE]=../images/holds.0.5,64,0
 -------------
 obj=vehicle
 name=ClydeCargoSteamerAddPiece
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=25
@@ -273,6 +277,7 @@ FreightImage[NE]=../images/holds.1.7,64,0
 -------------
 obj=vehicle
 name=ClydeCargoSteamerAddCool
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=25
@@ -328,6 +333,7 @@ FreightImage[NE]=../images/holds.1.6,64,0
 -------------
 obj=vehicle
 name=ClydeCargoSteamerAddLivestock
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=25
