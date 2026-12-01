@@ -22,8 +22,9 @@ initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
-starting_availability=92 # availability: interpolated 92%; Wooden wagon; low confidence
-minimum_availability=92 # availability: interpolated 92%; Wooden wagon; low confidence
+starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
+minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=16

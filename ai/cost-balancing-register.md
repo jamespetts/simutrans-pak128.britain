@@ -44,6 +44,35 @@ fleet percentage. The class-level time-budget research, the interpolations and t
 [cost-balancing/wear-availability-synthesis](cost-balancing/wear-availability-synthesis.md) and
 [cost-balancing/wear-availability-curves](cost-balancing/wear-availability-curves.md).
 
+**The availability gradient programme.** An audit on 2026-12-01 found 3,535 of 3,666 vehicle
+sections flat, 174 of 177 classes entirely flat, and no researched non-zero decay start. A flat
+pair is the engine's no-decay branch, not a research result. The finding, the per-class record and
+the area research programme are in
+[cost-balancing/availability-flatness-audit](cost-balancing/availability-flatness-audit.md). The
+first correction, the Class 50's delayed decay, is in
+[cost-balancing/availability-gradient-class50-pass-2026-12-01](cost-balancing/availability-gradient-class50-pass-2026-12-01.md).
+The programme closed on 2026-12-01. The only flat pairs left are the 35 horse sections, and those
+are flat by policy: a horse is biological, its availability is the time to shoe it and the time to
+sleep, neither of which changes with age, and its overhaul is its death and replacement at full
+capital. The policy is
+[cost-balancing/horse-availability-policy-2026-12-01](cost-balancing/horse-availability-policy-2026-12-01.md);
+the last curved classes are in
+[cost-balancing/wear-residual-gradients](cost-balancing/wear-residual-gradients.md).
+
+**The zero running cost cap.** The availability work exposed a cost defect: `max_running_cost`
+defaults to 65,535 raw a kilometre, and 944 vehicle sections whose running cost is zero carried no
+cap, so their per-kilometre charge ramped from nothing to the highest rate in the pakset. Under
+`[USER-DIRECTION:2026-12-01]` every vehicle section with a zero running cost now carries
+`max_running_cost=0`. Population, rule and application record:
+[cost-balancing/running-cost-cap-pass-2026-12-01](cost-balancing/running-cost-cap-pass-2026-12-01.md).
+Three human-powered sections with a non-zero running cost remain uncapped.
+
+**The measured-cost reconciliation.** The 2026-12-01 TRB correction found that the 2026-11-29 cost
+pass had not reconciled every class to its measured maintenance figure: the Class 37, 55 and 87
+were inconsistent with the Class 47 and with each other. All four now share the Class 47's
+measured scale. The record is
+[cost-balancing/trb-measured-cost-pass-2026-12-01](cost-balancing/trb-measured-cost-pass-2026-12-01.md).
+
 ## Continuous brakes
 
 The `Continuous brakes` sheet in each workbook records the fitted and unfitted carriage pairs and

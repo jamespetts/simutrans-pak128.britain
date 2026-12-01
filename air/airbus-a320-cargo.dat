@@ -24,8 +24,9 @@ initial_overhaul_cost=29764705
 max_overhaul_cost=59529208
 overhauls_before_max_cost=4
 max_distance_between_overhauls=239185 # aircraft overhaul: heavy check 26,000 FH
-starting_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
-minimum_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
+starting_availability=98 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+minimum_availability=97 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=18000 # aircraft overhaul: heavy check cycle limit
 max_months_between_overhauls=144 # aircraft overhaul: heavy check calendar limb
 overhaul_month_tenths=8
@@ -83,8 +84,9 @@ initial_overhaul_cost=4122217 # family recomputation: airbus-a320-2
 max_overhaul_cost=34351810 # family recomputation: airbus-a320-2
 overhauls_before_max_cost=4 # family recomputation: airbus-a320-2
 max_distance_between_overhauls=239185 # aircraft overhaul: heavy check 26,000 FH
-starting_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
-minimum_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
+starting_availability=98 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+minimum_availability=97 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=18000 # aircraft overhaul: heavy check cycle limit
 max_months_between_overhauls=144 # aircraft overhaul: heavy check calendar limb
 overhaul_month_tenths=8 # family recomputation: airbus-a320-2
@@ -142,8 +144,9 @@ initial_overhaul_cost=4122217 # family recomputation: airbus-a320-2
 max_overhaul_cost=34351810 # family recomputation: airbus-a320-2
 overhauls_before_max_cost=4 # family recomputation: airbus-a320-2
 max_distance_between_overhauls=239185 # aircraft overhaul: heavy check 26,000 FH
-starting_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
-minimum_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
+starting_availability=98 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+minimum_availability=97 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=18000 # aircraft overhaul: heavy check cycle limit
 max_months_between_overhauls=144 # aircraft overhaul: heavy check calendar limb
 overhaul_month_tenths=8 # family recomputation: airbus-a320-2

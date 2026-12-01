@@ -35,8 +35,8 @@ initial_overhaul_cost=413009
 max_overhaul_cost=1239229
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
-starting_availability=49 # availability: derived 49%; Steam locomotive, Express duty, pre1923 era (unnamed classes); very low confidence
-minimum_availability=49 # availability: derived 49%; Steam locomotive, Express duty, pre1923 era (unnamed classes); very low confidence
+starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=18
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
@@ -124,8 +124,9 @@ initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
-starting_availability=100
-minimum_availability=100
+starting_availability=51 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
+minimum_availability=46 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=28

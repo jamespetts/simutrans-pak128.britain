@@ -28,8 +28,9 @@ initial_overhaul_cost=608867 # family recomputation: boeing-747-8f
 max_overhaul_cost=2435469 # family recomputation: boeing-747-8f
 overhauls_before_max_cost=6 # family recomputation: boeing-747-8f
 max_distance_between_overhauls=55197 # family recomputation: boeing-747-8f
-starting_availability=95 # availability: derived 95%; Wide-body jet; low confidence
-minimum_availability=95 # availability: derived 95%; Wide-body jet; low confidence
+starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
+minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=3500
 overhaul_month_tenths=8 # family recomputation: boeing-747-8f
 intro_year=2011
@@ -87,8 +88,9 @@ initial_overhaul_cost=608867 # family recomputation: boeing-747-8f
 max_overhaul_cost=2435469 # family recomputation: boeing-747-8f
 overhauls_before_max_cost=6 # family recomputation: boeing-747-8f
 max_distance_between_overhauls=55197 # family recomputation: boeing-747-8f
-starting_availability=95 # availability: derived 95%; Wide-body jet; low confidence
-minimum_availability=95 # availability: derived 95%; Wide-body jet; low confidence
+starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
+minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=3500
 overhaul_month_tenths=8 # family recomputation: boeing-747-8f
 intro_year=2011

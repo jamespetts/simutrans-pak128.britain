@@ -16,8 +16,9 @@ initial_overhaul_cost=37748 # family recomputation: marketbarge
 max_overhaul_cost=113244 # family recomputation: marketbarge
 overhauls_before_max_cost=6 # family recomputation: marketbarge
 max_distance_between_overhauls=7557 # family recomputation: marketbarge
-starting_availability=94 # availability: derived 94%; Dumb barge, wide; low confidence
-minimum_availability=94 # availability: derived 94%; Dumb barge, wide; low confidence
+starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Dumb barge, wide budget (H 320; D_c 11.3; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Dumb barge, wide budget (H 320; D_c 11.3; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=4 # family recomputation: marketbarge
 intro_year=1761
 intro_month=1

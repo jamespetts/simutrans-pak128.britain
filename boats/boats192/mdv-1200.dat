@@ -22,8 +22,9 @@ initial_overhaul_cost=5886942 # family recomputation: mdv-1200
 max_overhaul_cost=5886942 # family recomputation: mdv-1200
 overhauls_before_max_cost=6 # family recomputation: mdv-1200
 max_distance_between_overhauls=1511 # family recomputation: mdv-1200
-starting_availability=92 # availability: interpolated 92%; Fast craft; low confidence
-minimum_availability=92 # availability: interpolated 92%; Fast craft; low confidence
+starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
+minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=4 # family recomputation: mdv-1200
 intro_year=1996
 intro_month=6
@@ -54,8 +55,9 @@ EmptyImage[NE]=../images/mdv-1200.1.7,-31,-46
 ----
 obj=vehicle
 name=MDV-1200(AddMail)
-starting_availability=92 # availability: interpolated 92%; Fast craft; low confidence
-minimum_availability=92 # availability: interpolated 92%; Fast craft; low confidence
+starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
+minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
 speed=70

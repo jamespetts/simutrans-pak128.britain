@@ -25,8 +25,9 @@ initial_overhaul_cost=403723 # family recomputation: sr-n4-mountbatten-mk1
 max_overhaul_cost=403723 # family recomputation: sr-n4-mountbatten-mk1
 overhauls_before_max_cost=6 # family recomputation: sr-n4-mountbatten-mk1
 max_distance_between_overhauls=1511 # family recomputation: sr-n4-mountbatten-mk1
-starting_availability=91 # availability: interpolated 91%; Hovercraft; low confidence
-minimum_availability=91 # availability: interpolated 91%; Hovercraft; low confidence
+starting_availability=92 # availability: 92/90 within-cycle pair; defect-ramp on the Hovercraft budget (H 365; D_c 31.93; D_w 4.17); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
+minimum_availability=90 # availability: 92/90 within-cycle pair; defect-ramp on the Hovercraft budget (H 365; D_c 31.93; D_w 4.17); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=4 # family recomputation: sr-n4-mountbatten-mk1
 intro_year=1968
 intro_month=7

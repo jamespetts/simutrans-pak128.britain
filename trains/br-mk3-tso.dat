@@ -28,8 +28,8 @@ initial_overhaul_cost=93664
 max_overhaul_cost=133632
 overhauls_before_max_cost=3
 max_distance_between_overhauls=3154
-starting_availability=98 # availability: derived 98%; Mk 3/4 main-line; low confidence
-minimum_availability=98 # availability: derived 98%; Mk 3/4 main-line; low confidence
+starting_availability=99 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
+minimum_availability=97 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 max_running_cost=11
 overhaul_month_tenths=5
 
@@ -210,8 +210,8 @@ initial_overhaul_cost=91040
 max_overhaul_cost=129999
 overhauls_before_max_cost=3
 max_distance_between_overhauls=3154
-starting_availability=97 # availability: derived 97%; Mk 1/2 main-line; low confidence
-minimum_availability=97 # availability: derived 97%; Mk 1/2 main-line; low confidence
+starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
+minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
 max_running_cost=10
 overhaul_month_tenths=5
 

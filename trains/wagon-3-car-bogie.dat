@@ -22,8 +22,9 @@ initial_overhaul_cost=4239
 max_overhaul_cost=12717
 overhauls_before_max_cost=3
 max_distance_between_overhauls=2628
-starting_availability=93 # availability: interpolated 93%; Tank wagon; low confidence
+starting_availability=96 # availability: 96/90 pair for interp:Tank wagon; mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; very low: private-owner regime not measured); decay start 0
 minimum_availability=93 # availability: interpolated 93%; Tank wagon; low confidence
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=2
 
 bidirectional=1

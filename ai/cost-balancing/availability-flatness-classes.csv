@@ -1,0 +1,188 @@
+class,sections,flat,non_flat,value_pairs,methods,confidences,source,folders,examples
+(no target row),166,0,166,/ x129;94/93 x5;95/93 x32,,,,boats,;;
+air.large-piston,17,0,17,88/87 x17,derived,low,wear-aircraft-availability-research.md sections 4 and 10,air,boeing-377;douglas-dc-6a-piece;douglas-dc-6a-cool
+air.narrowbody-1,34,0,34,95/93 x34,derived,low,wear-aircraft-availability-research.md sections 4 and 10,air,bac-1-11-200;bac-1-11-500;boeing-727-100-piece
+air.narrowbody-modern,39,0,39,98/97 x39,derived,medium,wear-aircraft-availability-research.md sections 4 and 10,air,airbus-a318;airbus-a318-high-density;airbus-a319
+air.piston,19,0,19,92/90 x19,derived,low,wear-aircraft-availability-research.md sections 4 and 10,air,airspeed-ambassador;boeing-247;boeing-247-mail
+air.turboprop,37,0,37,95/94 x37,derived,low,wear-aircraft-availability-research.md sections 4 and 10,air,atr-42-300f-post;atr-42-300f-piece;atr-42-300f-cool
+air.widebody,36,0,36,95/94 x36,derived,low,wear-aircraft-availability-research.md sections 4 and 10,air,aerospatiale-bac-concorde;Boeing_707_120;boeing-707-120-high-density
+bio.canal,2,2,0,96/96 x2,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",boats,BoatHorsesSingle;BoatHorsesFly
+bio.heavy,7,7,0,96/96 x7,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",bus,road-horse-clydesdale-single;road-horse-clydesdale-double;road-horse-friesian-double
+bio.omnibus,5,0,5,87/74 x5,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; cost-balancing/wear-unpowered-gradients.md and wear-rail-unpowered-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,OmnibusDoubleGardenseat;omnibus-double-knifeboard-later;OmnibusDoubleKnifeboard
+bio.stage-coach,4,4,0,96/96 x4,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",bus,road-horse-cleveland-bay-double;road-horse-hackney-single;road-horse-hackney-double
+bio.tram,6,6,0,95/95 x6,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",trams,tram-horse-clydesdale-single;tram-horse-clydesdale-double;tram-horse-irish-draught-single
+interp:Airship,6,0,6,60/56 x6,derived,very low,wear-availability-interpolations.csv,air,zeppelin-lz-129;Zeppelin_LZ10_Mail;Zeppelin_LZ10
+interp:Articulated lorry,10,0,10,92/88 x10,interpolated,low,wear-availability-interpolations.csv,bus,LeylandDAF95Artic;DAFXFArtic;ScammellHighwayman
+interp:Bicycle,1,0,1,97/93 x1,inherited,very low,cost-balancing/wear-bio-availability-research.md and wear-tram-bio-gradients.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,MailBike
+interp:Brake van,10,0,10,97/91 x10,interpolated,low,wear-availability-interpolations.csv,narrowgauge;trains,FR-Goods-Brake;brake-6w-15t;brake-6t
+interp:Coach,25,0,25,92/88 x25,interpolated,low,wear-availability-interpolations.csv,bus,adc-424-coach;aec-regal-coach-10t10;aec-regal-coach-9t9
+interp:Container and flat wagon,9,0,9,97/91 x9,interpolated,low,wear-availability-interpolations.csv,trains,Wagon2CarFlat;Autic-4_Car_Transporter(Front);Autic-4_Car_Transporter(Rear)
+interp:D2 Type 2 diesel,9,0,9,77/68 x2;80/72 x1;84/77 x2;85/79 x4,interpolated,low,wear-availability-interpolations.csv,trains,BR-Class21;BR-Class24;BR-Class25
+interp:D4a pilot-scheme Type 4 diesel,2,0,2,82/75 x1;87/81 x1,interpolated,low,wear-availability-interpolations.csv,trains,BR-Class41;BR-Class42
+interp:D6 Class 57,1,0,1,86/82 x1,interpolated,low,wear-availability-interpolations.csv,trains,BR-Class57
+interp:D6 Class 67,1,0,1,91/89 x1,interpolated,low,wear-availability-interpolations.csv,trains,BR-Class67
+interp:D7 Class 68,1,0,1,94/92 x1,interpolated,low,wear-availability-interpolations.csv,trains,BR-Class68
+interp:D7 Class 70,1,0,1,93/91 x1,interpolated,low,wear-availability-interpolations.csv,trains,BR-Class70
+interp:EL2 Underground electric locomotive,6,0,6,88/87 x6,interpolated,low,wear-availability-interpolations.csv,london-underground,1890TubeStockLoco;1900TubeLoco;DistrictElectricLoco
+interp:Early petrol double-deck bus,34,0,34,88/86 x34,interpolated,low,wear-availability-interpolations.csv,bus,adc-802;AECQ2;AECRegentST
+interp:Early petrol single-deck bus,62,0,62,89/87 x62,interpolated,low,wear-availability-interpolations.csv,bus,adc-416d;adc-416a;adc-423
+interp:Edwardian catering and sleeping carriage,20,0,20,98/94 x20,interpolated,low,wear-availability-interpolations.csv,trains,gnr-gresley-cor-dining;gwr-bow-ended-corridor-restaurant;gwr-toplight-corridor-restaurant
+interp:Edwardian main-line carriage,155,0,155,98/94 x155,interpolated,low,wear-availability-interpolations.csv,london-underground;narrowgauge;trains,met-dreadnought-third;met-dreadnought-first;met-dreadnought-brake-front
+interp:Edwardian suburban carriage,13,0,13,99/95 x13,interpolated,low,wear-availability-interpolations.csv,trains,gnr-suburban-4wheel-third;gnr-suburban-4wheel-second;gnr-suburban-4wheel-first
+interp:Fast craft,14,0,14,93/91 x14,interpolated,low,wear-availability-interpolations.csv,boats,FBM-Hydrocat;HSC-FastCat;HSC-Our-Lady
+interp:Grouping catering and sleeping carriage,30,0,30,98/94 x30,interpolated,low,wear-availability-interpolations.csv,trains,gwr-bow-ended-corridor-buffet;gwr-sunshine-corridor-restaurant;gwr-sunshine-corridor-buffet
+interp:Grouping main-line carriage,86,0,86,98/94 x86,interpolated,low,wear-availability-interpolations.csv,trains,lms-coronation-to;lms-coronation-fk;lms-coronation-bfk
+interp:Hopper wagon,2,0,2,97/91 x2,interpolated,low,wear-availability-interpolations.csv,trains,Bulk Hopper(HAA);Bulk Hopper(HTA)
+interp:Horse-drawn cart,6,0,6,94/87 x6,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; cost-balancing/wear-unpowered-gradients.md and wear-rail-unpowered-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,CartBulk;CartLong;CartPiece
+interp:Horse-drawn passenger vehicle,8,0,8,94/87 x8,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; cost-balancing/wear-unpowered-gradients.md and wear-rail-unpowered-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,mailcoach-regency;MailCoach;ParcelCoach
+"interp:Horse-drawn vehicle (stage coach, hackney cab, wagon, narrowboat)",9,0,9,94/87 x9,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; cost-balancing/wear-unpowered-gradients.md and wear-rail-unpowered-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,HackneyCarriage;hansom-cab;StageWagonPiece
+interp:Hovercraft,9,0,9,92/90 x9,interpolated,low,wear-availability-interpolations.csv,boats,BHC-AP1-88_100;BHC-AP1-88_400(Piece);BHC-AP1-88_400(Cool)
+interp:Light aircraft,19,0,19,93/91 x19,interpolated,low,wear-availability-interpolations.csv,air,aero-commander-520;aero-commander-500;aero-commander-681
+interp:Livestock drover,1,0,1,97/93 x1,inherited,very low,cost-balancing/wear-bio-availability-research.md and wear-tram-bio-gradients.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,LivestockDrover
+interp:Livestock wagon,7,0,7,96/90 x7,interpolated,low,wear-availability-interpolations.csv,trains,livestock-10t;Livestock16T;LivestockD21
+interp:M1 and M2 Metropolitan and District stock,17,0,17,88/87 x17,interpolated,low,wear-availability-interpolations.csv,london-underground,Metropolitan1905GateFront;Metropolitan1905GateMiddle;Metropolitan1905GateRear
+interp:Mk 3/4 catering and sleeping carriage,2,0,2,98/94 x2,interpolated,low,wear-availability-interpolations.csv,narrowgauge;trains,WHR-pullman;BR-Mk3-TRFB-pullman
+interp:Modern double-deck bus,13,0,13,95/89 x13,interpolated,low,wear-availability-interpolations.csv,bus,dennis-arrow-new;dennis-arrow-new-2-door;dennis-enviro400mmc-2-door
+interp:Modern main-line carriage,4,0,4,100/98 x4,interpolated,low,wear-availability-interpolations.csv,trains,BR-Mk5a-TFO;BR-Mk5a-TSO;BR-Mk5a-TSOD
+interp:Modern single-deck bus,48,0,48,96/90 x48,interpolated,low,wear-availability-interpolations.csv,bus,caetano-levante-2-axle;caetano-levante-3-axle;DAFLFPost
+interp:Motor trailer,65,0,65,95/93 x65,interpolated,very low,wear-availability-interpolations.csv,bus,EagleTrailerBulk;EagleTrailerLong;EagleTrailerPiece
+interp:Pack horse,5,5,0,96/96 x5,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",bus,pack-horse-bulk;pack-horse-piece;pack-horse-food
+interp:Parcel and milk wagon,123,0,123,96/90 x99;97/91 x24,interpolated,low,wear-availability-interpolations.csv,narrowgauge;trains,FR-Barn-Mail;FR-bogie-van-unfitted;FR-bogie-van-fitted
+interp:Petrol-electric railcar,1,0,1,89/88 x1,inherited,very low,cost-balancing/wear-rail-traction-availability-research.md,trains,ner-tyne-petrol-electric-railcar
+interp:Pony,2,2,0,95/95 x2,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",bus,road-horse-pony-single;road-horse-pony-double
+interp:Post boy,1,0,1,97/93 x1,inherited,very low,cost-balancing/wear-bio-availability-research.md and wear-tram-bio-gradients.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,post-boy
+interp:Pre-1945 aircraft,23,0,23,89/87 x23,interpolated,low,wear-availability-interpolations.csv,air,dh-91-albatross;dh-91-albatross-mail;douglas-c54-piece
+interp:Provincial diesel double-deck bus,18,0,18,90/86 x18,interpolated,low,wear-availability-interpolations.csv,bus,daimler-clg5-double;daimler-clg6-double;daimler-cva6-double
+interp:Provincial diesel single-deck bus,67,0,67,91/87 x67,interpolated,low,wear-availability-interpolations.csv,bus,AECQ4;aec-q5;aec-q6
+interp:Rail shunting horse,9,9,0,96/96 x9,derived,very low,"cost-balancing/wear-bio-availability-research.md for the duty, the shoeing interval, the assumed sick-day count and the 310-day Fulham Vestry year; time-model.md for the 16-hour active day; simutrans-extended vehicle/vehicle.cc vehicle_t::get_availability()",narrowgauge;trains,narrowgauge-horse-clydesdale-single;narrowgauge-horse-irish-draught-single;narrowgauge-horse-shire-single
+"interp:Rigid lorry, 1961-2026",34,0,34,93/89 x34,interpolated,low,wear-availability-interpolations.csv,bus,AustinMorrisEAPiece;AustinMorrisEACool;DAFCFRigidBulk
+interp:S1-S3 pre-1960 sub-surface stock,31,0,31,88/87 x31,interpolated,low,wear-availability-interpolations.csv,london-underground,District_A_StockFrontDM;District_A_StockMiddle;District_A_StockMiddle-first
+interp:Sheffield Roberts,1,0,1,95/90 x1,inherited,very low,cost-balancing/wear-unpowered-gradients.md and wear-rail-unpowered-availability-research.md; cost-balancing/wear-rail-traction-availability-research.md,trams,Sheffield-Roberts
+interp:Skiff wherry,6,0,6,97/93 x6,interpolated,very low,wear-availability-interpolations.csv,boats,skiff-wherry-passenger;skiff-wherry-livestock;skiff-wherry-piece
+interp:Tank wagon,39,0,39,96/93 x39,interpolated,low,wear-availability-interpolations.csv,narrowgauge;trains,wagon-ng-bulk-bogie;wagon-ng-van-bogie-food;wagon-ng-long-bogie
+interp:Tram trailer,6,0,6,98/94 x6,inherited,very low,cost-balancing/wear-unpowered-gradients.md and wear-rail-unpowered-availability-research.md; cost-balancing/wear-rail-traction-availability-research.md,trams,1-Deck-Trailer;Extra-large-2-Deck-Trailer;Large-2-Deck-Trailer
+interp:Trolleybus 1911-1929,21,0,21,94/85 x21,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,aec-602-pneumatic;aec-602;aec-603
+interp:Trolleybus 1930-1946,31,0,31,94/86 x31,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,A1Diddler;aec-661t-2;aec-661t
+interp:Trolleybus 1947-1977,12,0,12,95/89 x12,derived,very low,cost-balancing/wear-road-gradients.md and wear-road-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,bus,but-9611t;but-9613t;but-retb1-1
+interp:U1-U5 pre-1959 tube stock,48,0,48,88/87 x48,interpolated,low,wear-availability-interpolations.csv,london-underground,1890TubeStockTrailer;1898TubeStockFront;1898TubeStockMiddle
+interp:Van,34,0,34,93/91 x34,interpolated,low,wear-availability-interpolations.csv,bus,AustinMaestroPiece;AustinMaestroCool;AustinSevenPiece
+interp:Victorian catering and sleeping carriage,16,0,16,98/94 x16,interpolated,low,wear-availability-interpolations.csv,narrowgauge;trains,WHR-buffet;gnr-clerestory-dining-car;gwr-clerestory-corridor-restaurant
+interp:Victorian main-line carriage,352,0,352,98/94 x352,interpolated,low,wear-availability-interpolations.csv,london-underground;narrowgauge;trains,district-4-wheel-third-unfitted;district-4-wheel-second-unfitted;district-4-wheel-first-unfitted
+interp:Victorian suburban carriage,24,0,24,99/97 x24,interpolated,low,wear-availability-interpolations.csv,trains,4-wheel-sub-1870s-unfitted;4-wheel-sub-1870s-unfitted-composite;4-wheel-sub-1870s-brake-front-unfitted
+interp:Wooden wagon,36,0,36,95/89 x36,interpolated,low,wear-availability-interpolations.csv,narrowgauge;trains,wagon-ng-box;wagon-ng-bulk;wagon-ng-food
+maglev.high-speed-430-450,7,0,7,94/92 x7,inherited,very low,cost-balancing/wear-rail-traction-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,maglev,BR-Ultra-450(front);BR-Ultra-450(Open);BR-Ultra-450(Buffet)
+maglev.high-speed-525,8,0,8,94/92 x8,inherited,very low,cost-balancing/wear-rail-traction-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,maglev,BR-Ultra-520(front);BR-Ultra-520(Open);BR-Ultra-520(Buffet)
+maglev.regional-320,4,0,4,94/92 x4,inherited,very low,cost-balancing/wear-rail-traction-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,maglev,RMU-aerocab(front);RMU-aerocab(rear);RMUbox(cooled)
+maglev.urban-160-180,3,0,3,94/92 x3,inherited,very low,cost-balancing/wear-rail-traction-availability-research.md; defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md,maglev,BR-M-Class9000;RMUflat(cooled);RMUflat(piece)
+modern.class47,1,0,1,76/71 x1,derived,low,wear-diesel-availability-curves.md,trains,BR-Class47
+modern.class66,1,0,1,95/93 x1,derived,low,wear-diesel-availability-curves.md,trains,BR-Class66
+road.brs-lorry,19,0,19,89/84 x19,derived,low,wear-road-availability-research.md Recommended values,bus,LeylandCometBulk;LeylandCometLong;LeylandCometPiece
+road.london-bus,28,0,28,91/87 x28,derived,low,wear-road-availability-research.md Recommended values,bus,aec-regal-15t13;aec-regent-rt-3;AECSwift
+road.rigid-pre45,28,0,28,97/92 x28,derived,very low,wear-road-availability-research.md Recommended values,bus,ScammellMechanicalHorse;ThornycroftBTBulk;ThornycroftBTLong
+ship.coastal-cargo-1850,8,0,8,95/93 x8,derived,low,wear-ship-availability-research.md section 5,boats,ClydeCargoSteamerHull;ClydePufferBulk;ClydePufferLong
+ship.coastal-cargo-1914,1,0,1,96/93 x1,derived,low,wear-ship-availability-research.md section 5,boats,SeineNetterDiesel
+ship.coastal-passenger-1850,16,0,16,95/93 x16,derived,low,wear-ship-availability-research.md section 5,boats,ChannelPaddleSteamerHull;ChannelScrewSteamship;ClydeSteamer
+ship.coastal-passenger-1914,3,0,3,95/93 x3,derived,low,wear-ship-availability-research.md section 5,boats,TSSQueenMary;SRInvicta;SRIsleOfThanet
+ship.coastal-passenger-1945,1,0,1,94/92 x1,derived,low,wear-ship-availability-research.md section 5,boats,SRInvictaOil
+ship.deep-sea-cargo-1914,7,0,7,96/95 x7,derived,low,wear-ship-availability-research.md section 5,boats,ClanLineSteamerPiece;ClanLineSteamerCool;ClanLineSteamerOil
+ship.diesel-ferry-1945,6,0,6,91/90 x6,derived,low,wear-ship-availability-research.md section 5,boats,Island;MerseyFerry;MVBalmoral
+ship.diesel-ferry-1976,6,0,6,94/92 x6,derived,low,wear-ship-availability-research.md section 5,boats,Loch;River-Runner-150;River-Runner-200
+ship.dumb-barge-canal,8,0,8,94/93 x8,derived,low,wear-ship-availability-research.md section 5,boats,BoxBoatBulk;BoxBoatLong;BoxBoatPiece
+ship.dumb-barge-wide,13,0,13,95/93 x13,derived,low,wear-ship-availability-research.md section 5,boats,TowpathTractor;WoodenPaddleTug;IronSteamTug
+ship.keel,6,0,6,94/92 x6,derived,low,wear-ship-availability-research.md section 5,boats,HumberKeelBulk;HumberKeelLong;HumberKeelPiece
+ship.motor-cargo-1945,8,0,8,95/94 x8,derived,low,wear-ship-availability-research.md section 5,boats,HandysizePiece;HandysizeCars;HandysizeCool
+ship.motor-cargo-1976,1,0,1,98/97 x1,derived,low,wear-ship-availability-research.md section 5,boats,POSuperEuropeanFreight
+ship.narrowboat-diesel,12,0,12,94/92 x12,derived,low,wear-ship-availability-research.md section 5,boats,DieselNarrowboatBulk;DieselNarrowboatLong;DieselNarrowboatPiece
+ship.narrowboat-steam,7,0,7,94/93 x7,derived,low,wear-ship-availability-research.md section 5,boats,SteamNarrowboatTug;SteamNarrowboatBulk;SteamNarrowboatLong
+ship.passenger-liner,7,0,7,90/88 x7,derived,low,wear-ship-availability-research.md section 5,boats,RMSColumba;SSGreatBritain;SSGreatBritainAddMail
+ship.river-steamer,4,0,4,95/93 x4,derived,low,wear-ship-availability-research.md section 5,boats,IronRiverSteamer;LargeSteelRiverSteamer;SteelRiverSteamer
+ship.sailing-1750,8,0,8,95/93 x8,derived,low,wear-ship-availability-research.md section 5,boats,BrigHull;Dogger;Fifie
+ship.tug,2,0,2,95/92 x2,derived,low,wear-ship-availability-research.md section 5,boats,BantamPusher;SteamBargeTug
+ship.wherry,7,0,7,94/92 x7,derived,low,wear-ship-availability-research.md section 5,boats,NorfolkWherryBulk;NorfolkWherryLong;NorfolkWherryPiece
+ship.wide-barge-motor,12,0,12,94/92 x12,derived,low,wear-ship-availability-research.md section 5,boats,DieselBargeBulk;DieselBargeLong;DieselBargePiece
+ship.wide-barge-sail,5,0,5,94/92 x5,derived,low,wear-ship-availability-research.md section 5,boats,ThamesSailingBargeBulk;ThamesSailingBargeLong;ThamesSailingBargePiece
+steam-road.foden-compound-overtype-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,FodenCompoundBulk;FodenCompoundLong;FodenCompoundPiece
+steam-road.leyland-class-b-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,leyland-class-b-bulk;leyland-class-b-long;leyland-class-b-piece
+steam-road.leyland-class-f-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,leyland-class-f-bulk;leyland-class-f-long;leyland-class-f-piece
+steam-road.leyland-class-f2-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,leyland-class-f2-bulk;leyland-class-f2-long;leyland-class-f2-piece
+steam-road.leyland-class-h-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,leyland-class-h-bulk;leyland-class-h-long;leyland-class-h-piece
+steam-road.road-locomotive-and-traction-engine,2,0,2,89/87 x1;96/94 x1,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,LightRoadLocomotive;HeavyRoadLocomotive
+steam-road.sentinel-dg4-steam-wagon-solid-and-pneumatic-tyres,12,0,12,89/87 x12,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,sentinel-dg4-pneumatic-bulk;sentinel-dg4-pneumatic-long;sentinel-dg4-pneumatic-piece
+steam-road.sentinel-dg6-steam-wagon-solid-and-pneumatic-tyres,12,0,12,89/87 x12,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,sentinel-dg6-pneumatic-bulk;sentinel-dg6-pneumatic-long;sentinel-dg6-pneumatic-piece
+steam-road.sentinel-s4-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,SentinelSBulk;SentinelSLong;SentinelSPiece
+steam-road.sentinel-s6-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,sentinel-s6-bulk;sentinel-s6-long;sentinel-s6-piece
+steam-road.sentinel-standard-steam-wagon-std-class,12,0,12,89/87 x12,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,sentinel-standard-6t-bulk;sentinel-standard-6t-long;sentinel-standard-6t-piece
+steam-road.super-sentinel-steam-wagon-solid-and-pneumatic-tyres,12,0,12,89/87 x12,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,super-sentinel-pneumatic-bulk;super-sentinel-pneumatic-long;super-sentinel-pneumatic-piece
+steam-road.thornycroft-steam-van,2,0,2,89/87 x2,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,ThornycroftSteamVanPiece;ThornycroftSteamVanCool
+steam-road.thornycroft-steam-wagon-3-ton-overtype,5,0,5,89/87 x5,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,ThornycroftWagonBulk;ThornycroftWagonLong;ThornycroftWagonPiece
+steam-road.yorkshire-wh-steam-wagon,6,0,6,89/87 x6,extrapolated,very low,wear-availability-interpolations.csv; range-road-classes.csv steam-wagon class; .dat power,bus,yorkshire-steam-wagon-wh-bulk;yorkshire-steam-wagon-wh-long;yorkshire-steam-wagon-wh-piece
+steam.28xx,2,0,2,56/51 x2,derived,low,wear-steam-availability-research.md section 5,trains,gwr-2800-superheated;GWR-2800
+steam.4300,1,0,1,50/45 x1,derived,low,wear-steam-availability-research.md section 5,trains,gwr-4300
+steam.5mt,1,0,1,67/62 x1,derived,low,wear-steam-availability-research.md section 5,trains,BR-5MT
+steam.850,2,0,2,59/54 x2,derived,low,wear-steam-availability-research.md section 5,trains,gwr-850-rebuilt;gwr-850
+steam.8f,1,0,1,63/59 x1,derived,low,wear-steam-availability-research.md section 5,trains,LMS-Stanier-8F
+steam.8p,1,0,1,70/65 x1,derived,low,wear-steam-availability-research.md section 5,trains,BR-8P
+steam.9f,1,0,1,70/66 x1,derived,low,wear-steam-availability-research.md section 5,trains,BR-9F
+steam.A4,1,0,1,69/64 x1,derived,low,wear-steam-availability-research.md section 5,trains,LNER-A4
+steam.black5,1,0,1,58/53 x1,derived,low,wear-steam-availability-research.md section 5,trains,LMS-Stanier-5MT
+steam.castle,1,0,1,64/59 x1,derived,low,wear-steam-availability-research.md section 5,trains,GWR-Castle
+steam.fairlie,4,0,4,57/51 x4,derived,low,wear-steam-availability-research.md section 5,narrowgauge,DoubleFairlie-superheated;DoubleFairlie;SingleFairlie-superheated
+steam.garrett,1,0,1,67/61 x1,derived,low,wear-steam-availability-research.md section 5,narrowgauge,Garrett-NGG16-front
+steam.hall,2,0,2,59/55 x2,derived,low,wear-steam-availability-research.md section 5,trains,GWR-Modified-Hall;GWR-Hall
+steam.hunslet,5,0,5,58/51 x5,derived,low,wear-steam-availability-research.md section 5,narrowgauge,Hunslet-Alice;Hunslet-large-quarry;hunslet-lilla
+steam.jinty,2,0,2,67/63 x2,derived,low,wear-steam-availability-research.md section 5,trains,LMS-3F-Jinty;LMS-3F-Jinty-Push-Pull
+steam.manning,2,0,2,62/56 x2,derived,low,wear-steam-availability-research.md section 5,narrowgauge,manning-wardle-2-6-2t-superheated;manning-wardle-2-6-2t
+steam.mn,2,0,2,69/65 x2,derived,low,wear-steam-availability-research.md section 5,trains,SR-MerchantNavyRebuilt_4-6-2;SR-MerchantNavy_4-6-2
+steam.new.express.1923-48,16,0,16,63/58 x16,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,GWR-Hawksworth-County;GWR-King;LMS-Jubilee
+steam.new.express.1948-68,2,0,2,68/63 x2,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,BR-7MT;SR-WestCountryRebuilt_4-6-2
+steam.new.express.pre1870,11,0,11,51/46 x11,extrapolated,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,bury-bar-frame-passenger;gnr-hawthorn-single;gnr-sturrock-single
+steam.new.express.pre1923,33,0,33,51/46 x33,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,ger-belpaire-claud;GER-Claud-Hamilton;ger-super-claud
+steam.new.freight.1923-48,15,0,15,65/61 x15,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,gwr-2884;gwr-4575;gwr-5101
+steam.new.freight.pre1870,12,0,12,56/51 x12,extrapolated,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,bury-bar-frame-goods;gwr-armstrong-coal-goods;gwr-armstrong-standard-goods
+steam.new.freight.pre1923,28,0,28,56/51 x28,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,gnr-n1;gnr-n2;gwr-3150-superheated
+steam.new.mixed.1923-48,13,0,13,59/54 x13,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",london-underground;trains,Metropolitan-k-class;gwr-5400;gwr-grange
+steam.new.mixed.1948-68,3,0,3,67/63 x3,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,BR-4MT-2-6-0;BR-4MT-4-6-0;SR-Bulleid-Leader
+steam.new.mixed.pre1870,57,0,57,50/45 x57,extrapolated,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",london-underground;trains,Metropolitan-A-Class;gnr-241-class;gnr-a-class
+steam.new.mixed.pre1923,85,0,85,50/45 x85,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",london-underground;trains,Metropolitan-B-Class;Metropolitan-C-Class;Metropolitan-Class-E
+steam.new.ng.pre1870,1,0,1,57/51 x1,extrapolated,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",narrowgauge,George-England
+steam.new.ng.pre1923,1,0,1,57/51 x1,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",narrowgauge,Garrett-K1-front
+steam.new.shunt.1923-48,15,0,15,69/64 x15,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,GWR-1400Tank;GWR-Prairie-Tank-Modified;gwr-6400
+steam.new.shunt.1948-68,4,0,4,73/69 x4,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,BR-2MT-Tank;BR-2MT-Tank-Push-Pull;BR-4MT-Tank
+steam.new.shunt.pre1870,9,0,9,64/58 x9,extrapolated,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",london-underground;trains,Metropolitan-Burnett-Tank;LBSCR-Crystal-Palace-tank;LBSCR-light-tank
+steam.new.shunt.pre1923,36,0,36,64/58 x36,derived,very low,"wear-steam-availability-research.md sections 3.1-3.6 (components and duty); Bond Paper 520 Table IV (median 78,000-mile interval)",trains,gwr-1813-rebuilt;gwr-1813;gwr-2021-rebuilt
+steam.pannier,1,0,1,67/63 x1,derived,low,wear-steam-availability-research.md section 5,trains,GWR-PannierTank
+steam.princess,1,0,1,64/59 x1,derived,low,wear-steam-availability-research.md section 5,trains,LMS-Princess-Royal
+steam.saint,2,0,2,49/45 x2,derived,low,wear-steam-availability-research.md section 5,trains,gwr-saint-superheated;GWR-Saint
+steam.tender,93,0,93,49/45 x1;50/45 x35;51/46 x9;56/51 x9;57/51 x3;59/54 x9;59/55 x2;63/58 x8;63/59 x1;64/58 x5;64/59 x1;65/61 x3;67/61 x2;67/63 x1;69/64 x2;69/65 x1;72/68 x1,inherited,very low,defect-ramp defined in cost-balancing/wear-tram-bio-gradients.md; field quantities in evidence-standards.md; simutrans-extended vehicle/vehicle.cc: vehicle_t::get_availability() and is_any_overhaul_limit_reached(),narrowgauge;trains,Garrett-K1-middle;Garrett-K1-rear;Garrett-NGG16-middle
+steam.wd,1,0,1,72/68 x1,derived,low,wear-steam-availability-research.md section 5,trains,WD-Austerity-2-8-0
+traction.D1,9,0,9,65/55 x2;75/65 x1;84/76 x1;84/82 x4;91/89 x1,derived,low,wear-rail-traction-availability-research.md section 5.2,narrowgauge;trains,Baguely-Drewery-0-6-0;Funkey-Deisel;Hibberd-Planet
+traction.D3,7,0,7,78/68 x2;83/82 x5,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-Class28-2;BR-Class33;BR-Class35
+traction.D4b,5,0,5,82/75 x1;84/50 x1;84/78 x1;89/84 x2,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-Class43;BR-Class43Rear;BR-Class45
+traction.D5,5,0,5,89/87 x5,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-Class55;BR-Class56;BR-Class58
+traction.EL1,9,0,9,92/90 x9,derived,medium,wear-electric-era-escalation.md,trains,BR-Class71;BR-Class73;BR-Class74
+traction.EL3,4,0,4,90/88 x4,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-Class81;BR-Class83;BR-Class85
+traction.EL4,6,0,6,92/91 x6,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-Class87;BR-Class88;BR-Class89
+traction.MU1,44,0,44,89/88 x44,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,ac-railbus;BR-101-DMBS;BR-101-TSL
+traction.MU2,58,0,58,80/70 x14;92/90 x44,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-110-DMBC;BR-110-TSL;BR-110-DMCL
+traction.MU3,57,0,57,89/88 x57,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-139;BR-172-0Front;BR-172-0Rear
+traction.MU4,104,0,104,88/84 x3;92/90 x101,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-302(front);BR-302(centre1);BR-302(centre2)
+traction.MU5,129,0,129,94/92 x129,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-304Front;BR-304Centre-Trailer;BR-304Centre-Motor
+traction.MU6,164,0,164,89/86 x164,derived,low,wear-rail-traction-availability-research.md section 5.2,trains,BR-331Front;BR-331FrontPanto;BR-331Trailer
+traction.TR1,6,0,6,67/64 x6,derived,low,wear-rail-traction-availability-research.md section 5.2,trams,kitson-standard-1;kitson-standard-2;kitson-standard-3
+traction.TR2,27,0,27,98/96 x27,derived,low,wear-rail-traction-availability-research.md section 5.2,trams,1-Deck-Closed;2-Deck-Open;Blackpool-Dreadnought
+traction.TR4,42,0,42,90/88 x42,derived,low,wear-rail-traction-availability-research.md section 5.2,trams,Blackpool-Millenium;Bombardier-Flexity-2-front;Bombardier-Flexity-2-middle1
+tram.blackpool,7,0,7,95/90 x7,derived,low,wear-tram-1950-1989-availability-research.md,trams,Blackpool-Balloon;Blackpool-Brush;Blackpool-Centenary
+ug.S4,14,0,14,89/88 x14,derived,low,wear-underground-availability-research.md section 5.2,london-underground,LUL_A_StockFrontDM;LUL_A_StockMiddle1;LUL_A_StockMiddle2
+ug.S5,3,0,3,91/90 x3,derived,low,wear-underground-availability-research.md section 5.2,london-underground,LUL_S_Stock(Front);LUL_S_Stock(Middle);LUL_S_Stock(Rear)
+ug.U10,4,0,4,90/88 x4,derived,low,wear-underground-availability-research.md section 5.2,london-underground,1992TubeStockFront;1992TubeStockMiddle1;1992TubeStockMiddle2
+ug.U11,6,0,6,91/90 x6,derived,low,wear-underground-availability-research.md section 5.2,london-underground,1995TubeStockFrontDM;1995TubeStockFrontUNDM;1995TubeStockMiddle1
+ug.U12,6,0,6,91/90 x6,derived,low,wear-underground-availability-research.md section 5.2,london-underground,2009TubeStockFrontDM;2009TubeStockFrontUNDM;2009TubeStockMiddle1
+ug.U6,4,0,4,88/87 x4,derived,low,wear-underground-availability-research.md section 5.2,london-underground,1959TubeStockFront;1959TubeStockMiddle1;1959TubeStockMiddle2
+ug.U7,4,0,4,90/89 x4,derived,low,wear-underground-availability-research.md section 5.2,london-underground,1967TubeStockFront;1967TubeStockMiddle1;1967TubeStockMiddle2
+ug.U8,6,0,6,90/89 x6,derived,low,wear-underground-availability-research.md section 5.2,london-underground,1973TubeStockFrontDM;1973TubeStockFrontUNDM;1973TubeStockMiddle1
+unpowered.gwr-main,27,0,27,98/96 x27,derived,low,wear-rail-unpowered-availability-research.md section 5,trains,gwr-bow-ended-non-corridor-60ft-third;gwr-bow-ended-non-corridor-60ft-brake-composite-front;gwr-bow-ended-non-corridor-60ft-brake-composite-rear
+unpowered.mk12-cat,9,0,9,98/94 x8;99/95 x1,derived,low,wear-rail-unpowered-availability-research.md section 5,narrowgauge;trains,FR-Barn-Buffet;BR-491[TC]Buffet;BR-Mk3a-TRFB-pullman
+unpowered.mk12-main,43,0,43,99/95 x43,derived,low,wear-rail-unpowered-availability-research.md section 5,narrowgauge;trains,FR-Barn-Brake;FR-Barn;BR-491[TC]Front
+unpowered.mk12-sub,4,0,4,99/95 x4,derived,low,wear-rail-unpowered-availability-research.md section 5,trains,BR-Mk1-Sub-Brake-rear;BR-Mk1-Sub-Brake-front;BR-Mk1-Sub-cl
+unpowered.mk34-main,10,0,10,99/97 x10,derived,low,wear-rail-unpowered-availability-research.md section 5,narrowgauge;trains,FR-Superbarn-service-coach;FR-Superbarn;BR-Mk2-DBSO
+unpowered.wagon-steel,4,0,4,97/90 x4,derived,low,wear-rail-unpowered-availability-research.md section 5,trains,Bulk16T;Long20T;Piece16T

@@ -30,8 +30,9 @@ initial_overhaul_cost=19346019
 max_overhaul_cost=38692037
 overhauls_before_max_cost=4
 max_distance_between_overhauls=170189 # aircraft overhaul: heavy check 18,500 FH
-starting_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
-minimum_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
+starting_availability=98 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+minimum_availability=97 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=0 # aircraft overhaul: heavy check cycle limit
 max_months_between_overhauls=87 # aircraft overhaul: heavy check calendar limb
 overhaul_month_tenths=8
@@ -99,8 +100,9 @@ initial_overhaul_cost=21720517
 max_overhaul_cost=43441035
 overhauls_before_max_cost=4
 max_distance_between_overhauls=170189 # aircraft overhaul: heavy check 18,500 FH
-starting_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
-minimum_availability=98 # availability: derived 98%; Narrow-body jet, modern; medium confidence
+starting_availability=98 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+minimum_availability=97 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 max_takeoffs=0 # aircraft overhaul: heavy check cycle limit
 max_months_between_overhauls=87 # aircraft overhaul: heavy check calendar limb
 overhaul_month_tenths=8

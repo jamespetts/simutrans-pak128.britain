@@ -27,8 +27,8 @@ initial_overhaul_cost=71661
 max_overhaul_cost=102142
 overhauls_before_max_cost=3
 max_distance_between_overhauls=2366
-starting_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
-minimum_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
+starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
+minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=2
 overhaul_month_tenths=5
 
@@ -137,8 +137,8 @@ initial_overhaul_cost=71661
 max_overhaul_cost=102142
 overhauls_before_max_cost=3
 max_distance_between_overhauls=2366
-starting_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
-minimum_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
+starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
+minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=2
 overhaul_month_tenths=5
 
@@ -247,8 +247,8 @@ initial_overhaul_cost=71661
 max_overhaul_cost=102142
 overhauls_before_max_cost=3
 max_distance_between_overhauls=2366
-starting_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
-minimum_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
+starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
+minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=2
 overhaul_month_tenths=5
 
@@ -340,8 +340,9 @@ initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3154
-starting_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
-minimum_availability=96 # availability: interpolated 96%; Edwardian main-line carriage; low confidence
+starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
+minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=10
 
 can_lead_from_rear=0

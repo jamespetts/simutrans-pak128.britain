@@ -28,8 +28,8 @@ initial_overhaul_cost=92251
 max_overhaul_cost=131614
 overhauls_before_max_cost=3
 max_distance_between_overhauls=2760
-starting_availability=98 # availability: interpolated 98%; Victorian suburban carriage; low confidence
-minimum_availability=98 # availability: interpolated 98%; Victorian suburban carriage; low confidence
+starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
+minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 max_running_cost=2
 overhaul_month_tenths=5
 
@@ -170,8 +170,9 @@ initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2103
-starting_availability=98 # availability: interpolated 98%; Victorian suburban carriage; low confidence
-minimum_availability=98 # availability: interpolated 98%; Victorian suburban carriage; low confidence
+starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
+minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 overhaul_month_tenths=10
 
 can_lead_from_rear=0
@@ -312,8 +313,8 @@ initial_overhaul_cost=92251
 max_overhaul_cost=131614
 overhauls_before_max_cost=3
 max_distance_between_overhauls=2760
-starting_availability=98 # availability: interpolated 98%; Victorian suburban carriage; low confidence
-minimum_availability=98 # availability: interpolated 98%; Victorian suburban carriage; low confidence
+starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
+minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 max_running_cost=2
 overhaul_month_tenths=5
 
