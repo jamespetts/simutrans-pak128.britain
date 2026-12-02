@@ -134,6 +134,22 @@ for new engine features.
 
 ## Completed work
 
+- **Class 99, Class 93 and Class 69 locomotives: complete (2026-12-02).** The first rail use of
+  the photograph-first AI asset pipeline (user assessment: a success,
+  `[USER-DIRECTION:2026-12-02]`): `BR-Class99` (Stadler bi-mode, GBRf, intro 2026-07),
+  `BR-Class93` (Stadler tri-mode, Rail Operations Group, intro 2025-10) and `BR-Class69`
+  (Class 56 rebuild, GBRf, intro 2021-12, obtainable only as an upgrade of `BR-Class56` via
+  `available_only_as_upgrade=1`). Evidence: [vehicle-cost/class93-class99-evidence](vehicle-cost/class93-class99-evidence.md)
+  and [vehicle-cost/class69-evidence](vehicle-cost/class69-evidence.md), with the approved
+  target rows in [cost-balancing/class93-class99-targets](cost-balancing/class93-class99-targets.csv)
+  and [cost-balancing/class69-targets](cost-balancing/class69-targets.csv). Pipeline findings
+  and tooling work: [graphics/rail-pipeline-trial-2026-12-02](graphics/rail-pipeline-trial-2026-12-02.md).
+  Livery palettes pinned in [graphics/liveries-and-special-colours](graphics/liveries-and-special-colours.md).
+  Open: the Class 93's `cost` rests on a 2020 concept-stage price (re-point when a signed-order
+  price surfaces); the Class 69's three weakest rows are named in its evidence report; the
+  trimode engine counters it depends on landed in the engine working tree the same day.
+  `[EXECUTION-VERIFIED:2026-12-02]`
+
 - `vehicle purchase` price series added to `config/prices.tab`, 1900 = 100, 1750-2050. A
   three-block chain: Feinstein railway rolling stock 1856-1938, Feinstein plant and machinery
   1938-1965 as a war-bridging proxy, and Blue Book 1997 vehicles, ships and aircraft 1965-1997;

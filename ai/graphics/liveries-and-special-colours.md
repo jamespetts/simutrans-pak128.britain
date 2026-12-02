@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: none
+verified: New ex-15 working tree, 2026-12-02 (GBRf livery register added at user direction)
 ---
 # Liveries and special colours
 
@@ -141,6 +141,66 @@ player colours. `[FORUM:https://forum.simutrans.com/index.php/topic,2401.0/all.h
   named "black" should be about `0,0,0.1`; aircraft use textures rather than Blender colours; and
   the list covers standardised liveries only, not non-standard items or non-livery parts such as
   wheels.
+
+## Registered livery colours: GB Railfreight (GBRf)
+
+Measured colours for private-operator liveries that the forum's standard list does not cover.
+Every future object carrying a livery listed here reuses these values verbatim in its Blender
+materials; do not re-sample per object. The values are photograph-derived, so what they record
+is the exact colour to reuse, not a metrologically exact prototype colour.
+`[USER-DIRECTION:2026-12-02]`
+
+**GBRf modern freight livery** (dark blue with orange ends and orange lettering; worn by the
+Class 99 fleet of GB Railfreight from 2025, and to be used on any future GBRf-liveried object).
+Sampled from the photograph `GBRf 99004.jpg` (Wikimedia Commons, locomotive 99004 at Reading
+station) during the `BR-Class99` build, 2026-12-02.
+`[EXECUTION-VERIFIED:2026-12-02]`
+
+| Role | Elements | sRGB hex | 8-bit sRGB | Blender linear diffuse RGB |
+|---|---|---|---|---|
+| Body | body and cab sides | `0x273850` | 39, 56, 80 | 0.02029, 0.03955, 0.08022 |
+| Accent (surfaces) | cab ends, solebar stripe, roof-edge stripe | `0xE37B02` | 227, 123, 2 | 0.76815, 0.19807, 0.00061 |
+| Accent (lettering) | body-side "GBRf" lettering, cab-side and nose numbers | `0xF09A03` | 240, 154, 3 | 0.871367, 0.323143, 0.000911 |
+
+The lettering and numbers are orange (the user's correction of 2026-12-02: the lettering is
+orange, not yellow). The photograph samples the lettering a little brighter than the shaded
+cab ends (two separate samples of the same brand orange under different light), and the Class
+99 sprite reproduces that tonal relationship, so both tones are pinned: a future GBRf object
+uses these two orange values in these two roles, not one blended value. The lettering sample is
+from the correction-round measurement of 2026-12-02. The Class 99 build's material names are
+`BrCl99Gbrf_Navy`, `BrCl99Gbrf_Orange` and `BrCl99Gbrf_LetteringOrange`; future builds may name
+materials as they please as long as the RGB values are these. Non-livery part colours
+(underframe, roof grey, trim, lamps, glazing) follow the component-colour conventions noted
+under open questions and are not part of this register.
+
+**The palette is uniform across the fleet.** Cab ends, warning panels and nose panels take the
+Accent (surfaces) orange on every GBRf object, including the Class 69, whose nose photographs
+lighter (yellow) in sunlight; the chevron and other blue elements take the Body navy. Do not
+sample these elements per object. `[USER-DIRECTION:2026-12-02]`
+
+**Rail Operations Group (ROG) tri-mode livery** (green body with yellow nose and white roof
+band; worn by the Class 93 fleet of Rail Operations Group from 2023, and to be used on any
+future ROG-liveried object). Sampled during the `BR-Class93` build on 2026-12-02 from
+`ROG 93003.jpg`, `93001 ... at Witham 240625.jpg` and `93001 ... at Witham Platform 4
+240625.jpg` (Wikimedia Commons photographs in `Research/class-93/`). The body green is sampled
+from the Witham cab side because the sunlit cab in the ROG 93003 photograph appears much
+brighter. `[USER-DIRECTION:2026-12-02]` `[EXECUTION-VERIFIED:2026-12-02]`
+
+| Role | Elements | sRGB hex | 8-bit sRGB | Blender linear diffuse RGB |
+|---|---|---|---|---|
+| Body | body and cab sides | `0x276261` | 39, 98, 97 | 0.020289, 0.122139, 0.119538 |
+| Warning yellow | nose panel | `0xFCCC31` | 252, 204, 49 | 0.973445, 0.603827, 0.030713 |
+| Roof band | light band along the top of the body sides | `0xFFFDFE` | 255, 253, 254 | 1, 0.982251, 0.991102 |
+| Numbers | cab-side running numbers | `0xFCFEFF` | 252, 254, 255 | 0.973445, 0.991102, 1 |
+| Circuit graphic | light-green body-side graphic patch | `0x4C9B86` | 76, 155, 134 | 0.072272, 0.327778, 0.238398 |
+| Cantrail stripe | thin stripe below the roof band | `0xB18569` | 177, 133, 105 | 0.439657, 0.234551, 0.141263 |
+
+The cantrail stripe sample comes from a thin stripe in a photograph and probably understates
+the orange's saturation; it is pinned as measured so that every ROG object repeats the same
+pixels. The Class 93 build's material names are `BrCl93Rog_BodyGreen`, `BrCl93Rog_WarningYellow`,
+`BrCl93Rog_RoofBand`, `BrCl93Rog_NumberWhite`, `BrCl93Rog_CircuitGreen` and
+`BrCl93Rog_CantrailOrange`. The three-line "Rail Operations Group" body-side wordmark does not
+read at sprite scale and is not modelled.
 
 ## Open questions
 

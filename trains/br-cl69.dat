@@ -1,0 +1,76 @@
+# British Rail Class 69: GB Railfreight's rebuild of BR Class 56 locomotives (EMD
+# 12N-710G3B-T2 engine and modern traction equipment on the rebuilt structure).
+# First documented revenue working 16 December 2021. Obtainable ONLY as an upgrade of
+# BR-Class56 (see available_only_as_upgrade below and the upgrade lines on
+# New/trains/br-cl56.dat).
+# Livery: GB Railfreight, from the colour register in
+# New/ai/graphics/liveries-and-special-colours.md (uniform GBRf palette).
+# Geometry master: Git Blends/Pak128.Britain-blends/trains/Locomotives/4.5/br-cl69-gbrf.blend
+# (33 objects, built from photographs 2026-12-02).
+# Spec, derivations and evidence: New/ai/vehicle-cost/class69-evidence.md
+# Balancing target rows: New/ai/cost-balancing/class69-targets.csv (user-approved 2026-12-02)
+obj=vehicle
+name=BR-Class69
+engine_type=diesel
+smoke=Diesel
+speed=130 # ORR: maximum service speed 80 mph (130 km/h)
+gear=50
+power=2385 # EMD 12N-710G3B-T2, 3,200 hp; identical to BR-Class66
+fuel_per_km=3829 # fuel_per_km 3829 mL/km at 130 km/h: 2,385 x 205 / 835 / 130 x 1000 x 0.85; DERIVED
+range=1358 # range 1358: 5,200,000 mL / 3,829 mL/km; DERIVED
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED; 5,200 l tank above the convention band
+calibration_speed=130
+cut_off_speed=0
+tractive_effort=342 # ESTIMATE, band 275-409 kN; midpoint of the stated Class 56 to Class 66 range
+length=11 # 19.355 m over buffers; donor sprite length
+copyright=JamesPetts
+intro_year=2021
+intro_month=12
+waytype=track
+freight=None
+payload=0
+brake_force=95 # Class 66 freight-locomotive convention; no measured brake figure
+rolling_resistance=13
+
+weight=128 # GBRf fleet page; ORR "Maximum load 125 Tonnes" conflict recorded
+axles=6
+cost=36528241 # cost: GBP 2.1m each (2021, Tiller) deflated at the vehicle-purchase index; STATED price, derived conversion
+upgrade_price=33035396 # upgrade_price: GBP 2.1m each (2021, Tiller) deflated at the general index; the raw value differs from the cost row only because the two fields sit on different price series
+upgrade_cost=33035396 # alias of upgrade_price, same value (the applied example's pattern)
+runningcost=27 # runningcost: 0.4 x 0.61 x A / 88,900 x 19,201.2 = 27; rung 5 ESTIMATE
+fixed_cost=16008 # fixed_cost: ladder 520 at 2020 flat; 0.6 x 0.61 x A x 84.109 = 16,008; rung 5 ESTIMATE
+initial_overhaul_cost=7368770 # initial_overhaul_cost: event = 0.39 x 520 x 18 = 3,650.40 GBP x 2,018.62 = 7,368,770; rung 5 ESTIMATE
+max_overhaul_cost=7368770 # max_overhaul_cost = initial_overhaul_cost (flat heavy event); rung 5 ESTIMATE
+overhauls_before_max_cost=1 # overhauls_before_max_cost 1: class-override heavy event; flat cost makes the sigmoid inert
+max_distance_between_overhauls=21027 # max_distance_between_overhauls: inherited 1,600,000 km rebuild / 76.0917 = 21,027 game km (18-year Class 66 mapping); donor Class 56 basis 10,395 as the lower bound; ESTIMATE
+max_months_between_overhauls=216 # max_months_between_overhauls: inherited 18-year heavy event = 216 months; Class 56 basis 60 months as the lower bound
+starting_availability=93 # availability: 93/91 within-cycle pair; D7 lower bound on the Class 70 early-problems precedent; interpolated, low confidence; decay start 0 (no flat period measured)
+minimum_availability=91 # availability: 93/91 within-cycle pair; D7 lower bound on the Class 70 early-problems precedent; interpolated, low confidence; decay start 0 (no flat period measured)
+availability_decay_start_km=0 # availability decay start 0 (no flat period measured)
+maintenance_interval_km=0 # maintenance_interval_km 0 = engine default yearly interval; no measured exam rung for the class
+max_running_cost=35 # max_running_cost: M 1.31 (Class 66 18-year override) x 27 = 35
+overhaul_month_tenths=8 # overhaul_month_tenths 8: applied rail-locomotive works duration
+increase_maintenance_after_years=30 # increase_maintenance_after_years 30: engine default for track made explicit; Tiller expects 30 years' life from the rebuilds
+sound=treacher-rail-class-66.wav # EMD 710 engine family, as BR-Class66
+
+can_lead_from_rear=0
+bidirectional=1
+
+# Compatibility with other classes is not documented (forum claims only).
+Constraint[Prev][0]=none
+
+driver[0]=1
+multiple_working_type=77 # own integer per class; no documented compatibility (multiple-working-codes.md)
+
+# Obtainable only as an upgrade of BR-Class56; the rebuild price is charged in place of cost.
+available_only_as_upgrade=1
+
+EmptyImage[E]=./locomotives/br-cl69-gbrf_E.0.0
+EmptyImage[SE]=./locomotives/br-cl69-gbrf_SE.0.0
+EmptyImage[S]=./locomotives/br-cl69-gbrf_S.0.0
+EmptyImage[SW]=./locomotives/br-cl69-gbrf_SW.0.0
+EmptyImage[W]=./locomotives/br-cl69-gbrf_W.0.0
+EmptyImage[NW]=./locomotives/br-cl69-gbrf_NW.0.0
+EmptyImage[N]=./locomotives/br-cl69-gbrf_N.0.0
+EmptyImage[NE]=./locomotives/br-cl69-gbrf_NE.0.0
+--

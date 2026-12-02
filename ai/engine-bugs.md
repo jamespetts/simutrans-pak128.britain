@@ -39,6 +39,30 @@ Decision needed, not a confirmed defect. Recorded here because it changes what t
   and overhaul costs with maintenance, not with purchase. Do not "correct" this without deciding
   what should index an overhaul.
 
+## 2. Debug ASan build crashes in static initialisation (blocks the pakset load test)
+
+Confirmed defect. Recorded 2026-12-02 when running the pakset's documented `-generate_map`
+smoke test after installing the Class 69, Class 93 and Class 99 locomotives.
+
+- Crash site: `settings_t::settings_t` (`dataobj/settings.cc:40`) during the dynamic
+  initialiser for `env_t::default_settings` (`dataobj/environment.cc:101`), through
+  `piecewise_linear_tpl<unsigned char, unsigned short, unsigned int>`'s constructor
+  (`tpl/piecewise_linear_tpl.h:75`) into `vector_tpl`'s constructor (`tpl/vector_tpl.h:31`).
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-02]`
+- As found: AddressSanitizer `global-buffer-overflow`, WRITE of size 8, located 8 bytes after
+  the global `env_t::reverse_base_offsets` (`dataobj/settings.cc:35`, size 24). The binary is
+  `Simutrans-Extended-debug.exe` built 2026-12-02 14:17 from the working tree, so the build is
+  not stale. The crash happens at static initialisation, before any pakset file is read: it
+  reproduces with any pakset or none, and is not data-triggered.
+- Effect on the pakset: the documented smoke test
+  (`-objects pak128.Britain-Ex -generate_map -map_size 64,64 -log -nomidi -nosound`, see
+  [build-and-toolchain](build-and-toolchain.md)) cannot run on the ASan debug build. The same
+  test on `Simutrans-Extended-ex-15-sdl3.exe` (built 2026-12-01 23:48) reports
+  `MAP-GEN: PASS size=64x64`, so the pakset itself loads.
+- Test that distinguishes the behaviours: run the debug exe with any working directory and no
+  `-objects`; a correct build initialises settings and proceeds to argument parsing, the
+  defective one dies with the ASan report above.
+
 ## Checked and not defects
 
 Recorded so that the same ground is not re-investigated.

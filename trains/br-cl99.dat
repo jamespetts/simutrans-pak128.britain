@@ -1,0 +1,79 @@
+# Stadler Class 99 bi-mode Co'Co' electro-diesel freight locomotive (GB Railfreight /
+# Beacon Rail), the British loading-gauge development of the Stadler EuroDual, built at
+# Stadler Rail Valencia. 30 ordered April 2022; first revenue working 28 July 2026.
+# Livery: GB Railfreight modern freight (dark blue with orange ends and lettering); the
+# exact colours are pinned in New/ai/graphics/liveries-and-special-colours.md.
+# Dimensions: 21.5 m over buffers is an unverified working value (no primary source
+# publishes dimensions; secondary sources conflict between 21.5 m and 23 m).
+# Geometry master: Git Blends/Pak128.Britain-blends/trains/Locomotives/4.5/br-cl99-gbrf.blend
+# (48 objects, built from photographs 2026-12-02).
+# Spec, derivations and evidence: New/ai/vehicle-cost/class93-class99-evidence.md
+# Balancing target rows: New/ai/cost-balancing/class93-class99-targets.csv
+obj=vehicle
+name=BR-Class99
+engine_type=electric, diesel
+smoke=Diesel-light
+speed=120
+gear=80, 50
+power=6170, 1790
+# Fuel: common service power 1,293 kW at the rail (1,790 kW diesel shaft x 0.85 service duty
+# x 0.85 diesel-electric transmission). Electric 1,293 / 0.76 / 120 x 1000 = 14,181 Wh/km;
+# diesel 1,790 x 195 / 835 / 120 x 1000 x 0.85 = 2,961 mL/km. Basis:
+# New/ai/vehicle-cost/class93-class99-evidence.md
+fuel_per_km=14181, 2961
+range=0, 1013 # range[diesel]: 3,000,000 mL / 2,961 mL/km; DERIVED
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
+calibration_speed=120
+cut_off_speed=0
+tractive_effort=500
+length=12 # 21.5 m working value; unverified (no published dimensions)
+copyright=JamesPetts
+intro_year=2026
+intro_month=7
+waytype=track
+freight=None
+payload=0
+brake_force=95 # Class 66 freight-locomotive convention; no measured brake figure
+rolling_resistance=13
+
+weight=113
+axles=6
+cost=68526645 # cost: GBP 4.7m each (2024) deflated at the vehicle-purchase index; STATED price, derived conversion
+upgrade_cost=23984326 # upgrade_cost: 35% of cost, the applied diesel/electric locomotive share (br-cl73, br-cl88, br-cl92)
+runningcost=27 # runningcost: 0.4 x 0.61 x A / 88,900 x 19,201.2 = 27; rung 5 ESTIMATE
+fixed_cost=16008 # fixed_cost: ladder 520 at 2020 flat; 0.6 x 0.61 x A x 84.109 = 16,008; rung 5 ESTIMATE
+initial_overhaul_cost=7368770 # initial_overhaul_cost: event = 0.39 x 520 x 18 = 3,650.40 GBP x 2,018.62 = 7,368,770; rung 5 ESTIMATE
+max_overhaul_cost=7368770 # max_overhaul_cost = initial_overhaul_cost (flat heavy event); rung 5 ESTIMATE
+overhauls_before_max_cost=1 # overhauls_before_max_cost 1: class-override heavy event; flat cost makes the sigmoid inert
+max_distance_between_overhauls=21027 # max_distance_between_overhauls: 1,600,000 km rebuild / 76.0917 = 21,027 game km (18-year Class 66 mapping); ESTIMATE rung 5
+max_months_between_overhauls=216 # max_months_between_overhauls: 18-year heavy event = 216 months
+starting_availability=95 # availability: 95/93 within-cycle pair; interpolated at the top of the D7 band (Class 66 95/93, Class 68 94/92, Class 70 93/91); low confidence; decay start 0 (no flat period measured)
+minimum_availability=93 # availability: 95/93 within-cycle pair; interpolated at the top of the D7 band (Class 66 95/93, Class 68 94/92, Class 70 93/91); low confidence; decay start 0 (no flat period measured)
+availability_decay_start_km=0 # availability decay start 0 (no flat period measured)
+maintenance_interval_km=0 # maintenance_interval_km 0 = engine default yearly interval; no measured exam rung for D7
+max_running_cost=35 # max_running_cost: M 1.31 (Class 66 18-year override) x 27 = 35
+overhaul_month_tenths=8 # overhaul_month_tenths 8: applied rail-locomotive works duration
+increase_maintenance_after_years=30 # increase_maintenance_after_years 30: engine default for track, made explicit
+sound=video47-class-92.wav
+
+can_lead_from_rear=0
+bidirectional=1
+
+# The 25 kV AC overhead restriction applies only while the electric mode is active.
+way_constraint_permissive_mode[0][2]=2
+
+# Compatibility with other classes is not documented (forum claims only).
+Constraint[Prev][0]=none
+
+driver[0]=1
+multiple_working_type=75
+
+EmptyImage[E]=./locomotives/br-cl99-gbrf_E.0.0
+EmptyImage[SE]=./locomotives/br-cl99-gbrf_SE.0.0
+EmptyImage[S]=./locomotives/br-cl99-gbrf_S.0.0
+EmptyImage[SW]=./locomotives/br-cl99-gbrf_SW.0.0
+EmptyImage[W]=./locomotives/br-cl99-gbrf_W.0.0
+EmptyImage[NW]=./locomotives/br-cl99-gbrf_NW.0.0
+EmptyImage[N]=./locomotives/br-cl99-gbrf_N.0.0
+EmptyImage[NE]=./locomotives/br-cl99-gbrf_NE.0.0
+--

@@ -5,9 +5,14 @@ Sector: every rail-guided object with `waytype` `track`, `tram_track`, `narrowga
 `ai/temp/sector-rail-nonsteam.txt`.
 
 Numbers below are candidates for `fuel_per_km`, `calibration_speed` and `cut_off_speed`. Nothing
-in `New/` was edited. Engine behaviour quoted here is from
+in `New/` was edited by the original pass. Engine behaviour quoted here is from
 `simutrans-extended-sources/vehicle/vehicle.cc` (`calc_fuel_consumption`, `is_at_full_power`) and
 `descriptor/vehicle_desc.cc` (`get_fuel_cost_per_unit`).
+
+**Current status.** The applied pakset uses the 0.85 diesel and 0.60 electric corrections
+described in [fuel/rail](rail.md), not the uncorrected full-output figures in section 2. Section
+5 records the 2026-12-02 multi-mode reconciliation. This document remains the record of the
+original derivation and its evidence.
 
 ---
 
@@ -148,6 +153,7 @@ computed full-output figure for a whole unit with the measured average:
 | Class 222, 9-car | 6 x 560 = 3,360 | 4,024 ml/km | 0.98 L/100 seat-km x 478 = 4,684 ml/km | 0.86 |
 | Class 180, 5-car | 5 x 560 = 2,800 | 3,353 ml/km | 0.98 L/100 seat-km x 268 = 2,626 ml/km | 1.28 |
 | Class 220, 4-car | 4 x 560 = 2,240 | 2,683 ml/km | 1.20 L/100 seat-km x 188 = 2,256 ml/km | 1.19 |
+| Class 66/5 | 2,385 | 4,879 ml/km | 7.6 L/mile = 4,722 ml/km | 1.03 |
 | Class 455, 4-car | 746 | 7,254 Wh/km | about 8,000 Wh/km (ESTIMATE, 2.0 kWh/car-km) | 0.91 |
 | Class 357, 4-car | 4 x 500 = 2,000 | 14,205 Wh/km | 4 x 2.36 kWh/vehicle-km = 9,440 Wh/km | 1.50 |
 | Class 91 + Mk4, 11 cars | 4,700 | 27,485 Wh/km | 11 x 1.51 = 16,610 Wh/km | 1.65 |
@@ -1454,9 +1460,10 @@ the measured average because installed electric power is only used during accele
 
 If the orchestrator wants the *measured average* instead of the full-output figure, the conversion
 is a single multiplier, derived from the rows of 1.7 (measured divided by computed): **electric
-0.60, diesel 0.85**. I have not applied it, because the brief defines `fuel_per_km` as the
-full-output figure and the steam precedent is built that way. But it should be a conscious choice:
-as delivered, a Class 390 will be charged about 30 kWh/km where its measured average is 16.7.
+0.60, diesel 0.85**. The original pass did not apply it, because the brief defined `fuel_per_km`
+as the full-output figure and the steam precedent is built that way. The correction was applied
+after that pass; the applied values and the multi-mode exception are in [fuel/rail](rail.md) and
+section 5 below.
 
 ### 4.2 Trailer cars carry no auxiliary load
 
@@ -1498,14 +1505,19 @@ outside this brief:
 The general rule I applied was to keep the pakset `power` wherever I had no published rating,
 because fuel and acceleration should stay consistent with each other.
 
-### 4.5 Diesel locomotives have no measured per-class consumption
+### 4.5 Diesel locomotives have one measured benchmark
 
-The brief expected BR locomotive fuel records in the railway press. I did not find a published
-gallons-per-mile figure for any individual diesel class. The diesel figures therefore rest on
-engine BSFC (two contemporary sources, 1.2) rather than on measured locomotive consumption, and are
-validated only at unit level for DMUs and the HST (1.7). The Class 47 result, 3,430 ml/km at
-153 km/h, is 5.5 litres per mile and therefore 0.8 miles per gallon with the engine at full power,
-which is the right order for a 2,580 hp locomotive but is not itself a measured figure.
+The brief expected BR locomotive fuel records in the railway press. The original pass did not find
+a published gallons-per-mile figure for any individual diesel class. A later source, the Rail
+Partners/Steer cost report of January 2025, gives 7.6 litres a mile (4.72 L/km) for a Class 66/5
+`[LITERATURE:https://www.railpartners.co.uk/images/documents/Steer_Rail%20v%20Road%20Cost%20Analysis%20Report%20for%20Rail%20Partners_January%202025.pdf]`.
+The pakset Class 66 carries 4.147 L/km, 12 per cent lower. That is the first measured diesel
+locomotive rate found and it supports the parameter chain. The rest of the diesel fleet still
+rests on engine BSFC (two contemporary sources, 1.2) rather than on measured locomotive
+consumption, and is validated at unit level for DMUs and the HST (1.7). The Class 47 result,
+3,430 ml/km at 153 km/h, is 5.5 litres per mile and therefore 0.8 miles per gallon with the
+engine at full power, which is the right order for a 2,580 hp locomotive but is not itself a
+measured figure.
 
 ### 4.6 Electric efficiency before 1990 is an estimate
 
@@ -1547,3 +1559,50 @@ unchanged; that changes the part-load behaviour but not the full-power fuel rate
   a different value, and it only affects part-load running below half of top speed.
 - **Tram `runningcost` values** for the pre-1930 fleet look too low relative to any plausible
   traction energy cost (1.8). The discrepancy is in the running cost, not in the fuel figure.
+
+---
+
+## 5. Multi-mode reconciliation (2026-12-02)
+
+The original pass computed each mode independently from its own rated power and the
+traction-type correction. That is correct for a single-mode object, but not for a vehicle whose
+modes serve the same train at the same speed: the engine charges each mode's own `fuel_per_km`
+(`vehicle_t::calc_fuel_consumption`) and cannot reconcile them. The Class 99 and Class 93 were
+added after this pass and inherited the inconsistency.
+
+The reconciliation anchors the electric rate on the diesel service power at the rail:
+
+    P_rail [kW] = P_diesel_shaft [kW] x diesel duty x transmission efficiency
+    electric fuel_per_km [Wh/km] = P_rail [kW] x 1000 / line-to-rail efficiency / calibration_speed
+
+The diesel duty is 0.85 (the applied correction of 1.7). The transmission efficiency is 0.85,
+estimated from alternator 0.96 x rectifier 0.99 x inverter 0.98 x traction motor 0.94 x gear
+0.97 = 0.849. The electric line-to-rail efficiency is the class token from 1.3.
+
+| Class | Diesel shaft kW | Service duty | Transmission | P_rail kW | Old electric Wh/km | New electric Wh/km | Diesel mL/km |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BR-Class99 | 1,790 | 0.85 | 0.85 | 1,293 | 40,592 | 14,181 | 2,961 |
+| BR-Class93 | 900 | 0.85 | 0.85 | 650 | 17,841 | 4,834 | 1,035 |
+
+The old values implied 3,702 and 2,400 kW at the rail, 2.9 and 3.7 times the diesel service
+power. The new values agree with the diesel at the calibration condition. The battery mode of
+the Class 93 is not reconciled to the diesel: it is a light last-mile mode at 100 km/h, and its
+2,824 Wh/km is retained as that estimate. The derivation and the measured freight check are in
+[class93-class99-evidence](../vehicle-cost/class93-class99-evidence.md#common-service-power-and-the-fuel-reconciliation).
+
+The same test does not apply to the Class 73, 74 and 801, whose diesel engines are auxiliary
+shunting or emergency units rather than the sustained source for the electric service, nor to
+the Class 800, whose electric and diesel modes already imply 542 and 505 kW at the rail.
+
+**Power and fuel fields that disagree.** The audit found two pre-existing objects whose
+`power` and `fuel_per_km` are derived from different ratings:
+
+- `BR-Class88`: `power=4700`, but `fuel_per_km=14704` is the 2,980 kW rate. The source evidence
+  in 1.9 gives 2,980 kW (4,000 hp) for the class; 4,700 kW is the Class 92 rating.
+- `BR-374(...)`: `power=2000` per power car, but `fuel_per_km=7895` is the 3,200 kW rate. The
+  source evidence in 1.9 gives 16,000 kW over the 16-car unit, i.e. 3,200 kW per power car.
+
+Both are left unchanged here because changing `power` alters acceleration and is outside a fuel
+pass. They are recorded as open data defects: the performance and fuel fields of the same object
+should be derived from the same rating. A later performance pass should correct the power and
+keep the fuel figures, or correct both together.

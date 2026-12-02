@@ -26,6 +26,13 @@ weight=126
 axles=6
 cost=57599209
 upgrade_cost=20159723
+# Class 69 rebuild link: the player may rebuild this class into BR-Class69. The engine
+# books the TARGET's upgrade_price (the Class 69's rebuild price), so the line below is
+# belt-and-braces; note that this object's own upgrade_cost (the balancing refurbishment
+# share) would alias-override it on this object if anything read it here.
+upgrade[0]=BR-Class69
+upgrade_price=33035396 # BR-Class56 upgrade_price: the BR-Class69 rebuild price on the upgrade link; the engine charges the target's price; STATED 2021 chain
+auto_upgrade_index=255 # 255 = no automatic upgrade; the player rebuilds when chosen
 runningcost=72
 fixed_cost=59490
 initial_overhaul_cost=10895282

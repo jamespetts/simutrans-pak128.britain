@@ -1,0 +1,80 @@
+# Stadler Class 93 tri-mode Bo'Bo' locomotive (electric / battery / diesel) for Rail
+# Operations Group, a development of the Stadler Class 88 built at Stadler Rail Valencia.
+# 10 of a 30-locomotive framework accepted 2023-25; first revenue working 9 October 2025.
+# Livery: Rail Operations Group green with yellow nose and white roof band; the exact
+# colours are pinned in New/ai/graphics/liveries-and-special-colours.md.
+# Dimensions: 20.5 m over buffers (Stadler brochure LC93_ROL0424en).
+# Geometry master: Git Blends/Pak128.Britain-blends/trains/Locomotives/4.5/br-cl93-rog.blend.
+# Spec, derivations and evidence: New/ai/vehicle-cost/class93-class99-evidence.md
+# Balancing target rows: New/ai/cost-balancing/class93-class99-targets.csv
+# The 4,600 kW boost rating (30-minute limit) is not modelled: power carries the 4,000 kW
+# continuous figure. The battery range rests on an assumed battery-to-wheel chain.
+obj=vehicle
+name=BR-Class93
+engine_type=electric, battery, diesel
+smoke=Diesel-light
+speed=177, 100, 177
+gear=80, 80, 50
+power=4000, 400, 900
+# Fuel: common service power 650 kW at the rail (900 kW diesel shaft x 0.85 service duty
+# x 0.85 diesel-electric transmission). Electric 650 / 0.76 / 177 x 1000 = 4,834 Wh/km;
+# diesel 900 x 200 / 835 / 177 x 1000 x 0.85 = 1,035 mL/km. Battery 2,824 Wh/km is a
+# light last-mile service at 100 km/h, not the electric freight duty. Basis:
+# New/ai/vehicle-cost/class93-class99-evidence.md
+fuel_per_km=4834, 2824, 1035
+range=0, 28, 3092 # range[battery]: 80,000 Wh / 2,824 Wh/km (assumed chain); range[diesel]: 3,200,000 mL / 1,035 mL/km; DERIVED
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED; battery recharge rate UNAVAILABLE
+calibration_speed=177, 100, 177
+cut_off_speed=0
+tractive_effort=290
+length=11 # 20,500 mm over buffers
+copyright=JamesPetts
+intro_year=2025
+intro_month=10
+waytype=track
+freight=None
+payload=0
+brake_force=90 # Class 88 platform-sibling convention; no measured brake figure
+rolling_resistance=13
+
+weight=86
+axles=4
+cost=71310430 # cost: concept-stage GBP 4m each (2020) deflated at the vehicle-purchase index; ESTIMATE, signed price unpublished
+upgrade_cost=24958651 # upgrade_cost: 35% of cost, the applied diesel/electric locomotive share (br-cl73, br-cl88, br-cl92)
+runningcost=27 # runningcost: 0.4 x 0.61 x A / 150,000 x 19,201.2 = 27; rung 5 ESTIMATE
+fixed_cost=26720 # fixed_cost: electric track 868 at 2018 flat; 0.6 x 0.61 x A x 84.109 = 26,720; rung 5 ESTIMATE
+initial_overhaul_cost=4783403 # initial_overhaul_cost: event = 0.39 x 868 x 7 = 2,369.64 GBP x 2,018.62 = 4,783,403; rung 5 ESTIMATE
+max_overhaul_cost=4783403 # max_overhaul_cost = initial_overhaul_cost (flat heavy event); rung 5 ESTIMATE
+overhauls_before_max_cost=1 # overhauls_before_max_cost 1: class-override heavy event; flat cost makes the sigmoid inert
+max_distance_between_overhauls=13799 # max_distance_between_overhauls: 1,050,000 km / 76.0917 = 13,799 game km (7-year Class 92 mapping); ESTIMATE rung 5
+max_months_between_overhauls=84 # max_months_between_overhauls: 7-year heavy event = 84 months
+starting_availability=92 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=91 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
+availability_decay_start_km=0 # availability decay start 0 (no flat period measured)
+maintenance_interval_km=0 # maintenance_interval_km 0 = engine default yearly interval; no measured exam rung of the class's own
+max_running_cost=31 # max_running_cost: M 1.15 (electric locomotive, 7-year cycle) x 27 = 31
+overhaul_month_tenths=8 # overhaul_month_tenths 8: applied rail-locomotive works duration
+increase_maintenance_after_years=30 # increase_maintenance_after_years 30: engine default for track, made explicit
+sound=video47-class-92.wav
+
+can_lead_from_rear=0
+bidirectional=1
+
+# The 25 kV AC overhead restriction applies only while the electric mode is active.
+way_constraint_permissive_mode[0][2]=2
+
+# Same-class multiple working is documented (master cab control); other compatibility is not.
+Constraint[Prev][0]=none
+
+driver[0]=1
+multiple_working_type=76
+
+EmptyImage[E]=./locomotives/br-cl93-rog_E.0.0
+EmptyImage[SE]=./locomotives/br-cl93-rog_SE.0.0
+EmptyImage[S]=./locomotives/br-cl93-rog_S.0.0
+EmptyImage[SW]=./locomotives/br-cl93-rog_SW.0.0
+EmptyImage[W]=./locomotives/br-cl93-rog_W.0.0
+EmptyImage[NW]=./locomotives/br-cl93-rog_NW.0.0
+EmptyImage[N]=./locomotives/br-cl93-rog_N.0.0
+EmptyImage[NE]=./locomotives/br-cl93-rog_NE.0.0
+--
