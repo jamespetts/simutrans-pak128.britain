@@ -27,6 +27,15 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
   the engine's retired check meaning "no longer in production". Existing vehicles keep
   running, and upgrades to a retired type stop being offered. If omitted they default to the
   engine's 2999 retirement in month 1.
+  - **Retire-date policy (2026-12-02).** A vehicle's retire date is its actual
+    out-of-production date (the end of its new-build deliveries) unless that would leave the
+    pakset with no purchasable member of its role — a gap — in which case the retire date
+    extends to a random one to four months after the replacement class becomes available (the
+    replacement's `intro` date). The offset is drawn per class so replacement handovers do not
+    all fall in one month; the draw and the replacement link are recorded in the class's
+    `.dat` comment. Where there is no obvious replacement, the class carries no retire date
+    until a replacement is added, and the rule is then applied.
+    `[USER-DIRECTION:2026-12-02]`
   `[CODE simutrans-extended master @ d09e920]`
 - The timeline must be on for dates to apply; this pakset runs `use_timeline = 3` from
   `starting_year = 1750`. `[CODE New master @ f8859c42d]`
@@ -167,9 +176,11 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
   `upgrade_price` is the upgrade cost; `upgrade_cost`, where present, overrides it. If both
   are omitted the upgrade price equals `cost`. `available_only_as_upgrade` blocks new
   purchase, leaving the type obtainable only by upgrading; if omitted it is false.
-  The variant key `available_as_upgrade_only`, used in `New/trains/gwr-aberdare-superheated.dat`,
-  is not read by makeobj and has no effect. `[CODE simutrans-extended master @ d09e920]`
-  `[CODE New master @ f8859c42d]`
+  The variant key `available_as_upgrade_only`, formerly used in
+  `New/trains/gwr-aberdare-superheated.dat` and `New/trains/br-cl69.dat`, is not read by
+  makeobj and has no effect; both files were corrected to the canonical key on 2026-12-02
+  after a user report that an upgrade-only locomotive was still purchasable as new.
+  `[CODE simutrans-extended master @ d09e920]` `[CODE New master @ f8859c42d]`
 
 ## Obsolescence
 
