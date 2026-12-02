@@ -117,6 +117,10 @@ the residual uncertainty is recorded as an open question. The same applies to ev
 discovered while fixing another: it enters the same process, and the regression chain continues
 until every discovered anomaly is resolved or proved local.
 
+The working record of open anomalies is [consistency-anomalies](consistency-anomalies.md). It
+carries each finding, its scope, its classification and its next check. This document is the
+rule; the register is the state.
+
 ## Acceptance tests
 
 A derived value is accepted only when all applicable tests pass:
