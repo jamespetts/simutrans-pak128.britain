@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-30; the engine definitions read at
-  simutrans-extended ex-15 working tree, 2026-11-30
+verified: New working tree @ 75ff24008, 2026-12-02; the engine definitions read at
+  simutrans-extended ex-15 @ e11022f203 plus working tree, 2026-12-02
 ---
 # Evidence standards for balancing data
 
@@ -19,6 +19,21 @@ service time a vehicle is fit for revenue traffic. None of those observations me
 proportion. The result was a set of numbers that looked precise and meant nothing. The research
 record is [wear-report-availability](cost-balancing/wear-report-availability.md); the applied pass is
 [dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md).
+
+## First-order consistency rule
+
+The evidence rules below are subordinate to the consistency rule in
+[consistency-equilibrium](consistency-equilibrium.md). Every value that is not a direct measurement
+of the exact field on the exact object, way type or other thing — every calculated, converted,
+extrapolated, interpolated, inherited, estimated or averaged value — must be checked against every
+connected value. A value that passes the field-quantity test but fails a connected check is not
+applied. A local fix that creates a new inconsistency is not a fix: an anomaly must be proved local
+with a checked boundary, or the check expands without limit through the connected system until the
+root cause is found and the connected system passes. If fixing one anomaly reveals another,
+whether related or not, the new anomaly enters the same process; there is no limit on the number
+of regression steps.
+
+This applies to every field and every object, not only to fuel, cost or availability.
 
 ## Terms
 
