@@ -18,7 +18,6 @@ Read before setting or checking any vehicle's fuel consumption, and before chang
 | [fuel/steam-tram](fuel/steam-tram.md) | setting or checking a steam tram engine | why a tram engine's fire is demand-limited, the company coal accounts, and why its `power` and its fuel disagree |
 | [fuel/road](fuel/road.md) | setting or checking a bus, coach, lorry, van, steam wagon, trolleybus or horse-drawn vehicle | mpg and pounds-per-mile evidence from the forum thread and the *Commercial Motor* archive |
 | [fuel/rail](fuel/rail.md) | setting or checking a diesel or electric locomotive, multiple unit, tram, tube train or maglev | the brake-specific-consumption and traction-energy derivation, and the service-duty correction |
-| [fuel/calibration-spec](fuel/calibration-spec.md) | implementing or reviewing the planned fuel model, or preparing a fuel calibration pass | the ordinary-running and rated-flow quantities, multi-mode and mixed-traffic rules, optional regenerative-braking fields, migration and calibration gates |
 | [fuel/water](fuel/water.md) | setting or checking a ship, barge, ferry or hovercraft | coal per indicated horsepower-hour and marine diesel consumption, and the engine-type corrections made |
 | [fuel/air](fuel/air.md) | setting or checking an aircraft or airship | cruise fuel flow from documented sector burns and from engine specific consumption |
 | [fuel-evidence](fuel-evidence.md) | you need the published price of a fuel | the coal, oil, petrol, electricity and aviation series behind `fuel.tab` |
