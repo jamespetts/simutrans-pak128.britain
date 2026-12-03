@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-23
+verified: New ex-15 working tree, 2026-12-03
 ---
 # Vehicle crew complements
 
@@ -26,13 +26,14 @@ The staff types are defined by `config/staff.tab` and are read by the engine as 
 | 2 | Guard | `staff[2]=1` | brake carriage, brake van, one car of a guarded multiple unit |
 | 3 | Carriage attendant | `staff[3]=n` | dining, kitchen, buffet, Pullman and TPO vehicles |
 | 4 | General labourer | not used | station and goods handling is a building cost |
-| 5 | Tram/bus driver | `driver[5]=1` | bus, tram, trolleybus, lorry, van, horse omnibus, towpath tractor |
+| 5 | Tram/bus driver | `driver[5]=1` | bus, tram, trolleybus, heavy lorry, horse omnibus, towpath tractor |
 | 6 | Tram/bus conductor | `staff[6]=1` | bus or tram before one-person operation; DLR train captain |
 | 7 | Ship's officer | `staff[7]=n` | every manned boat, ship and hovercraft |
 | 8 | Ship's rating | `staff[8]=n` | boats and ships with deck or engine ratings |
 | 9 | Ship's catering | `staff[9]=n` | boats and ships with cooks or stewards |
 | 10 | Aircraft flight deck | `staff[10]=n` | every aircraft |
 | 11 | Cabin crew | `staff[11]=n` | passenger aircraft above the 19-seat threshold, with documented exceptions |
+| 20 | Van driver | `driver[20]=1` | light goods vehicle of 3.0 t unladen or less; minibus of 9-16 seats from 1971 |
 
 `[USER-DIRECTION:2026-11-23]` confirmed these placements: one driver and one fireman on each
 steam locomotive except steam tram locomotives, which have no fireman; the guard travels in the
@@ -70,7 +71,8 @@ Objects by role:
 | `staff[1]` | 381 | steam locomotives |
 | `staff[2]` | 521 | 381 brake carriages, brake vans and brake-ended vans, 134 multiple-unit guard cars, 6 non-driving guard cars |
 | `staff[3]` | 122 | 78 catering cars, 27 TPOs, 17 Pullman parlour cars |
-| `driver[5]` | 693 | 343 buses, 283 lorries and vans, 60 tram cars, 6 pre-1900 tramcars, 1 towpath tractor |
+| `driver[5]` | 622 | buses, trams, heavy lorries, horse omnibuses and the towpath tractor; 71 road vehicles moved to `driver[20]` on 2026-12-03 |
+| `driver[20]` | 71 | 69 light goods vehicles of 3.0 t unladen or less in 20 files, and the 2 minibuses (Ford Transit Mk1 minibus, Optare Alero) |
 | `staff[6]` | 281 | 238 bus conductors, 34 tram conductors, 6 pre-1900 tramcars, 3 DLR train captains |
 | `staff[7]` | 204 | sea-crewed boats, ships and hovercraft |
 | `staff[8]` | 148 | vessels with deck or engine ratings |
@@ -144,8 +146,15 @@ conductor for its whole life.
 
 ### Lorries, vans and carts
 
-`driver[5]=1` on every powered goods vehicle and on every non-trailer drawn vehicle. Trailers,
-semi-trailers and dollies carry nothing, so a lorry and trailer pays one driver.
+`driver[5]=1` on every powered goods vehicle over 3.0 t unladen, and on every non-trailer drawn
+vehicle. `driver[20]=1` on every motor goods vehicle of 3.0 t unladen or less and on the two small
+minibuses; the current 69 light goods objects are petrol or diesel. The rule, the 71 objects and
+the exclusions are in [van-driver](van-driver.md) section 3. Trailers, semi-trailers and dollies
+carry nothing, so a lorry and trailer pays one driver.
+
+The 3.0 t line is the NES boundary between "heavy goods drivers (over 3 tons)" and "other goods
+drivers", not a modern licence category. Steam vans, horse carts, the Scammell mechanical horse
+and the pre-1971 16-seat omnibuses stay on grade 5.
 
 ### Trams
 
@@ -223,7 +232,10 @@ remaining gaps are in [multiple-working](multiple-working.md).
   an open question, not a defect to fix in the pakset. `[CODE simutrans-extended ex-15]`
 - **Declarations are static for the life of a vehicle.** A bus built in 1955 and withdrawn in 1975
   declares one complement for both ends of that life, because `.dat` crew cannot vary with the game
-  date. This is the largest approximation in the scheme.
+  date. This is the largest approximation in the scheme. The Ford Transit Mk1 minibus is a second
+  case: it is a 16-seat minibus throughout its 1971-1988 life, but the minibus driver grade is
+  documented only from 1984, so the grade is applied to the whole life as the better
+  approximation. [van-driver](van-driver.md) section 7 records the gap.
 
 ## Open questions
 

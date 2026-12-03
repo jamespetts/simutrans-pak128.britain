@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29
+verified: New ex-15 working tree, 2026-12-03
 ---
 # Transport crew wages, 1750-2050
 
@@ -23,11 +23,15 @@ per year, per hour, or per week, by staff type and era, for `New/config/staff.ta
 ## Reconstruction, 2026-11-23
 
 The file was rebuilt as twelve grade series in annual old pence: seven land grades, three sea grades
-and two air grades. On 2026-11-29 seven building grades were added — workshop and maintenance,
+and two air grades. On 2026-11-29 eight further grades were added — workshop and maintenance,
 signalman, station and office, senior signaller, signalling supervisor, foreman and supervisor,
-and manager and senior officer — taking the file to nineteen. They are converted to the
-engine's monthly Simucents at ×10/3 (1 old penny = 80 Simucents; /12 months; /2 for the engine's
-monthly factor). The previous file held annual pence unconverted, so the engine charged 3/10 of
+manager and senior officer, and the higher-class signalman — taking the file to twenty. The van
+driver grade was added on 2026-12-03 as grade 20, taking the file to twenty-one; it is the eighth
+land grade and covers the drivers of light goods vehicles and small minibuses. The evidence, the
+vehicle scope and the reconstruction are in [staff-wages/van-driver](staff-wages/van-driver.md).
+Every grade is converted to the engine's
+monthly Simucents at ×10/3 (1 old penny = 80 Simucents; /12 months; /2 for the engine's monthly
+factor). The previous file held annual pence unconverted, so the engine charged 3/10 of
 the intended wage, and it used one all-grades railway average for `staff[0]` rather than the
 driver rate.
 
@@ -57,7 +61,9 @@ fitters and lorry drivers, and the 2019/2026 ASHE figures — are in
 S1-S8. The 1839-1946 rows added in the 2026-11-23 pass are in
 [staff-wages/evidence-1914-1946](staff-wages/evidence-1914-1946.md). The New Earnings Survey
 1970-1996 file, the NES tables for 1980-1995, the ASHE occupational timeseries and the 2017-2026 ASHE
-releases are S18-S21 in [staff-wages/post-1980](staff-wages/post-1980.md).
+releases are S18-S21 in [staff-wages/post-1980](staff-wages/post-1980.md). The van driver grade's
+1907 carman anchor, NES "other goods drivers" rows and ASHE van driver series are registered in
+[staff-wages/van-driver](staff-wages/van-driver.md).
 
 ## Assessment
 
@@ -88,9 +94,16 @@ series.
 
 **Modern.** ASHE (S7, S8, S20, S21) gives annual gross pay for named occupations at every year
 from 1999, and the whole run 1999-2026 has now been transcribed into
-[staff-wages/post-1980](staff-wages/post-1980.md) for eight occupations. The occupation codes
-change between the classifications, so the series is built within each one (SOC90 for 1999-2001,
-SOC2000 for 2002-2011, SOC2010 for 2012-2020, SOC2020 from 2021) and spliced at the breaks.
+[staff-wages/post-1980](staff-wages/post-1980.md) for the occupations used by the grades. The
+occupation codes change between the classifications, so the series is built within each one
+(SOC90 for 1999-2001, SOC2000 for 2002-2011, SOC2010 for 2012-2020, SOC2020 from 2021) and
+spliced at the breaks.
+
+**Light goods drivers.** The NES "other goods drivers" row gives five measured points between
+1979 and 1988; ASHE "van drivers" gives annual points 2002-2020 and the successor "delivery
+drivers and couriers" code 2021-2026. No separate van row exists for 1989-2001, when the official
+tables combine vans and heavy goods vehicles. The grade's evidence and reconstruction are in
+[staff-wages/van-driver](staff-wages/van-driver.md).
 
 **1980.** The New Earnings Survey for April 1980 (S18, S19) gives mean gross weekly earnings for
 locomotive drivers and motormen, bus and coach drivers, bus conductors and general labourers in
@@ -119,8 +132,8 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
 | 1914-1938 | Railway driver 1914, 1920, 1930; passenger porter 1914-1930; road driver and conductor 1914-1930 (Hansard 1962 table); railway driver, ticket collector and goods porter 1914-1925 (Hansard 1922/1925); signalman 1920-1922 (one man's record); transport industry hourly average 1938. |
 | 1939-1955 | Railway driver 1940 and 1950; passenger porter 1940 and 1950; road driver and conductor 1940 and 1950 (Hansard 1962 table); 1946 signalman, control centre, marshalling yard, platelayer, cleaner, parcels porter and booking clerk; transport industry hourly average 1948. |
 | 1956-1968 | Railway driver 1961; road driver and conductor 1961; local authority labourer 1950 and 1961 (Hansard 1962 table); British Rail manual averages 1956-1968 (Table 50; 1963 missing), used for the 1962-1968 differential points; agricultural labourers 1956 and 1968; skilled engineering timeworkers 1963 and 1968; lorry drivers 1963 and 1968. |
-| 1969-1996 | 1970-1975 relative pay by grade group (Hansard 1976); NES mean earnings 1970-1979 and 1980 (Hansard 1980); NES April grade means for locomotive drivers, bus drivers, bus conductors, general labourers and construction labourers at 1980, 1982, 1985, 1988, 1990, 1992 and 1995 (S18); no rail driver row published in 1990 or 1992. |
-| 1997-2026 | ASHE 1999-2026 annual medians for twelve occupations, including ship and hovercraft officers, marine and waterways transport operatives, aircraft pilots and cabin crew; five rail values interpolated over ONS suppressions; 2030-2050 hold 2026 real pay and rise with the general index (projection). |
+| 1969-1996 | 1970-1975 relative pay by grade group (Hansard 1976); NES mean earnings 1970-1979 and 1980 (Hansard 1980); NES April grade means for locomotive drivers, bus drivers, bus conductors, general labourers and construction labourers at 1980, 1982, 1985, 1988, 1990, 1992 and 1995 (S18); light goods drivers ("other goods drivers") at 1979, 1980, 1982, 1985 and 1988; no rail driver row published in 1990 or 1992. |
+| 1997-2026 | ASHE 1999-2026 annual medians for thirteen occupations, including van drivers 2002-2020 and delivery drivers and couriers 2021-2026, ship and hovercraft officers, marine and waterways transport operatives, aircraft pilots and cabin crew; five rail values interpolated over ONS suppressions; 2030-2050 hold 2026 real pay and rise with the general index (projection). |
 
 ### Main gaps
 
@@ -143,7 +156,8 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
    at 1980, 1982, 1985, 1988, 1990, 1992 and 1995, and the bus conductor in 1980 and 1982 only.
    No conductor grade survives in ASHE, so the conductor is held at 0.891 of the bus driver, the
    measured 1980 ratio. The 1956 and 1962 London Transport averages are London-weighted and are
-   no longer used for the national series.
+   no longer used for the national series. The van driver grade, added on 2026-12-03, has its own
+   record in [staff-wages/van-driver](staff-wages/van-driver.md).
 5. **Sea, 1938-1966 and 1981-1989.** The sea grades were added on 2026-11-23: the rating has
    18th-century rates, 1912, the 1928-1960 National Maritime Board series, McConville's 1967-1980
    gross earnings, NES 1990/1992 and ASHE from 1999; the officer has the 1937 masters' minimum and
@@ -161,11 +175,19 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
    content is not stated. The 1912 sea rates are wages only, with food in addition.
 9. **Currency.** The 1907 carriage-cleaner figure exists only in the United States Bulletin's
    dollar conversion (S5); no sterling figure for that grade was found.
+10. **Van and light goods drivers, 1989-2001.** No separate van-driver row was published: the
+    SOC 90 tables and the 1999-2001 ASHE tables combine vans and heavy goods vehicles in "Drivers
+    of road goods vehicles". The grade interpolates between the 1988 NES and 2002 ASHE anchors.
+    The minibus evidence is a basic-rate and labour-cost differential and does not reconcile
+    exactly with the gross-earnings series. Detail: [staff-wages/van-driver](staff-wages/van-driver.md).
 
 ## Child docs
 
 - [staff-wages/crew-complements](staff-wages/crew-complements.md) — read when setting or checking
   which crew travel on a vehicle: the role map, the per-vehicle declarations and the gaps.
+- [staff-wages/van-driver](staff-wages/van-driver.md) — read when setting or checking the van
+  driver grade: the field quantity, the light goods and small minibus scope, the 1907 carman
+  anchor, the NES and ASHE series, the minibus differential and the open gaps.
 - [staff-wages/building-staff](staff-wages/building-staff.md) — read when setting or checking how
   many people a depot, station building, signal box, headquarters or harbour employs, or which of
   the building grades they are charged at.

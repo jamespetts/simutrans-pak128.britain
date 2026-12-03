@@ -7,7 +7,9 @@
 # Basis (2026-11-23 v2): nominal annual wages in OLD pence (240 to the pound).
 # staff[N] value = annual old pence x 10/3.
 # Grades 0-6 are the land grades; 7-9 the sea grades and 10-11 the air grades, added in v4
-# (2026-11-23). The sea and air basis and sources are in the v4 block at the end of this file.
+# (2026-11-23). Grade 20 is the van driver land grade, added in v6 (2026-12-03); its basis
+# and sources are in the v6 block at the end of this file. The sea and air basis and sources
+# are in the v4 block.
 # Derivation: 1 old penny = 80 Simucents; annual / 12 = monthly Simucents; the engine's
 # monthly factor doubles the charge, so store half: 80/12/2 = 10/3.
 # The stored value must include this conversion: without it the engine charges 3/10 of
@@ -174,7 +176,8 @@ staff[19]=1750,14689,1755,14797,1781,16430,1797,17782,1805,26099,1810,31080,1815
 # ---------------------------------------------------------------------------
 # 2026-11-29 v5: building staff grades (12-16).
 #
-# The twelve grades above are vehicle crew: seven land, three sea and two air.
+# The twelve original grades are vehicle crew: seven land, three sea and two air; the van
+# driver grade (20) added on 2026-12-03 is the eighth land grade.
 # A building employs a different set of trades. The building staff[] field added
 # to buildings on 2026-11-29 needs them, and five grades are added here:
 #
@@ -323,3 +326,45 @@ staff[15]=1750,15643,1755,15758,1781,17497,1797,18937,1805,27794,1810,33099,1815
 
 staff[16]=1750,16425,1755,16571,1781,18545,1797,20167,1805,29671,1810,35386,1815,35412,1819,33659,1827,35240,1835,31757,1851,36317,1861,35843,1871,41794,1881,45464,1885,47703,1891,53447,1897,59205,1901,66748,1907,78107,1911,81789,1946,277153,1950,352521,1961,632198,1962,663707,1964,733485,1966,930896,1968,980763,1980,6275804,1982,7554958,1985,8957805,1988,11124975,1990,13780349,1992,15654448,1995,16762940,1999,19677499,2000,20659097,2001,22547603,2002,24684853,2003,25760305,2004,26096922,2005,26496446,2006,26892536,2007,27968665,2008,29581395,2009,30739308,2010,30516649,2011,32035529,2012,35107997,2013,36671617,2014,36797984,2015,36819201,2016,38058537,2017,40459018,2018,39790061,2019,42892686,2020,45637089,2021,41937950,2022,44133398,2023,47918008,2024,49849977,2025,53305484,2026,55798848,2030,62790412,2035,69326154,2040,76537062,2045,84508815,2050,93303106
 staff[14]=1710,17684,1737,18538,1750,18937,1755,19143,1781,21644,1797,23685,1805,34955,1810,41769,1815,41881,1819,39870,1827,41871,1835,37850,1851,43550,1861,43143,1871,50498,1881,55138,1891,62168,1901,68689,1907,71985,1911,72725,1914,67386,1920,182917,1925,151992,1930,131871,1940,166267,1946,244608,1950,306930,1961,530064,1962,554562,1964,608632,1966,767089,1968,802565,1980,4922677,1982,5883863,1985,6901738,1988,8479217,1990,10427211,1992,11759381,1995,12454635,1999,13279248,2000,13672982,2001,14641490,2002,15733516,2003,16122303,2004,16043907,2005,16007041,2006,15970179,2007,16332434,2008,16991835,2009,17373791,2010,16976493,2011,17546117,2012,18937221,2013,19485900,2014,19266817,2015,19000609,2016,19362467,2017,20297583,2018,19689096,2019,20938974,2020,22136843,2021,20214237,2022,21139578,2023,22810382,2024,23584641,2025,25066400,2026,26081108,2030,29349056,2035,32403947,2040,35774419,2045,39500520,2050,43611087
+
+# ---------------------------------------------------------------------------
+# 2026-12-03 v6: van driver grade (20).
+#
+# Field quantity: annual gross pay of a driver of a light goods vehicle or a
+# small minibus, full-time equivalent, nominal. Gross pay includes overtime,
+# shift pay and bonuses and excludes employer on-costs; it is the NES/ASHE
+# quantity and the quantity this file stores.
+#
+# Light goods vehicle: a motor goods vehicle of 3.0 t unladen or less, the NES
+# boundary between "heavy goods drivers (over 3 tons)" and "other goods
+# drivers". Small minibus: 9-16 passenger seats, the Transport Act 1980
+# definition, applied from 1971. Steam vans, horse carts, the Scammell
+# mechanical horse and pre-1971 16-seat omnibuses stay on grade 5. The 71
+# objects assigned are recorded in New/ai/staff-wages/van-driver.md.
+#
+# Method. 1907 is the Board of Trade carman and drayman (one horse), 22s 10d a
+# week; it is 0.825 of the 1907 general labourer (GBP 71.99 a year). 1710-1968
+# is the general labourer (staff[4]) times a multiple rising linearly from
+# 0.825 at 1907 to 0.989 at 1979, the measured 1979 "other goods drivers" /
+# general labourer ratio (GBP 78.30 / 79.20 a week). 1979-1988 are NES Table 86
+# "other goods drivers", full-time men, mean gross weekly: 78.30, 94.10, (1982)
+# 112.80, (1985) 144.60, (1988) 172.90. 1989-2001 is the engine's interpolation;
+# no separate van row was published (SOC 90 and ASHE 1999-2001 combine vans and
+# heavy goods). 2002-2020 are ASHE Table 14.7a "van drivers" (SOC 8212), median
+# annual gross pay. 2021-2026 are ASHE "delivery drivers and couriers" (SOC 2020
+# 8214), the successor code that names van driver, chained at 2020 by
+# 20,450 / 18,823 = 1.0864 because the SOC 2020 split is a classification break.
+# 2030-2050 hold 2026 real pay and rise with the general index, as grades 0-6.
+#
+# Minibus evidence. The Exeter minibus conversion of 1984 paid a new "minibus
+# driver" grade; the measured differential is 15-25 per cent lower labour cost
+# (Banister and Mackett 1990) and typically 20 per cent below the full-size bus
+# driver's wage rate (White 1992). The 16-seat line is the legal minibus
+# definition, but a minibus used for hire or reward remained a PSV and its
+# driver needed a PSV licence; the saving was the new grade, not a statutory
+# exemption. The 1980 NES van/bus ratio is 0.802, matching the 20 per cent; the
+# 1988 ratio is 0.903 because bus drivers' gross earnings fell after
+# deregulation. The evidence, the vehicle list and the open gaps are in
+# New/ai/staff-wages/van-driver.md.
+#
+staff[20]=1710,12680,1737,13293,1755,13689,1781,15258,1797,16553,1805,24324,1810,28988,1815,28988,1819,27537,1827,28796,1835,25921,1851,29574,1861,29145,1871,33936,1881,36864,1891,41350,1901,45454,1907,47493,1911,49385,1914,46770,1920,132670,1930,95619,1940,112607,1946,159601,1950,204690,1961,375491,1962,395015,1964,438337,1966,558593,1968,590928,1979,3257280,1980,3914560,1982,4692480,1985,6015360,1988,7192640,2002,12066400,2003,12280800,2004,12236000,2005,12225600,2006,13020800,2007,13400000,2008,13164800,2009,13384800,2010,13934400,2011,13804800,2012,13957600,2013,13655200,2014,14139200,2015,14260000,2016,14521600,2017,14453600,2018,14545600,2019,16376800,2020,16360000,2021,16360000,2022,17599407,2023,18342530,2024,20132978,2025,21349874,2026,22333577,2030,25131962,2035,27747902,2040,30634079,2045,33824786,2050,37344715

@@ -1,13 +1,14 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-23
+verified: New ex-15 working tree, 2026-12-03
 ---
 # Staff wage reconstruction, 2026-11-23
 
-**Covers**: how the twelve `staff.tab` series were rebuilt from the measured rows in
+**Covers**: how the vehicle-crew `staff.tab` series were rebuilt from the measured rows in
 [evidence-1914-1946](evidence-1914-1946.md), [post-1980](post-1980.md) and
 [staff-wages](../staff-wages.md), the engine conversion from annual wages to monthly Simucents,
-and the status (measured, derived or estimated) of every anchor.
+and the status (measured, derived or estimated) of every anchor. The van driver grade added on
+2026-12-03 is reconstructed in [van-driver](van-driver.md) and summarised in section 2.
 
 Read with [staff-wages](../staff-wages.md) for the pre-1980 register and the 1901-1968 official
 tables, [post-1980](post-1980.md) for the New Earnings Survey 1980 anchor, the ASHE annual
@@ -16,7 +17,8 @@ engine's monthly scaling.
 
 Review workbook: `New/staff-wages.xlsx` (README, Params, Measured rows, ASHE, Reconstruction,
 Old vs new, Comparators, Table 50, NES, Gaps). It is a review aid; the evidence and status in
-this document govern.
+this document govern. The workbook predates the van driver grade; the grade's record is in
+[van-driver](van-driver.md).
 
 ## 1. The engine basis
 
@@ -53,7 +55,7 @@ stored value back: stored × 3/10 / 240 is the annual pound figure, and stored �
 implied weekly rate. The ×10/3 conversion is applied exactly once. See
 [post-1980](post-1980.md) section 4.
 
-## 2. The twelve series
+## 2. The vehicle crew series
 
 All values below are annual old pence, before the ×10/3 conversion. "Measured" means a wage
 rate or earnings figure in a cited source; "derived" means a measured figure multiplied by a
@@ -222,6 +224,28 @@ bus driver earns 46 per cent of the train driver, against 102 per cent in 1980.
 
 No conductor grade survives in ASHE, so the ratio is held to 2050 for heritage vehicles.
 
+### staff[20] — Van driver
+
+The van driver grade was added on 2026-12-03 for the drivers of light goods vehicles and small
+minibuses. The field quantity is the annual gross pay of one such driver, full-time equivalent;
+the class scope, the evidence and the open gaps are in [van-driver](van-driver.md). The series
+has four segments:
+
+| Period | Status | Basis |
+|---|---|---|
+| 1710-1968, except 1907 | derived | general labourer × a multiple rising linearly from 0.825 (the measured 1907 carman/labourer ratio) to 0.989 (the measured 1979 van/labourer ratio) |
+| 1907 | measured | Board of Trade carman and drayman (one horse), 22s 10d a week |
+| 1979-1988 | measured | NES "other goods drivers", £78.30, £94.10, £112.80, £144.60 and £172.90 a week |
+| 1989-2001 | interpolated | no separate van row published; the engine interpolates between 1988 and 2002 |
+| 2002-2020 | measured | ASHE "van drivers", SOC 8212, median annual gross pay |
+| 2021-2026 | derived | ASHE "delivery drivers and couriers", SOC 2020 8214, chained at 2020 by 1.0864 |
+| 2030-2050 | projection | 2026 real pay × the general index |
+
+The 1980 value is 0.802 of the bus driver, matching the "typically 20 per cent" minibus
+differential; the 1988 value is 0.903, because bus drivers' gross earnings fell after
+deregulation while light goods drivers' gross earnings continued to rise. The minibus evidence
+and its reconciliation are in [van-driver](van-driver.md) section 2.
+
 ### staff[7]-staff[11] — sea and air grades
 
 These five grades were added on 2026-11-23 for the ship and aircraft declarations. The full
@@ -378,6 +402,10 @@ points; the 1980 guard, fireman, attendant and conductor; the guard 1982-1988; t
 **Estimated:** the pre-1850 horse omnibus driver; the years between the measured NES dates
 (1981, 1983-84, 1986-87, 1989, 1991, 1993-94, 1996-98); the fireman after 1930; the carriage
 attendant after 1896; the 2030-2050 projection.
+
+**Van driver:** the 1907 carman, the NES 1979-1988 points and the ASHE 2002-2020 points are
+measured; the 1710-1968 back-series, the 2021-2026 chain and the 2030-2050 projection are derived;
+the 1989-2001 gap is interpolated. Detail: [van-driver](van-driver.md).
 
 The order of value for further work:
 

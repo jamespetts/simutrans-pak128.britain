@@ -1,7 +1,8 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-28; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873
-  plus the 2026-11-28 working tree; vehicle extended version 14 read 2026-11-30
+verified: New ex-15 working tree, 2026-12-03; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873
+  plus the 2026-11-28 working tree; vehicle extended version 14 read 2026-11-30; staff table
+  addition read 2026-12-03
 ---
 # Pakset compatibility
 
@@ -82,6 +83,20 @@ compatibility, and the restrictions on changing them.
   so no running ship becomes out of range. The dwells become full-bunker times, which apply only
   when a replenishment point is selected. The pass record is
   [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
+
+## Staff table additions
+
+- `config/staff.tab` is read at world load into `karte_t::salaries`. The salary table is also
+  serialised in the savegame (`karte_t::staff_rdwr`, extended version 15 and above), and loading
+  a save clears and replaces the table from the save. A grade added to the pakset after a save was
+  written has an empty record in that save; `karte_t::get_staff_salary` returns 0 for an empty
+  record. A vehicle that declares the new grade therefore pays no wage in an old save until the
+  save is written again with the new pakset. The staff maps are not in the vehicle descriptor
+  checksum, so there is no network mismatch. `[CODE simutrans-extended ex-15: simworld.cc,
+  descriptor/vehicle_desc.cc]`
+- The van driver grade (`staff[20]`, added 2026-12-03) is the first grade added after this
+  behaviour was identified; the rule applies to every future grade. The grade's scope and
+  evidence are in [staff-wages/van-driver](staff-wages/van-driver.md).
 
 ## Planned sections
 
