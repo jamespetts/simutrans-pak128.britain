@@ -286,6 +286,8 @@ dialog_tool[32]=27,^D
 dialog_tool[33]=29,^V
 dialog_tool[128]=28,^S
 dialog_tool[129]=30,^r
+# DIALOG_FLEET_MANAGEMENT=131; R is free on this pakset
+dialog_tool[131]=31,R
 
 # FINAL SECTION: compose all tool bars
 # now the defintion of all tool bars
@@ -387,7 +389,7 @@ toolbar[0][38]=-
 toolbar[0][39]=dialog_tool[28]
 
 # Deprecated: day/night cycle not used in this pakset.
-#toolbar[0][40]=simple_tool[19],,+,+
+toolbar[0][40]=dialog_tool[131]
 #toolbar[0][41]=simple_tool[19],,-,-
 
 # slope tools
