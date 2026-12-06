@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: none
+verified: New working tree, 2026-12-06
 ---
 # Research report: lineside signal, beacon, sign and crossing-gate prices, separated from the signalling system
 
@@ -38,12 +38,16 @@ This report is evidence only; it does not change any `.dat` file or workbook.
   (track circuits, point machines, interlocking, block, control, power supply), and excludes the
   way or road surface, which the way object carries.
 - **Field quantity `maintenance`**: annual upkeep of that one apparatus only (lamps, cleaning,
-  oiling, painting, minor renewals), real 1900 GBP per object-year. Not measured in this pass.
+  oiling, painting, minor renewals), real 1900 GBP per object-year. Not measured in this pass. The
+  2026-12-06 building-class pass sets a passive balise to the LED signal rate as an upper bound and
+  an unpowered board or sign to 1.5 per cent of its own capital
+  ([building-class-pass-2026-12-06](building-class-pass-2026-12-06.md)).
 - **Field quantity `signal_upgrade_cost`**: the cost of converting one installed signal position
   to the destination technology (for example semaphore to colour light), including demolition of
   the superseded apparatus and the lineside works, net of any reusable post or base, and
-  excluding interlocking and signalbox works. Not measured in this pass; the existing rows set
-  it at 50 per cent of `cost` without observation.
+  excluding interlocking and signalbox works. Not measured in this pass. The lineside pass sets
+  the field equal to `cost` for every signal it writes, a convention with no observation; a
+  measured conversion bill is the replacing evidence.
 - **The Workbook**: the cost-balancing workbook script `New/ai/cost-balancing/measured_infra.py`
   and the row file it writes, `New/ai/cost-balancing/measured-infrastructure.csv`, which hold the
   current per-object values for the `cost`, `maintenance` and `signal_upgrade_cost` fields of the
@@ -244,10 +248,10 @@ installation on multi-track, Mr Adamson, same discussion).
    abstract; the full report is login-gated at RSSB SPARK (pb018930). A per-signal installation
    labour figure from that report would replace the widened 0.25-0.75 proxy and tighten the
    colour-light band.
-4. **Maintenance and `signal_upgrade_cost`** were not researched in this pass. The existing
-   maintenance values (GBP 5 for semaphore, GBP 15 incandescent colour light, GBP 1.10 LED, in
-   1900 money a signal-year) and the 50 per cent upgrade convention carry no observation of the
-   field quantities defined above.
+4. **Maintenance and `signal_upgrade_cost`** were not researched in this pass. The maintenance
+   values (GBP 5 for semaphore, GBP 15 incandescent colour light, GBP 1.10 LED, in 1900 money a
+   signal-year) and the convention that sets `signal_upgrade_cost` equal to `cost` carry no
+   observation of the field quantities defined above.
 5. **Scope of the "another GBP 2,000" statement** (Jewell 1965) is ambiguous between one signal
    and a signal provision; it is recorded but not used in any recommended value.
 
@@ -255,7 +259,8 @@ installation on multi-track, Mr Adamson, same discussion).
 
 Values are real 1900 GBP per object, the `cost` field quantity. The conversion to `.dat` units
 for scaled objects is GBP x 2,018.6 (`PER_OBJECT_SCALED` in
-`New/ai/cost-balancing/measured_infra.py`).
+`New/ai/cost-balancing/measured_infra.py`). The in-game figure is a further conversion; the
+worked example is in "Reading an applied price in game" below.
 
 | Class | Matching objects (from `New/ai/cost-balancing/measured-infrastructure.csv`) | Field | Value | Band | Grade | Method | Confidence |
 |---|---|---|---|---|---|---|---|
@@ -269,6 +274,39 @@ for scaled objects is GBP x 2,018.6 (`PER_OBJECT_SCALED` in
 | Lineside sign, small | `OneWay`, `NoEntry`, `PrivateRoad`, `RailOneWay`, `ChooseSign*`, `EndofChooseSignal*`, `one-way-sign*` | cost | 2 | 1-5 | DERIVED | derived | medium |
 | Lineside sign, large | `MotorwaySign` | cost | 45 | 40-80 | STATED | measured | low |
 | Level-crossing gate or barrier | `Railgate`, `Railgate_narrow` | cost | 220 (apparatus only) or 650 (with crossing control) | 160-285 / 590-710 | DERIVED | derived | medium-low |
+
+## Reading an applied price in game
+
+The class values in this report are real 1900 GBP. The `.dat` value is not the in-game price, and
+`.dat` divided by 100 is not a price in any unit. Three conversions sit between the two:
+
+1. `roadsign_desc_t` is a scaled descriptor: `roadsign_t::set_scale` calls
+   `obj_desc_transport_infrastructure_t::set_scale`, which sets
+   `price = base_cost x meters_per_tile / 1000`. At `meters_per_tile = 125`, the engine price is
+   `.dat x 0.125` Simucents.
+2. The display divides Simucents by 100 to show Simucredits (SC).
+3. One SC at 1900 is GBP 0.396311 for capital values; the engine applies the `infrastructure`
+   price index on top at the current game year.
+
+The worked example for a conventional colour-light signal, `cost=191769`:
+
+| Quantity | Value |
+|---|---|
+| `.dat` `cost` | 191,769 |
+| engine `price` | 23,971 Simucents per object |
+| displayed at 1900 | 239.71 SC |
+| real 1900 | GBP 95.00 |
+| displayed at 2026, `infrastructure` index 9,255 | 22,185.28 SC |
+| real 2026 | GBP 8,792.27 |
+
+`.dat / 100 = 1,917.69` omits the 0.125 descriptor scale and the 0.396311 capital rate. The two
+omissions multiply to 8 x 2.5233 = 20.19, the ratio between `.dat / 100` and the real 1900 value.
+The same arithmetic applies to `Obj=building` objects with `type=signalbox`: after the 2026-12-06
+capacity and series correction, `signalboxes/signalling-centre.dat` carries `cost=91104209`, which
+is 113,880.26 SC at 1900, GBP 45,132 real 1900, and 8,153,827 SC at the 1989 `buildings` index.
+
+Use the workbook's `In-game SC @1900` column (column M of the type sheets) or the table in
+[conversion-chains](../conversion-chains.md); `.dat / 100` is not a check on any price.
 
 ## Sources
 

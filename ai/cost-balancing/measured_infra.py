@@ -6,10 +6,13 @@ take a current `.dat` price as an input. The `.dat` price is the quantity under 
 to build the target is circular and makes the comparison worthless.
 
 Every rate below is a measured price from `New/ai/infrastructure-cost-evidence.md`. Each carries
-the year of its source and is deflated to 1900 with the `infrastructure` series in
-`New/config/prices.tab` before use. Comparing a nominal 1819 figure with a nominal 2005 figure
-without deflating is the same class of error as taking the price from the `.dat`: it makes the
-comparison meaningless across eras.
+the year of its source and is deflated to 1900 with the price series that the engine applies to
+the object: `infrastructure` for ways, signals, roadsigns, bridges, tunnels, piers and way
+objects, and `buildings` for signalboxes. Comparing a nominal 1819 figure with a nominal 2005
+figure without deflating is the same class of error as taking the price from the `.dat`: it makes
+the comparison meaningless across eras. Station, signalbox and depot callers pass `buildings`; the
+lineside signal and roadsign callers use the applied `recompute_signals.py` class values. The
+pass record is `New/ai/cost-balancing/building-class-pass-2026-12-06.md`.
 
 Attributes (`material`, `level`, `capacity`, `rail_weight`, `working_method`) come from
 `infrastructure-features.csv`; they are specifications, not prices.
@@ -21,6 +24,8 @@ Output: `measured-infrastructure.csv`.
 import csv
 import math
 import os
+
+from recompute_signals import CLASSES as LINESIDE_CLASSES, classify as classify_lineside
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # HERE is <workspace>/New/ai/cost-balancing; the workspace root is three levels up.
@@ -36,34 +41,55 @@ PER_KM = 252.3
 PER_OBJECT_SCALED = 2018.6
 PER_OBJECT_UNSCALED = 252.3
 
-_idx = None
+_idx = {}
 
 
-def index(year):
-    """Infrastructure price index, 1900 = 100, from prices.tab (linear interpolation)."""
+def index(year, series='infrastructure'):
+    """Price index, 1900 = 100, from prices.tab (linear interpolation).
+
+    The engine applies a different series to each object type. Ways, signals and
+    roadsigns use `infrastructure`; buildings, including stations, signalboxes and
+    depots, use `buildings`. The series argument names the engine series for the
+    object being deflated.
+    """
     global _idx
-    if _idx is None:
-        _idx = {}
+    if series not in _idx:
         for line in open(PRICES, encoding='utf-8'):
             line = line.strip()
-            if not line.startswith('infrastructure='):
+            if not line.startswith(series + '='):
                 continue
             nums = [int(x) for x in line.split('=', 1)[1].split(',')]
-            _idx = dict(zip(nums[0::2], nums[1::2]))
-    ys = sorted(_idx)
+            _idx[series] = dict(zip(nums[0::2], nums[1::2]))
+            break
+        else:
+            raise KeyError('no %s series in %s' % (series, PRICES))
+    data = _idx[series]
+    ys = sorted(data)
     if year <= ys[0]:
-        return _idx[ys[0]]
+        return data[ys[0]]
     if year >= ys[-1]:
-        return _idx[ys[-1]]
+        return data[ys[-1]]
     lo = max(y for y in ys if y <= year)
     hi = min(y for y in ys if y >= year)
     if lo == hi:
-        return _idx[lo]
-    return _idx[lo] + (_idx[hi] - _idx[lo]) * (year - lo) / float(hi - lo)
+        return data[lo]
+    return data[lo] + (data[hi] - data[lo]) * (year - lo) / float(hi - lo)
 
 
-def to1900(gbp, year):
-    return gbp * 100.0 / index(year)
+def to1900(gbp, year, series='infrastructure'):
+    """Deflate a nominal price to real 1900 GBP with the engine's series for the object."""
+    return gbp * 100.0 / index(year, series)
+
+
+def lineside_gbp(row):
+    """The applied lineside class capital, or None where the class rule does not apply.
+
+    The signal and roadsign capital was applied from `recompute_signals.py`, whose class
+    values are the current lineside scope. The maintenance rates use the same capital so the
+    upkeep and the capital cannot drift apart.
+    """
+    cls = classify_lineside(row)
+    return LINESIDE_CLASSES[cls]['gbp'] if cls else None
 
 
 # ------------------------------------------------------------------ measured rate tables
@@ -133,16 +159,18 @@ TUNNEL_M = {
 #   stable                        GBP 117-250 a horse (1889-95)
 #   hangar                        GBP 2,526 (Grimsby 1937)
 #   patent slip                   GBP 450-1,900 (1832)
+# (nominal total GBP, source year, typical units). The nominal total is the measured
+# evidence; the 1900 value is computed with the `buildings` series at the source year.
 DEPOT_FAMILY = {
-    'rail steam':   (3000.0, 4),    # 4 roads at about GBP 750 a road (Barrow Hill 1870)
-    'rail diesel':  (4382.0, 6),    # Monument Road 1955, GBP 18,800 for six roads
-    'rail electric': (4382.0, 6),   # no separate electric measurement; diesel depot used
-    'road':         (5600.0, 30),   # 30 buses at GBP 187 a bus (Coventry 1954)
-    'road steam':   (3000.0, 4),    # steam wagon shed; rail steam rate, flagged
-    'tram':         (9560.0, 20),   # 20 cars at GBP 478 a car (Hyde Road 1915)
-    'stable':       (2083.0, 10),   # 10 horses at GBP 200 a horse (1889-95)
-    'hangar':       (1403.0, 1),    # replaced by HANGAR_PTS below
-    'slip':         (1304.0, 1),    # patent slip 1832
+    'rail steam':   (2740.87, 1870, 4),   # Barrow Hill 1870, 24 roads, GBP 16,445 4s 9d
+    'rail diesel':  (18800.0, 1955, 6),   # Monument Road 1955, GBP 18,800 for six roads
+    'rail electric': (18800.0, 1955, 6),  # no separate electric measurement; diesel depot used
+    'road':         (24000.0, 1954, 30),  # Coventry 1954, GBP 800 a bus for 30 buses
+    'road steam':   (2740.87, 1870, 4),   # steam wagon shed; rail steam rate, flagged
+    'tram':         (10240.0, 1915, 20),  # Hyde Road 1915, GBP 512 a car for 20 cars
+    'stable':       (2000.0, 1892, 10),   # GBP 200 a horse, 1889-95, midpoint 1892
+    'hangar':       (0.0, 1900, 1),       # replaced by HANGAR_PTS below (1900 values)
+    'slip':         (1304.0, 1832, 1),    # patent slip 1832
 }
 
 _depot_tr = None
@@ -189,12 +217,34 @@ PLATFORM_M_PER_TILE = 28.8
 #   standard Southend East 1934 GBP 17,040 / 640     = 26.6 nominal -> 14.8
 #   deco    1930s large station, between standard and modern
 #   modern  Grays 1954 GBP 33,000 / 300              = 110 nominal -> 25.6
+# Per passenger place, real 1900 GBP. The standard and modern rates are derived from the
+# measured whole-building prices with the buildings index at the source year:
+#   standard: Southend East 1932, GBP 17,040 / 640 places = GBP 26.625 nominal; x 100/162
+#             (buildings 1932) = GBP 16.4352.
+#   modern:   Grays 1954, GBP 33,000 / 300 places = GBP 110 nominal; x 100/547
+#             (buildings 1954) = GBP 20.1097.
 STATION_CLASS_RATE = {
-    'halt': 4.2, 'country': 10.0, 'standard': 14.8, 'deco': 20.0, 'modern': 25.6,
+    'halt': 4.2, 'country': 10.0, 'standard': 16.4352, 'deco': 20.0, 'modern': 20.1097,
+}
+
+# Goods and mail extension buildings: floor area x the report 59 measured rate ladder. These
+# replace the passenger-place rate for the eight rows; the values are ESTIMATE because no
+# measured British goods-shed or sorting-office price exists.
+STATION_GOODS = {
+    'BulkGoodsBunker': (500.0, 7.50, 'brick bulk goods bunker, 100 m2 x GBP 5.00 a m2'),
+    'CarYard': (500.0, 10.00, 'surfaced car yard, 1,000 m2 x GBP 0.50 a m2'),
+    'FluidStorageStation': (750.0, 15.00, 'tank farm, whole-building estimate'),
+    'GoodsWarehouseOld': (625.0, 31.25, 'brick or timber goods shed, 250 m2 x GBP 2.50 a m2'),
+    'GoodsWarehouseModern': (1300.0, 26.00, 'steel-framed goods shed, 400 m2 x GBP 3.25 a m2'),
+    'LivestockPen': (225.0, 11.25, 'open timber pen, 150 m2 x GBP 1.50 a m2'),
+    'OldPostOffice': (800.0, 12.00, 'brick sorting office, 200 m2 x GBP 4.00 a m2'),
+    'ModernPostOffice': (1800.0, 36.00, 'concrete or steel sorting office, 400 m2 x GBP 4.50 a m2'),
 }
 
 # Air terminals and hangars, 1900 GBP per building, from measured whole-building costs.
-HANGAR_PTS = {1938: 13812.0, 1968: 73059.0}
+# 1900 GBP per stand: RAF standard GBP 25,000 nominal at 1938, buildings index 180;
+# Luton GBP 621,000 nominal at 1968, buildings index 754.
+HANGAR_PTS = {1938: 13889.0, 1968: 82361.0}
 
 # Stations (evidence states 1900 prices).
 STATION_STOP = {1: 3.0, 5: 40.0}      # GBP per metre of platform face, timber to concrete + roof
@@ -211,11 +261,21 @@ SIGNAL_POST = (25.0, 1912)        # complete post 16-33, midpoint
 SIGNAL_AUTOMATIC = (98.0, 1909)   # complete automatic semaphore 97-100
 SIGNAL_COLOUR = (12000.0, 1960)   # colour-light running signal, Kent Coast Phase I
 
-# Signalbox: GBP per controlled lever (1909 mechanical) or per route (Euston power box,
-# GBP 2m for 488 routes in 1965); a whole modern centre takes the box total.
+# Signalbox: GBP per controlled lever (1909 mechanical) or per controlled route (Euston
+# power box, GBP 2m for 488 routes in 1965). The Euston total is split into a fixed
+# minimum building and a marginal per-route rate, so a small centre does not carry the
+# whole 488-route building. The fixed term is the Basingstoke building rate (GBP 30m for
+# 13,600 m2 at 2013) applied to a 375 m2 small centre; the marginal rate is the Euston
+# total less the fixed term, divided by 488, so the 488-route total is preserved. A
+# signalbox is a building, so both source rates are deflated with the `buildings` series,
+# the series the engine applies to building_desc_t::get_price, not with the
+# `infrastructure` series. The mechanical rate is a whole 1909 installation and is not
+# split; its building share is inside the measured band.
 SIGNALBOX_LEVER = (30.0, 1909)
 SIGNALBOX_ROUTE = (4098.0, 1965)
-SIGNALBOX_CENTRE = (2000000.0, 1965)
+SIGNALBOX_FIXED = 5824.5732  # GBP 1900: 375 m2 at GBP 15.5322/m2 (Basingstoke 2013)
+SIGNALBOX_ROUTE_1900 = to1900(*SIGNALBOX_ROUTE, 'buildings')  # whole-box average, GBP 1900
+SIGNALBOX_ROUTE_MARGINAL = SIGNALBOX_ROUTE_1900 - SIGNALBOX_FIXED / 488.0
 
 # Electrification: GBP per track km.
 ELECTRIFICATION = {
@@ -438,7 +498,7 @@ def station_rate(row):
     if wt == 'air':
         y = num(row.get('intro_year')) or 1960
         if 'tower' in nm:
-            return to1900(10000000.0, 2005), (
+            return to1900(10000000.0, 2005, 'buildings'), (
                 'control tower GBP 10m at Edinburgh 2005 (57 m), Birmingham 2012 and Manchester '
                 '2013 GBP 10-16m; the KB Luton and Heathrow figures are unverified')
         if 'apron' in nm:
@@ -453,17 +513,20 @@ def station_rate(row):
 
     if wt == 'road':
         if 'busstop' in nm:
-            return to1900(400.0, 2010), 'pole, flag and timetable case GBP 300-500, midpoint 400'
+            return to1900(400.0, 2010, 'buildings'), (
+                'pole, flag and timetable case GBP 300-500, midpoint 400')
         if 'shelter' in nm:
             if 'modern' in nm:
-                return to1900(9500.0, 2010), 'modern aluminium and glass shelter GBP 7,000-12,000'
-            return to1900(62.0, 1910), 'Brighton Corporation glazed timber shelter GBP 62, 1902-16'
+                return to1900(9500.0, 2010, 'buildings'), (
+                    'modern aluminium and glass shelter GBP 7,000-12,000')
+            return to1900(62.0, 1910, 'buildings'), (
+                'Brighton Corporation glazed timber shelter GBP 62, 1902-16')
         if 'terminal' in nm and 'bus' in nm:
-            return to1900(268921.0, 2001), (
+            return to1900(268921.0, 2001, 'buildings'), (
                 'bus station per stand: Walsall 2001 GBP 268,921 a stand (14 stands, '
                 'GBP 1,101/m2); Heckmondwike 2022 GBP 828,333 a stand')
         if 'loading' in nm or 'truck' in nm:
-            return to1900(29857.0, 2014), (
+            return to1900(29857.0, 2014, 'buildings'), (
                 'truck stop per HGV space GBP 29,100-29,857 construction (2014), GBP 38,372 '
                 'all-in with welfare (2024)')
         if 'terminal' in nm or 'staging' in nm:
@@ -478,6 +541,10 @@ def station_rate(row):
         return STATION_QUAY * 125.0, 'masonry quay wall 100-131 GBP/m over a 125 m tile, at 1900 prices'
 
     if dt == 'extension':
+        goods = STATION_GOODS.get(row['name'])
+        if goods:
+            gbp, _maint, basis = goods
+            return gbp, basis
         cap = num(row.get('capacity'))
         if not cap:
             return None, 'station building with no capacity; cannot compose it from the per-place rate'
@@ -555,18 +622,22 @@ def signalbox_rate(row):
     if not cap:
         return None, 'no controlled-post count; no measured rate'
     nm = row['name'].lower()
+    basis_modern = (
+        'modern signalling centre: fixed minimum building GBP 5,824.57 (375 m2 at the '
+        'Basingstoke 2013 rate) plus GBP 589.879 a controlled route (the Euston GBP 2m for '
+        '488 routes at 1965, deflated with the buildings series, less the fixed building, '
+        'divided by 488, so the 488-route total is preserved)')
+    basis_power = (
+        'power signal box: fixed minimum building GBP 5,824.57 plus GBP 589.879 a controlled '
+        'route (the Euston GBP 2m for 488 routes at 1965, deflated with the buildings series, '
+        'less the fixed building, divided by 488, so the 488-route total is preserved)')
     if 'centre' in nm or 'etrms' in nm or 'seltrac' in nm or 'tvm' in nm or 'retb' in nm:
-        v, y = SIGNALBOX_CENTRE
-        return to1900(v, y), (
-            'modern signalling centre: Euston power box about GBP 2m in 1965 for 488 routes, '
-            'whole-box figure, deflated to 1900')
+        return SIGNALBOX_FIXED + SIGNALBOX_ROUTE_MARGINAL * cap, basis_modern
     if 'power' in nm:
-        v, y = SIGNALBOX_ROUTE
-        return to1900(v, y) * cap, (
-            'power signal box at the Euston rate of GBP 4,098 a route (GBP 2m for 488 routes, '
-            '1965), times the controlled-post count')
+        return SIGNALBOX_FIXED + SIGNALBOX_ROUTE_MARGINAL * cap, basis_power
     v, y = SIGNALBOX_LEVER
-    return to1900(v, y) * cap, '1909 mechanical installation at GBP 28-30 a lever'
+    return to1900(v, y, 'buildings') * cap, (
+        '1909 mechanical installation at GBP 28-30 a lever, deflated with the buildings series')
 
 
 def electrification_rate(row):
@@ -638,8 +709,17 @@ def capital(row):
     if t == 'way-object':
         gbp, basis = electrification_rate(row)
         return (None, None, basis) if gbp is None else (gbp * PER_KM, gbp, basis)
-    if t in ('station', 'signal', 'signalbox'):
-        f = {'station': station_rate, 'signal': signal_rate, 'signalbox': signalbox_rate}[t]
+    if t == 'signal':
+        gbp = lineside_gbp(row)
+        if gbp is not None:
+            return gbp * PER_OBJECT_SCALED, gbp, (
+                'lineside signal class from recompute_signals.py: the signal object is the post, '
+                'arm or head, lamp, mechanism, cable share and installation; the general '
+                'signalling infrastructure is in the signalbox (decision 2026-11-24)')
+        gbp, basis = signal_rate(row)
+        return (None, None, basis) if gbp is None else (gbp * PER_OBJECT_SCALED, gbp, basis)
+    if t in ('station', 'signalbox'):
+        f = {'station': station_rate, 'signalbox': signalbox_rate}[t]
         gbp, basis = f(row)
         return (None, None, basis) if gbp is None else (gbp * PER_OBJECT_SCALED, gbp, basis)
     if t == 'depot':
@@ -665,13 +745,20 @@ def capital(row):
             fam = 'rail electric'
         else:
             fam = 'rail diesel'
-        gbp, units = DEPOT_FAMILY[fam]
+        nominal, source_year, units = DEPOT_FAMILY[fam]
         if fam == 'hangar':
             gbp = interp_log(HANGAR_PTS, y)
             units = 1
+            source_note = ('measured hangar at GBP %0.0f a stand, 1900 values from the '
+                           'report 9 hangar ladder' % gbp)
+        else:
+            gbp = to1900(nominal, source_year, 'buildings')
+            source_note = ('measured %s depot, nominal GBP %0.0f at %d (typical size %d '
+                           'units), deflated with the buildings series to GBP %0.0f at 1900'
+                           % (fam, nominal, source_year, units, gbp))
         return gbp * PER_OBJECT_UNSCALED, gbp, (
-            'measured %s depot, typical size %d units; chosen by waytype and traction_type '
-            '(%s), never by level' % (fam, units, ','.join(sorted(tr)) or 'none'))
+            '%s; chosen by waytype and traction_type (%s), never by level'
+            % (source_note, ','.join(sorted(tr)) or 'none'))
     if t == 'building':
         # HQ: GBP 15/m2 ordinary and GBP 40/m2 top level at 1900-1910 prices; 900 m2 assumed
         # per building tile because the pakset records tiles, not floor area. The HQ objects
@@ -685,7 +772,13 @@ def capital(row):
             'GBP 42.14/m2) over an assumed %0.0f m2' % (rate, area))
     if t == 'other':
         if row.get('class') == 'roadsigns':
+            gbp = lineside_gbp(row)
+            if gbp is not None:
+                return gbp * PER_OBJECT_SCALED, gbp, (
+                    'lineside sign or gate class from recompute_signals.py: the apparatus and its '
+                    'installation only')
             gbp, basis = roadsign_rate(row)
+            gbp = round(gbp)
             return gbp * PER_OBJECT_SCALED, gbp, basis
         return None, None, 'piers are bridge substructure; a single share cannot represent the measured 16-82%, so they stay unpriced'
     return None, None, 'no measured rate for this object type'
@@ -703,6 +796,19 @@ def maintenance(row):
     nm = row['name'].lower()
     if t == 'signal':
         st = (row.get('signal_type') or '').lower()
+        if 'beacon' in nm:
+            gbp = lineside_gbp(row) or 20.0
+            return gbp * 0.055, (
+                'passive ETCS/Seltrac balise: no measured per-balise maintenance; 5.5%% of the '
+                'GBP %0.0f capital a year, the measured LED signal rate GBP 1.10 on a GBP 20 '
+                'beacon; inspection and testing only' % gbp)
+        if ('board' in nm or 'staff' in nm or 'end-of-signalling' in nm
+                or (nm.startswith('etcs') and 'shunt-entry-marker' in nm)):
+            gbp = lineside_gbp(row) or 2.0
+            return gbp * 0.015, (
+                'lineside board or sign: 1.5%% of the GBP %0.0f capital a year, the standard '
+                'building and infrastructure upkeep rate; no measured board maintenance exists'
+                % gbp)
         if 'led' in nm:
             return 1.1, (
                 'LED self-cleaning signal GBP 75-150 a signal-year (2019), 80-90% below the '
@@ -715,31 +821,39 @@ def maintenance(row):
     if t == 'signalbox':
         # The signalbox is the carrier for the whole signalling SYSTEM: track circuits, cables,
         # control and interlocking, not just the building. Network Rail's per-SEU maintenance is
-        # GBP 2,594 a SEU-year (2011-12), GBP 2,132 on CP5; deflated to 1900 that is about
-        # GBP 43. The signal object already carries its own apparatus (GBP 15 incandescent,
-        # GBP 1.10 LED), so the box carries the remainder, about GBP 28 a controlled post.
-        # Manning is a separate cost type and is excluded.
+        # GBP 2,594 a SEU-year (2011-12), GBP 2,132 on CP5. The signal object already carries its
+        # own apparatus (GBP 15 incandescent, GBP 1.10 LED), so the box carries the remainder,
+        # GBP 2,579 a SEU-year deflated with the buildings series (2011 index 13,251) to
+        # GBP 19.46 a controlled post at 1900. Manning is a separate cost type and is excluded.
         cap = num(row.get('capacity')) or 0
         y = num(row.get('intro_year')) or 1900
         if 'power' in nm or 'centre' in nm or 'etrms' in nm or 'seltrac' in nm \
                 or 'tvm' in nm or 'retb' in nm:
             if y >= 1955 and cap:
-                return cap * 28.0, (
+                return cap * to1900(2579.0, 2011, 'buildings'), (
                     'signalling system maintenance carried by the box: per-SEU total GBP 2,594 '
-                    'a SEU-year (2011-12) less the GBP 15 signal apparatus, about GBP 28 a '
-                    'controlled post at 1900 prices; manning excluded')
+                    'a SEU-year (2011-12) less the GBP 15 signal apparatus, deflated with the '
+                    'buildings index 13,251 to GBP 19.46 a controlled post at 1900; manning '
+                    'excluded')
             return None, (
                 'pre-1955 power box: the per-SEU series starts in 2011 and no apparatus-only '
                 'figure exists for this era')
-        return 6.0, 'mechanical box apparatus GBP 6.30 a year (Spetisbury 1901), manning excluded'
+        return to1900(6.30, 1901, 'buildings'), (
+            'mechanical box apparatus GBP 6.30 a year (Spetisbury 1901), deflated with the '
+            'buildings index 98; manning excluded')
     if t == 'other' and row.get('class') == 'roadsigns':
         if 'traffic_light' in nm:
             return 17.0, (
                 'traffic signal site GBP 1,500-2,400 a site-year (Argyll GBP 1,800, DfT 2024 '
                 'GBP 1,599-2,393, West Sussex GBP 1,532-1,613), deflated to 1900')
-        return 0.03, (
-            'ordinary unlit sign GBP 2-5 a sign-year replacement provision (Argyll, Wigan), '
-            'midpoint 3, deflated to 1900')
+        gbp = lineside_gbp(row)
+        if gbp is None:
+            gbp, _basis = roadsign_rate(row)
+            gbp = round(gbp)
+        return gbp * 0.015, (
+            'ordinary unlit sign or board: 1.5%% of the GBP %0.1f capital a year, the standard '
+            'building and infrastructure upkeep rate; no measured sign maintenance exists'
+            % gbp)
     if t == 'depot':
         _dat, gbp, _basis = capital(row)
         if not gbp:
@@ -807,6 +921,12 @@ def maintenance(row):
             'tunnel maintenance 1%% of capital a year (band 0.5-1.5%%); Network Rail 2023-24 '
             'spent GBP 65.67 a metre-year across 630 tunnels; capital GBP %0.0f' % gbp)
     if t == 'station':
+        goods = STATION_GOODS.get(row['name'])
+        if goods:
+            return goods[1], (
+                'goods or mail building maintenance from the report 59 floor-area method: '
+                '%s; the annual share is the measured brick, steel or timber share of capital'
+                % goods[2])
         # Annual maintenance as a measured share of capital: timber 4-8%, brick 0.8-1.5%,
         # concrete 1.5-2.5% (London County Council loan conditions and municipal repair funds).
         _dat, gbp, _basis = capital(row)

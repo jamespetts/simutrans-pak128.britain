@@ -38,8 +38,8 @@ capacity=10
 maximum_comfortable_wait_minutes=10
 maximum_tolerable_wait_minutes=120
 comfort_capacity=0
-cost=298755
-maintenance=143
+cost=331053 # buildings-series and class-rate correction
+maintenance=159 # maintenance follows the corrected capital
 pier_sub_1_mask=0x1F
 pier_sub_2_mask=0xFFFFFFFF
 BackImage[0][0][0][0][0][0]=staging-post-stop.0.0
@@ -70,8 +70,8 @@ capacity=12
 maximum_comfortable_wait_minutes=10
 maximum_tolerable_wait_minutes=120
 comfort_capacity=0
-cost=10660
-maintenance=7
+cost=6056 # buildings-series deflation
+maintenance=3 # maintenance follows the corrected capital
 pier_sub_1_mask=0x1F
 pier_sub_2_mask=0xFFFFFFFF
 BackImage[0][0][0][0][0][0]=basic-bus-stop.0.0
@@ -88,8 +88,8 @@ cursor=basic-bus-stop.0.4
 --------------------
 Obj=building
 Name=OldBusShelter
-cost=121117
-maintenance=58
+cost=135247 # buildings-series deflation
+maintenance=66 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road
@@ -127,8 +127,8 @@ cursor=old-bus-shelter.0.4
 --------------------
 Obj=building
 Name=ModernBusShelter
-cost=324997
-maintenance=156
+cost=147359 # buildings-series deflation
+maintenance=71 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road
@@ -164,8 +164,8 @@ cursor=modern-bus-shelter.0.4
 --------------------
 Obj=building
 Name=LoadingBay1852
-cost=946731
-maintenance=454
+cost=413816 # buildings-series deflation
+maintenance=198 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road
@@ -199,8 +199,8 @@ cursor=loading-bay.1.1
 --------------------
 Obj=building
 Name=LoadingBay
-cost=946731
-maintenance=454
+cost=413816 # buildings-series deflation
+maintenance=198 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road
@@ -233,8 +233,8 @@ cursor=loading-bay.0.1
 --------------------
 Obj=building
 Name=LoadingBayCargo
-cost=946731
-maintenance=454
+cost=413816 # buildings-series deflation
+maintenance=198 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road
@@ -270,8 +270,8 @@ cursor=loading-bay-cargo.0.1
 --------------------
 Obj=building
 Name=ModernBusTerminal
-cost=11544469
-maintenance=5532
+cost=5506786 # buildings-series deflation
+maintenance=2639 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road
@@ -308,8 +308,8 @@ cursor=bus-terminal-modern.0.4
 --------------------
 Obj=building
 Name=OldBusTerminal
-cost=11544469
-maintenance=5532
+cost=5506786 # buildings-series deflation
+maintenance=2639 # maintenance follows the corrected capital
 # must be 1*1
 type=stop
 waytype=road

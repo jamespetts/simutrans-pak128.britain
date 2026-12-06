@@ -1,7 +1,8 @@
 ﻿---
 status: draft
 verified: New ex-15 @ fcd40c0bc + KB corrections (working tree), 2026-11-25; simutrans-extended ex-15 @ 22cc3af;
-  gap classes and tram forge updated for pass 74, 2026-11-27
+  gap classes and tram forge updated for pass 74, 2026-11-27; signalbox capacity and deflator
+  rule verified 2026-12-06; signalbox fixed-variable rule verified 2026-12-06
 ---
 # Infrastructure cost synthesis
 
@@ -215,8 +216,27 @@ Signals and signalboxes are scaled per object. A semaphore post with its share o
 is now **£0.0059 a year**, so a post's upkeep is expressible: "the field must be 0 or 1" is void.
 
 Signalboxes carry the signalling infrastructure: about £75 all-in per signal controlled in the
-mechanical era, £1,272 on the 1959-62 Kent Coast scheme, £2,250-3,434 today, on a box-to-posts ratio
-of about 3:1 mechanical and 8-10:1 power and modern.
+mechanical era (nominal), £1,272 on the 1959-62 Kent Coast scheme (nominal), and £2,250-3,434 a
+signal controlled at 1900 (deflated from the audited per-SEU capital rates), on a box-to-posts ratio
+of about 3:1 mechanical and 8-10:1 power and modern. The GBP 2,250-3,434 figure is an all-in
+system rate per signal. A signalbox object's `.dat` `cost` is the era's box-only rate times the
+object's `capacity`, plus a fixed minimum building on the power and modern rows, with each rate
+deflated by the `buildings` series that the engine applies to a building's `cost`: GBP 33.708 a
+controlled lever for the mechanical rows (1909 lever-frame apparatus, with the lineside signal
+object carrying the post and arm) and, for the power and modern rows, GBP 5,824.57 fixed (375 m2 at
+the Basingstoke 2013 rate deflated to 1900) plus GBP 589.879 a controlled route (the GBP 2,000,000
+Euston total for 488 routes at 1965, deflated with the `buildings` index 681 to GBP 293,685.76,
+less the fixed building, divided by 488, so the 488-route total is preserved). Maintenance is
+GBP 19.46 a controlled post-year for the power and modern rows (GBP 2,579 at
+2011-12 deflated with `buildings`); the mechanical rows carry GBP 6.43 a box-year. The source,
+conversion and per-object values are in
+[cost-balancing/signalbox-fixed-variable-2026-12-06](cost-balancing/signalbox-fixed-variable-2026-12-06.md)
+and, for the preceding capacity correction,
+[cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md).
+The station standard and modern rates are GBP 16.4352 and GBP 20.1097 a place, and
+the station and depot classes are on the source-year `buildings` series; the full pass and the
+cross-check are in
+[cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md).
 
 Electrification is per km of track and takes the same rate:
 

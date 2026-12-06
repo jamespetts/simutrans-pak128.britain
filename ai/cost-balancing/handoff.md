@@ -2,7 +2,11 @@
 
 **Status**: the `.dat` pass is applied on branch `cost-pass-2026-11-29`. The workbooks carry the
 current treatments; the pass record, field mapping, way-only rebase, exceptions and the engine
-settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The wear policy and
+settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The 2026-12-06
+signalbox, station, depot and lineside-maintenance correction is in
+[building-class-pass-2026-12-06](building-class-pass-2026-12-06.md); the signalbox fixed-variable
+correction that closes A42 is in
+[signalbox-fixed-variable-2026-12-06](signalbox-fixed-variable-2026-12-06.md). The wear policy and
 the class availability values are applied in [dat-pass-2026-11-30](dat-pass-2026-11-30.md); the class
 values behind them are in [wear-availability-synthesis](wear-availability-synthesis.md).
 

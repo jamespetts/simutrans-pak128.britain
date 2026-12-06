@@ -2,7 +2,8 @@
 status: draft
 verified: New working tree @ 2e423538d plus the 2026-12-05 traction cost sweep, the fuel-duty
   series correction, the multiple-unit traction premium, the electric locomotive maintenance
-  rebase and the Class 88 bi-mode conversion, 2026-12-05
+  rebase and the Class 88 bi-mode conversion, 2026-12-05; the signalbox, station, depot and
+  lineside-maintenance pass, 2026-12-06; the signalbox fixed-variable pass, 2026-12-06
 ---
 # Open consistency anomalies
 
@@ -59,6 +60,15 @@ value wrong is a new anomaly, not a fix.
 | A31 | `fuel_duty[petrol,air]` charged the full light-oil rate in 1982-2007 and held 31.03 ppl in 2009-2012, although HODA 1979 s.6(3) charged avgas at one half of the light-oil rate from 9 March 1982 and the free-standing amount changed to 33.34, 38.35 and 37.70 in 2009-2011. The duty pass recorded "no separate avgas rate before 1 November 2008" | one series; every petrol aircraft bears about twice the statutory duty in 1982-1986 | local, statutory series error; the gate passed because the series was checked against a prose premise, not the statute | closed 2026-12-05: the half rate and the 2009-2012 amounts applied from [fuel/duty-series-research](fuel/duty-series-research.md) section 7; the validator now tests every half-rate year |
 | A32 | The rebated gas-oil series held 18 units (1d per gallon) from 1933 through 1968. Gas oil was duty-free in 1947-1960 and paid 2d in 1961-1966 and 2.2d in 1967-1968 | four series (rail, narrow gauge, marine, diesel air); every diesel vehicle that operates in 1947-1968 | local, statutory series error; the hold was labelled but not sourced | closed 2026-12-05: the steps from HC Deb 22 April 1947, HC Deb 17 April 1961 and Finance Act 1967 s.1(3)(b) applied; the validator tests 1933, 1947, 1961, 1967 and 1969 |
 | A33 | `BR-Class88` was electric-only although the class is a dual-mode electric/diesel locomotive; the diesel mode, its auxiliary, range and per-mode catenary constraint were absent | one locomotive | local, missing traction mode | closed 2026-12-05 `[USER-DIRECTION:2026-12-05]` under the amended vehicle-addition path: field semantics, build/load and functional check; the range is the operator's 805 km; the range/tank gap is the accepted engine residual, of which the Class 99 is the reference case |
+| A34 | The seven modern signalboxes carried the whole GBP 2m 488-route Euston box price as the price of one object, although each controls 25-175 signals; every signalbox row also used the `infrastructure` deflator instead of `buildings` | 21 signalbox objects | local, class-value scope and deflator series | closed 2026-12-06: `cost = capacity x` the buildings-deflated rate (GBP 33.708 a lever at 1909, GBP 601.762 a route at 1965) applied to 18 files; power and modern maintenance already `capacity x GBP 28`, mechanical keep GBP 6; evidence 0 errors, field semantics 0 live errors, build and `MAP-GEN: PASS` |
+| A35 | A lineside colour-light signal was reported at 1,917.69 against a class value of 95 | one reading of `ways/signals.dat` | not an anomaly: `.dat`/100 is not an engine price | closed 2026-12-06 as not an anomaly; the in-game 1900 price is 239.71 SC, GBP 95.00 real; worked example in [cost-balancing/research-signal-lineside-prices](cost-balancing/research-signal-lineside-prices.md) |
+| A36 | The Westinghouse early signalboxes and the 1905 TCB cabin are power boxes, but the `signalbox_rate` name test sends them to the mechanical lever rate and the basis string says "1909 mechanical installation" | 4 objects: `westinghouse-early-signalbox-large`, `westinghouse-early-signalbox-small`, `westinghouse-lms-box`, `underground-signal-cabin-tcb` | local, classification gap; no measured 1902-34 power-box capital rate | open; the mechanical rate is a stated fallback; the next check is a measured pre-1951 power-box capital figure |
+| A37 | Mechanical signalbox maintenance is GBP 6 a year for every box, the Spetisbury 9-lever whole-box figure, while capital is per lever; a 4-lever box and a 28-lever box carry the same maintenance | 11 mechanical objects | local, measured whole-box figure applied to a capacity-varying class | open; the current value is the measured whole-box figure, and the next check is a per-lever apparatus maintenance figure or a second measured box |
+| A38 | `measured_infra.to1900()` defaulted to the `infrastructure` series; `station_rate` and the depot rates are building-class objects, so their non-1900 sources were deflated with the wrong series; the depot family rates also used the wrong index year for three families | station and bus-stop rows whose source year is not 1900, and all 27 depots | fundamental for those classes; boundary proved to exclude ways, signals, roadsigns, bridges, tunnels, piers, way objects and the signalboxes corrected by A34 | closed 2026-12-06 by the building-class pass: stations and depots rebuilt on source-year `buildings`; applied values and cross-check in [cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md) |
+| A39 | The standard and modern station class rates used the wrong index year: 1938 for a 1932 source and 1950 for a 1954 source | 11 standard and modern station buildings | local, class-rate deflator | closed 2026-12-06: standard GBP 16.4352 a place, modern GBP 20.1097 a place |
+| A40 | The eight goods and mail extension buildings used a passenger-place rate for a goods or mail capacity | 8 station extensions | local, method mismatch | closed 2026-12-06: report 59 floor-area ladder, GBP 225-1,800, maintenance 1.5-5 per cent |
+| A41 | Marker boards and beacons carried the colour-light or semaphore maintenance rate, and signs carried GBP 0.03 a year against a stated GBP 3 | 210 signal and roadsign objects | local, maintenance-capital mismatch | closed 2026-12-06: signals keep the measured apparatus rates; a balise takes the LED rate; an unpowered board or sign takes 1.5 per cent of its own capital |
+| A42 | The modern signalbox capital applied a linear `capacity x rate` model, which assumed the fixed building and telecommunications share of the Euston box was zero; the GBP 2m Euston figure includes a building and a 3,000-line telephone exchange | 7 modern signalboxes; the 3 power rows used the same linear rate | model limitation; fixed share not measured | closed 2026-12-06: `cost = GBP 5,824.57 + GBP 589.879 x capacity` applied to the 10 power and modern rows; the fixed term is a 375 m2 minimum building at the Basingstoke 2013 rate, the marginal rate preserves the 488-route Euston total; mechanical rows proved a checked boundary; evidence and pass in [cost-balancing/signalbox-fixed-variable-2026-12-06](cost-balancing/signalbox-fixed-variable-2026-12-06.md) |
 
 ## What the 2026-12-03 fuel pass closed
 
@@ -482,6 +492,172 @@ measured 2,500 L and 3,000 L (about 900 L for the 88 at its 1,121 mL/km referenc
 756 L for the 99 at 746 mL/km). This is the accepted engine range-model residual recorded in
 [pass-2026-12-04](fuel/pass-2026-12-04.md) section 3.2 and [gate-status](fuel/gate-status.md)
 section 5. The Class 99 is the residual's reference case, not a separate data error.
+
+## A34 — Signalbox class price was a whole 488-route box and the wrong deflator series
+
+The seven modern signalling centres (`etrms-centre-large`, `etrms-centre-small`,
+`mini-signalling-centre`, `retb-cabin`, `seltrac-control-centre`, `signalling-centre` and
+`tvm-signalling-tower`) carried `.dat` `cost=635785532`. That value is the whole GBP 2,000,000
+Euston power box at 1965 prices for 488 routes, deflated to 1900. The `.dat` field is the price of
+one object, and these objects control between 25 and 175 signals. The 6.3 million figure in the
+issue is `635785532 / 100`, which is `.dat`/100 and eight times the in-game 1900 price.
+
+The `Signalboxes` sheet in `New/cost-balancing-capital.xlsx` prices the power rows at GBP 4,098 a
+route, and the maintenance rows at GBP 28 a controlled post-year. The modern rows omitted the
+capacity multiplication. The class price is now `capacity` times the era's rate, with the rate
+deflated by the `buildings` series that the engine applies to a building's `cost`
+(`building_desc_t::get_price`): GBP 33.708 a controlled lever for the 1909 mechanical rows and
+GBP 601.762 a controlled route for the 1965 power and modern rows. The 2026-11-29 values had used
+the `infrastructure` series, which understated the 1909 rows by 13.6 per cent and overstated the
+1965 rows by 7.2 per cent.
+
+| Object | capacity | class GBP 1900 | `.dat` `cost` |
+|---|---:|---:|---:|
+| `etrms-centre-large` | 175 | 105,308 | 212,576,487 |
+| `etrms-centre-small` | 25 | 15,044 | 30,368,070 |
+| `mini-signalling-centre` | 40 | 24,070 | 48,588,104 |
+| `retb-cabin` | 45 | 27,079 | 54,662,121 |
+| `seltrac-control-centre` | 80 | 48,141 | 97,178,226 |
+| `signalling-centre` | 75 | 45,132 | 91,104,209 |
+| `tvm-signalling-tower` | 65 | 39,115 | 78,958,192 |
+
+The in-game 1900 price of `signalling-centre` falls from 794,731.92 SC (GBP 314,961 real 1900) to
+113,880.26 SC (GBP 45,132 real 1900); at the 1989 `buildings` index 7,160 the fall is from
+56,902,805 SC to 8,153,827 SC. The target rows are
+[cost-balancing/signalbox-capacity-series-targets-2026-12-06](cost-balancing/signalbox-capacity-series-targets-2026-12-06.csv).
+The root cause is fixed at both sources: `measured_infra.py` `signalbox_rate` multiplies the modern
+branch by `capacity` and deflates every signalbox row with the `buildings` series, and the
+workbook's `Class price (GBP)` cells carry the corrected values. All 21 signalbox objects in 18
+files are corrected. The capacity normalisation is linear in controlled posts; A42 records the
+fixed-share limitation and the applied values are a lower bound. The cross-check against stations,
+depots and signals is in
+[cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md).
+
+## A35 — Lineside signal price is not `.dat`/100
+
+Issue 177 reported a colour-light signal at 1,917.69 against the class value of GBP 95. The
+1,917.69 is `cost=191769` divided by 100. A `roadsign_desc_t` is a scaled descriptor: the engine
+price is `191769 x 125/1000 = 23971` Simucents, displayed as 239.71 SC at 1900 and GBP 95.00 real
+1900. At 2026 the `infrastructure` index 9,255 gives 22,185.28 SC, or GBP 8,792.27 real. The 20.19
+ratio between `.dat`/100 and the real 1900 value is `8 x 2.5233`: the descriptor scale and the
+capital rate. The signal values are correct, and the worked example is in
+[cost-balancing/research-signal-lineside-prices](cost-balancing/research-signal-lineside-prices.md)
+"Reading an applied price in game".
+
+The concurrent report of a signal post above GBP 1m in game is not reproducible from the current
+`ways/signals.dat`. The highest railway signal is the early colour-light at `cost=242234`, which is
+28,022 SC at the 2026 `infrastructure` index. The 2026-11-29 pass carried the all-in Kent Coast
+rate `cost=4535832` on every colour-light signal; that is 524,700 SC at 2026 and exceeds GBP 1m at
+`meters_per_tile = 1000`. The 2026-11-30 lineside pass replaced the all-in value with the lineside
+values above.
+
+`signal_upgrade_cost` is outside this finding. The lineside pass sets it equal to `cost` for every
+roadsign, a convention with no measurement; the field quantity and the replacing evidence are in
+[cost-balancing/research-signal-lineside-prices](cost-balancing/research-signal-lineside-prices.md)
+"Terms and field quantities".
+
+## A36-A37 — The signalbox sheet's remaining capacity inconsistencies
+
+The seven modern signalboxes are corrected, and the sheet now has two capital rates: GBP 29.17 a
+controlled lever for the mechanical rows and GBP 645.354 a controlled route for the power and
+modern rows. Two classifications remain open.
+
+**A36.** `signalbox_rate` chooses the rate from the object's `.dat` base name. The names
+`westinghouse-early-signalbox-large`, `westinghouse-early-signalbox-small` and
+`westinghouse-lms-box` describe power boxes but contain no `power` token, so they take the
+mechanical lever rate; `underground-signal-cabin-tcb` is the 1905 track-circuit-block cabin and
+also takes the mechanical rate. The basis string for these four rows says "1909 mechanical
+installation at GBP 28-30 a lever", which misstates their technology. A measured pre-1951
+power-box capital figure would replace the fallback; until then the rows carry the mechanical
+rate as a stated fallback.
+
+**A37.** The mechanical maintenance class value is GBP 6 a year for every mechanical box. That is
+the measured Spetisbury 9-lever whole-box apparatus figure, not a per-lever rate, while the
+mechanical capital is per lever. A per-lever rate of GBP 0.70 a lever-year would give GBP 2.80 for
+a 4-lever box and GBP 19.60 for a 28-lever box. The measured evidence is one box, so the flat
+figure remains the recorded value; a second measured box or a per-lever apparatus figure is the
+replacing evidence.
+
+## A38 — The other building classes use the infrastructure deflator (closed 2026-12-06)
+
+`measured_infra.to1900()` defaults to the `infrastructure` series. The function now accepts a
+`series` argument, and every building-class caller passes `buildings`: `signalbox_rate` (A34),
+`station_rate` and the depot family. The station and depot objects are buildings whose `.dat`
+`cost` the engine indexes with `buildings` (`building_desc_t::get_price`).
+
+The affected station rows were those whose source year is not 1900: the bus stop (2010), the
+modern and 1910 shelters, the bus terminals (2001), the twelve truck stops (2014) and the two
+control towers (2005), 23 rows in all. Their correction factor was:
+
+| Source year | `infrastructure` index | `buildings` index | Current / correct |
+|---|---:|---:|---:|
+| 2001 | 4,702 | 9,859 | 2.10 |
+| 2005 | 5,118 | 12,157 | 2.37 |
+| 2010 | 5,897 | 13,069 | 2.22 |
+| 2014 | 6,364 | 14,573 | 2.29 |
+| 1910 | 104 | 92 | 0.88 |
+
+Every station and depot object has a 1x1 footprint, checked in the `.dat` files, so the
+per-object class value is also the per-tile `.dat` value; the per-tile division feared in the
+first draft is not needed for this pakset. The depot family values are nominal source totals
+deflated at the source year with `buildings`: Barrow Hill 1870, Monument Road 1955, Coventry 1954,
+Hyde Road 1915, the 1892 horse midpoint and the 1832 patent slip. The applied values and the
+cross-check are in
+[cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md).
+
+The boundary is the set of callers: `signalbox_rate`, `station_rate` and the depot family are
+building objects; `roadsign_rate` correctly uses `infrastructure`; ways, bridges, tunnels, piers
+and way objects are length-based infrastructure. The maglev, narrow-gauge, electric, steam-wagon
+and horse-tram depot rows remain stated proxies, and the slip and stable nominals remain
+ambiguous; both groups are recorded in the pass document.
+
+## A39 — The standard and modern station rates used the wrong index year
+
+The standard rate was `GBP 26.625 x 100/180 = 14.8` and the modern rate
+`GBP 110 x 100/429 = 25.6`. The source years are 1932 (Southend East) and 1954 (Grays), so the
+correct indices are 162 and 547: `GBP 16.4352` and `GBP 20.1097` a place. The 11 standard and
+modern station buildings now use the corrected rates; the place divisors (640 and 300) are
+recorded in the pass document as conditional.
+
+## A40 — The goods and mail extensions used a passenger-place rate
+
+Eight `type=extension` buildings carry a goods or mail capacity, but were priced at the passenger
+rate: GBP 3,700 for a goods bunker and GBP 24,320 for a modern post office. The report 59
+floor-area method gives GBP 225-1,800 and maintenance of 1.5-5 per cent of capital. The eight
+values are `ESTIMATE`; the floor areas are inferred from function.
+
+## A41 — Lineside maintenance had drifted from the applied capital
+
+Marker boards carried the semaphore rate (GBP 5 a year on a GBP 2 board), beacons carried the
+colour-light rate (GBP 15 a year on a GBP 20 beacon), and signs carried GBP 0.03 a year against a
+stated GBP 3. The 210 signal and roadsign rows now use the measured signal rates where the object
+has a lamp (GBP 5 semaphore, GBP 15 incandescent, GBP 1.10 LED), the LED rate as the upper bound
+for a passive balise (GBP 1.10), and 1.5 per cent of capital for an unpowered board, sign or gate.
+
+## A42 — The modern signalbox fixed share (closed 2026-12-06)
+
+The power and modern signalboxes now take `cost = GBP 5,824.57 + GBP 589.879 x capacity` at 1900,
+where `capacity` is the controlled-post count. The fixed term is the minimum building: 375 m2 at
+the Basingstoke 2013 rate of GBP 2,205.88 a square metre, deflated with the `buildings` index
+14,202 to GBP 15.5322 a square metre at 1900. The marginal rate is the Euston total (GBP 2,000,000
+at 1965, GBP 293,685.76 at 1900 with the `buildings` index 681) less the fixed term, divided by
+488 routes. The 488-route total is preserved exactly.
+
+The earlier sensitivity table treated the *whole* Euston total's fixed share as a constant and
+applied it to every box. That was wrong: it would give a 25-post box the whole 488-route building
+and telephone exchange. The fixed term is the small-centre building; the rest of the Euston
+building is area that grows with the box and stays in the marginal rate. At 25 per cent of the
+Euston total the fixed amount would be GBP 73,421, 31.6 times the ROC per-box share of GBP 2,323.62
+at 1900; the applied fixed term is GBP 5,824.57, 2.5 times that share.
+
+The eleven mechanical rows are unchanged. The 1909 whole installation at GBP 28-30 a lever and the
+GBP 300 small box with signals and instruments leave the building share inside the measured band,
+so a separate term would double-count it. The mechanical building is recorded as an open residual.
+
+The applied values, the nominal-at-introduction cross-check and the gates are in
+[cost-balancing/signalbox-fixed-variable-2026-12-06](cost-balancing/signalbox-fixed-variable-2026-12-06.md).
+The fixed building area and the telephone-exchange split are the residuals: a measured small-centre
+price or exchange cost would replace the inference.
 
 ## A6 — Cross-sector calibration
 
