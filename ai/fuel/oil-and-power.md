@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ 8d0603d81
+verified: New ex-15 working tree, 2026-12-03 (fuel.tab 2027 values); EIA STEO November 2026
 ---
 # Fuel prices: oil, petrol, electricity and aviation
 
@@ -171,6 +171,50 @@ no British aviation fuel price per gallon or per tonne.
 
 ---
 
+## 8. The 2026-2027 oil market and the 2027 pakset values
+
+The 2026 values in `config/fuel.tab` are annual averages. The 2027 values are a forecast,
+taken from the EIA *Short-Term Energy Outlook* of November 2026 and derived here.
+
+| Item | 2025 | 2026 | 2027 | Unit and basis | Source |
+|---|---:|---:|---:|---|---|
+| Brent crude | 69 | 97 | 86 | USD per barrel, annual average | S16 |
+| UK petrol, pump | 135.07 | 154.3 | — | pence per litre, 2026 is January to November | S9, S17 |
+| UK diesel, pump | 142.55 | 175.8 | — | pence per litre, 2026 is January to November | S9, S17 |
+| US retail petrol | 3.10 | 3.89 | 3.73 | USD per US gallon | S16 |
+| US retail diesel | 3.66 | 5.25 | 5.03 | USD per US gallon | S16 |
+| US Gulf Coast jet | — | 3.590 | 3.454 | USD per US gallon | S16 |
+
+Brent rose from 69 to 97 USD a barrel between 2025 and 2026 and is forecast to fall to 86 in
+2027. The product prices fall less than crude because the EIA expects crack spreads to remain
+elevated through most of 2027: US retail petrol falls 4.11 per cent and US retail diesel 4.19 per
+cent.
+
+The UK pump change is smaller than the US change because UK fuel duty is a fixed cash amount per
+litre. The ratio of the UK 2026 change to the US 2026 change is 0.559 for petrol
+(**computed**: 14.24 ÷ 25.48) and 0.537 for diesel (**computed**: 23.33 ÷ 43.44). Applied to the
+EIA 2027 change, those ratios give a UK fall of 2.30 per cent for petrol and 2.25 per cent for
+diesel. The pakset 2027 values are the 2026 values reduced by those percentages: 29,029 for petrol
+and 30,974 for diesel, in the stored unit of 192 times the price in pence per litre.
+
+The stored 2026 values are 154.75 pence per litre for petrol and 165.04 for diesel, not the pump
+averages in the table. The diesel series runs 4.6 to 6.1 per cent below the DESNZ pump average in
+2025-2026, a difference inherited from the historical series; the 2027 change is applied to the
+stored value and carries that difference forward, and correcting it belongs to the net-price
+rebuild in [fuel/consumption-recalibration](consumption-recalibration.md). The values here are
+gross of duty and VAT, the basis of the present series, and that rebuild replaces them with
+net-of-tax series.
+
+Jet is a refinery-gate price, so the US Gulf Coast change is applied directly: 3.79 per cent,
+giving 10,240. The 2026 jet value of 10,643 was set from the IATA forecast of 152 USD a barrel,
+and the EIA 2026 average of 150.8 USD a barrel (3.590 USD a gallon × 42) confirms it.
+
+The 2050 point of each series is the 2027 value multiplied by
+`general`(2050) ÷ `general`(2027), which is 27,224 ÷ 17,014 = 1.6001, because the file holds the
+real price constant from its last dated value.
+
+---
+
 ## Source register
 
 | Ref | Citation | Consulted |
@@ -194,6 +238,8 @@ no British aviation fuel price per gallon or per tonne.
 | S13 | International Air Transport Association. *Industry Statistics Fact Sheet*, June 2024, table of expenses including "Jet kerosene price, USD/bbl", 2019-2024. https://www.iata.org/en/iata-repository/publications/economic-reports/industry-statistics-fact-sheet---june-2024/ | 2026-11-17 |
 | S14 | International Air Transport Association. *Fuel Fact Sheet*, updated June 2026, forecast average jet fuel price of USD 152 per barrel for 2026. https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-fuel/ | 2026-11-17 |
 | S15 | Department for Energy Security and Net Zero. *Quarterly Energy Prices*, table 3.4.1, prices of fuels purchased by non-domestic consumers excluding the Climate Change Levy, 2004-2025. File table_341.xlsx. https://assets.publishing.service.gov.uk/media/6ab543da997a4b2950cceedc/table_341.xlsx | 2026-11-17 |
+| S16 | U.S. Energy Information Administration. *Short-Term Energy Outlook*, November 2026, forecast completed 5 November 2026: table 2 "Energy Prices" and the "Global oil markets" and "U.S. Petroleum products" reports. Brent spot 69 (2025), 97 (2026) and 86 (2027) USD/bbl; US retail petrol 3.10, 3.89 and 3.73 USD/gal; US retail diesel 3.66, 5.25 and 5.03 USD/gal; US Gulf Coast jet fuel 3.590 (2026) and 3.454 (2027) USD/gal. https://www.eia.gov/outlooks/steo/ | 2026-12-03 |
+| S17 | findpetrol.co.uk. "UK Fuel Price Index, November 2026": 2026 monthly averages to November of 154.3 pence per litre for petrol and 175.8 for diesel, combining DESNZ weekly road fuel prices to June 2026 with CMA Fuel Finder daily prices from July 2026. https://www.findpetrol.co.uk/uk-fuel-price-index/monthly | 2026-12-03 |
 
 ### Sources checked and rejected
 
@@ -248,7 +294,9 @@ and is the right block for traction.
 coal free on board at two dates only (S6).
 
 **Aviation.** IATA global jet kerosene in US dollars per barrel, 2019-2024 with the 2024 value a
-forecast, and 2026 forecast (S13, S14). Not a British price and not a delivered price.
+forecast, and 2026 forecast (S13, S14). The EIA 2026 US Gulf Coast average of 150.8 USD/bbl
+confirms the 2026 value, and its 2027 forecast is 145.1 USD/bbl (S16). Not a British price and not
+a delivered price.
 
 ### Decade coverage
 

@@ -51,6 +51,30 @@ The applied correction is **0.85 for diesel, petrol and bio**, and **0.60 for el
 stop-start duty: the one measured tramcar, the Blackpool Centenary, computes at 1,430 Wh/km against
 1,500 measured, and applying 0.60 to it would understate by 43 per cent.
 
+That tram comparison is like-for-like only for the flat part of the charge. The engine also
+charges its full-power branch while the tram accelerates, so at the tram's own 0.5 km stop spacing
+the total is 3,013 Wh/km, twice the measured rate. The 1.00 tram duty is therefore a two-fold
+overcharge, recorded as A12 in [consistency-anomalies](../consistency-anomalies.md) and awaiting a
+decision. The 0.60 and 0.85 factors were fitted the same way, but since their samples are
+mostly long-distance services, the uncounted full-power term is small for them.
+[rail-class-audit](rail-class-audit.md) section 4 measures both effects and gives the refit
+formula.
+
+Three different quantities have been in play under the one field name:
+
+- the **rated-output rate** at the calibration speed, which is how the derivation defines it and
+  how the engine's full-power branch uses `base x calibration_speed`;
+- the **ordinary running rate** at the calibration speed, which is what the engine's part-load
+  branch charges at cruise and therefore what the engine reads the field as;
+- the **service average**, which includes acceleration and gradients, and which the 0.60, 0.85 and
+  1.00 factors actually fit.
+
+The applied figures are service averages. The field-quantity test of
+[evidence-standards](../evidence-standards.md) fails because they do not measure either quantity
+the engine uses. The refit in [rail-class-audit](rail-class-audit.md) restores a charge that
+matches measurement, but the resulting value is a calibrated parameter, not a physical rate; see
+A1 in [consistency-anomalies](../consistency-anomalies.md).
+
 Two independent checks from the Simutrans forum agree with the diesel figures before correction: a
 102 hp Gardner railcar returning 12 mpg at 45 mph is 235 mL/km against 272 computed, and the
 late-1950s railbuses at 9 mpg are 314 mL/km against 326.
@@ -113,10 +137,18 @@ The full per-object derivation, one row per traction rating: [rail-derivation](r
 ## Result
 
 Applied figures: Class 47 2,916 mL/km at 153 km/h, Class 55 (Deltic) 3,568 mL/km at 160 km/h, Class
-91 16,069 Wh/km at 225 km/h, Class 390 3,000 Wh/km per motor car at 225 km/h, Blackpool Centenary
+91 16,069 Wh/km at 225 km/h, Class 390 3,000 Wh/km per motor car at 225 km/h, Class 88 19,737
+Wh/km at 160 km/h, Blackpool Centenary
 tram 1,429 Wh/km at 70 km/h. The bi-mode Class 99 and tri-mode Class 93 carry 14,181 and
 4,834 Wh/km in electric mode, anchored to their diesel service power; their diesel modes carry
-2,961 and 1,035 mL/km.
+2,961 and 1,035 mL/km. The Class 374 power cars carry 4,934 Wh/km at 320 km/h.
+
+The fleet check in [rail-class-audit](rail-class-audit.md) covers all 587 fuelled non-steam
+objects. Every one carries one of the two factors (or 1.00 on trams) and resolves, with that
+factor held fixed, to an efficiency in {0.76, 0.78, 0.80, 0.85, 0.88} or a brake-specific
+consumption in {195, 200, 205, 210, 215, 228, 230, 235} g/kWh. An object whose `power` and
+`fuel_per_km` came from different ratings fails that check; the Class 88 and the Class 374 power
+cars did, and were corrected on 2026-12-03.
 
 595 objects carry a figure; 1,476 are zero. Of the zero objects, 1,170 declare no `engine_type` at
 all — carriages, wagons and trailer cars — and 291 declare an engine but have `power=0`, which is how
@@ -127,20 +159,19 @@ this pakset marks a non-motorised car of a multiple unit. The remaining 15 are h
 - **Calibration status: the 0.60 and 0.85 are type averages, not class values.** They are central
   estimates from a small measured sample. The diesel sample spans 0.86-1.28 and the electric
   sample 1.50-1.80 in computed/measured ratio; the applied values are the chosen corrections, not
-  per-class measurements. A class whose duty differs from the sample can be charged a large
-  factor too much or too little. The Class 99 and Class 93 correction is a class-specific
-  exception. A class-specific pass is required before the rail fuel figures can be treated as
-  per-class calibrations.
+  per-class measurements. The factors were also fitted against the flat charge alone, so the
+  engine's full-power branch is uncounted: [rail-class-audit](rail-class-audit.md) measures the
+  same Class 170 at 2.04 times its measured rate on a 3 km stop spacing and 0.96 on 80 km. A
+  class-specific refit is the next step, and section 4 of that document gives the formula. The
+  Class 99 and Class 93 correction is a class-specific exception at one condition.
 - **Hydrogen is not priced.** `fuel[hydrogene]` is commented out in `config/fuel.tab`, so the 22
   maglev objects will be charged nothing whatever figure they carry. Either uncomment the series or
   accept that hydrogen maglev is free to run.
 - **Power figures that are wrong** were left alone and flagged: the Class 357 and the London
   Underground 1995 and 2009 stocks are overstated, and the Sheffield Supertram middle car carries
   554 kW where its siblings have far less, which makes the articulated tram figure three times the
-  measured value. Two electric objects also carry a `power` field that disagrees with the rating
-  behind `fuel_per_km`: `BR-Class88` and the `BR-374` power cars. They are recorded in
-  [rail-derivation](rail-derivation.md#5-multi-mode-reconciliation-2026-12-02) and
-  [known-bugs](../known-bugs.md).
+  measured value. These are performance fields, not fuel fields, and a change to them is a change
+  to acceleration.
 - **Diesel locomotive consumption** has one measured benchmark: the Rail Partners/Steer cost
   report gives 7.6 litres a mile (4.72 L/km) for a Class 66/5, against the pakset Class 66's
   4.15 L/km (12 per cent lower)
@@ -157,8 +188,9 @@ this pakset marks a non-motorised car of a multiple unit. The remaining 15 are h
 
 - Should a hydrogen price be added to `config/fuel.tab`? The series is present but commented out, and
   it copies the electricity series, which is the wrong basis for hydrogen bought as a fuel.
-- Should the electric correction be varied by class rather than by traction type, now that the
-  measured ratios range from 0.91 to 1.80 and the measured freight rates range from a match at
-  500 t to a 58 per cent undercharge at 780 t for the Class 90? A class-specific pass needs the
-  intended gross train mass for each class; the Network Rail CP6 rates and the Rail Partners/Steer
-  report are the evidence base.
+- Should the electric correction be varied by class rather than by traction type? The measured
+  ratios range from 0.91 to 1.80, and the measured freight rates range from a match at 500 t to a
+  large undercharge at 1,130 t for the Class 90. [rail-class-audit](rail-class-audit.md) gives the
+  refit formula and the class-table inputs; the answer is a per-class pass, not a new fleet
+  factor. The open part is which stop pattern a class that works several services should be
+  fitted to.

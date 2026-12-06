@@ -14,7 +14,8 @@ verified: New ex-15 @ 8b04b2114
   `[CODE New master @ e36ec2321]`
 - Vehicle source folders include `New/trains/` (subdivided into `carriages/`, `horses/`,
   `locomotives/`, `railcars/`, `wagons/`), `New/bus/`, `New/trams/`, `New/boats/`, `New/air/`,
-  `New/maglev/`, `New/narrowgauge/`, `New/london-underground/`, and `New/livery-trains/`.
+  `New/maglev/`, `New/narrowgauge/`, and `New/london-underground/`.
+  `New/livery-trains/` is fully deprecated and is not a live vehicle source; see below.
   `[CODE New master @ e36ec2321]`
 - Vehicles use Simutrans-Extended's livery system; player colours are not currently used. See
   [liveries-and-special-colours](../graphics/liveries-and-special-colours.md).
@@ -24,6 +25,9 @@ verified: New ex-15 @ 8b04b2114
 
 ## Related docs
 
+- [transmission-losses](transmission-losses.md) — read before setting `gear`, `power_output_ratio`,
+  `force_output_ratio` or `fuel_per_kwh`, or when checking a published acceleration benchmark: the
+  efficiency from each traction boundary to the rail or wheel, by mode, drive type and era.
 - [liveries-and-special-colours](../graphics/liveries-and-special-colours.md) — read when adding or changing a livery.
 - [image-layout](../graphics/image-layout.md) — read when indexing images, including loaded states.
 
@@ -36,8 +40,10 @@ verified: New ex-15 @ 8b04b2114
   `boats224/` size variants. Air: `New/air/` with `air192/` and `air256/` variants.
   Narrow gauge and maglev: `New/narrowgauge/`, `New/maglev/`.
   `[CODE New master @ f8859c42d]`
-- `New/livery-trains/` holds per-livery `.dat` variants of rail vehicles and tenders.
-  `[CODE New master @ f8859c42d]`
+- `New/livery-trains/` holds per-livery `.dat` variants of rail vehicles and tenders. It is
+  **fully deprecated** `[USER-DIRECTION:2026-12-04]`: it is not in `New/Makefile`, is not
+  compiled into the pak, and is not an authoritative source for any pass. Do not edit it and
+  do not include it in coverage counts. `[CODE New master @ f8859c42d]`
 - The timeline is on (`use_timeline = 3`) from `starting_year = 1750` in
   `New/config/simuconf.tab`; see era coverage below. `[CODE New master @ f8859c42d]`
 
@@ -72,10 +78,11 @@ verified: New ex-15 @ 8b04b2114
   and wagons coupled under the rules in [coupling-constraints](coupling-constraints.md).
   Fixed formations use per-position parts such as Front, Middle and Rear units.
   `[CODE New master @ f8859c42d]`
-- Livery-train variants are separate vehicles whose names carry the livery in parentheses,
-  for example `BR-Class43(FGW1)` in `New/livery-trains/br-cl43-a-fgw1.dat`, with a single
-  image set and constraints naming same-livery partners such as `BR-Mk3-TO(FGW1)`.
-  `[CODE New master @ f8859c42d]`
+- Livery-train variants in `New/livery-trains/` were separate vehicles whose names carry the
+  livery in parentheses, for example `BR-Class43(FGW1)`, with a single image set and
+  constraints naming same-livery partners. The folder is **fully deprecated**
+  `[USER-DIRECTION:2026-12-04]`: it is not in `New/Makefile`, is not compiled, and is not a
+  model for new work. Do not use it as an example of a live object.
 - Engine types on rail include steam, diesel, electric, petrol and bio.
   `[CODE New master @ f8859c42d]` Depots can be set to build only certain traction types.
   `[FORUM:https://forum.simutrans.com/index.php/topic,1959.0.html]`
@@ -106,9 +113,9 @@ verified: New ex-15 @ 8b04b2114
 
 ## Road vehicle image offsets
 
-- Rail vehicles carry no per-image offsets: no `.dat` in `New/trains/`,
-  `New/london-underground/` or `New/livery-trains/` uses the `,x,y` modifier.
-  `[CODE New ex-15 @ 8b04b2114]`
+- Rail vehicles carry no per-image offsets: no live `.dat` in `New/trains/` or
+  `New/london-underground/` uses the `,x,y` modifier. The deprecated `New/livery-trains/`
+  folder also uses none. `[CODE New ex-15 @ 8b04b2114]`
 - Road vehicles (`New/bus/`) use one standard per-direction offset table on every image
   reference (sheets are 128x128 RGBA): E `,-33,14`; SE `,-13,0`; S `,0,0`; SW `,-8,10`;
   W `,4,5`; NW `,12,10`; N `,0,33`; NE `,0,24`.

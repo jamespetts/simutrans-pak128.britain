@@ -283,6 +283,48 @@ purchase price is 420 months of it, or 35 years. The numbers illustrate the arit
 `.dat` values are not calibrated and are not evidence of anything. `[CODE New ex-15 @
 8d0603d81]`
 
+## Duty identity and the wear rebase
+
+**Duty** is the annual distance over which an annual maintenance figure is spread. The maintenance
+method puts 60 per cent of the continuous maintenance head in `fixed_cost` and 40 per cent in
+`runningcost`, so the two fields encode one duty. For a rail locomotive the pair implies
+
+```
+mean_rc = (runningcost + max_running_cost) / 2
+implied_duty_km = (fixed_cost x 0.0118893 x 2/3) / (mean_rc x 0.00005208)
+```
+
+where 0.0118893 is GBP1900 a year per raw `fixed_cost` unit, 0.00005208 is the GBP1900 a kilometre
+per raw `runningcost` unit, and 2/3 is the 40/60 running-to-fixed share. The implied duty must equal
+the object's measured or class duty within 6 per cent. The class bands are in
+[vehicle-cost/mean-annual-distance](vehicle-cost/mean-annual-distance.md). A pair that fails means
+one of the two charges used a different annual distance: the vehicle is too cheap per kilometre and
+too dear per month, or the reverse, and its cost then depends on utilisation in a way the real
+vehicle's does not. The 2026-12-05 failure was this: BR-Class66's pair implied 150,087 km against
+its measured 88,900 km, while BR-Class90 used the 113,000 km band, and the per-kilometre ordering of
+the two locomotives inverted.
+
+**The wear rebase.** The engine charges the mean of `runningcost` and `max_running_cost` over the
+wear cycle. For a whole-life per-kilometre target `T` and end-of-cycle multiple `M`:
+
+```
+runningcost     = T x 2 / (1 + M)
+max_running_cost = T x 2M / (1 + M)
+```
+
+so the mean is `T`. Setting `runningcost = T` and `max_running_cost = M x T` charges
+`T x (1 + M) / 2`, which is 7 to 13 per cent above the target for the pakset's multiples. The
+default `max_running_cost = runningcost x 3` must also satisfy the mean rule.
+
+**The upgrade cap.** `upgrade_cost` (or `upgrade_price`) must not exceed `cost`: a rebuild cannot
+cost more than a new vehicle. The `U <= C` rule is in
+[maintenance-decomposition](vehicle-cost/maintenance-decomposition.md).
+
+**The check.** `py -3 New/ai/cost-balancing/validate_traction_maintenance.py` exits 1 on a structural
+failure, a duty mismatch, a wear-ceiling inversion or a traction-pair inversion. It runs after every
+cost pass. The forensic record, the defect classes and the open items are in
+[cost-balancing/forensic-electric-diesel-maintenance-2026-12-05](cost-balancing/forensic-electric-diesel-maintenance-2026-12-05.md).
+
 ## Consequences for calibration
 
 - Changing `cost` moves only capital and resale. It does not change running or fixed cost.

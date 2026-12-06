@@ -117,6 +117,21 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   fixed/per-km split. The table, its evidence and the rows it applies to:
   [vehicle-cost/mean-annual-distance](vehicle-cost/mean-annual-distance.md); check:
   `cost-balancing/wb_distance_check.py`. `[CODE New ex-15 @ 70a098c64 (working tree)]`
+- **Vehicle cost fields are a duty-coherent pair.** `fixed_cost` carries 60 per cent of the annual
+  maintenance head and `runningcost` 40 per cent, so the pair implies one annual duty:
+  `(fixed_cost x 0.0118893 x 2/3) / (mean_rc x 0.00005208)`, which must equal the object's measured
+  or class duty within 6 per cent. The engine charges the mean of `runningcost` and
+  `max_running_cost`, so a wear rebase must set `runningcost = T x 2/(1+M)` and
+  `max_running_cost = T x 2M/(1+M)`; setting the base to the target overcharges by 7-13 per cent.
+  `upgrade_cost` must not exceed `cost`. Run
+  `py -3 New/ai/cost-balancing/validate_traction_maintenance.py` after every cost pass; it exits 1 on
+  a hard failure. The 2026-12-05 forensic audit records the defect this catches: the Class 66's pair
+  implied a 150,087 km duty against its measured 88,900, while the Class 90 used the 113,000 km
+  band, which inverted the per-kilometre ordering even though the electric was cheaper per kW.
+  Method: [vehicle-cost-model](vehicle-cost-model.md); record:
+  [cost-balancing/forensic-electric-diesel-maintenance-2026-12-05](cost-balancing/forensic-electric-diesel-maintenance-2026-12-05.md);
+  anomalies: [consistency-anomalies](consistency-anomalies.md) A14-A23.
+  `[USER-DIRECTION:2026-12-05]`
 - **Range and replenishment cover every fuelled vehicle.** A `range` and a
   `replenishment_seconds` value are written on every steam, diesel, petrol, turbine and battery
   vehicle and on horses; sail, electric, hydrogen, unpowered and human-powered stock carry neither.
@@ -136,6 +151,80 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   a `general` subagent.** Do not retry the blocked provider for that task. The provider block is
   recorded in the affected report; the `general` route has working search and write access.
   `[USER-DIRECTION:2026-11-30]`
+- **Fuel is charged on mechanical work, and the pakset writes one measured form.** Every powered
+  land mode carries a measured `fuel_per_kwh` and no `fuel_per_km`; water and air carry a measured
+  `fuel_per_km` and no `fuel_per_kwh`. A direct `fuel_per_kwh` is per engine or motor output kWh;
+  the charge divides the rail work by `gear * power_output_ratio`, so every land value is stated at
+  that boundary by multiplying the measured rail- or wheel-boundary value by the factor. The
+  conversion preserves the charge per rail or wheel kWh and makes the reference fuel per km and the
+  modelled tank the measured values, because the charge and the reference use the same factor; the
+  applied rows are [fuel/land-output-boundary-targets](fuel/land-output-boundary-targets.csv).
+  Where the retained
+  factor is a service calibration rather than the literal transmission, the stored value is per
+  model output kWh and the two are recorded separately in `New/ai/physical-register.csv`. The old
+  `fuel_per_kwh = 1` marker is removed from the 353 water and air modes; a fresh makeobj build
+  rejects it.
+  The one-force package, the field defaults and the water, air and land data actions are in
+  [fuel/engine-one-force-handoff](fuel/engine-one-force-handoff.md). The 2026-12-04 data pass wrote
+  `water_resistance` for 191 displacement hulls, `air_resistance` for every rail, road and air
+  object, a measured `aux_fuel_per_hour` for every fuelled object, the aircraft altitude, ground
+  fuel and drag, and the fuel densities; the engine physics probe passes 2,316 checks with 0
+  failures. The pass record is [fuel/pass-2026-12-04](fuel/pass-2026-12-04.md). `fuel.tab` is net of
+  duty, VAT and the Climate Change Levy; duty is a separate `fuel_duty[engine,waytype]` series in
+  `prices.tab`. A game binary older than the version-17 reader rejects the pak with
+  `Incompatible pak file version ... number 17`; rebuild the engine before running the smoke test.
+  `[CODE New working tree, 2026-12-04]`
+- **Movement power is the literal transmission; the tank is read against a rate the range was not
+  computed with.** `gear` scales both power and force in `descriptor/vehicle_desc.cc`
+  (`g_power = power × gear × power_output_ratio / 64`,
+  `g_force = tractive_effort × gear × force_output_ratio / 64`) and also divides the fuel charge.
+  Every registered land mode now carries its literal transmission (rail/wheel 100, motor shaft 95,
+  diesel-electric 85, hydraulic 82, mechanical 88, road gearbox 88, linear motor 100), with two
+  measured service calibrations in `power_output_ratio`: road passenger diesel at 0.6512 (1969
+  Atlantean road test) and trolleybus at 0.798 (1949 Sunbeam road test). The fleet record is
+  [fuel/land-gear-literal-targets](fuel/land-gear-literal-targets.csv); 1,056 register rows are
+  `approved`. Separately, every `range` was computed as capacity / service rate while the engine
+  derives the tank as `range × reference fuel per km` at the light reference condition, so 978 of
+  1,080 land fuelled modes model a tank outside 10 per cent of the capacity (median 0.641), and the
+  Class 99's 3,000 litres models as 756. The performance effect is small (0.08-1.28 per cent of the
+  moving mass for the comparative formations); the defect is the refuelling state and the data
+  identity, not the fuel bill. Steam models coal only; the pakset has no water capacity. The tank
+  needs an engine capacity-primary field or a fleet re-derivation. Root cause, extent, audits and
+  the decisions: [fuel/transmission-and-range-root-cause](fuel/transmission-and-range-root-cause.md).
+  `[CODE New working tree, 2026-12-04]`
+- **The fuel and physics pass is complete.** It is recorded in
+  [fuel/gate-status](fuel/gate-status.md) as **COMPLETE (2026-12-05)** with two engine-model
+  residuals accepted by user direction: the range and tank interface (the engine sizes the tank and
+  the leg fuel load from the light reference rate; 978 of 1,080 land fuelled modes model a tank
+  outside 10 per cent of the range-pass capacity, and the performance effect is 0.08-1.28 per cent
+  of the moving mass for the comparative formations) and the constant specific consumption (five
+  comparative checks measure the part-load and duty-cycle rise it cannot express). The field-semantics
+  gate reports 0 live errors and 0 live warnings; the 31 `gear` errors and 33 warnings in
+  `New/livery-trains/` are dormant under the folder's deprecation. The gate chain, the physical
+  register and the root-cause analysis are [verification-protocol](verification-protocol.md),
+  [fuel/transmission-and-range-root-cause](fuel/transmission-and-range-root-cause.md) and
+  [fuel/gate-status](fuel/gate-status.md). A pass is complete only when every gate is green or an
+  accepted residual is recorded with its owner, reason and review date.
+  `[USER-DIRECTION:2026-12-05]`
+- **`New/livery-trains/` is fully deprecated.** `[USER-DIRECTION:2026-12-04]` It is not in
+  `New/Makefile`, is not compiled into the pak, and is not an authoritative source for any
+  pass. Do not edit it, do not include it in coverage counts, and do not treat its objects as
+  live. Its 31 `gear` errors are dormant; they block any future compile of that folder, not
+  the current pak. [repo-map](repo-map.md) and [objects/vehicle](objects/vehicle.md) record
+  the rule.
+- **Published power and transmission ratio convention.** `[USER-DIRECTION:2026-12-04]` The
+  `.dat` `power`, `tractive_effort`, `speed` and `weight` values are always the published
+  numbers. `gear`, `power_output_ratio` and `force_output_ratio` are transmission-loss model
+  parameters, set so the effective power at the rail (or at the wheel for road) matches the
+  published at-rail/at-wheel figure. If the published figure is already at the rail or wheel,
+  the ratio is 100 per cent; applying a transmission loss again double-counts it. If the
+  published figure is the motor or engine rating, apply the real transmission loss. Steam is
+  measured at the rail and uses `gear=100`. Never change a published power value to
+  compensate for a gear error. An existing gear value validated by in-game acceleration
+  testing is not replaced by a theoretical transmission loss without a new in-game
+  acceleration test; the 50 per cent diesel value is the standing example. Full rule:
+  [verification-protocol](verification-protocol.md) section 3.1 and
+  [objects/vehicle-fields](objects/vehicle-fields.md).
 
 ## Planned sections
 

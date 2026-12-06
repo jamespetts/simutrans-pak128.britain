@@ -77,8 +77,20 @@ def parse_number(value: str) -> str:
     text = str(value).strip()
     if not text:
         return ''
-    # Accept thousands separators from a spreadsheet export.
-    text = text.replace(',', '')
+    # A per-mode list keeps its separators; each member is rounded separately.
+    if ',' in text:
+        parts = [p.strip() for p in text.split(',')]
+        if len(parts) > 1 and all(re.fullmatch(r'-?\d+(?:\.\d+)?', p) for p in parts if p):
+            out = []
+            for part in parts:
+                if not part:
+                    out.append('')
+                    continue
+                number = float(part)
+                out.append(str(int(number + 0.5) if number >= 0 else -int(-number + 0.5)))
+            return ','.join(out)
+        # Accept thousands separators from a spreadsheet export.
+        text = text.replace(',', '')
     try:
         number = float(text)
     except ValueError:
@@ -298,8 +310,9 @@ def main() -> int:
             if value == '':
                 stats['blank_value'] += 1
                 continue
-            if (row.get('status') or '').strip().lower() in ('withdrawn', 'rejected'):
-                stats['withdrawn'] += 1
+            status = (row.get('status') or '').strip().lower()
+            if status in ('withdrawn', 'rejected', 'test'):
+                stats[status] += 1
                 continue
             if field_name.lower() in INTEGER_FIELDS:
                 value = parse_number(value)

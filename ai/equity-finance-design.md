@@ -167,8 +167,7 @@ traffic potential; that is a later refinement, not a requirement for the first i
 
 ## 5. The dividend policy
 
-The player sets three parameters. They are a standing instruction; the game applies them every
-month, and the player may change them at any time.
+The player sets three parameters as a standing instruction; the game applies them every month.
 
 | Parameter | Meaning | Range |
 |---|---|---|
@@ -180,23 +179,24 @@ Three presets make this a single choice:
 
 | Preset | Payout target | Reserve floor | Shortfall rule |
 |---|---:|---:|---|
-| Growth | 60 per cent | 12 months | Draw on reserve |
+| Growth | 60 per cent | 12 months | Cut first |
 | Balanced | 100 per cent | 6 months | Draw on reserve |
-| Income | 120 per cent | 3 months | Cut first |
+| Income | 120 per cent | 3 months | Draw on reserve |
+
+Draw on reserve spends the reserve above the floor to hold the dividend; cut first preserves the
+reserve and cuts the dividend. Growth cuts first; Income draws, on a small reserve.
 
 The waterfall, applied each month:
 
 1. Pay debenture interest. Mandatory.
-2. Pay the ordinary dividend up to the payout target, from profit and then from the reserve down
-   to the floor.
+2. Pay the ordinary dividend up to the payout target, from profit and, under the draw rule, from
+   the reserve down to the floor.
 3. Retain the remainder.
 
 Hard limits on the waterfall:
 
-- The ordinary dividend may not exceed distributable profit. A dividend out of capital is
-  forbidden.
-- No ordinary dividend while the company is in administration or liquidation. The reserve is
-  preserved.
+- The ordinary dividend may not exceed distributable profit; no dividend out of capital.
+- No ordinary dividend while in administration or liquidation; the reserve is preserved.
 - A statutory dividend cap may apply in early eras, for example the Liverpool and Manchester's
   10 per cent. The cap is a maximum, so in a very good year it forces retention.
 - Deferred maintenance is not a substitute for a dividend cut; the work remains due.

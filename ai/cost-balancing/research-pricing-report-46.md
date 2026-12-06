@@ -296,14 +296,23 @@ existing power/weight capital scalar continues to handle the difference between 
 engine and a Pacific within an era. The ladder is not a capital share and must not be
 multiplied by capital.
 
-**Engine type.** The ladder is a diesel/steam figure. A straight-electric locomotive takes
-**0.5** of it (band 0.3-0.6): Calder's Class 87 is 52 per cent of the Class 47 on the same
-passenger duty, and his text says 30-60 per cent. A diesel takes 1.0. A steam locomotive
-takes 1.0 and reads the ladder at its intro year up to 1961; after 1961 it stays on the 1961
-rung of 800 and does not follow the diesel/electric fall, because the fall is a property of the
-Class 66 generation, not of steam. This is the first measured electric/diesel ratio in the
-knowledge base, and it replaces the implicit assumption that an electric and a diesel cost the
-same to maintain.
+**Engine type.** A straight-electric locomotive takes its own measured series, not a fraction of
+the diesel ladder: **1,476 / 1,103 / 1,014** GBP per engine-year in 1900 money at 1950 / 1977 /
+2020, log-linear between the points and flat outside them. The 1950 point is the Southern Region
+electric locomotives at £5,300 each in 1949-50, repairs only (row 12), **STATED**; the 1977 point
+is Calder's Class 87 at 274,000 km (row 17), **MEASURED**; the 2020 point is 1.3 times the 780
+multiple-unit car rung, **DERIVED** (the ÖBB audited locomotive-to-car ratio is 1.33; the central
+1.3 is the applied factor, and 1.3 x 780 = 1,014). Calder's Class 87 is 52 per cent of the Class 47
+on the same passenger duty and his text states 30-60 per cent, so the series' 1977 point against
+the diesel ladder's 1977 rung of 2,100 is 0.525, inside the stated band. That is the only measured
+electric/diesel ratio in the evidence, and the check in
+[validate_traction_maintenance.py](validate_traction_maintenance.py) gates it. A diesel takes 1.0
+of the ladder. A steam locomotive takes 1.0 and reads the ladder at its intro year up to 1961;
+after 1961 it stays on the 1961 rung of 800 and does not follow the diesel/electric fall, because
+the fall is a property of the Class 66 generation, not of steam. The applied class mapping, with
+Classes 89 and 91 left on the old electric track and Class 92 on its measured contract, is in
+[forensic-electric-diesel-maintenance-2026-12-05](forensic-electric-diesel-maintenance-2026-12-05.md)
+section 10 and [electric-level-rebase-targets.csv](electric-level-rebase-targets.csv).
 
 **Within-era size.** The existing weight or power scalar may remain as the size adjustment,
 but it must be recalibrated on maintenance, not on capital. The measured pair is the Class 47

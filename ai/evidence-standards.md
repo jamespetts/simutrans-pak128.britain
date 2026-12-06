@@ -236,6 +236,23 @@ added before it is researched.
 | `overhaul_month_tenths` | vehicle | Out-of-service time for one heavy works event. | Tenths of a game month. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `max_running_cost` | vehicle | Per-kilometre running cost at the end of the overhaul cycle, as an absolute value. | Raw cost per km; the base is `runningcost`. | [vehicle-cost-model](vehicle-cost-model.md), [maintenance-decomposition](vehicle-cost/maintenance-decomposition.md) |
 | `range` | vehicle | Maximum distance the vehicle can travel on one full load of its own fuel before it must replenish, at the calibrated service consumption. For a horse, the stage between rests, which is the distance the same animal can work before it must be fed and rested. | Game km; usable fuel capacity divided by `fuel_per_km`, both in the fuel's own unit (grammes of coal, millilitres of liquid or watt-hours). A horse row states its stage source instead of a capacity. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
+| `fuel_per_kwh` | vehicle | Fuel or energy drawn by one traction mode per kilowatt-hour of positive **engine or motor output** work. The engine divides the rail or wheel work by `gear × power_output_ratio` before multiplying, so the factor used for the fuel charge is the same factor the movement model uses for effective power. On land this is the measured specific consumption, converted from the rail or wheel boundary by the mode's factor; the charge per rail or wheel kWh is therefore the measured figure. On water and air the measured `fuel_per_km` at the reference condition is converted through the one force; a mode states one form and never both. | Wh (electric, battery, fuel cell, hydrogen), mL (diesel, petrol, bio) or g (steam) per engine or motor output kWh. | [fuel/consumption-recalibration](fuel/consumption-recalibration.md), [fuel-consumption](fuel-consumption.md), and engine `fuel-consumption-model.md` §3 |
+| `gear` | vehicle | Transmission-loss model parameter and movement-power multiplier: the fraction of the declared `power` that reaches the rail or wheel, in per cent. The fuel charge divides the rail or wheel work by `gear × power_output_ratio`, so the gear also sets the boundary the `fuel_per_kwh` value is stated against. Each mode that uses a value other than 100 has a row in [physical-register.csv](physical-register.csv) recording the literal transmission, the continuous-power ratio and the service calibration separately. | Per cent, default 100; makeobj writes the binary field as 64ths. | [verification-protocol](verification-protocol.md) section 3.1; [objects/vehicle-fields](objects/vehicle-fields.md); `descriptor/vehicle_desc.h` |
+| `power_output_ratio` | vehicle | Second factor of the same movement-power and fuel-boundary multiplier, used where one `gear` value carries the driveline and the power rating needs a separate ratio. Effective rail or wheel power is `power × gear/100 × power_output_ratio/100`. | Per cent, default 100. | [verification-protocol](verification-protocol.md) section 3.1; `vehicle_desc_t::get_transmission_factor` |
+| `force_output_ratio` | vehicle | Fraction of the declared `tractive_effort` that reaches the rail or wheel, in per cent. It scales force and does not enter the fuel charge. | Per cent, default 100. | [verification-protocol](verification-protocol.md) section 3.1; `vehicle_desc_t::get_force_output_ratio` |
+| `aux_fuel_per_hour` | vehicle | Fuel or energy drawn per hour for everything except propulsion: idling, cooling, heating, lighting, catering, boiler standby. | Wh, mL or g per hour, in the mode's own fuel unit. | [fuel/consumption-recalibration](fuel/consumption-recalibration.md), engine note §5 |
+| `regen_braking_percent` | vehicle | Share of braking work returned to the line or battery, net of conversion losses. | Per cent, integer 0 to 100. | engine note §4.4 |
+| `fuel_ref_weight` | vehicle | Gross mass at which a water or air vehicle's `fuel_per_km` holds. | Tonnes. | engine note §5 |
+| `fuel_model` | vehicle | Medium force law selector for the fuel charge. | Integer: 0 by waytype, 1 land, 2 displacement hull, 3 non-displacement hull, 4 aerodynamic lift, 5 lighter than air. | engine note §5 |
+| `air_resistance` | vehicle | Standalone aerodynamic drag coefficient, read by both the movement code and the fuel charge. The engine combines the leading vehicle's value with a proportion of each trailing vehicle's value; see `simutrans-extended-sources/ai/ex-15/consist-drag.md`. | Hundredths of a newton per metre per second squared (a written 306 is 3.06, a drag area of 5.0 m²). | `descriptor/vehicle_desc.h`; `convoy.cc` `adverse_summary_t::add_vehicle` |
+| `rolling_resistance` | vehicle | Coefficient of rolling resistance read by both the movement code and the fuel charge. It is the vehicle's own coefficient; the engine adds `get_friction_of_waytype()` separately. | Ten-thousandths of a dimensionless coefficient (a written 15 is 0.0015). | engine note §4.2; `vehicle_desc_t::get_rolling_default` |
+| `water_resistance` | vehicle | Quadratic hull resistance coefficient for a displacement hull, derived from the hull model at the reference displacement and speed. It includes the ITTC-57 friction, wave and hull air terms and excludes the `0.002 * m * g` residual supplied by `rolling_resistance` and the water way base. | Hundredths of a newton per metre per second squared (a written 122138 is 1221.38 N/(m/s)²). | `simutrans-extended-sources/ai/ex-15/water-physics-root-cause.md` section 5; [fuel/water-resistance](fuel/water-resistance.md) |
+| `ground_fuel_km` | vehicle | Aircraft taxi and ground fuel expressed as a distance at the reference cruise burn. Charged once at departure, not per unit time. | Kilometres (the `.dat` stores tenths). | `simutrans-extended-sources/ai/ex-15/standing-auxiliary.md` section 5 |
+| `speed` | vehicle | Maximum design speed of the vehicle. | Kilometres per hour. | `descriptor/vehicle_desc.h`; for water, the documented maximum speed in [fuel/water-data-corrections](fuel/water-data-corrections.md) |
+| `tractive_effort` | vehicle | Starting tractive effort, or for a vessel the bollard pull where measured. | Kilonewtons. | `descriptor/vehicle_desc.h`; `simutrans-extended-sources/ai/ex-15/one-force-design.md` section 2.3 |
+| `cruise_altitude_meters`, `cruise_altitude_feet` | vehicle | Published typical cruising altitude, used for the visual flight level and the climb charge. Not the service ceiling. The field is stored in metres; the feet key is converted by makeobj at 0.3048 m per foot. | Metres internally; either key in the `.dat`. | `simutrans-extended-sources/ai/ex-15/cruise-altitude.md` |
+| `power` | vehicle | Published rated output of the traction equipment: the motor rating for an electric vehicle, the engine rating for a diesel, petrol or gas vehicle, and the measured rail figure for steam. The `.dat` value is the published number. `gear` and the output ratios are transmission-loss model parameters, set so the effective at-rail/at-wheel power matches the published at-rail/at-wheel figure. Steam is measured at the rail and uses `gear=100`. | Kilowatts. | `descriptor/vehicle_desc.h`; [objects/vehicle-fields](objects/vehicle-fields.md); user direction 2026-12-04 |
+| `weight` | vehicle | Tare (light) mass of the vehicle, without payload or fuel. | Tonnes in the `.dat` (read as kilogrammes by the engine). | `descriptor/reader/vehicle_reader.cc` |
 | `replenishment_seconds` | vehicle | Dwell at a range stop, including every part of the replenishment event the engine keeps with the same vehicle. | Seconds. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
 | `cost` | vehicle, way, building, etc. | Purchase or construction price of the object itself, excluding crew, fuel and station staff. | Raw cost; the cost scope is in [cost-balancing-register](cost-balancing-register.md). | [vehicle-cost-model](vehicle-cost-model.md) |
 | `fixed_cost` | vehicle | Monthly standing cost of the object itself. | Raw cost per game month. | [vehicle-cost-model](vehicle-cost-model.md) |
@@ -324,6 +341,7 @@ A target CSV carries these columns:
 | Column | Content |
 |---|---|
 | `dat_file`, `base_name`, `obj`, `field`, `value` | The target, as today. |
+| `duty_km` | The annual distance, in kilometres, over which a `runningcost` or `fixed_cost` row is spread. Required on those rows for a rail locomotive; it is the measured or class duty from [vehicle-cost/mean-annual-distance](vehicle-cost/mean-annual-distance.md). The pair's implied duty must equal it within 6 per cent; the formula is in [vehicle-cost-model](vehicle-cost-model.md). |
 | `grade` | `MEASURED`, `STATED`, `DERIVED`, `ESTIMATE`. `UNAVAILABLE` is allowed in a research register and refused in a target file. |
 | `basis` | The quantity observed, the population and period, and the arithmetic. An analogue is named as an analogue and is not a basis. |
 | `source` | The source title, reference, date and URL. |
@@ -360,6 +378,12 @@ a field in the register is migrated to it before the values are changed again.
   statement of why a constant is the most plausible value;
 - a value is applied to a class whose subclasses have different maintenance regimes and the row
   does not name the subclass or regime;
+- a rail locomotive `runningcost` or `fixed_cost` row has no `duty_km`;
+- a rail locomotive cost pair's implied duty differs from `duty_km` by more than 6 per cent (the
+  pair is computed by `validate_traction_maintenance.py`, not by the single-row validator);
+- a `max_running_cost` row's mean `(runningcost + max_running_cost) / 2` differs from the per-km
+  target in its basis by more than 2 per cent;
+- an `upgrade_cost` row exceeds `cost`, against the `U <= C` rule;
 - `approved_by` is empty for an `ESTIMATE` or an analogue.
 
 `dat_pass.py --require-evidence` applies the same checks at write time and refuses the whole file
@@ -380,6 +404,10 @@ Before a pass:
 - [ ] The arithmetic in every `DERIVED` or `ESTIMATE` row reproduces the value.
 - [ ] Every `ESTIMATE` row states a differentiating formula with its anchor and arithmetic, or why a
   constant is the most plausible value for every member of its class.
+- [ ] Every vehicle class with a single fixed/running split and a documented annual distance has the
+  duty identity checked: `(fixed_cost x 0.0118893 x R/F) / (mean_rc x 0.00005208)` equals the class
+  or measured duty. The classes with no single split or no duty are recorded as gaps with the reason;
+  the validator is `New/ai/cost-balancing/validate_traction_maintenance.py`.
 - [ ] `validate_evidence.py` and a `dat_pass.py` dry run pass.
 - [ ] The intended change is presented to the user under [pakset-compatibility](pakset-compatibility.md)
   before it is written.

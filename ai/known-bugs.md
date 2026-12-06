@@ -12,16 +12,9 @@ Priority scale: 0 = critical showstopper (reserved); 1 = severe; 2 = significant
 
 ## Open bugs
 
-- **Priority 3 — power and fuel derived from different ratings on two electric objects.**
-  `New/trains/br-cl88.dat` has `power=4700` but `fuel_per_km=14704`, which is the 2,980 kW
-  rate; the evidence gives 2,980 kW (4,000 hp) for the class, and 4,700 kW is the Class 92
-  rating. `New/trains/br-374.dat` has `power=2000` per power car but `fuel_per_km=7895`,
-  which is the 3,200 kW rate; the evidence gives 16,000 kW over the 16-car unit, i.e.
-  3,200 kW per power car. The fuel figures are consistent with the corrected powers, so the
-  `power` fields are the defect. They are left unchanged because a power change alters
-  acceleration and is outside a fuel pass. See
-  [fuel/rail-derivation](fuel/rail-derivation.md#5-multi-mode-reconciliation-2026-12-02),
-  "Power and fuel fields that disagree".
+- **Priority 2: vehicle-cost invariant failures.** The 237 multiple-unit and tube/metro duty rebases
+  were applied on 2026-12-05 (`New/ai/cost-balancing/fleet-duty-targets.csv`, 474 rows). The coverage
+  gaps that the duty identity cannot check (A26-A30) are recorded in the forensic report section 5.1.
 
 ## Engine bugs
 

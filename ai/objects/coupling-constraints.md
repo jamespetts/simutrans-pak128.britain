@@ -46,9 +46,9 @@ flags. Keyed from [vehicle](vehicle.md).
   without rear-lead loses head placement on an open rear end (the brake-van rule), and a
   non-bidirectional vehicle without rear-lead likewise cannot lead from that end.
   `[CODE simutrans-extended master @ 7655609]`
-- Example: `BR-Class43(FGW1)` in `New/livery-trains/br-cl43-a-fgw1.dat` sets
-  `Constraint[Prev][0]=none` so it only ever leads, and names same-livery coaches behind it.
-  `[CODE New master @ f8859c42d]`
+- Example: `BR-Class43` in `New/trains/br-cl43.dat` sets `Constraint[Prev][0]=BR-Class43Rear`
+  and `Constraint[Prev][1]=none`, so it leads only at the front of a pair, and names the
+  `BR-Mk3-*` coaches behind it. `[CODE New master @ f8859c42d]`
 
 ## Open questions
 

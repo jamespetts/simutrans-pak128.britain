@@ -42,9 +42,9 @@ the factor, and the result is 1900 pounds.
 | Scaled per-object **maintenance** | `.dat` `maintenance` | × 0.125 | capital | **yes** | **0.00099078 per object per month** | inferred |
 | Unscaled object **capital** (depots, headquarters, city buildings) | `.dat` `cost` | none | capital | no | **0.00396311 per object** | verified |
 | Unscaled object **maintenance** | `.dat` `maintenance` | none | capital | **yes** | **0.00792622 per object per month** | inferred |
-| Vehicle **purchase** | `.dat` `cost` | none | capital | no | **0.00396311 per vehicle** | verified |
+| Vehicle **purchase** | `.dat` `cost` | × 0.125 (object scale) | capital | no | **0.00049539 per vehicle** | verified |
 | Vehicle **running** | `.dat` `runningcost` | none | revenue | no | **0.00005208 per km** | verified |
-| Vehicle **fixed** | `.dat` `fixed_cost` | none | capital | **yes** | **0.00792622 per vehicle per month** | verified |
+| Vehicle **fixed** | `.dat` `fixed_cost` | × 0.125 (object scale) | capital | **yes** | **0.00099078 per vehicle per month** | verified |
 | Fares and goods values | `.dat` `value[1]` and class fields | none | revenue | no | **0.00005208 per unit** | verified |
 | Land | `simuconf.tab` `cost_buy_land`, `cost_buy_city_land`, per tile | none; town multipliers ×6 capital, ×4 city, ×3 town | capital | no | **0.00396311 per tile** for `cost_buy_land` | partly verified |
 | Corporation tax | `prices.tab` `corporation tax` | percentage, not a price | n/a | n/a | n/a | verified |

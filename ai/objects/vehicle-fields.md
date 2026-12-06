@@ -69,9 +69,11 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
 
 - `speed` is the maximum speed in km/h; if omitted it is 0, and a zero-speed vehicle is not
   rejected by makeobj. `[CODE simutrans-extended master @ d09e920]`
-- `power` is engine power in kW; if omitted it is 0. `gear` multiplies power and tractive
-  effort, with 64 meaning 100 percent; if omitted it is 100 percent (stored 64).
-  `[CODE simutrans-extended master @ d09e920]`
+- `power` is the **published rated power** of the traction equipment: the motor rating for an electric vehicle, the engine rating for a diesel, petrol or gas vehicle, and the measured drawbar/rail figure for steam. If omitted it is 0.
+  `gear` is the **transmission-loss model parameter**, in per cent, default 100. The `.dat` value is a percentage; makeobj converts it to the binary 64ths field (`value * 64 / 100`). The effective power at the rail or wheel is `power × gear / 100` (and `power_output_ratio`, if used). The effective figure must match the published at-rail/at-wheel figure. Steam is measured at the rail and uses `gear=100`. Do not alter a published `power` value to compensate for a gear error; correct the gear.
+  `[CODE simutrans-extended master @ d09e920; USER-DIRECTION:2026-12-04]`
+- `fuel_per_kwh` is the specific fuel or energy consumption per **engine or motor output kWh**, in the mode's own fuel unit. The engine divides the rail or wheel work by `gear × power_output_ratio` before multiplying by this value, so the factor is the same one the movement model uses for effective power. A mode whose published power is already at the rail or wheel uses `gear=100` and `power_output_ratio=100` and states its value per rail or wheel kWh. A mode whose published power is the engine or motor rating uses the real transmission loss, or the documented service calibration where that value reproduces the measured acceleration. If omitted it is 0, and the mode charges no traction fuel unless it states a `fuel_per_km` reference. The rule and the diesel arithmetic are in [verification-protocol](../verification-protocol.md) section 4.2.
+  `[CODE simutrans-extended ex-15 working tree @ 95dcd9caa5; USER-DIRECTION:2026-12-04]`
 - `tractive_effort` is starting tractive effort in kN; if omitted it is 0.
   `[CODE simutrans-extended master @ d09e920]`
 - `brake_force` is vehicle braking force in kN, meaning the force stopping the vehicle, not

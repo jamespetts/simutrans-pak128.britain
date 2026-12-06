@@ -302,6 +302,27 @@ mainline figure, so the LU evidence supports neither a separate level nor a disc
 consistent with intensive duty and a depot overhead, and does not justify a different
 ladder.
 
+**Status (2026-12-05).** The premium is applied, as a mean-preserving split rather than the
+literal 1.0 / 1.8 pair above, because the ladder carries one measured total for the whole
+multiple-unit fleet and its 1961 anchor already carries that year's DMU proportion. With e =
+542/695 = 0.779856 and d = 153/695 = 0.220144 over the 695 multiple-unit sections in `New/` that
+carry an electric or diesel engine type, the electric factor is E = 1/(e + 1.8d) = 0.850257 and the
+diesel factor is D = 1.8E = 1.530462. The premium applies by unit traction: the 687 sections whose
+unit has a determinate electric or diesel traction take E or D (539 electric, 148 diesel), and a car
+follows its unit, which is why the three SR-5-BEL trailer cars take E with the Brighton Belle's two
+671 kW driving motors. The 11 BR-800 bi-mode sections keep the ladder value: no
+measured bi-mode rate exists, the two rates above describe pure units, a bi-mode car carries both
+traction systems, and the `engine_type` field labels the unit's diesel capability rather than a
+separate diesel vehicle. BR-801 is the electric variant of the IEP, so all eleven of its sections
+take E. The 6 remaining sections keep 1.0: 3 steam railmotors, 1 petrol railcar, and the 2 BR-491[TC]
+cars, whose file carries no traction data and is a classification gap. The count-weighted mean
+factor over all 704 multiple-unit sections is 0.9969, and the annual maintenance head of the
+multiple-unit fleet moves by +0.55 per cent. The literal split raises that total by 16.11 per cent,
+which is the overstatement the caution above describes. The applied rows are
+[mu-traction-premium-targets.csv](mu-traction-premium-targets.csv), with the 11 BR-800 restorations
+in [mu-bimode-neutral-targets.csv](mu-bimode-neutral-targets.csv); the record is anomaly A21 in
+[consistency-anomalies](../consistency-anomalies.md).
+
 ## 6. What this changes in the generator and the workbook
 
 1. **`New/ai/cost-balancing/evidence_data.py` line 775.** `CARRIAGE_MAINT_YR = 32.6` now

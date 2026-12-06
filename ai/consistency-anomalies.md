@@ -1,6 +1,8 @@
 ---
 status: draft
-verified: New working tree @ 3eb1b698e, 2026-12-02
+verified: New working tree @ 2e423538d plus the 2026-12-05 traction cost sweep, the fuel-duty
+  series correction, the multiple-unit traction premium, the electric locomotive maintenance
+  rebase and the Class 88 bi-mode conversion, 2026-12-05
 ---
 # Open consistency anomalies
 
@@ -24,60 +26,462 @@ value wrong is a new anomaly, not a fix.
 
 | ID | Anomaly | Scope | Classification | Status |
 |---|---|---|---|---|
-| A1 | Rail type-average duty factors: 0.60 electric, 0.85 diesel applied to every non-steam track class | about 445 compiled non-steam track objects; the rail document's 595 includes livery variants and trams | fundamental, shared model | open |
-| A2 | Engine speed heuristic does not match the journey-average derivation; acceleration penalty is added on top of an average that already includes acceleration | all fuelled objects, every sector | fundamental, engine model | open |
-| A3 | Class 99 and Class 93 electric rates were 2.9x and 3.7x the rail power implied by their diesel modes | two locomotives, connected to A1 and A2 | local cross-mode error, provisional fix | provisionally fixed, not audited against the connected fleet |
-| A4 | `BR-Class88` has `power=4700` but `fuel_per_km=14704`, which is the 2,980 kW rate | one electric locomotive, connected to the Class 88/92 family | unclassified; local data error suspected but not proved | open |
-| A5 | `BR-374` power cars have `power=2000` but `fuel_per_km=7895`, which is the 3,200 kW rate | five power-car objects in `br-374.dat` | unclassified; local data error suspected but not proved | open |
-| A6 | Cross-sector calibration methods are independent: rail duty factors, water load factors, road power scaling, air cruise models and steam grate models | all fuelled objects | fundamental, shared calibration | open |
-| A7 | Fuel price bases differ by fuel and user: ships buy road diesel, hydrogen is unpriced, and coal, electricity, diesel and jet have different series | all fuel-cost comparisons | fundamental, price model | open |
-| A8 | The 0.85 diesel correction is about 9 per cent below the inverse mean (0.93) of the five measured diesel ratios | all diesel objects on the 0.85 correction | part of A1 | open |
-| A9 | The 0.85 diesel-electric transmission efficiency is a component estimate, not a measurement | all diesel-electric objects; it anchors the Class 99/93 electric rates | part of A1 and A3 | open |
-| A10 | The Class 93 battery-to-wheel 0.85 and light-move 0.60 are assumptions; the 28 km range depends on them | Class 93 battery mode; future battery vehicles | local estimate, connected to A1 | open |
+| A1 | Fuel figures were fitted as service averages or rated-power duties, while the engine reads the field as the ordinary running rate and adds its full-power branch. Rail, road, water and steam are affected; air converts its figures to cruise and is consistent | every fuelled object in those sectors | fundamental, shared calibration | closed 2026-12-03 by the work-based charge and the fuel pass; no land mode carries a service-average duty |
+| A2 | Rail fuel charge law | all fuelled objects | not an anomaly: intentional design since `ce30792ba7` (2026-06-23) | closed 2026-12-03 |
+| A3 | Class 99 and Class 93 electric rates were 2.9x and 3.7x the rail power implied by their diesel modes | two locomotives | local cross-mode error, fixed | closed with A1: the modes now share the work law and differ only by fuel_per_kwh |
+| A4 | `BR-Class88` had `power=4700` and `fuel_per_km=14704`, the 2,980 kW rate; neither was the class's rating | one electric locomotive | local data error, proved | closed 2026-12-03 |
+| A5 | Five `BR-374` power cars had `power=2000` but `fuel_per_km=7895`, the 3,200 kW rate | one high-speed unit | local data error, proved | closed 2026-12-03 |
+| A6 | Cross-sector calibration methods are independent: rail duty factors, water load factors, road power scaling, air cruise models and steam grate models | all fuelled objects | fundamental, shared calibration | closed 2026-12-03: one charge law with medium-specific force laws; each mode has one efficiency chain |
+| A7 | Fuel price bases differ by fuel and user: ships buy road diesel, hydrogen is unpriced, and coal, electricity, diesel and jet have different series | all fuel-cost comparisons | fundamental, price model | closed 2026-12-03: one net series per product plus a separate duty key; the four accepted approximations are recorded |
+| A8 | The 0.85 diesel correction is about 9 per cent below the inverse mean (0.93) of the five measured diesel ratios | all diesel objects on the 0.85 correction | part of A1 | closed as a duty-factor issue; 0.85 is now a transmission efficiency in fuel_per_kwh, documented per transmission type |
+| A9 | The 0.85 diesel-electric transmission efficiency is a component estimate, not a measurement | all diesel-electric objects | component estimate | open; the estimate is now stated in the class row and its effect is bounded by the 0.82-0.88 transmission band |
+| A10 | The Class 93 battery-to-wheel 0.85 and light-move 0.60 are assumptions; the 28 km range depends on them | Class 93 battery mode; future battery vehicles | local estimate | open |
+| A11 | High-speed units are modelled with compressed formations: Class 373 is 12 cars and 485 t against 20 cars and 752 t, Class 374 is 6 cars and 340 t against 16 cars and 921 t, while installed power is not reduced in proportion | two high-speed units; any other compressed formation | fundamental, representation convention | open |
+| A12 | The 60 tram objects carry duty 1.00, which makes the engine's total charge twice the measured rate; the duty was fitted to the flat charge alone, as in A1 | 60 tram objects | local, proved against a measured anchor | closed 2026-12-03: trams take fuel_per_kwh from the traction chain; the duty is gone |
+| A13 | Retire dates were set by an out-of-production convention. The user's no-gap retire policy of 2026-12-02 (recorded in [objects/vehicle-fields](objects/vehicle-fields.md)) makes every retire date a derived value on the production-end, replacement-intro and role-continuity chain. Only `BR-Class67` (2014-11) and `BR-Class70` (2026-10) have been converted; every other vehicle's retire date — or missing one where the policy implies one — is unchecked against its role's continuity, and the `BR-Class56` to `BR-Class69` upgrade graph connects the donor's retire date to the upgrade pool | every vehicle section with a retire date, every one missing one where a replacement chain exists, and the upgrade links | fundamental, shared policy model | open; next check: section-level inventory of intro/retire dates and upgrade links by sector, then production-end evidence and role chains for the classes the inventory flags (rail locomotives first) |
+| A14 | `fixed_cost` and the life-average `runningcost` imply an annual distance that contradicts the object's measured duty. `BR-Class66` implies 150,087 km a year against the measured 88,900 km recorded in [mean-annual-distance](vehicle-cost/mean-annual-distance.md) and the 18-year overhaul interval applied in the same file. `BR-Class74` implies 66,480 km against the 113,000 km band | every rail locomotive with a measured duty; the electric/diesel per-kilometre ordering | fundamental, shared duty model | `BR-Class66` closed 2026-12-05 by [traction-cost-correction-targets](cost-balancing/traction-cost-correction-targets.csv); `BR-Class74` closed 2026-12-05 by the applied class-duty rebase, with a measured Class 74 duty still the replacing evidence |
+| A15 | The post-pass locomotives `BR-Class69`, `BR-Class93` and `BR-Class99` wrote the whole-life per-kilometre target as the `runningcost` base and set `max_running_cost = M x target`, so the engine charges the mean of the base and the ceiling, 7-13 per cent above the target | three locomotives; the 2026-12-02 target rows | local, per-object wear rebase | closed 2026-12-05 by the same target file |
+| A16 | [conversion-chains](conversion-chains.md) stated the vehicle purchase and fixed factors as 0.00396311 and 0.00792622 per raw unit, 8 times the engine's factors (0.00049539 and 0.00099078 per raw unit; 0.00099078 a month for fixed), because `vehicle_desc_t::set_scale` scales both fields by 0.125 at load | every derivation that uses the canonical table; the applied workbooks use 2,018.62 and 84.109 and are correct | fundamental, documentation/conversion | closed 2026-12-05: the table is corrected to 0.00049539 and 0.00099078 with the x 0.125 object scale and verified against the engine; the running row is unchanged |
+| A17 | Twelve live vehicles carry `upgrade_cost` above `cost`, against the U <= C rule of [maintenance-decomposition](vehicle-cost/maintenance-decomposition.md) | `air/aero-commander-500.dat`, `air/airspeed-ambassador.dat`, `boats/bantam-pusher.dat`, `boats/island.dat`, `boats/loch.dat`, `boats/steam-barge-tug.dat`, `boats/steam-narrowboat-tug.dat`, `boats/tug-barges.dat`, `trains/br-cl57.dat`, `trains/lbscr-c.dat`, `trams/feltham.dat`, `trams/toastrack.dat` | local data, 12 objects; derived cap | closed 2026-12-05: the user authorised the cap and all 12 now have `upgrade_cost` equal to `cost`; the measured upgrade bills remain the replacing evidence |
+| A18 | `max_running_cost` is below `runningcost`, so the wear ramp falls instead of rising | `bus/scammell-crusader.dat` `ScammellCrusaderTrailerPiece` (2 against 7); `bus/scammell-mechanical-horse.dat` `ScammellMechHorseTrailerPiece` (2 against 9) | local data, 2 objects | closed 2026-12-05: the Crusader piece is 8 (family M 1.19 x 7); the MechHorse piece is 9 (family M unresolved, flat). The MechHorse siblings' 10/9 = 1.11 remains a separate family reconciliation |
+| A19 | Seventy-one livery sections in `livery-trains/` carry pre-pass `cost`, `runningcost` and `fixed_cost` that disagree with the base object; the folder is not in `New/Makefile` | `New/livery-trains/`, 124 sections, 71 with a cost difference | local, asset family, dormant | closed 2026-12-05 by user direction: the folder is deprecated and needs no work; it is not compiled, so the differences are not player-visible |
+| A20 | The electric locomotive fleet used two maintenance bases: Classes 83, 85, 86 and 87 took half the diesel ladder; Classes 89, 90 and 91 took the electric track; Classes 88 and 92 took measured or class overrides | 8 electric classes, 4 bases | fundamental, class mapping | closed 2026-12-05 by user direction: one measured series (1,476 stated 1950 / 1,103 measured 1977 / 1,014 derived 2020) applied to Classes 83 (1,325), 85 (1,311), 86 (1,256), 87 (1,152), 90 (1,082), 88 (1,014 on the Class 99 anchor), 93 (1,014) and 99 (1,014) in [electric-level-rebase-targets.csv](cost-balancing/electric-level-rebase-targets.csv), 40 rows; Classes 89 and 91 stay on the old electric track until independent evidence, and Class 92 keeps its measured 2018 contract; the pre-1977 shape rests on one STATED point (low confidence for 83/85/86); the electric/diesel pair check was recalibrated to Calder's 1977 0.30-0.60 band |
+| A21 | The multiple-unit ladder applies one per-car maintenance rate to EMU and DMU stock alike, because no British source separates the motor car from the trailer | all multiple-unit classes | fundamental, class split across traction | closed 2026-12-05: the measured 1.82 DMU/EMU ratio applied as a mean-preserving split by unit traction (electric 0.850257, diesel 1.530462) to 687 sections in [mu-traction-premium-targets.csv](cost-balancing/mu-traction-premium-targets.csv), 3,435 rows; the 11 BR-800 bi-mode sections keep the ladder value in [mu-bimode-neutral-targets.csv](cost-balancing/mu-bimode-neutral-targets.csv), 55 rows; the annual head moves by +0.55 per cent; the 2 BR-491[TC] sections stay neutral as a classification gap; the replacing evidence is a measured British split of motor-car maintenance by traction, a measured bi-mode rate, a review of the BR-801MiddleComposite `engine_type` label, and traction data for the BR-491 |
+| A22 | `BR-Class74` is a rebuilt Class 71 carrying the Class 71's `cost` (42,520,142), `runningcost` (15), `fixed_cost` (6,989) and 65,000 km duty, while its 1967 introduction falls in the 113,000 km band | one object | local, class assignment; derived rebase | closed 2026-12-05 for the duty rebase: `runningcost` 9 and `max_running_cost` 10 applied from [traction-cost-proposals.csv](cost-balancing/traction-cost-proposals.csv), and the duty identity passes at 0.99; the Class 71 `cost` remains as the rebuild capital, a separate open item, and a measured Class 74 duty remains the replacing evidence |
+| A23 | The 12 upgrade caps and the BR-Class74 rebase are derived bounds, not measurements; they were prepared as a proposal before being written | 14 rows in [traction-cost-proposals.csv](cost-balancing/traction-cost-proposals.csv) | derived bounds | closed 2026-12-05: the user authorised the 14 rows and they are applied, each still labelled a derived bound with the measurement that would replace it |
+| A24 | Multiple units built 1960-1999 use the table duty 120,000 km a year; the measured revision is 131,000 km, so the applied per-km is 8-10 per cent too high | 194 sections | fundamental, class duty revision | closed 2026-12-05: rebased to 131,000 km and applied in [fleet-duty-targets.csv](cost-balancing/fleet-duty-targets.csv) (474 rows, `runningcost` and `max_running_cost`); fixed unchanged |
+| A25 | Early tube and metro stock uses the pre-1960 multiple-unit band 100,000 km a year; the measured tube/metro duty is 120,000 km, so the applied per-km is 15-27 per cent too high | 43 sections | fundamental, class duty revision | closed 2026-12-05: rebased to 120,000 km in the same applied file |
+| A26 | 78 wagons are all-fixed (`runningcost` 0) although the method gives wagons a 65/35 fixed/running split at 40,000 km; 19 more are below the integer resolution | 97 sections | fundamental, method-vs-data gap | open; no measured standing/per-km pair; a re-split is a method proposal |
+| A27 | 115 carriages are all-fixed and 724 have `runningcost` 1-4 below the resolution; the method gives carriages a 70/30 split | 839 sections | fundamental, method-vs-data gap and integer resolution | open; the 59 checked carriages pass; a larger per-km charge or a different field resolution is needed |
+| A28 | Every ship (342) and aircraft (230) is all-fixed; the method gives ships a 50-65 per cent standing share and aircraft a 30-35 per cent calendar share | 572 sections | fundamental, method-vs-data gap | open; no measured standing/per-km pair; the utilisation signal is absent |
+| A29 | 704 road vehicles have a duty-dependent split band, not a single fixed/running ratio | 704 sections | fundamental, split model | open; the road audit must compare the method's absolute standing/per-km figures |
+| A30 | 22 maglev, 120 unpowered, 6 ambiguous and 787 rounding sections cannot be checked by the duty identity | 935 sections | coverage gaps | open; each group's reason and next check are in the forensic report section 5.1 |
+| A31 | `fuel_duty[petrol,air]` charged the full light-oil rate in 1982-2007 and held 31.03 ppl in 2009-2012, although HODA 1979 s.6(3) charged avgas at one half of the light-oil rate from 9 March 1982 and the free-standing amount changed to 33.34, 38.35 and 37.70 in 2009-2011. The duty pass recorded "no separate avgas rate before 1 November 2008" | one series; every petrol aircraft bears about twice the statutory duty in 1982-1986 | local, statutory series error; the gate passed because the series was checked against a prose premise, not the statute | closed 2026-12-05: the half rate and the 2009-2012 amounts applied from [fuel/duty-series-research](fuel/duty-series-research.md) section 7; the validator now tests every half-rate year |
+| A32 | The rebated gas-oil series held 18 units (1d per gallon) from 1933 through 1968. Gas oil was duty-free in 1947-1960 and paid 2d in 1961-1966 and 2.2d in 1967-1968 | four series (rail, narrow gauge, marine, diesel air); every diesel vehicle that operates in 1947-1968 | local, statutory series error; the hold was labelled but not sourced | closed 2026-12-05: the steps from HC Deb 22 April 1947, HC Deb 17 April 1961 and Finance Act 1967 s.1(3)(b) applied; the validator tests 1933, 1947, 1961, 1967 and 1969 |
+| A33 | `BR-Class88` was electric-only although the class is a dual-mode electric/diesel locomotive; the diesel mode, its auxiliary, range and per-mode catenary constraint were absent | one locomotive | local, missing traction mode | closed 2026-12-05 `[USER-DIRECTION:2026-12-05]` under the amended vehicle-addition path: field semantics, build/load and functional check; the range is the operator's 805 km; the range/tank gap is the accepted engine residual, of which the Class 99 is the reference case |
 
-## A1 — Rail type-average duty factors
+## What the 2026-12-03 fuel pass closed
 
-The 0.60 electric and 0.85 diesel corrections are fleet averages from a small measured sample, not
-class values. They are baked into `fuel_per_km`, which the engine charges. The measured spread is
-wide: the five diesel ratios run from 0.86 to 1.28, and the three electric ratios from 1.50 to
-1.80. The Class 66 benchmark is 4,722 mL/km measured against 4,147 mL/km applied; the Class 90
-heavy intermodal benchmark is 41.2 kWh a mile against 26.1 applied; the Class 92 matches at about
-1,130 t.
+A1, A3, A6, A7, A8 and A12 were one anomaly seen from six angles: the retired charge read one
+per-kilometre figure as both a running rate and a rated-output rate, so every sector's derivation
+had to embed a duty or load factor that was really a statement about the service, and the price
+series carried different tax bases. The work-based charge removes the root: fuel follows mechanical
+work, each traction mode carries one specific consumption, and every price series is net of tax with
+duty in its own key. The applied values are in [fuel/pass-2026-12-03](fuel/pass-2026-12-03.md).
 
-Next check: build a class table for the non-steam track fleet. Use measured consumption first
-(RSSB T618, Network Rail CP6, Rail Partners/Steer, ORR), a service-power derivation second, and a
-type average only as a flagged last resort. Do not apply a fleet-wide correction.
+A9 and A10 survive because they are component estimates, not calibration fits: the diesel-electric
+transmission efficiency and the Class 93 battery chain are still estimates, now stated in the class
+row rather than hidden in a duty factor. A11 is untouched.
 
-## A2 — Engine speed heuristic
+## A1 — Rail type-average duty factors (closed 2026-12-03)
 
-`vehicle_t::calc_fuel_consumption` charges a flat cruise rate when the train can reach the
-calibration speed, a higher rate while accelerating, and a higher rate when the train is
-power-limited. The 0.60/0.85 factors are journey averages derived independently of that formula,
-so the acceleration penalty is added on top of an average that already includes acceleration.
-The full-power branch also undercharges acceleration relative to the true full-output rate by the
-duty factor.
+The audit is [fuel/rail-class-audit](fuel/rail-class-audit.md). Its result: 587 fuelled
+non-steam rail objects carry exactly two duty factors (0.60 electric, 0.85 diesel; trams 1.00),
+and every object resolves to a documented efficiency or brake-specific consumption. The fleet has
+no class values to audit.
 
-Next check: build a journey harness that computes the physical source energy
-`∫ (F_rail × v / efficiency) dt` plus auxiliary and idle consumption, and compare it with the
-engine charge over the same journey. Do this for a heavy freight, a stopping passenger service, a
-tram and a London Underground car. If the engine formula dominates, the fix is an engine
-actual-work model, not a data patch.
+The anomaly is not confined to rail. The field and `vehicle_t::calc_fuel_consumption` are
+waytype-agnostic; there is no per-waytype override. The error follows the derivation basis, so it
+appears in every sector whose figures were fitted on the same reading:
+
+| sector | figure as derived | affected? |
+|---|---|---|
+| rail diesel and electric | full-output rate x fleet duty (0.60, 0.85) | yes |
+| road | measured miles per gallon and kWh per car-mile from road tests | yes, these are service averages |
+| water | rated power x load factor / speed | yes, the load factor is an average-power ratio |
+| steam rail | the sheet's coal per kilometre at about half maximum speed | yes, that is a hard-working test condition, not a cruise rate |
+| steam tram | the fitted service average per mile | yes |
+| air | a sector burn converted to cruise by a climb-and-taxi correction | no, the field is a cruise rate |
+
+Air is the one sector whose method already produces the quantity the engine reads. Whether the
+engine's full-power branch then reproduces a climb or an acceleration is a second question, which
+[engine-bugs](engine-bugs.md) does not record as a defect.
+
+The cause of the anomaly is now known and it is a calibration criterion, not an engine defect.
+The engine charges `fuel_per_km` per kilometre at cruise and adds the full-power branch while
+accelerating (A2, intentional). The 0.60 and 0.85 factors were derived as the ratio of the
+full-output rate to measured consumption, which sets `fuel_per_km` to approximately the measured
+average and ignores the full-power branch. The total charge is therefore the fitted rate
+multiplied by one plus the acceleration share. That share is small for long-distance services and
+large for stop-start services:
+
+- Class 170, 3 km stops: 2.04 times the measured 1,362 mL/km;
+- Class 170, 80 km stops: 0.96 times;
+- Blackpool Centenary tram, 0.5 km stops: 2.01 times the measured 1,500 Wh/km.
+
+The applied figures also fail the field-quantity test of
+[evidence-standards](evidence-standards.md). As the engine uses the field, `fuel_per_km` is the
+rate at the calibration speed when the convoy is **not** at full power, that is the ordinary
+running rate; the engine derives the above-base rate from it. The applied values measure a
+measured **service average**, which includes acceleration and gradients. They are therefore not
+the quantity the engine reads, and they are not the quantity [fuel/rail](fuel/rail.md) defines
+either (the rate at rated output). Three different quantities have been in play.
+
+The refit in the audit document sets the field so that the engine's total charge over the
+intended service equals the measurement. That restores the total, but the field then carries the
+engine's full-power term inside its value, so it is a calibrated parameter rather than a physical
+rate. That is the best the current engine allows: one field serves as both the ordinary running
+rate and the rated-output rate, so a value that is physically correct as one cannot also be
+correct as the other. The limitation is recorded in
+[fuel/rail-class-audit](fuel/rail-class-audit.md) section 6.
+
+Fitting properly means choosing `fuel_per_km` so that
+
+    charge = fuel_per_km x distance x (1 + calibration_speed x t_accel / distance)
+
+equals measured consumption for the service the class works. That is
+
+    fuel_per_km = measured / (1 + calibration_speed x t_accel / distance)
+
+per unit of distance, where `t_accel` is the acceleration time of one stop-start cycle.
+
+Next check: build the class table with three inputs per class — the measured or derived
+consumption, the stop spacing of the intended service, and the intended gross train mass for
+freight classes. Refit `fuel_per_km` from that formula. The measured spread that made this an
+anomaly (diesel 0.86-1.28, electric 1.50-1.80 in computed/measured terms) is the spread of the
+acceleration share plus the genuine class differences.
+
+The scope is measured in [fuel/rail-scope](fuel/rail-scope.md). The overcharge for a class is
+`calibration_speed x t_accel / (3600 x stop spacing)`, and the spacing at which it falls to
+10 per cent is the class's `d10`. At a spacing typical of its type, 257 of the 307 fuelled class
+groups are more than 25 per cent above the rate their figures were fitted to; 298 are more than
+10 per cent. Every type is affected: trams 28 of 44 over 25 per cent, underground 45 of 45,
+electric multiple units 89 of 90, diesel multiple units 51 of 58, locomotives 42 of 62 at a
+1,000 t load, maglev 2 of 8. The refit is therefore a whole-fleet pass, not a tram fix.
+
+The scoping covers rail only. Road, water and steam need the same measurement before their refit:
+the same share applies, with `t_accel` from the sector's own acceleration and the spacing or
+voyage length of its service. Water's share is expected to be small, because a ship accelerates
+over minutes and voyages for days; road's may be large, because a bus or lorry accelerates for a
+significant share of a short stop-to-stop run. Neither has been measured.
+
+The freight half of A1 is separate: the charge is per vehicle, so it cannot follow gross tonnage.
+The Class 90 charge of 16,210 Wh/km equals the Network Rail CP6 rate for a train of about 500 t;
+at 1,130 t the CP6 rate is 37,115 Wh/km. A freight class's figure must therefore be fitted to its
+intended gross train mass, and a flow of a different mass will be charged wrongly.
+
+## A2 — Rail fuel charge law (closed, not an anomaly)
+
+Closed 2026-12-03. `vehicle_t::calc_fuel_consumption` charges `base x calibration_speed / v`
+while accelerating or at the physical limit, and `base x calibration_speed / vmax_phys` at
+cruise. Both branches arrived with the fuel system in `ce30792ba7` (2026-06-23), and the code
+comments state the intent: the first branch adjusts for speed "assuming maximum power output",
+the second "for power output if not accelerating". `fuel_per_km` is the single tuning parameter
+of a deliberate two-branch approximation.
+
+An earlier note in this register classified the charge law as an engine defect on the ground that
+the acceleration energy was charged twice. The design is intentional, so the entry was wrong: the
+duplication is relative to the *fitting criterion* used for the 0.60 and 0.85 factors, not
+relative to the engine's intent. The consequence belongs to A1, and the engine needs no change.
+The record is in [engine-bugs](engine-bugs.md), "Checked and not defects".
+
+The design's known asymmetries, recorded so that a class fit accounts for them:
+
+- a convoy limited by a slow vehicle is charged more per kilometre than the same traction at its
+  own speed: a Class 90 on 120 km/h wagons pays 47 per cent more than at 177 km/h;
+- the cruise charge does not depend on gross mass, so a freight class is tuned for one load;
+- acceleration is charged at `fuel_per_km x calibration_speed` per hour, which is the duty factor
+  times the rated power. A duty below 1 therefore undercharges acceleration while the cruise rate
+  overcharges it. The net depends on the service, and the residual at long spacing is the gap
+  between the class's own computed/measured ratio and the fleet factor.
 
 ## A3 — Class 99 and Class 93
 
-The old electric rates implied 3,702 kW and 2,400 kW at the rail; the diesel modes imply 1,293 kW
-and 650 kW. The corrected rates are 14,181 Wh/km and 4,834 Wh/km, both anchored on the diesel
-service power. The correction is internally consistent at the calibration condition, but it has
-not been checked against A1, A2, A8, A9 or the rest of the electric fleet. Treat it as
-provisional until the rail class audit is complete.
+Fixed on 2026-12-02: electric rates 14,181 Wh/km (Class 99) and 4,834 Wh/km (Class 93), both
+anchored on the diesel service power. The 2026-12-03 audit confirms both resolve to eta 0.76
+against their own power fields, so the mode pair is internally consistent.
 
-## A4 and A5 — Power and fuel mismatches
+The correction remains a calibration at one condition. It cannot be compared with the 0.60
+fleet average until the class refit under A1 is done, because the fleet figure and the class
+figure are fitted to different service mixes.
 
-The `power` and `fuel_per_km` fields are derived from different ratings. The fuel figures are
-consistent with the corrected powers, so the `power` fields are the likely defect. A power change
-alters acceleration and is a performance change, not only a fuel change. The boundary is not yet
-proved: check the class evidence, the sister classes (Class 88/92 for A4; the 16-car e320 unit for
-A5), the tractive effort and the acceleration consequences before changing either field.
+## A4 — `BR-Class88` (closed)
+
+Found: `power=4700` and `fuel_per_km=14704`. The derivation had used 2,980 kW, on the belief
+that the class rating is "4,000 hp"; the class rating is 4,000 kW, and 4,700 kW is the Class 91's
+rating, which had been copied into the file.
+
+The manufacturer's data sheet (Stadler, UKDUAL locomotive, LUKDUALBRLLDRS0816e) states 4,000 kW
+at the rail in electric mode, 708 kW diesel, 317 kN starting tractive effort, 160 km/h and 86 t.
+The file's 317 kN, 160 km/h and 86 t already matched the data sheet, so the power field alone was
+wrong, and the fuel figure shared its error.
+
+Resolution: `power=4000`, `fuel_per_km=19737` (4,000 x 1000 / 0.76 / 160 x 0.60). Boundary
+proved: the class is a single object; its sister Class 68 shares the bodyshell and the 317 kN
+tractive effort; the implied eta is now 0.76, in the documented set. The diesel mode is still not
+modelled (`TODO` in the file).
+
+## A5 — `BR-374` (closed)
+
+Found: five power cars at `power=2000` and `fuel_per_km=7895`, the 3,200 kW rate. The 3,200 kW
+came from dividing the real 16-car train's 16,000 kW by five power cars, but the modelled unit is
+six cars and 340 t, and its own rating is 2,000 kW per car.
+
+Resolution: `fuel_per_km=4934` (2,000 x 1000 / 0.76 / 320 x 0.60), so the fuel follows the
+object's own power field. Boundary proved: the sixth car (`BR-374(panto)`) has `power=0` and no
+fuel; the other five are identical; the implied eta is now 0.76. The result puts the unit at
+24,671 Wh/km, 73 Wh per gross tonne-km, against the Class 373's 66 Wh per gross tonne-km for a
+comparable modelled unit.
+
+The formation question is not closed by this: it is A11.
+
+## A11 — Compressed formations inflate fuel per tonne
+
+Two high-speed units are modelled at part length while keeping most of the real installed power:
+
+| unit | real | modelled | power per tonne | fuel per gross tonne-km |
+|---|---|---|---|---|
+| Class 373 | 20 cars, 752 t, 12,200 kW | 12 cars, 485 t, 12,200 kW | 25.2 against 16.2 kW/t | 66 Wh/gtkm |
+| Class 374 | 16 cars, 921 t, 16,000 kW | 6 cars, 340 t, 10,000 kW | 29.4 against 17.4 kW/t | 73 Wh/gtkm |
+
+Under a charge based on installed power, a compressed formation is charged 1.55 to 1.69 times the
+real train's energy per gross tonne-km. The two units agree with each other (73 against 66), so
+they are consistent; the bias is against the real vehicle.
+
+Classification: fundamental, representation convention. It is not confined to the fuel field: the
+same compression raises acceleration and payload per metre. Next check: decide whether compressed
+formations are intended, and if so whether the fuel charge should be scaled by the formation's
+mass ratio. Record the answer here before changing either unit.
+
+## A12 — Tram duty is twice the measured rate
+
+The 60 tram objects carry duty 1.00, the only non-fleet value in the rail sector.
+[fuel/rail](fuel/rail.md) records that the Blackpool Centenary "computes at 1,430 Wh/km against
+1,500 measured, and applying 0.60 would understate by 43 per cent", so the full-output rate was
+kept.
+
+That sets `fuel_per_km` to the measured average and leaves the engine's full-power branch
+uncounted, as in A1. [fuel/rail-class-audit](fuel/rail-class-audit.md) section 4 measures the
+total charge at the tram's own 0.5 km spacing: 3,013 Wh/km, 2.01 times the measured rate. At 1 km
+spacing it is 2,811 Wh/km, still 1.87 times.
+
+The refit gives `fuel_per_km = 1,500 / (1 + 70 x 28 / 3600 / 0.5) = 718` Wh/km, a duty of 0.50
+against the 1,430 full-output rate. The fleet's 0.60 gives 857, whose total charge is about
+1,790 Wh/km, 1.19 times the measurement.
+
+Boundary: the anomaly is local to the tram figures. The service is unambiguous (stops every 0.4
+to 0.8 km) and the anchor is measured, so no class-table input is in doubt.
+
+Status: open and ready to fix. Either 0.50 (fitted to the 0.5 km service) or 0.60 (the fleet
+factor, 1.19 times measured). Awaiting the user's choice; do not change silently as part of
+another pass.
+
+## A14-A23 — The traction cost sweep (2026-12-05)
+
+The full record is [cost-balancing/forensic-electric-diesel-maintenance-2026-12-05](cost-balancing/forensic-electric-diesel-maintenance-2026-12-05.md). The closed items A14 (BR-Class66) and A15 (BR-Class69, BR-Class93, BR-Class99) were corrected by [cost-balancing/traction-cost-correction-targets.csv](cost-balancing/traction-cost-correction-targets.csv); A18's two ceilings by [cost-balancing/scammell-wear-ceiling-targets.csv](cost-balancing/scammell-wear-ceiling-targets.csv); A16 by the corrected [conversion-chains](conversion-chains.md). A17 and A22 were applied on 2026-12-05 from [cost-balancing/traction-cost-proposals.csv](cost-balancing/traction-cost-proposals.csv) after the user's authorisation (`[USER-DIRECTION:2026-12-05]`); A21 by [cost-balancing/mu-traction-premium-targets.csv](cost-balancing/mu-traction-premium-targets.csv) the same day; A20 by [cost-balancing/electric-level-rebase-targets.csv](cost-balancing/electric-level-rebase-targets.csv), 40 rows, the same day. The validator that catches the class is [cost-balancing/validate_traction_maintenance.py](cost-balancing/validate_traction_maintenance.py).
+
+- **A14, the duty identity.** A rail locomotive's `fixed_cost` and life-average `runningcost` encode one annual distance. The check is `(fixed_cost x 0.0118893 x 2/3) / (((runningcost + max_running_cost)/2) x 0.00005208)`. BR-Class66's ratio to its measured 88,900 km was 1.69 before the correction; BR-Class74's ratio to the 113,000 km band was 0.59 before the rebase and is 0.99 after it. The Class 74 rebase was applied on 2026-12-05. Next check: a Southern Region repair account or a Class 74 duty record; the class is a low-duty electro-diesel rebuilt from the Class 71 and may legitimately take 65,000 km, in which case the era band needs a documented exception.
+- **A15, the wear rebase.** The engine charges the mean of `runningcost` and `max_running_cost`. The correct chain is `base = target x 2/(1+M)` and `ceiling = target x 2M/(1+M)`; [build_ramp_targets.py](cost-balancing/build_ramp_targets.py) implements it. The 2026-12-02 target rows for Classes 69, 93 and 99 wrote the target as the base and the ceiling as `M x target`. Closed by the correction file; the same check must run on every later `max_running_cost` row.
+- **A16, the conversion table.** Closed 2026-12-05. The vehicle purchase and fixed rows now read 0.00049539 per raw unit and 0.00099078 per raw unit per month, both with the engine's `x 0.125` object scale; the running row is unchanged at 0.00005208 per km. Verified against `vehicle_desc_t::set_scale` at `descriptor/vehicle_desc.h:1441` and `obj_desc_transport_related_t::set_scale`. The applied workbooks already used the correct 2,018.62 and 84.109.
+- **A17, the upgrade cap.** The U <= C rule is in [maintenance-decomposition](vehicle-cost/maintenance-decomposition.md). The 12 rows are listed in the register table. The capped values were applied on 2026-12-05 with the user's authorisation: each object's `upgrade_cost` now equals its `cost`. The next check is the measured upgrade bill for each object, starting with `LBSCR-C` (1,853,898 against 204,265).
+- **A18, the wear ceiling below the base.** Closed 2026-12-05. `ScammellCrusaderTrailerPiece` is 8: the family multiple 1.19 times the base 7 is 8.33, rounded 8, and the other cargo fits carry 8. `ScammellMechHorseTrailerPiece` is 9: the family multiple cannot be resolved because the other fits carry 10 for base 9 (1.11) while the class point 1.19 gives 11, so the ceiling is the base itself (flat). The MechHorse siblings' 10/9 = 1.11 remains a separate family reconciliation.
+- **A19, the dormant livery family.** Closed 2026-12-05 by user direction: the folder is deprecated and needs no work. It is not in the Makefile, so the 71 differences are not player-visible.
+- **A20, the electric class mapping: closed 2026-12-05.** The fleet carried four bases: half the
+  diesel ladder for Classes 83, 85, 86 and 87; the old electric track for Classes 89, 90 and 91;
+  and measured or class overrides for Classes 88 and 92. By user direction of 2026-12-05 it now
+  carries one measured series, in 1900 money a locomotive-year, all maintenance including
+  overhauls: **1,476 at 1950 (STATED; Southern Region electric locomotives, repairs, renewals out,
+  report 46 row 12), 1,103 at 1977 (MEASURED; Calder, Class 87, US$36,000 at 274,000 km) and 1,014
+  at 2020 (DERIVED; 1.3 times the 780 multiple-unit car rung, the ÖBB audited ratio being 1.33)**,
+  read log-linearly between the points and flat outside them. Each class takes the series at its
+  introduction year, and the whole maintenance package (`fixed_cost`, `runningcost`,
+  `max_running_cost`, `initial_overhaul_cost`, `max_overhaul_cost`) is scaled by one factor so the
+  annual total moves to the target while the fixed/running ratio is unchanged: Class 83 1,325
+  (k 4.518730), Class 85 1,311 (k 4.201818), Class 86 1,256 (k 2.954305), Class 87 1,152
+  (k 1.477771), Class 90 1,082 (k 1.010838), Class 88 1,014 (k 1.649278), Class 93 1,014
+  (k 1.168214) and Class 99 1,014 (k 1.949972), in
+  [electric-level-rebase-targets.csv](cost-balancing/electric-level-rebase-targets.csv), 40 rows,
+  applied 2026-12-05. Three exceptions are deliberate. Classes 89 and 91 keep the old electric
+  track until independent evidence exists, and Class 92 keeps its measured 2018 Alstom contract of
+  868. Class 88 has no measured maintenance figure; the user direction anchors it on Class 99, the
+  only modern bi-mode locomotive in the pakset, at 1,014 rather than the 1,026 the series gives at
+  its 2014 introduction, with no power scaling because the ladder is flat within an era. The
+  pre-1977 shape rests on a single STATED point, so Classes 83, 85 and 86 carry low confidence and
+  the 1950-1977 segment is the residual. The electric/diesel check was recalibrated the same day.
+  The old rule (an electric's annual maintenance per kW at a common 150,000 km must not exceed the
+  cheapest nearby diesel's by more than 10 per cent) compared a per-locomotive-year series with
+  the diesel ladder across 65,000-274,000 km duties and could not hold. The hard check is now
+  Calder's measured 1977 ratio, 1,103 / 2,100 = 0.525 inside his stated 0.30-0.60 band; the class
+  pairs print as a diagnostic only. It is part 3 of
+  [validate_traction_maintenance.py](cost-balancing/validate_traction_maintenance.py).
+- **A21, the multiple-unit traction split.** The ladder is one per-car rate for EMU and DMU stock
+  alike, because no British source separates the motor car from the trailer. The class-level ratio
+  is measured: RDG, *LTPRSS* 3rd edition (February 2013, Table 5) measures a new EMU at GBP 0.44 and
+  a new DMU at GBP 0.80 a vehicle-mile, a ratio of 1.82, and Bente and Roeleveld (2005) state that
+  the DMU unit cost is twice the EMU cost. The ladder carries one measured total for the whole
+  multiple-unit fleet, and its 1961 anchor already carries that year's DMU proportion, so the two
+  class rates are derived from it mean-preservingly rather than set at 1.0 and 1.8: with e =
+  542/695 = 0.779856 and d = 153/695 = 0.220144 over the 695 multiple-unit sections that carry an
+  electric or diesel engine type, the electric factor is E = 1/(e + 1.8d) = 0.850257 and the diesel
+  factor is D = 1.8E = 1.530462. The premium applies by **unit traction**, not by the `engine_type`
+  string of an individual car: every car of a unit takes the unit's factor; where the unit's
+  traction is known from its powered cars, the unlabelled cars follow them; where the file has no
+  traction data at all, the sections stay neutral. It is applied to 687 sections (3,435 rows,
+  [mu-traction-premium-targets.csv](cost-balancing/mu-traction-premium-targets.csv)): 539 electric
+  and 148 diesel. The three `trains/sr-5-bel.dat` trailer cars take E with the unit's two 671 kW
+  driving motors, which is the rule in action: the Brighton Belle is a third-rail electric multiple
+  unit, and the ladder is charged per car. The 11 BR-800 sections keep the ladder value (55 rows,
+  [mu-bimode-neutral-targets.csv](cost-balancing/mu-bimode-neutral-targets.csv)): the unit is
+  bi-mode, no measured bi-mode rate exists, the RDG and Bente and Roeleveld rates describe pure
+  units, a bi-mode car carries both traction systems, the `engine_type` field labels the unit's
+  diesel capability rather than a separate diesel vehicle, and the five diesel-labelled cars are
+  unpowered (`power=0`, the field absent on BR-800MiddleTrailer) trailer and driving cars of the
+  same unit. BR-801 is the electric variant of the IEP, so all eleven of its sections take the
+  electric factor, including BR-801MiddleComposite; that section's `electric, diesel` label
+  disagrees with the other ten sections of its own class and should be reviewed when the bi-mode
+  data arrives, with the field itself unchanged. The 6 remaining sections keep 1.0: 3 steam
+  railmotors and 1 petrol railcar, whose traction is neither electric nor diesel, and the 2
+  BR-491[TC] cars, whose file carries no `engine_type` and no `power` on any of its five sections,
+  so the traction of that unit is not determinable from the pakset. That is a **classification
+  gap**: the file is recorded here and left neutral, and it is not a traction finding. The
+  count-weighted mean factor over all 704 multiple-unit sections is 0.9969.
+  The factors were applied on 2026-12-05 to
+  `fixed_cost`, `runningcost`, `max_running_cost`, `initial_overhaul_cost` and `max_overhaul_cost`
+  in 687 sections (3,435 rows) and restored in the 11 BR-800 sections (55 rows). The annual
+  maintenance head over the multiple-unit fleet moves from 262,565.8 to 263,997.2 GBP1900, +0.55 per
+  cent, because the diesel sections sit on higher ladder rungs than the electric ones (34.8 per cent
+  of the head is diesel against 22.0 per cent of the sections).
+  `max_distance_between_overhauls`, `cost`,
+  `upgrade_cost` and every physical field are unchanged. The rejected alternative, electric 1.0 and
+  diesel 1.8, raises the multiple-unit total by 16.11 per cent and is not applied. The replacing
+  evidence is a measured British split of motor-car maintenance by traction, a measured bi-mode rate,
+  a review of the BR-801MiddleComposite `engine_type` label, and traction data for the BR-491.
+- **A22, the rebuilt Class 74.** The Class 74 carries the Class 71's cost and 65,000 km costs although it is a rebuild; the Class 57 rebuild is priced at 34 per cent of the Class 47. The class-duty rebase (`runningcost` 9, `max_running_cost` 10) was applied on 2026-12-05; the duty identity ratio is now 0.99. The Class 71 `cost` remains as the rebuild capital, a separate open item. The next checks are a measured Class 74 duty and a Class 74 rebuild price.
+- **A23, the bound rule.** The 12 upgrade caps and the Class 74 rebase are derived maxima, not measurements. They were applied on 2026-12-05 (`[USER-DIRECTION:2026-12-05]`) and remain labelled `DERIVED` in the CSV with `approved_by` and the basis that names the missing measurement. The absolute rule permits a labelled derived bound in a separate layer; it forbids presenting the bound as the measured value. A measured bill or duty replaces the bound when it is found.
+
+## A24-A30 — The whole-fleet duty audit (2026-12-05)
+
+The validator now applies the duty identity to every rail class with a single documented split and a duty. Coverage: 1,220 of 3,669 sections; 1,020 passed and 238 failed when the audit began, and the 237 multiple-unit rebases, the BR-Class74 rebase and the multiple-unit traction premium bring the failures to 0; 930 are all-fixed, 787 are below the integer resolution (43 multiple units, 16 of them moved into this group when the traction premium reduced their `runningcost`), 704 road vehicles have no single split, 22 maglev have no split, 6 are ambiguous and 120 are unpowered. The full matrix is in [cost-balancing/forensic-electric-diesel-maintenance-2026-12-05](cost-balancing/forensic-electric-diesel-maintenance-2026-12-05.md) section 5.1.
+
+**What the duty identity tests.** A vehicle's maintenance is carried by two fields: `fixed_cost`, a
+standing charge per vehicle-period, and `runningcost`, a charge per kilometre. The method fixes the
+share of the annual bill that each field should carry (for example 60/40 for a locomotive) and the
+class has a measured annual distance. From the fixed charge, the split and the mean per-kilometre
+charge, the identity recovers the annual distance the pair implies:
+
+```
+implied km = (fixed_cost x 0.0118893 x running share / fixed share)
+             / (mean runningcost x 0.00005208)
+```
+
+If the implied distance equals the measured duty, the two charges encode one coherent annual bill.
+If it does not, the split or one of the two charges is wrong.
+
+**What "not checkable" means.** The inversion needs three inputs: a single documented fixed/running
+split, a documented annual distance, and a `runningcost` large enough for the integer field to carry
+the per-kilometre charge. A section lacking any one of the three is not tested: the identity says
+nothing about it, and the section is not thereby correct. "1,220 of 3,669 checked" is therefore a
+statement about the reach of this one test, not a claim that the other 2,449 sections are right. They
+still recover the annual head through `fixed_cost` at the reference duty; what is unverified is the
+split between standing and per-kilometre cost, and therefore whether a busy vehicle is charged more
+than an idle one. The five reasons a section is outside the test's reach are A26-A30.
+
+- **A24, multiple units 1960-1999.** 194 sections imply 118,000-120,000 km against the measured revision 131,000 km; the applied per-km is 8-10 per cent too high. The rebase was applied on 2026-12-05 in [fleet-duty-targets.csv](cost-balancing/fleet-duty-targets.csv), 474 rows (237 sections), status `applied`; the factor is implied/duty and the fixed charge is unchanged. The replacing evidence is a measured per-class duty; the C4 data give 130,800-181,100 km by class.
+- **A25, early tube and metro.** 43 sections imply 94,000-105,000 km against the measured 120,000 km; the applied per-km is 15-27 per cent too high. The rebase was applied in the same file on 2026-12-05. The replacing evidence is a measured duty for the early tube stock; the 120,000 km is a fleet measure, not a per-class measurement.
+- **A26, wagons.** 78 sections are all-fixed and 19 are below the integer resolution. The method says 65/35 at 40,000 km; the applied data has no per-km share. The next check is a measured wagon standing/per-km pair or a re-split; the split is an estimate, so a re-split is a method proposal, not a measured value.
+- **A27, carriages.** 115 are all-fixed and 724 carry `runningcost` 1-4; the 59 checked carriages pass (0.92-1.02). The next check is a larger per-km charge or a different field resolution; the integer field cannot represent the 70/30 split at the low end.
+- **A28, ships and aircraft.** All 342 ships and 230 aircraft are all-fixed; the method gives ships a 50-65 per cent standing share and aircraft a 30-35 per cent calendar share. The per-km share is absent, so the identity is not applicable and the operating account carries no utilisation signal. The next check is a measured standing/per-km pair for each class.
+- **A29, road.** 704 vehicles have a duty-dependent split band, not a single F/R. The road audit must compare the method's absolute standing and per-km figures; the duty identity cannot check them.
+- **A30, coverage gaps.** 22 maglev (no split), 120 unpowered (no running charge by design), 6 ambiguous (2 HST power cars, 4 unmarked MU trailers) and 787 rounding (runningcost 1-4). Each is not checkable for the reason stated in the report section 5.1; a measured class split/duty or a different field resolution is the next check.
+
+## A31-A32 — The fuel-duty series correction (2026-12-05)
+
+Two statutory series in `New/config/prices.tab` were wrong after the first duty pass. Both escaped
+the same way: the pass checked each series against a prose premise in its own research note instead
+of against the statute in force for the year.
+
+- **A31, avgas.** The first pass recorded that "there was no separate avgas rate before 1 November
+  2008" and charged the full light-oil rate. That was correct before 1982 but double the duty from
+  9 March 1982: section 6(3) of HODA 1979, inserted by the Finance Act 1982 s.4(2)(b) and deemed in
+  force at 6 p.m. on 9 March 1982 by s.4(7), charged aviation gasoline at one half of the light-oil
+  rate. The HMRC historical table's "Aviation
+  gasoline" column is exactly that half rate for 1989-2008 (10.22 against 20.44 in 1989). The
+  free-standing rate also changed on 1 May 2009, 1 September 2009 and 1 April 2010, so the
+  applied series' single 31.03 ppl for 2009-2012 was wrong. Fixed: the half rate for 1982-2007 and
+  30.03, 33.34, 38.35, 37.70, 37.70 for 2008-2012.
+- **A32, rebated gas oil.** The first pass held 18 units (1d per gallon) from 1933 through 1968
+  and labelled the hold as an open question. The 1947 resolution removed the 1d duty from "fuel,
+  diesel and gas oils"; the 1961 Budget reinstated it at 2d from 17 April 1961; the Finance Act
+  1967 s.1(3)(b) set the heavy-oil rebate at 2.2d from 11 April 1967; and the 1969 Budget set
+  2.4d. Fixed: 18 in 1933-1946, nil in 1947-1960, 35 in 1961-1966, 39 in 1967-1968, 42 from 1969.
+
+The class audit re-read every `fuel_duty` series against its own authority year by year: the road
+petrol and diesel series against HMRC and QEP (section 5 of
+[fuel/duty-series-research](fuel/duty-series-research.md)), the rebated gas oil against TBRM table
+4.11c and the Budget statements, and avgas against HODA 1979 s.6 and the HMRC table. No other series
+carries an unsourced hold. The remaining duty questions are the 1 November 2026 rises and the
+mid-year convention, both recorded in the implementation record.
+
+## A33 — Class 88 bi-mode conversion (applied 2026-12-05)
+
+`New/trains/br-cl88.dat` was an electric-only object, although the class is a dual-mode
+electric/diesel locomotive. The engine has supported per-mode arrays since the 15.x work, so the
+electric-only representation was a data gap, not an engine limit. The user directed the conversion
+on 2026-12-05 `[USER-DIRECTION:2026-12-05]`.
+
+| Field | Before | After |
+|---|---|---|
+| `engine_type` | `electric` | `electric, diesel` |
+| `power` | `4000` | `4000, 708` |
+| `gear` | `100` | `100, 100` |
+| `power_output_ratio` | `100` | `100, 85` |
+| `speed` | `160` | `160, 160` |
+| `fuel_per_kwh` | `1316` | `1316, 240` |
+| `aux_fuel_per_hour` | `35000` | `35000, 9285` |
+| `range` | absent (0) | `0, 805` |
+| `regen_braking_percent` | `35` | `35, 0` |
+| `smoke` | absent | `Diesel-light` |
+| catenary constraint | `way_constraint_permissive[2]=2` | `way_constraint_permissive_mode[0][2]=2` |
+
+The maintenance, cost, weight, tractive effort, length, axle and image fields are unchanged; A20
+remains closed on its 2026-12-05 direction.
+
+**Measured basis.** Stadler UKDUAL data sheet LUKDUALBRLLDRS0816e: E 4,000 kW at rail, D 708 kW,
+317 kN, 160 km/h, 25 kV AC, Bo'Bo'. Direct Rail Services: 500 miles on diesel, 100 mph.
+
+**Derivations.**
+
+- Diesel auxiliary 9,285 mL/h: road band 2.1 L/h at 180 kW x sqrt(708/180) + 0.3 = 4.465 L/h;
+  locomotive law 0.2856 x 708^0.5474 = 10.372 L/h; blend (708-300)/500 = 0.816;
+  4.465 + 0.816 x (10.372 - 4.465) = 9.285 L/h. The method reproduces Class 93 (11,830 at
+  900 kW), Class 99 (17,240 at 1,790 kW), Class 17 (8,680 at 671 kW) and Class 20 (10,050 at
+  746 kW).
+- Diesel range 805 km: the operator's real-duty range (500 miles, Direct Rail Services). With
+  the 2,500 L tank that is a 3,106 mL/km service rate, the same convention the Class 99 uses
+  (3,000 L divided by the 2,961 mL/km service rate gives 1,013 km). The full-power rate is
+  1,062 mL/km, whose 2,354 km is the reference-condition endurance, not the service range.
+- Diesel fuel rate 240 mL/kWh: 200 g/kWh / 0.835 kg/L = 239.5 mL/kWh, rounded to 240; this is
+  the `D200-electric` value Classes 93 and 99 carry.
+
+**Tank conflict.** 2,498 L (loco-info), 2,500 L (660 US gallons, Model Rail Database) and
+3,200 L (MainlineDiesels). 660 US gallons is 2,498.4 L, so the first two agree and 3,200 L is the
+outlier. The field uses 2,500 L; the 2 L difference does not affect the operator's 805 km range.
+
+**Gates.**
+
+- Field semantics: PASS, live errors 0, warnings 0.
+- Build: `trains.pak` rebuilt into the debug pakset with
+  `make DESTDIR=../../simutrans-extended-sources/simutrans trains`.
+- Engine smoke test: PASS, `MAP-GEN: PASS`, exit 0, with
+  `build/msys2-sdl3/Simutrans-Extended.exe` (4 December 2026 22:10:45). The
+  `Simutrans-Extended-debug.exe` build aborted at startup with an AddressSanitizer out-of-memory
+  error, so the permitted 4 December build was used.
+- Physics probe: not required. Under the amended gate 3 (`[USER-DIRECTION:2026-12-05]`), adding a
+  vehicle is a vehicle-addition pass, not a physics pass; it needs sourced values, field semantics,
+  build/load and a functional check. The probe is the regression instrument for the charge-law
+  class of error, and its compiled matrix does not grow with every vehicle. The descriptor
+  arithmetic is 4,000 kW electric at rail, 708 x 0.85 = 601.8 kW diesel at rail, 317 kN in both
+  modes, 160 km/h and 805 km diesel service range.
+- Traction maintenance validator: `duty_failures=0 structural_and_series_failures=0`.
+
+**Range/tank residual.** The engine has no tank-capacity field. It derives the tank from
+`range x reference fuel per km`, so a range stated at the reference condition models the measured
+tank while a range stated at the service duty models a smaller one. The Class 88's 805 km and the
+Class 99's 1,013 km both use the service rate; the engine therefore models tanks smaller than the
+measured 2,500 L and 3,000 L (about 900 L for the 88 at its 1,121 mL/km reference charge, and
+756 L for the 99 at 746 mL/km). This is the accepted engine range-model residual recorded in
+[pass-2026-12-04](fuel/pass-2026-12-04.md) section 3.2 and [gate-status](fuel/gate-status.md)
+section 5. The Class 99 is the residual's reference case, not a separate data error.
 
 ## A6 — Cross-sector calibration
 
@@ -100,19 +504,26 @@ A8 is the choice of the diesel correction; A9 is the diesel-electric transmissio
 is the battery chain. They are part of the same root as A1/A3 and should be resolved in the same
 class audit, not as separate patches. Record the sensitivity of each result to the estimate.
 
+The 2026-12-03 audit bears on A8: the Class 66's total charge is 0.99 of its measured intermodal
+rate, so the 0.85 factor reproduces its fitted flow once the full-power branch is counted. The
+9 per cent gap to the inverse mean is not by itself grounds for a change.
+
 ## Starting order
 
-1. Freeze data changes.
-2. Build the connected-value register and the journey harness.
-3. Work A1, A2 and A3 together: the rail fuel chain cannot be separated from the engine formula.
-4. Work A6 and A7: the cross-sector work unit and the price basis.
-5. Work A4 and A5 only after the boundary is proved, or treat them as fundamental if it is not.
-6. Treat A8, A9 and A10 as part of the rail and battery calibration, not as independent values.
+1. A12, the tram duty: a proved local error with an unambiguous service and a measured anchor.
+2. A1, the rail class refit: build the class table with consumption, stop spacing and gross mass,
+   then refit `fuel_per_km` from the formula in the A1 section.
+3. A1 for the other sectors: scope road, water and steam with the same `d10` measure, then refit.
+   Air needs no change to its basis.
+4. A11: decide the compressed formation convention.
+5. A3, A8, A9 and A10: re-derive on the new class figures.
+6. A6 and A7: the cross-sector work unit and the price basis.
 
 ## Open questions
 
 - What tolerance defines a pass for each field? The answer belongs in the acceptance tests of
   [consistency-equilibrium](consistency-equilibrium.md).
-- Which parts of the connected-value graph can be automated?
+- Which parts of the connected-value graph can be automated? The rail fuel check now is:
+  [fuel/rail_audit.py](fuel/rail_audit.py).
 - Which values are direct measurements today, and which are derived? The answer is the register
   that this document is the first part of.

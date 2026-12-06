@@ -11,8 +11,11 @@ in `New/` was edited by the original pass. Engine behaviour quoted here is from
 
 **Current status.** The applied pakset uses the 0.85 diesel and 0.60 electric corrections
 described in [fuel/rail](rail.md), not the uncorrected full-output figures in section 2. Section
-5 records the 2026-12-02 multi-mode reconciliation. This document remains the record of the
-original derivation and its evidence.
+5 records the 2026-12-02 multi-mode reconciliation and the 2026-12-03 corrections to the Class 88
+and Class 374. This document remains the record of the original derivation and its evidence. The
+2026-12-03 class audit ([rail-class-audit](rail-class-audit.md)) re-derives the parameter behind
+every object and measures the charge against physical work; read it for the current position, and
+treat section 2 as the derivation record.
 
 ---
 
@@ -205,15 +208,28 @@ wrong" test.
 
 ### 1.9 Power corrections applied
 
-The brief warns that `power` is populated from mixed sources. Four corrections were applied; every
-other object uses its `.dat` power unchanged.
+`power` is populated from mixed sources. This table records every object whose `power` differed
+from the rating behind its fuel, and where the correction now sits.
 
-| object(s) | `.dat` power | used | reason |
+| object(s) | figure in the file | rating used | disposition |
 |---|---|---|---|
-| `BR-Class43(...)`, `BR-Class43Rear(...)` (20 livery objects) | 2,010 kW | 1,678 kW | the compiled `BR-Class43` is 1,678 kW (2,250 hp Paxman Valenta); the livery folder is not in the Makefile and its figure is wrong |
-| `BR-Class90(GNER)`, `BR-Class90(NationalExpress)` | 5,860 kW | 3,730 kW | the compiled `BR-Class90` is 3,730 kW (5,000 hp); 5,860 kW is not a Class 90 rating |
-| `BR-Class88` | 4,700 kW | 2,980 kW | Class 88 is 4,000 hp (2,980 kW) in electric mode; 4,700 kW is the Class 92's rating |
-| `BR-374(...)` (5 objects) | 2,000 kW | 3,200 kW | the e320 class is 16,000 kW over 16 cars; 5 x 2,000 = 10,000 kW understates it, 5 x 3,200 = 16,000 kW matches |
+| `BR-Class43(...)`, `BR-Class43Rear(...)` (20 livery objects) | 2,010 kW | 1,678 kW (2,250 hp Paxman Valenta; the compiled `BR-Class43`) | `.dat` corrected to 1,678 on 2026-12-03 |
+| `BR-Class90(GNER)`, `BR-Class90(NationalExpress)` | 5,860 kW | 3,730 kW (5,000 hp; the compiled `BR-Class90`) | `.dat` corrected to 3,730 on 2026-12-03 |
+| `BR-Class88` | 4,700 kW | 4,000 kW at the rail (Stadler UKDUAL data sheet `LUKDUALBRLLDRS0816e`) | `.dat` corrected to 4,000 and `fuel_per_km` to 19,737 on 2026-12-03 |
+| `BR-374(...)` (5 power cars) | 2,000 kW | 2,000 kW, the object's own rating | `fuel_per_km` corrected to 4,934 on 2026-12-03 |
+
+The two livery folders are not in the Makefile, so their figures never reached the compiled pakset;
+they are corrected for consistency with the compiled classes. The Class 88's 4,700 kW is the Class
+91's rating. The original pass had used 2,980 kW for the Class 88, from reading the class's
+"4,000 hp" as 4,000 kW; the class rating is 4,000 kW. The Class 374's fuel had been derived from
+the 16,000 kW of the real 16-car train; the modelled unit is six cars and 340 t, and its own
+rating is 2,000 kW per power car, so the fuel now follows the object. The formation question that
+this leaves open is A11 in [consistency-anomalies](../consistency-anomalies.md).
+
+Every other object uses its `.dat` power unchanged. The 2026-12-03 fleet check
+([rail-class-audit](rail-class-audit.md)) re-derives the efficiency or brake-specific consumption
+implied by each object's own `power` and `fuel_per_km`; after these corrections every object
+resolves to a documented value.
 
 Known but **not** corrected, because the change would also alter acceleration and is outside this
 brief: Class 357 motor cars are 500 kW each (2,000 kW for a 4-car unit) against a published 1,500 kW;
@@ -364,7 +380,7 @@ first three family names, then a count of further families). `basis` gives the p
 | M102 BR-365 | 628 | 160 | **5164** Wh/km | 160 | 85 | - | electric; eta 0.76 | RSSB |
 | M103 BR-370 | 2983 | 250 | **15297** Wh/km | 250 | 132 | - | electric; eta 0.78 | RSSB/EST |
 | M104 BR-373 | 6100 | 300 | **26754** Wh/km | 300 | 159 | - | electric; eta 0.76 | RSSB |
-| M105 BR-374 | 3200 | 320 | **13158** Wh/km | 320 | 170 | - | electric; eta 0.76 | RSSB |
+| M105 BR-374 | 2000 | 320 | **8224** Wh/km | 320 | 170 | - | electric; eta 0.76 | RSSB |
 | M106 BR-376 / BR-376MiddlePower2 | 500 | 120 | **4735** Wh/km | 120 | 64 | - | electric; eta 0.88 | EST |
 | M107 BR-378 / BR-378Middle2 / BR-465 | 600 | 120 | **5682** Wh/km | 120 | 64 | - | electric; eta 0.88 | EST |
 | M108 BR-379 / BR-379Middle2 | 600 | 160 | **4934** Wh/km | 160 | 85 | - | electric; eta 0.76 | RSSB |
@@ -437,7 +453,7 @@ first three family names, then a count of further families). `basis` gives the p
 | M175 BR-Class85 | 2400 | 160 | **19231** Wh/km | 160 | 85 | - | electric; eta 0.78 | RSSB/EST |
 | M176 BR-Class86 | 3010 | 160 | **24119** Wh/km | 160 | 85 | - | electric; eta 0.78 | RSSB/EST |
 | M177 BR-Class87 / BR-Class90 | 3730 | 177 | **27017** Wh/km | 177 | 94 | - | electric; eta 0.78 | RSSB/EST |
-| M178 BR-Class88 | 2980 | 160 | **24507** Wh/km | 160 | 85 | - | electric; eta 0.76 | RSSB |
+| M178 BR-Class88 | 4000 | 160 | **32895** Wh/km | 160 | 85 | - | electric; eta 0.76 | RSSB |
 | M179 BR-Class89 | 4286 | 200 | **27474** Wh/km | 200 | 106 | - | electric; eta 0.78 | RSSB/EST |
 | M180 BR-Class92 | 5040 | 140 | **47368** Wh/km | 140 | 74 | - | electric; eta 0.76 | RSSB |
 | M181 BR-Derby-Lightweight-DMBS / BR-Derby-Lightweight-DMBS-single / BR-Derby-Lightweight-DMCL +1 more | 224 | 100 | **630** ml/km | 100 | 53 | - | diesel; 235 g/kWh | EST |
@@ -1545,9 +1561,11 @@ unchanged; that changes the part-load behaviour but not the full-power fuel rate
 
 ### 4.8 Other smaller points
 
-- **`livery-trains/`** is not in the Makefile and is not compiled into the pak. Its 116 objects in 34
-  files are nevertheless in the checklist and are covered here, with the power corrected to the compiled
-  class (1.9).
+- **`livery-trains/` is fully deprecated** `[USER-DIRECTION:2026-12-04]`. It is not in the
+  Makefile and is not compiled into the pak. Its 116 objects in 34 files are not part of the
+  live source; the coverage counts in this sector must exclude them. Do not include them in
+  future balancing passes. If the folder is ever revived, it must pass the field-semantics and
+  whole-vehicle physical gates before it is added to the build.
 - **`range`** is unset on every object in this sector and is left blank. A Class 158's published
   1,600-mile range and a Class 47's 850-gallon tank both imply the pakset could carry a `range`, but
   that is a separate decision.
@@ -1594,15 +1612,15 @@ The same test does not apply to the Class 73, 74 and 801, whose diesel engines a
 shunting or emergency units rather than the sustained source for the electric service, nor to
 the Class 800, whose electric and diesel modes already imply 542 and 505 kW at the rail.
 
-**Power and fuel fields that disagree.** The audit found two pre-existing objects whose
-`power` and `fuel_per_km` are derived from different ratings:
+**Power and fuel fields that disagree.** The 2026-12-02 audit found two pre-existing objects
+whose `power` and `fuel_per_km` were derived from different ratings. Both were corrected on
+2026-12-03, and the resolutions are A4 and A5 in
+[consistency-anomalies](../consistency-anomalies.md):
 
-- `BR-Class88`: `power=4700`, but `fuel_per_km=14704` is the 2,980 kW rate. The source evidence
-  in 1.9 gives 2,980 kW (4,000 hp) for the class; 4,700 kW is the Class 92 rating.
-- `BR-374(...)`: `power=2000` per power car, but `fuel_per_km=7895` is the 3,200 kW rate. The
-  source evidence in 1.9 gives 16,000 kW over the 16-car unit, i.e. 3,200 kW per power car.
-
-Both are left unchanged here because changing `power` alters acceleration and is outside a fuel
-pass. They are recorded as open data defects: the performance and fuel fields of the same object
-should be derived from the same rating. A later performance pass should correct the power and
-keep the fuel figures, or correct both together.
+- `BR-Class88`: the file had `power=4700` with the 2,980 kW fuel rate. The class rating is
+  4,000 kW at the rail, so the power is now 4,000 and the fuel 19,737 Wh/km. The 2,980 kW figure
+  in the original pass came from reading "4,000 hp" as 4,000 kW.
+- `BR-374(...)`: the file had `power=2000` per power car with the 3,200 kW fuel rate. The modelled
+  unit is six cars and 340 t, so its own rating stands and the fuel is now 4,934 Wh/km. The
+  residual question, that the modelled unit keeps most of a 16-car train's installed power on a
+  third of its mass, is A11.

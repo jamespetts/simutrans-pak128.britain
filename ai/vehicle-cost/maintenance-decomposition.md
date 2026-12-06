@@ -388,24 +388,28 @@ table's decision.
   2020, log-linear between and flat outside. Hill's figure is the 1892 nineteen-company average
   (GBP 208 18s.), **not** the GBP 253 the generator had used, which is the Great Western maximum.
   The ladder rises to a 1970s peak and falls about fourfold to the Class 66 generation. A
-  straight-electric locomotive of the Class 87 generation takes 0.5 of the rung (Calder's Class 87
-  is 52 per cent of the Class 47 on the same duty); the factor is not applied to a post-1995
-  dual-mode mixed-traffic locomotive, and the Class 88 takes the Class 68 level of 614.82 (pass
-  64). Steam introduced after 61 stays on the 1961 rung, because the modern
+  straight-electric locomotive takes its own measured series, not a fraction of this ladder:
+  1,476 / 1,103 / 1,014 GBP per engine-year in 1900 money at 1950 / 1977 / 2020, log-linear
+  between and flat outside (1950 STATED, 1977 MEASURED, 2020 DERIVED at 1.3 times the 780
+  multiple-unit car rung). Classes 83, 85, 86, 87, 90, 88, 93 and 99 take 1,325 / 1,311 / 1,256 /
+  1,152 / 1,082 / 1,014 / 1,014 / 1,014; Classes 89 and 91 keep the old electric track and Class
+  92 its measured 868 contract until independent evidence exists. Steam introduced after 61 stays
+  on the 1961 rung, because the modern
   fall is a property of the Class 66 generation, not of steam.
-  [research pass 46](../cost-balancing/research-pricing-report-46.md). The measured
+  [research pass 46](../cost-balancing/research-pricing-report-46.md) section 5 and
+  [electric-level-rebase-targets.csv](../cost-balancing/electric-level-rebase-targets.csv). The measured
   1913-1938 Ministry returns validate the 1900-1950 interpolation within 5 per cent in every
   stable year; the 1920-21 spike is arrears of repairs and is not a rung. The series changes
   composition at 1950: the pre-1950 points are gross of renewals and the 1950 point is repairs
   only. The workbook phases the 25 per cent renewals share out by 1950 and enters the 1950 rung
   net at 306; the 408 gross alternative is not used. The modern series is two class tracks: the
   diesel/freight line is 2,100 (1977)
-  to 1,045 (1995) to 520 (2020, Class 66), and the electric line is 1,103 (1977,
-  Class 87) to 1,045 (1995, mixed fleet) to 868 (2018, Class 92 sleeper contract). The 868 is a
-  class/duty override, not a clean electric-passenger track point: the Class 92 is a
+  to 1,045 (1995) to 520 (2020, Class 66), and the electric line is 1,476 (1950) to 1,103 (1977,
+  Class 87) to 1,014 (2020, 1.3 times the multiple-unit car rung). The Class 92's measured 868
+  (2018) is a class/duty override, not a rung: the Class 92 is a
   **mixed-traffic** locomotive (the pakset object has `freight=None`), and the measured contract
-  covers 12 locomotives on the Caledonian Sleeper, a low-mileage passenger duty. Pass 63 applies
-  the override in the workbook; the rest of the fleet remains on the single time ladder.
+  covers 12 locomotives on the Caledonian Sleeper, a low-mileage passenger duty. The 868 applies
+  to the Class 92 alone; the other electric classes take the series at their introduction year.
   [Research pass 50](../cost-balancing/research-pricing-report-50.md).
 - **The per-km rate is derived from the ladder, never added to it.** Hill's per-engine-year and
   per-train-mile figures are the same money (2.51d. x 20,164 miles = the annual figure); a

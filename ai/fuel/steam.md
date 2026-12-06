@@ -5,8 +5,9 @@ verified: New ex-15 working tree @ 6d28e20d5
 # Fuel consumption: steam
 
 **Covers**: the `fuel_per_km` and `calibration_speed` values on every steam-powered rail vehicle in
-`New/trains/`, `New/livery-trains/`, `New/narrowgauge/`, `New/london-underground/` and `New/trams/`,
-and the working paper behind them. Engine semantics and the unit convention: [fuel-consumption](../fuel-consumption.md).
+`New/trains/`, `New/narrowgauge/`, `New/london-underground/` and `New/trams/`, and the working
+paper behind them. `New/livery-trains/` is fully deprecated `[USER-DIRECTION:2026-12-04]` and is
+excluded. Engine semantics and the unit convention: [fuel-consumption](../fuel-consumption.md).
 
 Steam ships are in [water](water.md) and steam road vehicles in [road](road.md); both are priced from
 the same grammes-of-coal unit. Steam **tram engines** are a separate case and have their own document,

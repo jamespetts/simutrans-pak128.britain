@@ -29,12 +29,18 @@ REGISTER = {
     'cost', 'fixed_cost', 'runningcost', 'fixed_maintenance', 'maintenance',
     'upgrade_cost', 'upgrade_price', 'initial_overhaul_cost', 'max_overhaul_cost',
     'overhauls_before_max_cost', 'way_only_cost', 'signal_upgrade_cost',
+    'fuel_per_kwh', 'aux_fuel_per_hour', 'regen_braking_percent', 'fuel_ref_weight',
+    'fuel_model', 'fuel_per_km', 'calibration_speed',
+    'cut_off_speed', 'rolling_resistance', 'air_resistance', 'water_resistance',
+    'cruise_altitude_meters', 'cruise_altitude_feet', 'ground_fuel_km',
+    'power', 'speed', 'tractive_effort', 'weight',
+    'gear', 'power_output_ratio', 'force_output_ratio',
 }
 AVAILABILITY = {'starting_availability', 'minimum_availability'}
 # Facility and object flags that are not balancing values.
 FLAGS = {'replenish_enable'}
 GRADES = {'MEASURED', 'STATED', 'DERIVED', 'ESTIMATE'}
-STATUSES = {'proposed', 'approved', 'applied'}
+STATUSES = {'proposed', 'approved', 'applied', 'test'}
 METHODS = {'measured', 'derived', 'interpolated', 'inherited', 'extrapolated'}
 CONFIDENCE = {'high', 'medium', 'low', 'very low'}
 ANCHORS = {'new', 'mid-life', 'end-of-life', 'fleet-average'}

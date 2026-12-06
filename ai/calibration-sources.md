@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29
+verified: New ex-15 working tree, 2026-12-03
 ---
 # Calibration sources
 
@@ -48,9 +48,9 @@ from observed values.
 | Passenger fares | UK rail fares and UK bus fare receipts per fare-paying passenger-mile | Bus: Traffic Commissioners' Seventh Annual Reports via *Commercial Motor*, 13 January 1939; Annual Abstract of Statistics tables 230, 234 and 244 (1949-1970), 10.17 (1971-1974), 238 (1960-1967 trip lengths) and 10.2 (1968-1974 trip lengths); DfT local bus fares index shape 1974-2004; DfT BUS0501/BUS05ai passenger fare receipts, BUS03a_mi passenger miles and BUS01c concessionary journeys 2005-2026. Rail: earlier fare anchors to 1937 | Rail 1750-1937; bus fare receipts per fare-paying passenger-mile 1937-2026; projected to 2050 | `passenger fare` |
 | Postage | Inland letter rate | GBPS rate tables; Postal Museum; Hansard 1925 | 1750-2026 | `mail rate` |
 | Coal | English coal price | Publisher not recorded in `fuel.tab`; the file says only "English coal prices" | 1750-2026 | `fuel[steam]` |
-| Road fuel | Petrol and diesel pump prices | DESNZ annual average road fuel prices | 1900-2026 | `fuel[petrol]`, `fuel[diesel]` |
+| Road fuel | Petrol and diesel pump prices | DESNZ annual average road fuel prices to 2026; EIA *Short-Term Energy Outlook*, November 2026, for the 2027 forecast | 1900-2027 | `fuel[petrol]`, `fuel[diesel]` |
 | Electricity | Non-domestic electricity price | DESNZ QEP table 3.4.1, excluding CCL | 1900-2026 | `fuel[electric]` |
-| Jet fuel | Jet fuel price | EUROCONTROL/IATA (Platts) | 1900-2026 | `fuel[turbine]` |
+| Jet fuel | Jet fuel price | EUROCONTROL/IATA (Platts) to 2026; EIA *Short-Term Energy Outlook*, November 2026, for 2027 | 1900-2027 | `fuel[turbine]` |
 | Wages | Railway, tram and general wages | Board of Trade railway and public-utility enquiries 1906-1907; Hansard 1922, 1925, 1962, 1976 and 1980; Williamson 1982 (via Stanier's archived page); Simutrans forum topic 6521; *British Labour Statistics: Historical Abstract 1886-1968* Table 50; New Earnings Survey April 1980 (ONS adhoc 005457); ONS ASHE 4-digit occupational timeseries 1999-2016 and Table 14.7a 2017-2026 | 1710-2026 measured, projected to 2050 | `staff[*]` |
 | Corporation tax | UK main rate | GOV.UK rates and allowances | 1798-2023 | `corporation tax` |
 | Bank Rate | Bank of England policy rate | Bank of England Bank Rate history | 1750-2025 | `base rate` |

@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 @ 9fdefa153; get_maintenance_duration read in the ex-15
-  working tree, 2026-11-30
+verified: simutrans-extended ex-15 working tree, 2026-12-06 (make_smoke and
+  is_using_electric_power read); get_maintenance_duration read in the ex-15 working tree, 2026-11-30
 ---
 # Engine bugs
 
@@ -63,10 +63,138 @@ smoke test after installing the Class 69, Class 93 and Class 99 locomotives.
   `-objects`; a correct build initialises settings and proceeds to argument parsing, the
   defective one dies with the ASan report above.
 
+## 3. The full-power branch is taken while a consist brakes (closed 2026-12-03)
+
+**Closed 2026-12-03 by the work-based charge.** The replacement charge in
+`simutrans-extended-sources/ai/ex-15/fuel-consumption-model.md` was implemented in commit
+`95dcd9caa5`. A step in which `convoy_t::calc_move` sets its `is_braking` flag, and any step whose
+`dW` is zero or negative, now charges no traction fuel for any vehicle; the auxiliary term
+continues. The defect below is kept as the historical record of why the charge was replaced.
+
+Confirmed defect. Recorded 2026-12-03 while auditing the fuel charge across every sector.
+
+- `convoi_t::calc_acceleration` sets the member `convoi_t::akt_speed_soll` to the lower of the
+  schedule speed, `convoi_t::get_min_top_speed()` and `convoi_t::max_signal_speed`, and passes it
+  by value into `convoy_t::calc_move`. When the consist reaches its braking point, `calc_move`
+  lowers only its local variable `vsoll`, sets its local `is_braking` flag, and reduces
+  `akt_speed`. The member `akt_speed_soll` is unchanged, and `adverse.max_speed` still holds the
+  current way's limit.
+- `convoi_t::sync_step` then calls `vehicle_base_t::do_drive`, which calls
+  `vehicle_t::update_bookkeeping` and so `vehicle_t::consume_fuel` and
+  `vehicle_t::calc_fuel_consumption`. Because `akt_speed` is below
+  `convoy_t::calc_effective_target_speed(akt_speed_soll)`, the first branch of the full-power test
+  is true for the whole braking phase, so every vehicle is charged at the maximum-output rate down
+  to the internal speed threshold of 30 in `vehicle_t::consume_fuel`.
+- Effect: a stopping service pays maximum-output fuel while decelerating. The size of the
+  overcharge depends on how long the consist brakes, so it is largest on stop-start services and
+  on vehicles with low braking force.
+- `[CODE simutrans-extended ex-15 working tree, 2026-12-03]`
+- Not detected by the native fixture in `New/ai/fuel/calibration_probe.h`, because that fixture
+  assigns `convoy->akt_speed_soll = kmh_to_speed(stopping ? 0 : speed_limit_kmh)` in its own
+  movement loop, which suppresses the branch.
+- Test that distinguishes the behaviours: hold a consist at line speed with a stop ahead, compare
+  the fuel booked over the braking phase with the fuel booked over an equal distance at constant
+  speed, and compare both with the change in kinetic energy. A correct charge books no traction
+  fuel while braking.
+- The replacement charge that removes this branch is specified in the engine repository at
+  `simutrans-extended-sources/ai/ex-15/fuel-consumption-model.md`.
+
+## 4. Fuel specific consumption and movement gear use independent transmission assumptions
+
+Confirmed data-model gap, recorded 2026-12-04 from the bimode forensic audit. It is not an
+arithmetic error in the charge; it is the absence of one transmission quantity shared by
+movement and fuel.
+
+- Movement: `vehicle_desc_t::loaded` builds `g_power = power × gear × power_output_ratio / GEAR_FACTOR`
+  and `g_force = tractive_effort × gear × force_output_ratio / GEAR_FACTOR`. The consist
+  movement force and `fuel_step.work` use that effective power. `[CODE ex-15 working tree]`
+- Fuel: `vehicle_t::calc_fuel_consumption` charges `fuel_per_kwh × positive work` where
+  `fuel_step.work` is the work at the rail. `fuel_per_kwh` is defined per wheel/rail kWh. The
+  pakset's 2026-12-03 derivation used `BSFC / density / transmission` with transmission 0.85
+  for diesel-electric. `[CODE New working tree, 2026-12-03]`
+- The engine does not know that the `fuel_per_kwh` derivation used a different transmission
+  from `gear`. A pakset can write `gear=50` and `fuel_per_kwh=282`: the movement uses 50 per
+  cent of the declared engine power, while the fuel figure assumes 85 per cent transmission.
+  The charge is then internally consistent with `282 × rail work`, but the fuel per shaft kWh
+  is wrong by the ratio 85/50.
+- The engine note's single-source rule requires one owner for the transmission. The present
+  field set has two: `gear` for movement and the implicit transmission inside
+  `fuel_per_kwh` for fuel. The engine has no `transmission_efficiency` field that both read.
+- Required decision: `[USER-DIRECTION:2026-12-04]` define `fuel_per_kwh` at the **engine or
+  motor output** boundary, not the rail boundary. The engine converts the rail work to output
+  work by dividing by the same `gear`/output ratio that the movement uses, then multiplies by
+  the specific consumption. `gear` becomes the single transmission quantity shared by
+  movement and fuel. The pakset fuel values are converted to the engine/motor boundary: the
+  diesel 282 mL per rail kWh becomes 239.5 mL per engine kWh at 200 g/kWh and 0.835 kg/L,
+  and the electric 1,316 Wh per rail kWh becomes the motor-boundary figure after removing the
+  same transmission.
+- This decision exposes the 50 per cent question rather than hiding it. If `gear=50` is the
+  transmission, the engine will charge 239.5 / 0.50 = 479 mL per rail kWh, not 282. If the
+  in-game acceleration proves that 50 per cent is the effective rail-power calibration, then
+  the 50 per cent is a continuous-rating factor, not the transmission; it must be separated
+  from the transmission field, and the real transmission (about 85 per cent) used for the
+  fuel conversion. The two quantities cannot share one number unless they are the same
+  physical quantity.
+- Test that distinguishes the behaviours: a diesel locomotive with a known engine BSFC and a
+  known rail power; measure the in-game acceleration to derive the movement transmission and
+  the in-game fuel to derive the fuel transmission. If they differ, the gap is proved. The
+  pakset protocol is `New/ai/verification-protocol.md` section 4.2.
+- Engine specification: `simutrans-extended-sources/ai/ex-15/fuel-kwh-boundary.md`.
+
+## 5. Smoke follows the convoy's traction mode, not the vehicle's, so a bi-mode's diesel smoke is reported in electric mode
+
+Reported defect, recorded 2026-12-06. The code below is what was read in the working tree; the
+reported symptom is not yet reproduced, so the entry separates the two.
+
+- `vehicle_t::make_smoke()` (`vehicle/vehicle.cc:2362`) returns early when
+  `cnv->is_using_electric_power()`, and otherwise emits `desc->get_smoke()` when the vehicle's
+  `smoke` flag is set and either it is below seven-eighths of the convoy maximum speed with more
+  than four route entries left, or `desc->get_engine_type() == vehicle_desc_t::steam`.
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-06]`
+- `convoi_t::is_using_electric_power()` (`simconvoi.h:929`) is
+  `traction_mode == vehicle_desc_t::electric`. `traction_mode` is one convoy-level value, chosen by
+  `convoi_t::select_traction_mode_for_way()` (`simconvoi.cc:4149`). `[CODE]`
+- `smoke` (`vehicle/vehicle.h:500`) and `vehicle_desc_t::get_smoke()`
+  (`descriptor/vehicle_desc.h:565`, the child at index 3) are descriptor-level: one smoke sprite
+  for the whole vehicle, with no traction-mode dimension. A bi-mode descriptor that carries
+  `smoke=Diesel-light` cannot say "diesel mode only". `[CODE]`
+- What the code implies: smoke is governed by the **convoy's** mode. In a convoy whose mode is
+  diesel, every vehicle with a smoke sprite emits it, including a car whose own engine is not
+  driving. In a convoy whose mode is electric, no vehicle emits smoke, even one whose diesel engine
+  is running for auxiliary power. Neither follows the individual vehicle's state.
+- Reported symptom (user, 2026-12-06): the Class 88's diesel smoke appears while the locomotive is
+  running in electric mode. The code reading above does not explain that on an electrified way,
+  because `select_traction_mode_for_way()` should set the convoy mode to electric; the first task is
+  to reproduce it with `convoi_t::traction_mode` logged, on an electrified line, at low speed, with
+  the consist empty and loaded, and with a mixed consist containing a diesel vehicle.
+- Affected pakset objects: the multi-mode descriptors that carry `smoke=Diesel-light`:
+  `trains/br-cl88.dat` (2 modes), `trains/br-cl93.dat` (3), `trains/br-cl99.dat` (2) and the six
+  `electric, diesel` sections of `trains/br-800.dat`. No `br-801` section carries smoke.
+- Intended behaviour: smoke should follow the vehicle's own active traction mode and the diesel
+  engine's running state; a vehicle on electric traction alone emits no smoke. The clean fix is a
+  per-mode smoke field, or a descriptor flag for "smoke only in modes whose engine type is diesel".
+- Test that distinguishes the behaviours: a bi-mode locomotive alone on an electrified line in
+  electric mode, observed below the speed threshold; and the same locomotive on a non-electrified
+  line. A correct engine emits smoke only in the second case.
+- Effect on the pakset: cosmetic. The smoke sprite is wrong; no cost, mass or performance value is
+  affected.
+
 ## Checked and not defects
 
 Recorded so that the same ground is not re-investigated.
 
+- **The two-branch form of the rail fuel charge law was intentional; its braking consequence was
+  not.** `vehicle_t::calc_fuel_consumption` charged `base x calibration_speed / v` while
+  accelerating and `base x calibration_speed / vmax_phys` at cruise. Both branches arrived with
+  the fuel system itself in `ce30792ba7` (2026-06-23), and the code comments state the intent: the
+  first branch adjusts for speed "assuming maximum power output", the second "for power output if
+  not accelerating". The two-branch form was therefore deliberate. The defect was that the first
+  branch was also taken while the consist braked, which was item 3 above, and the further
+  consequence that `vmax_phys` was not capped at the vehicle's `speed`, so the second branch made
+  the charge depend on installed power. Both consequences left with the work-based charge in
+  `95dcd9caa5`. The record is [fuel/rail-class-audit](fuel/rail-class-audit.md) and
+  [fuel/rail-scope](fuel/rail-scope.md).
+  `[CODE simutrans-extended ex-15 @ 95dcd9caa5, 2026-12-03]`
 - The two vehicle price types are applied. `price_type::vehicle_purchase` and
   `price_type::vehicle_maintenance` appear in `descriptor/vehicle_desc.cc`, not only in the
   naming switch in `simworld.h` and the display in `prices/gui`. `[CODE simutrans-extended ex-15
@@ -80,5 +208,8 @@ Recorded so that the same ground is not re-investigated.
 
 ## Open questions
 
+- Is `vmax_phys` meant to be capped at the vehicle's `speed`, or is the uncapped value part of the
+  intended part-load proportional? Item 3 and the checked-not-defect entry above record what the
+  checked-out code does; neither states what was intended.
 - Should `increment_way_distance` receive the charged distance or the full accumulator?
 - Should overhauls and upgrades share one price type, and if so which?

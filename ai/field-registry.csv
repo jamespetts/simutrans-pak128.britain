@@ -1,0 +1,24 @@
+field,dat_unit,engine_unit,scale,default,per_mode,allowed,consumer,required_test
+gear,percent,binary 64ths,makeobj writes value*64/100,100,yes,0-1000,vehicle_desc_t::loaded,field_semantics + fleet_physical
+power_output_ratio,percent,binary 64ths,makeobj writes value*64/100,100,yes,0-1000,vehicle_desc_t::loaded,field_semantics + fleet_physical
+force_output_ratio,percent,binary 64ths,makeobj writes value*64/100,100,yes,0-1000,vehicle_desc_t::loaded,field_semantics + fleet_physical
+power,kW,W,1000,0,yes,0-1000000,vehicle_desc_t::get_effective_power_index,fleet_physical
+tractive_effort,kN,N,1000,0,yes,0-100000,vehicle_desc_t::get_effective_force_index,fleet_physical
+speed,km/h,internal speed unit,kmh_to_speed,0,yes,0-1000,vehicle_desc_t::get_mode_topspeed,fleet_physical
+weight,tonnes,kg,1000,0,no,0-1000000,vehicle_t::sum_weight,fleet_physical
+fuel_ref_weight,tonnes,kg,1000,0,no,0-1000000,vehicle_desc_t::get_fuel_ref_weight_kg,mass_identity
+fuel_per_kwh,fuel unit per engine or motor output kWh,mode fuel unit per kWh,1,0,yes,0-1000000,vehicle_desc_t::get_specific_fuel_consumption,charge_identity
+fuel_per_km,fuel unit per km,mode fuel unit per km,1,0,yes,0-1000000,vehicle_desc_t::get_reference_fuel_per_km,fuel_form + charge_identity
+aux_fuel_per_hour,fuel unit per hour,mode fuel unit per hour,1,0,yes,0-10000000,vehicle_t::charge_standing_aux,aux_identity
+range,km,km,1,0,yes,0-1000000,vehicle_desc_t::get_tank_capacity,range_tank_identity
+replenishment_seconds,seconds,seconds,1,0,scalar or per-mode,0-1000000,vehicle_desc_t::get_replenishment_time,replenishment_identity
+air_resistance,hundredths N/(m/s)^2,centi N/(m/s)^2,1/100,waytype default,no uint16,0-65535,vehicle_desc_t::get_air_resistance,drag_identity
+water_resistance,hundredths N/(m/s)^2,centi N/(m/s)^2,1/100,0,no uint32,0-4000000000,vehicle_desc_t::get_water_resistance,drag_identity
+rolling_resistance,ten-thousandths,coefficient,1/10000,waytype default,no,0-10000,vehicle_desc_t::get_rolling_resistance,rolling_identity
+fuel_model,selector,selector,1,0,no,0-5,vehicle_desc_t::get_fuel_model,fuel_model_identity
+cruise_altitude_meters,metres,metres,1,0,no,0-20000,vehicle_desc_t::get_cruise_altitude,air_identity
+cruise_altitude_feet,feet,metres,0.3048,0,no,0-65617,vehicle_desc_t::get_cruise_altitude,air_identity
+ground_fuel_km,km,km,1,0,no,0-6553.5,vehicle_desc_t::get_ground_fuel_km_tenths,air_identity
+fuel_density,grammes per litre,grammes per litre,1,absent,no,0-2000,karte_t::get_fuel_density,fuel_mass_identity
+regen_braking_percent,percent,percent,1,0,yes,0-100,vehicle_t::calc_fuel_consumption,regen_identity
+payload,capacity unit,capacity unit,1,0,indexed,0-1000000,vehicle_desc_t::get_total_capacity,capacity_identity

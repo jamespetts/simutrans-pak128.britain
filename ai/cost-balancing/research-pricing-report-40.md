@@ -376,7 +376,11 @@ document giving Mk 3 coded intervals and scopes; archive enquiry.
 intensive exam, **heavier overhauls "envisaged at around the 950-day mark"** (Modern Railways 27
 Dec 2018 — paywall extraction); ORR 2022 cracking review gives the exam structure (six-monthly
 underframe visuals, annual carbody, axle NDT ≈250,000 mi); GWR Class 802 maintenance contract
->£300m/5 years/36 five-car trains ≈ £1.67m a train-year all-in (Hitachi 2023).
+>£300m/5 years for 36 sets (22 five-car and 14 nine-car, 236 vehicles) ≈ £1.67m an average
+train-year and **more than £254,000 a vehicle-year, maintenance only** (Hitachi, 21 April 2023,
+https://www.hitachi.com/en/press/articles/2023/04/0421/; the lease is outside because Eversholt
+owns the trains — see [modern-electric-maintenance-research](modern-electric-maintenance-research.md)
+section 4).
 
 **Wagons (era note)**: Victorian wooden wagons had ~0.95 light works visits a wagon-year (NER
 1892) and GWR 1935 wagon works handled 8,000 repairs a year on 80,350 (heavy only). The 5-7-year

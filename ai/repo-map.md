@@ -23,6 +23,11 @@ clutter, and which repositories are in scope.
   `london-underground/`, `maglev/`, `narrowgauge/`, `pedestrians/`, `piers/`, `signalboxes/`,
   `smokes/`, `stations/`, `townhall/`, `trains/`, `trams/`, `trees/`, and `ways/`.
   `[CODE New master @ e36ec2321]`
+- `New/livery-trains/` is **fully deprecated** `[USER-DIRECTION:2026-12-04]`. It is not in
+  `New/Makefile` and is not compiled into the pak. It is not an authoritative source for any
+  pass: do not edit it, do not include it in coverage counts, and do not treat its objects as
+  part of the live pakset. If it is ever revived, it must pass the field-semantics and
+  whole-vehicle physical gates before it is added to the build.
 - `New/trains/` is subdivided into `carriages/`, `horses/`, `locomotives/`, `railcars/`, and
   `wagons/`. `[CODE New master @ e36ec2321]`
 - `New/config/`, `New/text/`, and `New/sound/` are copied directly into the built pakset rather

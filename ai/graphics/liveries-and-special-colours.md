@@ -61,7 +61,10 @@ each livery through the livery index of `EmptyImage[dir][livery]` and
 and a separate eight-direction image set for each.
 `[CODE New master @ e36ec2321]` `[CODE simutrans-extended master @ f378cf551]`
 
-The pakset also has a `New/livery-trains/` source folder. `[CODE New master @ e36ec2321]`
+The deprecated `New/livery-trains/` folder held per-livery `.dat` variants. It is **fully
+deprecated** `[USER-DIRECTION:2026-12-04]`: it is not in `New/Makefile`, is not compiled, and
+is not an authoritative source. Use the in-object `LiveryType`/image-set system above for
+live liveries.
 
 Liveries are built in the Blender model from separate coloured polygons (planes), or from textures
 applied to the model; the pakset graphics guide describes both methods. They are not built from
