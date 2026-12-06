@@ -2,17 +2,21 @@
 # NOTE: All locomotives grouped into the LNER are given their LNER class numbers in Pak328.Britain-Ex
 obj=vehicle
 name=gnr-k3
+aux_fuel_per_hour=56000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2053 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=123
 # Extrapolated
 power=364
-# Fuel: 13340 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR K3 Class.
-fuel_per_km=13340
+fuel_per_km=0 # fuel_per_km retired
 range=394 # range: gnr-k3; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=123
+calibration_speed=0 # calibration_speed retired
 tractive_effort=104
 copyright=Kieron&jamespetts
 intro_year=1920
@@ -80,6 +84,7 @@ EmptyImage[NE][2]=./locomotives/gnr-k3-br_NE.0.0
 # We cannot use the C1 tender because this needs the LNER black livery, nor the K1 tender because it is unlined in LNER and BR liveries
 obj=vehicle
 name=gnr-k3-tender
+air_resistance=595
 speed=123
 power=0
 copyright=Kieron/jamespetts

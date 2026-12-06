@@ -1,16 +1,20 @@
 obj=vehicle
 name=LSWR-T9
+aux_fuel_per_hour=46800
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2615 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=143
 # Extrapolated
 power=295
-# Fuel: 9070 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LSWR T9 'Greyhound'.
-fuel_per_km=9070
+fuel_per_km=0 # fuel_per_km retired
 range=560 # range: lswr-t9; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=143
+calibration_speed=0 # calibration_speed retired
 tractive_effort=79
 copyright=James/JamesPetts
 intro_year=1899

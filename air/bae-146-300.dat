@@ -1,19 +1,23 @@
 obj=vehicle
 name=bae-146-300
+air_resistance=45
+ground_fuel_km=31.0
+cruise_altitude_meters=10668
+aux_fuel_per_hour=106233
+fuel_ref_weight=36 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=775
 power=22500
-# Fuel: 3033 mL per km at 775 km/h (M: ALF502R-5, cruise SFC 0.72). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3033
+fuel_per_km=3562 # see New/ai/fuel/air-reaudit.md
 calibration_speed=775
 tractive_effort=125
 #gear=1
 freight=Passagiere
 payload[0]=0
 payload[1]=112
-weight=31
+weight=24.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1040998610
 upgrade_cost=520499305

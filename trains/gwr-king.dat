@@ -1,15 +1,18 @@
 obj=vehicle
 name=GWR-King
+aux_fuel_per_hour=70550
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1883 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=155
 # Approximately calculated from data from: https://books.google.co.uk/books?id=GVgiRfFBiTgC&pg=PA437&lpg=PA437&dq=locomotive+coal+%22per+mile%22&source=bl&ots=1R8R332rHP&sig=AeHL9rdFv901TWvON1sPXfXkznE&hl=en&sa=X&ved=0ahUKEwjDjtTbqcfJAhXFzRQKHebyBRY4ChDoAQgeMAA#v=onepage&q=locomotive%20coal%20%22per%20mile%22&f=false
 power=622
 # http://en.wikipedia.org/wiki/GWR_6000_Class
-# Fuel: 15110 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 6000 King Class; coal range at full bunker about 404 km.
-fuel_per_km=15110
-calibration_speed=155
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=404
 replenishment_seconds=5400
 tractive_effort=177
@@ -114,6 +117,7 @@ EmptyImage[NE][5]=./locomotives/gwr-king-br-green_NE.0.0
 
 obj=vehicle
 name=GWR-King-Tender
+air_resistance=595
 speed=155
 power=0
 copyright=James

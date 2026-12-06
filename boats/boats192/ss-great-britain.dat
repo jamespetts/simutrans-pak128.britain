@@ -1,13 +1,16 @@
 # https://en.wikipedia.org/wiki/SS_Great_Britain
 obj=vehicle
 name=SSGreatBritain
+aux_fuel_per_hour=85081
+water_resistance=1
+fuel_ref_weight=3674 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_a.wav
 speed=20
-power=1350
+power=746 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 72495 g per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=72495
 range=16553 # range: SSGreatBritain; measured; medium confidence; Full-bunker dwell 360,000 s: 1,200 t at 12 t/h (12-man manual basket gang at 1 t per heaver-hour, Zimmerman 1922 p.4); band 180,000-360,000 s at 12-24 t/h. Service interval: one Liverpool-New York crossing (Wikipedia; crossings of 14 d 21 h and 13.5 d, bunkers taken at both ends). The Wikipedia sentence carries a 'better source needed' tag; Claxton 1845 was not read in this pass. No legacy pakset range (range=0).
@@ -19,7 +22,7 @@ payload[1]=600
 payload[2]=80
 payload[3]=0
 payload[4]=30
-weight=750
+weight=3674 # PHYSICS: also changes buoyancy and acceleration; separate review
 length=14
 cost=291577967
 upgrade_cost=11988565 # family recomputation: ssgreatbritain
@@ -70,6 +73,7 @@ EmptyImage[NE]=../images/ss-great-britain_NE.0.0,-31,-46
 ----
 obj=vehicle
 name=SSGreatBritainAddMail
+water_resistance=1
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the Passenger liner budget (H 340; D_c 37; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp on the Passenger liner budget (H 340; D_c 37; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01

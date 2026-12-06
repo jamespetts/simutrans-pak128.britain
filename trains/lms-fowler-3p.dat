@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-Fowler-3P-Tank
+aux_fuel_per_hour=33750
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2142 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=110
 # Extrapolated
 power=262
-# Fuel: 10390 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Fowler 3P; coal range at full bunker about 289 km.
-fuel_per_km=10390
-calibration_speed=110
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=289
 replenishment_seconds=5400
 tractive_effort=98
@@ -73,17 +76,21 @@ EmptyImage[NE][1]=./locomotives/lms-fowler-3p-br_NE.0.0
 
 obj=vehicle
 name=LMS-Fowler-3P-Tank-Push-Pull
+aux_fuel_per_hour=44520
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=5027 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=110
 # Extrapolated
 power=154
-# Fuel: 11500 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 133 Class.
-fuel_per_km=11500
+fuel_per_km=0 # fuel_per_km retired
 range=268 # range: lms-fowler-3p; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=110
+calibration_speed=0 # calibration_speed retired
 tractive_effort=98
 copyright=Kieron/JamesPetts
 intro_year=1930

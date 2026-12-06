@@ -3,6 +3,13 @@
 
 obj=vehicle
 name=tilling-stevens-tta2
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1040
+air_resistance=427 # 0.6125 x 6.970 x 100 = 426.9, rounded to 427; is_tall=1, tare 4.1 t, length 4 units, freight Passagiere, intro 1913, petrol. ESTIMATE: double-deck body before 1930, about 2.0 m wid
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=572 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.40 (651 -> 260); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -11,14 +18,13 @@ payload=34
 overcrowded_capacity=2
 speed=20
 power=30
-# Fuel: 430 mL per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=430
+fuel_per_km=0 # fuel_per_km retired
 range=215 # range: Tilling-Stevens petrol and petrol-electric omnibuses; extrapolated; very low confidence; Measured-value route: Route: Tilling-Stevens literature (Kent Archives / Maidstone Museum); Commercial Motor 1911-1928 Tilling-Stevens show reports and descriptions - the petrol-electric TTA1/TS3/TS7 chassis are documented in CM show specials which often state petrol capacity. | Estimate rung 5; anchor: the 1907-1919 petrol omnibus tank band of 15-30 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 # Petrol electric has more transmission losses
-gear=40
+gear=88 # gear 2026-12-04: 0.4000 -> 0.8800 (road gearbox)
 weight=4.1
 axles=2
 way_wear_factor=155

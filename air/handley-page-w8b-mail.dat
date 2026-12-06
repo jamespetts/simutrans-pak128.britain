@@ -1,12 +1,16 @@
 obj=vehicle
 name=HandleyPageW8b_Mail
+air_resistance=242
+ground_fuel_km=3.3
+cruise_altitude_meters=3962
+aux_fuel_per_hour=0
+fuel_ref_weight=5 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
 speed=137
 power=482
-# Fuel: 1015 mL per km at 137 km/h (M: HP W.8b, 2x450 hp Eagle). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1015
+fuel_per_km=928 # see New/ai/fuel/air-reaudit.md
 calibration_speed=137
 tractive_effort=13
 #gear=1
@@ -14,7 +18,7 @@ freight=Post
 #payload 1t
 payload[0]=0
 payload[1]=1000
-weight=4
+weight=4.0 # weight restored: published empty/maximum value, not a fuel reference
 #length=8
 cost=13062469
 upgrade_cost=6531234

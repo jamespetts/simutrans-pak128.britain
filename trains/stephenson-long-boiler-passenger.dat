@@ -1,6 +1,11 @@
 # See Ahrons p. 58
 obj=vehicle
 name=stephenson-long-boiler-passenger
+aux_fuel_per_hour=18700
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4670 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 # These were not good at speed
@@ -8,12 +13,11 @@ speed=81
 power=76
 # Calculated from data from Ahrons, p. 58
 # Loss factor set at 0.6, assumed 80lbs pressure.
-# Fuel: 8740 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Stephenson long boiler pass..
-fuel_per_km=8740
+fuel_per_km=0 # fuel_per_km retired
 range=156 # range: stephenson-long-boiler-passenger; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=81
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
 copyright=Kieron/JamesPetts
 intro_year=1845
@@ -66,6 +70,12 @@ EmptyImage[NE][0]=./locomotives/stephenson-long-boiler-passenger-mr-green_NE.0.0
 
 obj=vehicle
 name=stephenson-long-boiler-passenger-tender
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=81
 copyright=James/jamespetts

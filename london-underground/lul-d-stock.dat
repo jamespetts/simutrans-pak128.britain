@@ -3,13 +3,18 @@
 
 obj=vehicle
 name=LUL_D_StockFrontDM
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20000
+air_resistance=571
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: DC-1930-89; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=300
-# Fuel: 2117 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2117
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=70
 length=10
 copyright=James
@@ -28,15 +33,15 @@ weight=27.5
 axles=4
 cost=9003030
 upgrade_cost=3151061
-runningcost=28
-fixed_cost=15736
-initial_overhaul_cost=878098
-max_overhaul_cost=1254570
+runningcost=24 # runningcost 2026-12-05: 28 -> 24 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=13380 # fixed_cost 2026-12-05: 15736 -> 13380 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=746609 # initial_overhaul_cost 2026-12-05: 878098 -> 746609 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1066707 # max_overhaul_cost 2026-12-05: 1254570 -> 1066707 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=89 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=88 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=32
+max_running_cost=27 # max_running_cost 2026-12-05: 32 -> 27 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 sound=blaukreuz-d-stock.wav
 
@@ -82,13 +87,18 @@ EmptyImage[NE][1]=./images/lul-d-stock-refurb-front.1.3
 
 obj=vehicle
 name=LUL_D_StockFrontUNDM
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20000
+air_resistance=571
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: DC-1930-89; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=300
-# Fuel: 2117 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2117
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=70
 length=10
 copyright=James
@@ -109,15 +119,15 @@ weight=26.1
 axles=4
 cost=9003030
 upgrade_cost=3151061
-runningcost=28
-fixed_cost=15736
-initial_overhaul_cost=878098
-max_overhaul_cost=1254570
+runningcost=24 # runningcost 2026-12-05: 28 -> 24 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=13380 # fixed_cost 2026-12-05: 15736 -> 13380 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=746609 # initial_overhaul_cost 2026-12-05: 878098 -> 746609 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1066707 # max_overhaul_cost 2026-12-05: 1254570 -> 1066707 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=89 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=88 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=32
+max_running_cost=27 # max_running_cost 2026-12-05: 32 -> 27 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 
 min_loading_time=19
@@ -155,6 +165,12 @@ EmptyImage[NE][1]=./images/lul-d-stock-refurb-middle.1.3
 
 obj=vehicle
 name=LUL_D_StockMiddle1
+air_resistance=546
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=electric
 speed=100
 length=10
@@ -176,15 +192,15 @@ weight=18.4
 axles=4
 cost=5658183
 upgrade_cost=1980263
-runningcost=28
-fixed_cost=15736
-initial_overhaul_cost=878098
-max_overhaul_cost=1254570
+runningcost=24 # runningcost 2026-12-05: 28 -> 24 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=13380 # fixed_cost 2026-12-05: 15736 -> 13380 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=746609 # initial_overhaul_cost 2026-12-05: 878098 -> 746609 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1066707 # max_overhaul_cost 2026-12-05: 1254570 -> 1066707 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=89 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=88 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=32
+max_running_cost=27 # max_running_cost 2026-12-05: 32 -> 27 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 
 min_loading_time=19
@@ -224,6 +240,12 @@ EmptyImage[NE][1]=./images/lul-d-stock-refurb-middle.1.3
 ---
 obj=vehicle
 name=LUL_D_StockMiddle2
+air_resistance=546
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=electric
 speed=100
 length=10
@@ -243,15 +265,15 @@ weight=18.4
 axles=4
 cost=5658183
 upgrade_cost=1980263
-runningcost=28
-fixed_cost=15736
-initial_overhaul_cost=878098
-max_overhaul_cost=1254570
+runningcost=24 # runningcost 2026-12-05: 28 -> 24 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=13380 # fixed_cost 2026-12-05: 15736 -> 13380 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=746609 # initial_overhaul_cost 2026-12-05: 878098 -> 746609 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1066707 # max_overhaul_cost 2026-12-05: 1254570 -> 1066707 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=89 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=88 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=32
+max_running_cost=27 # max_running_cost 2026-12-05: 32 -> 27 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 
 bidirectional=0
@@ -294,13 +316,18 @@ EmptyImage[NE][1]=./images/lul-d-stock-refurb-middle.1.3
 
 obj=vehicle
 name=LUL_D_StockRearUNDM
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20000
+air_resistance=571
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: DC-1930-89; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=300
-# Fuel: 2117 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2117
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=70
 length=10
 copyright=James
@@ -318,15 +345,15 @@ weight=26.1
 axles=4
 cost=9003030
 upgrade_cost=3151061
-runningcost=28
-fixed_cost=15736
-initial_overhaul_cost=878098
-max_overhaul_cost=1254570
+runningcost=24 # runningcost 2026-12-05: 28 -> 24 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=13380 # fixed_cost 2026-12-05: 15736 -> 13380 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=746609 # initial_overhaul_cost 2026-12-05: 878098 -> 746609 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1066707 # max_overhaul_cost 2026-12-05: 1254570 -> 1066707 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=89 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=88 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=32
+max_running_cost=27 # max_running_cost 2026-12-05: 32 -> 27 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 
 bidirectional=0
@@ -370,13 +397,18 @@ EmptyImage[NE][1]=./images/lul-d-stock-refurb-middle.1.3
 
 obj=vehicle
 name=LUL_D_StockRearDM
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20000
+air_resistance=571
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: DC-1930-89; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=300
-# Fuel: 2117 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2117
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=70
 length=10
 copyright=James
@@ -394,15 +426,15 @@ weight=27.5
 axles=4
 cost=9003030
 upgrade_cost=3151061
-runningcost=28
-fixed_cost=15736
-initial_overhaul_cost=878098
-max_overhaul_cost=1254570
+runningcost=24 # runningcost 2026-12-05: 28 -> 24 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=13380 # fixed_cost 2026-12-05: 15736 -> 13380 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=746609 # initial_overhaul_cost 2026-12-05: 878098 -> 746609 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1066707 # max_overhaul_cost 2026-12-05: 1254570 -> 1066707 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=89 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=88 # availability: 89/88; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=32
+max_running_cost=27 # max_running_cost 2026-12-05: 32 -> 27 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 sound=blaukreuz-d-stock.wav
 

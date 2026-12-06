@@ -1,13 +1,18 @@
 obj=vehicle
 name=Metrolink-T86(Rear)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=25000
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # http://en.wikipedia.org/wiki/T-68
 power=210
-# Fuel: 2983 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2983
-calibration_speed=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=40
 copyright=James
 # T-68 delivered 1991-1992
@@ -79,14 +84,19 @@ EmptyImage[NE]=./images/metrolink-t68-rear.1.3
 
 obj=vehicle
 name=Metrolink-T68A(Rear)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=25000
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # http://en.wikipedia.org/wiki/T-68
 power=240
-# Fuel: 3409 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3409
-calibration_speed=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=40
 copyright=James
 intro_year=1999

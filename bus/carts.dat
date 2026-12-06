@@ -1,5 +1,7 @@
 obj=vehicle
 name=CartBulk
+rolling_resistance=110
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Kohle, intro 1750. ESTIMATE: two-wheel or small four-wheel cart behind the horse
 copyright=James
 waytype=road
 freight=Kohle
@@ -117,6 +119,8 @@ FreightImage[0][NE]=./images/horse-cart-grain_NE.0.0,0,24
 
 obj=vehicle
 name=CartLong
+rolling_resistance=110
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Bretter, intro 1750. ESTIMATE: two-wheel or small four-wheel cart behind the horse
 copyright=James
 waytype=road
 freight=Bretter
@@ -211,6 +215,8 @@ FreightImage[0][NE]=./images/horse-cart-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=CartPiece
+rolling_resistance=110
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight vegetables, intro 1750. ESTIMATE: two-wheel or small four-wheel cart behind the horse
 copyright=James
 waytype=road
 freight=vegetables
@@ -284,6 +290,8 @@ FreightImage[NE]=./images/horse-cart-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=CartCool
+rolling_resistance=110
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight fish, intro 1750. ESTIMATE: two-wheel or small four-wheel cart behind the horse
 copyright=James
 waytype=road
 freight=fish
@@ -356,6 +364,8 @@ FreightImage[NE]=./images/horse-cart-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=CartMail
+rolling_resistance=110
+air_resistance=104 # 0.6125 x 1.700 x 100 = 104.1, rounded to 104; tare 1 t, length 3 units, freight Post, intro 1700. ESTIMATE: large mail cart behind the horse
 copyright=James
 waytype=road
 freight=Post
@@ -430,6 +440,8 @@ FreightImage[NE]=./images/horse-cart-mail_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=CartMailNew
+rolling_resistance=110
+air_resistance=104 # 0.6125 x 1.700 x 100 = 104.1, rounded to 104; tare 1 t, length 3 units, freight Post, intro 1825. ESTIMATE: large mail cart behind the horse
 copyright=James
 waytype=road
 freight=Post

@@ -1,6 +1,11 @@
 # See Ahrons p. 169
 obj=vehicle
 name=gnr-h2-class
+aux_fuel_per_hour=29600
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2864 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=125
@@ -8,12 +13,11 @@ speed=125
 power=189
 # Calculated from data at http://orion.math.iastate.edu/jdhsmith/term/slgbgnr.htm
 # with a loss factor of 0.8
-# Fuel: 8550 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR H2 Class.
-fuel_per_km=8550
+fuel_per_km=0 # fuel_per_km retired
 range=475 # range: gnr-h2; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=125
+calibration_speed=0 # calibration_speed retired
 tractive_effort=59
 copyright=James/jamespetts
 intro_year=1874

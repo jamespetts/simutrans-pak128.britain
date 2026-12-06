@@ -1,17 +1,21 @@
 obj=vehicle
 name=ger-belpaire-claud
+aux_fuel_per_hour=41470
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2555 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=145
 # Extrapolated
 power=307
 # http://www.lner.info/locos/D/d14d15d16.php
-# Fuel: 10810 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GER D56 'Belpaire Claud'.
-fuel_per_km=10810
+fuel_per_km=0 # fuel_per_km retired
 range=462 # range: ger-belpaire-claud; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=145
+calibration_speed=0 # calibration_speed retired
 tractive_effort=76
 copyright=James/JamesPetts
 intro_year=1903

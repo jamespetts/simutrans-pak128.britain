@@ -1,5 +1,10 @@
 obj=vehicle
 name=LBR-2-4-0T
+aux_fuel_per_hour=10730
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4647 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=70
@@ -7,10 +12,9 @@ speed=70
 power=45
 # Calculated from data in http://www.steamindex.com/locotype/lbscrloc.htm  
 # (data incomplete, largely guessed)
-# Fuel: 5980 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for L&BR 2-4-0T (early).
-fuel_per_km=5980
-calibration_speed=70
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=12
 copyright=James/jamespetts
 intro_year=1843

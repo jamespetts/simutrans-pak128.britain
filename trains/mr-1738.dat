@@ -1,5 +1,10 @@
 obj=vehicle
 name=MR-1738
+aux_fuel_per_hour=33750
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2666 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=140
@@ -8,12 +13,11 @@ power=221
 # Calculated from data from http://orion.math.iastate.edu/jdhsmith/term/slgbmr.htm
 # (Note: that site has the class incorrectly named as the 1740 class)
 # Loss factor set at 0.8
-# Fuel: 8420 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 1738 Class.
-fuel_per_km=8420
+fuel_per_km=0 # fuel_per_km retired
 range=362 # range: mr-1738; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=140
+calibration_speed=0 # calibration_speed retired
 tractive_effort=58
 copyright=Kieron/JamesPetts
 intro_year=1885

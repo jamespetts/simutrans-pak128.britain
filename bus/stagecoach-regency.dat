@@ -3,6 +3,7 @@
 # http://www.oldtimers-youngtimers.nl/wp-content/uploads/2015/03/003-Road-Coach-Guiet-Co.6827.jpg
 obj=vehicle
 name=stagecoach-regency
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 1.2 t, length 4 units, freight Passagiere, intro 1795. ESTIMATE: coach body behind the horse team
 copyright=James
 waytype=road
 freight=Passagiere
@@ -34,7 +35,7 @@ intro_month=12
 retire_year=1842
 retire_month=6
 brake_force=1
-rolling_resistance=115
+rolling_resistance=75
 
 # Leaf springs
 # Outside

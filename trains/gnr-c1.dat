@@ -1,17 +1,21 @@
 obj=vehicle
 name=GNR-C1
+aux_fuel_per_hour=63160
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2620 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=150
 # Extrapolated
 power=361
 # http://en.wikipedia.org/wiki/GNR_Class_C1_%28large_boiler%29
-# Fuel: 12610 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR C1 Class (large boiler).
-fuel_per_km=12610
+fuel_per_km=0 # fuel_per_km retired
 range=523 # range: gnr-c1; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=150
+calibration_speed=0 # calibration_speed retired
 tractive_effort=70
 copyright=Kieron
 intro_year=1902
@@ -76,16 +80,19 @@ EmptyImage[NE][1]=./locomotives/gnr-c1-lner_NE.0.0
 # http://www.lner.info/locos/C/c1.php
 obj=vehicle
 name=GNR-C1-superheated
+aux_fuel_per_hour=63160
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2142 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=150
 # Extrapolated
 power=434
 # http://en.wikipedia.org/wiki/GNR_Class_C1_%28large_boiler%29
-# Fuel: 12400 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GNR C1 Class (s'heated); coal range at full bunker about 532 km.
-fuel_per_km=12400
-calibration_speed=150
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=532
 replenishment_seconds=5400
 tractive_effort=77

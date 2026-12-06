@@ -1,6 +1,11 @@
 # https://en.wikipedia.org/wiki/Boeing_707
 obj=vehicle
 name=boeing-707-420
+air_resistance=94
+ground_fuel_km=35.4
+cruise_altitude_meters=12802
+aux_fuel_per_hour=211802
+fuel_ref_weight=98 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
@@ -8,8 +13,7 @@ engine_type=turbine
 # using speed of the 707-320B for the time being.
 speed=885
 power=54900
-# Fuel: 5986 mL per km at 885 km/h (M: Conway bypass turbojet). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5986
+fuel_per_km=8491 # see New/ai/fuel/air-reaudit.md
 calibration_speed=885
 tractive_effort=305
 #gear=1
@@ -19,7 +23,7 @@ payload[1]=0
 payload[2]=123
 payload[3]=0
 payload[4]=18
-weight=101
+weight=64.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=933073268
 upgrade_cost=466536634
@@ -92,6 +96,11 @@ EmptyImage[NE][1]=../images/Boeing_707_420_BA.1.1,-31,-46
 
 obj=vehicle
 name=boeing-707-420-high-density
+air_resistance=97
+ground_fuel_km=35.4
+cruise_altitude_meters=12802
+aux_fuel_per_hour=211802
+fuel_ref_weight=102 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
@@ -99,8 +108,7 @@ engine_type=turbine
 # using speed of the 707-320B for the time being.
 speed=885
 power=54900
-# Fuel: 5986 mL per km at 885 km/h (M: Conway bypass turbojet). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5986
+fuel_per_km=8837 # see New/ai/fuel/air-reaudit.md
 calibration_speed=885
 tractive_effort=305
 #gear=1
@@ -109,7 +117,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=189
 
-weight=101
+weight=64.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1202915892
 upgrade_cost=601457946

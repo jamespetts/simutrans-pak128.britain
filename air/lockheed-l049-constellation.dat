@@ -2,14 +2,18 @@
 # https://en.wikipedia.org/wiki/Lockheed_L-049_Constellation
 obj=vehicle
 name=lockheed-l049-constellation
+air_resistance=197
+ground_fuel_km=12.1
+cruise_altitude_meters=6888
+aux_fuel_per_hour=0
+fuel_ref_weight=55 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/uc032125a-50aa-4f18-9244-4f0b4bac3305/BOAC-Lockheed-L-049-Constellation-1947-Baltimore
 waytype=air
 engine_type=petrol
 speed=503
 power=5904
-# Fuel: 3298 mL per km at 503 km/h (M: L-049 Constellation, 4x2,200 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3298
+fuel_per_km=5840 # see New/ai/fuel/air-reaudit.md
 calibration_speed=503
 tractive_effort=32
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=60
-weight=28.8
+weight=36.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=152517706
 upgrade_cost=76258853 # family recomputation: lockheed-l049-constellation
@@ -79,14 +83,18 @@ EmptyImage[NE]=./images/lockheed-l049-constellation_NE.0.0
 
 obj=vehicle
 name=lockheed-l049-constellation-high-density
+air_resistance=205
+ground_fuel_km=12.1
+cruise_altitude_meters=6888
+aux_fuel_per_hour=0
+fuel_ref_weight=57 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/uc032125a-50aa-4f18-9244-4f0b4bac3305/BOAC-Lockheed-L-049-Constellation-1947-Baltimore
 waytype=air
 engine_type=petrol
 speed=503
 power=5904
-# Fuel: 3298 mL per km at 503 km/h (M: L-049 Constellation, 4x2,200 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3298
+fuel_per_km=6053 # see New/ai/fuel/air-reaudit.md
 calibration_speed=503
 tractive_effort=32
 freight=Passagiere
@@ -95,7 +103,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=0
 payload[3]=81
-weight=28.8
+weight=36.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=152517706
 upgrade_cost=76258853 # family recomputation: lockheed-l049-constellation

@@ -1,16 +1,20 @@
 obj=vehicle
 name=gnr-wilson-single
+aux_fuel_per_hour=23560
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4247 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=105
 # Extrapolated
 power=97
-# Fuel: 7860 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR Wilson Single.
-fuel_per_km=7860
+fuel_per_km=0 # fuel_per_km retired
 range=195 # range: gnr-wilson-single; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=105
+calibration_speed=0 # calibration_speed retired
 tractive_effort=28
 copyright=James/JamesPetts
 intro_year=1847

@@ -1,10 +1,13 @@
 obj=vehicle
 name=WoodenPaddleTug
+aux_fuel_per_hour=4220
+water_resistance=9917
+fuel_ref_weight=90 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 smoke=Steam
-power=100
+power=37 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 5880 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=5880
 range=3401 # range: WoodenPaddleTug; extrapolated; very low confidence; Estimate rung 5; anchor: The Mechanical Handling and Storing of Material (Zimmerman, 1922), p.4: a 100 t coaster bunker at 24 t/h
@@ -58,11 +61,14 @@ EmptyImage[NE]=./images/wooden-paddle-tug.1.7,12,0
 ---
 obj=vehicle
 name=IronSteamTug
+aux_fuel_per_hour=8554
+water_resistance=23584
+fuel_ref_weight=90 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 smoke=Steam
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 6698 g per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=6698
 range=3732 # range: IronSteamTug; measured; medium confidence; Full-bunker dwell 3,750 s: 25 t at 24 t/h manual-gang rate (Mechanical Handling 1922 p.4); band 3,750-7,500 s at 12-24 t/h. CONFLICT recorded: the Eppleton Hall Historic Structure Report quotes Halverson 1983 for '45 to 60 tons which lasts for four days', contradicting the HAER interview figure of ~25 tons (about twenty days of harbour use); the contested figure is excluded from the row band. Endurance datum: Eppleton Hall's full load lasted 'about twenty days' of harbour duty (HAER). Replaces the 30 t (15-45) coaster-anchor estimate.
@@ -116,6 +122,9 @@ EmptyImage[NE]=./images/iron-steam-tug.1.7,12,0
 ---
 obj=vehicle
 name=DieselTug
+aux_fuel_per_hour=4464
+water_resistance=23584
+fuel_ref_weight=90 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=diesel
@@ -130,7 +139,7 @@ speed=20
 weight=40
 length=8
 cost=7400249
-upgrade_cost=12111700 # family recomputation: dieseltug
+upgrade_cost=7400249 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 7400249; bound not a measurement; measured bill still outstanding
 runningcost=0 # family recomputation: dieseltug
 fixed_cost=2114 # family recomputation: dieseltug
 initial_overhaul_cost=1480050 # family recomputation: dieseltug
@@ -173,6 +182,7 @@ EmptyImage[NE]=./images/diesel-tug.1.7,12,0
 
 obj=vehicle
 name=TugBargeBulk
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
@@ -285,6 +295,7 @@ FreightImage[0][NE]=./images/tug-barge-grain.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeLong
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
@@ -367,6 +378,7 @@ FreightImage[0][NE]=./images/tug-barge-steel.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargePiece
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
@@ -437,6 +449,7 @@ FreightImage[NE]=./images/tug-barge-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeCool
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
@@ -508,6 +521,7 @@ FreightImage[NE]=./images/tug-barge-cool.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeLivestock
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
@@ -578,6 +592,7 @@ FreightImage[NE]=./images/tug-barge-livestock.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeOil
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20

@@ -1,15 +1,18 @@
 obj=vehicle
 name=LBSCR-B4x
+aux_fuel_per_hour=49060
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1836 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=150
 # Extrapolated
 power=310
 # http://en.wikipedia.org/wiki/LB%26SCR_B4_class
-# Fuel: 7600 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LBSCR B4x Class; coal range at full bunker about 540 km.
-fuel_per_km=7600
-calibration_speed=150
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=540
 replenishment_seconds=5400
 tractive_effort=87

@@ -1,14 +1,17 @@
 # https://www.flightglobal.com/FlightPDFArchive/1959/1959%20-%203114.PDF
 obj=vehicle
 name=vickers-vanguard-953
+ground_fuel_km=26.5
+cruise_altitude_meters=4572
+aux_fuel_per_hour=0
+fuel_ref_weight=53 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=turbine
 # https://www.baesystems.com/en/heritage/vickers-vanguard
 speed=663
 power=16540
-# Fuel: 5257 mL per km at 663 km/h (M: Vanguard, 4x Tyne; very high aspect ratio). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5257
+fuel_per_km=4261 # see New/ai/fuel/air-reaudit.md
 calibration_speed=663
 tractive_effort=32
 #gear=1
@@ -18,7 +21,7 @@ payload[1]=0
 payload[2]=135
 payload[3]=0
 payload[4]=0
-weight=56
+weight=38.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=501059017
 upgrade_cost=250529508
@@ -53,7 +56,7 @@ max_loading_time=2800
 upgrade[0]=vickers-vanguard-953-cool
 upgrade[1]=vickers-vanguard-953-piece
 
-air_resistance=67
+air_resistance=90
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=2286
@@ -84,13 +87,16 @@ EmptyImage[NE]=./images/vickers-vanguard-952-bea_NE.0.0
 
 obj=vehicle
 name=vickers-vanguard-953-piece
+ground_fuel_km=26.5
+cruise_altitude_meters=4572
+aux_fuel_per_hour=0
+fuel_ref_weight=63 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=turbine
 speed=663
 power=16540
-# Fuel: 5257 mL per km at 663 km/h (M: Vanguard, 4x Tyne; very high aspect ratio). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5257
+fuel_per_km=5065 # see New/ai/fuel/air-reaudit.md
 calibration_speed=663
 tractive_effort=32
 #gear=1
@@ -98,7 +104,7 @@ freight=Bucher
 # 19.05 tonnes at 810kg
 payload=24
 # Guessed as being lower than the weight of an empty passenger aircraft
-weight=55
+weight=38.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=112081673
 upgrade_cost=3362410
@@ -127,7 +133,7 @@ max_loading_time=2800
 #available_only_as_upgrade=1
 upgrade[0]=vickers-vanguard-953-cool
 
-air_resistance=67
+air_resistance=107
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=2286
@@ -156,13 +162,16 @@ EmptyImage[NE]=./images/vickers-vanguard-953-ba-cargo_NE.0.0
 
 obj=vehicle
 name=vickers-vanguard-953-cool
+ground_fuel_km=26.5
+cruise_altitude_meters=4572
+aux_fuel_per_hour=0
+fuel_ref_weight=62 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=turbine
 speed=663
 power=16540
-# Fuel: 5257 mL per km at 663 km/h (M: Vanguard, 4x Tyne; very high aspect ratio). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5257
+fuel_per_km=4984 # see New/ai/fuel/air-reaudit.md
 calibration_speed=663
 tractive_effort=32
 #gear=1
@@ -170,7 +179,7 @@ freight=fish
 # 19.05 tonnes at 410kg
 payload=46
 # Guessed as being lower than the weight of an empty passenger aircraft
-weight=55
+weight=38.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=197014971
 upgrade_cost=5910510
@@ -199,7 +208,7 @@ max_loading_time=2800
 #available_only_as_upgrade=1
 upgrade[0]=vickers-vanguard-953-piece
 
-air_resistance=67
+air_resistance=105
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=2286

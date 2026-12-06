@@ -1,5 +1,12 @@
 obj=vehicle
 name=ret-hurst-nelson
+power_output_ratio=84 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=4000
+air_resistance=312 # 0.6125 x 5.100 x 100 = 312.4, rounded to 312; tare 3.7 t, length 4 units, freight Passagiere, intro 1911, electric. ESTIMATE: single-deck trolleybus body; booms add little frontal
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1108 # fuel 2026-12-04: output boundary; 1389 x 0.80 = 1111.2, rounded 1111; fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=electric
@@ -9,11 +16,10 @@ payload=28
 overcrowded_capacity=2
 speed=32
 power=30
-# Fuel: 1000 Wh per km at 32 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1000
-calibration_speed=32
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.7980 (trolleybus service calibration 0.798 from the 1949 Commercial Motor Road Test No. 370 Sunbeam F4.SD at 10.25 t, 0-20 mph in 6.4 s)
 weight=3.7
 axles=2
 length=4

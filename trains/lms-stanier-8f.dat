@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-Stanier-8F
+aux_fuel_per_hour=56000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=90
 # Extrapolated
 power=437
-# Fuel: 18420 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Stanier 8F; coal range at full bunker about 494 km.
-fuel_per_km=18420
-calibration_speed=90
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=494
 replenishment_seconds=5400
 tractive_effort=144

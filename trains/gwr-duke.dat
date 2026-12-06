@@ -2,6 +2,11 @@
 # https://en.wikipedia.org/wiki/GWR_3252_Class
 obj=vehicle
 name=gwr-duke
+aux_fuel_per_hour=32080
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2384 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=127
@@ -9,10 +14,8 @@ speed=127
 power=229
 # Calculated using figures from:https://en.wikipedia.org/wiki/GWR_3252_Class
 # Loss factor set to 0.8.
-# Fuel: 8600 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 3252 'Duke' Class; coal range at full bunker about 531 km.
-fuel_per_km=8600
-calibration_speed=127
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=531
 replenishment_seconds=5400
 tractive_effort=71

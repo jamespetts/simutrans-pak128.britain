@@ -2,15 +2,18 @@
 # https://www.lner.info/locos/G/g2.php
 obj=vehicle
 name=gnr-658-class
+aux_fuel_per_hour=30110
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2707 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=88
 # Extrapolated
 power=197
-# Fuel: 12090 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GNR 658 Class; coal range at full bunker about 252 km.
-fuel_per_km=12090
-calibration_speed=88
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=252
 replenishment_seconds=5400
 tractive_effort=67

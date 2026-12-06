@@ -1,6 +1,10 @@
 # https://en.wikipedia.org/wiki/Lockheed_Model_10_Electra
 obj=vehicle
 name=lockheed-10-electra
+ground_fuel_km=7.3
+cruise_altitude_meters=6477
+aux_fuel_per_hour=0
+fuel_ref_weight=4 # see New/ai/fuel/air-reaudit.md
 copyright=Briney
 # https://www.sharecg.com/v/60893/view/5/3D-Model/Lockheed-10E-Electra
 # "Non-commercial use only"; source model cannot be shared
@@ -9,8 +13,7 @@ engine_type=petrol
 speed=306
 # https://en.wikipedia.org/wiki/Lockheed_Model_10_Electra#Specifications_(Electra_10A)
 power=680
-# Fuel: 513 mL per km at 306 km/h (M: Lockheed 10 Electra, 2x450 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=513
+fuel_per_km=584 # see New/ai/fuel/air-reaudit.md
 calibration_speed=306
 tractive_effort=6
 freight=Passagiere
@@ -20,7 +23,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=10
-weight=3.2
+weight=2.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=15246612
 upgrade_cost=7623306
@@ -48,7 +51,7 @@ min_loading_time=1800
 max_loading_time=1800
 catering_level=1
 
-air_resistance=45
+air_resistance=39
 
 # Guessed
 minimum_runway_length=500

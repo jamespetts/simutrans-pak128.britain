@@ -1,6 +1,11 @@
 # https://en.wikipedia.org/wiki/Hawker_Siddeley_Trident
 obj=vehicle
 name=hs-trident-3b
+air_resistance=54
+ground_fuel_km=33.2
+cruise_altitude_meters=10668
+aux_fuel_per_hour=132910
+fuel_ref_weight=50 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10, Airbus A330 and Tristar
 # https://3dwarehouse.sketchup.com/model/ud5ec1405-860d-4f33-aebe-fea4ce739917/British-Airways-Hawker-trident-3B-G-AWZF-1977
 # https://3dwarehouse.sketchup.com/model/49f0266a0c96abcec503a3776fc280fe/British-Airtours-1976-Hawker-Siddeley-Trident-3B
@@ -14,8 +19,7 @@ engine_type=turbine
 speed=830
 power=27849
 # Figure below given with booster
-# Fuel: 4082 mL per km at 830 km/h (M: Spey RB.168). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4082
+fuel_per_km=4084 # see New/ai/fuel/air-reaudit.md
 calibration_speed=830
 tractive_effort=182
 #gear=1
@@ -25,7 +29,7 @@ payload[1]=0
 payload[2]=122
 payload[3]=0
 payload[4]=28
-weight=38.0
+weight=33.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=891243493
 upgrade_cost=26737386
@@ -110,6 +114,11 @@ EmptyImage[NE][2]=./images/hs-trident-3b-ba_NE.0.0
 
 obj=vehicle
 name=hs-trident-3b-high-density
+air_resistance=56
+ground_fuel_km=33.2
+cruise_altitude_meters=10668
+aux_fuel_per_hour=132910
+fuel_ref_weight=52 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10, Airbus A330 and Tristar
 # https://3dwarehouse.sketchup.com/model/ud5ec1405-860d-4f33-aebe-fea4ce739917/British-Airways-Hawker-trident-3B-G-AWZF-1977
 # https://3dwarehouse.sketchup.com/model/49f0266a0c96abcec503a3776fc280fe/British-Airtours-1976-Hawker-Siddeley-Trident-3B
@@ -123,8 +132,7 @@ engine_type=turbine
 speed=830
 power=27849
 # Figure below given with booster
-# Fuel: 4082 mL per km at 830 km/h (M: Spey RB.168). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4082
+fuel_per_km=4247 # see New/ai/fuel/air-reaudit.md
 calibration_speed=830
 tractive_effort=182
 #gear=1
@@ -132,7 +140,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=180
-weight=38.0
+weight=33.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1043871101
 upgrade_cost=31316214

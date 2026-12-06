@@ -2,6 +2,13 @@
 # http://routemaster.org.uk/pages/history-68-RMC
 obj=vehicle
 name=aec-rmc
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1960
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 7.9 t, length 5 units, freight Passagiere, intro 1962, diesel. ESTIMATE: double-deck body 1930-1979, about 2.44 m wide
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=241 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -11,13 +18,12 @@ payload=57
 speed=90
 power=86
 # Different gear ratio to permit higher speeds, so lower TE
-# Fuel: 265 mL per km at 90 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=265
+fuel_per_km=0 # fuel_per_km retired
 range=703 # range: Routemaster coach RMC and RCL; inherited; medium confidence; range_km=703 at fuel_per_km 265 mL/km (both objects). 41 gal is stated for the RMC; the RCL page describes the RCL as RMC equipment on the 30 ft chassis (plus the AV690 engine) so the coach tank is inherited. No separate RCL tank figure found - confidence medium.
 replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
-calibration_speed=90
+calibration_speed=0 # calibration_speed retired
 tractive_effort=11
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 weight=7.9
 axle_load=5
 length=5

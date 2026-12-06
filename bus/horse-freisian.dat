@@ -1,6 +1,12 @@
 # https://en.wikipedia.org/wiki/Friesian_horse
 obj=vehicle
 name=road-horse-friesian-double
+air_resistance=71 # 0.6125 x 1.160 x 100 = 71.0, rounded to 71; tare 1.2 t, length 2 units, intro 1750, bio. ESTIMATE: two horses abreast, the frontal body of a horse-drawn combination
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 speed=12
 # See http://gluedideas.com/content-collection/Textbook-on-Roads-and-Pavements-1908/Tractive-Power-of-Horses.html
@@ -15,7 +21,7 @@ retire_month=3
 waytype=road
 length=2
 brake_force=1
-rolling_resistance=0
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
 
 weight=1.2
 axle_load=0

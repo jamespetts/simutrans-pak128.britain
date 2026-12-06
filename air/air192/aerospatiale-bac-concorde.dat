@@ -1,12 +1,15 @@
 obj=vehicle
 name=aerospatiale-bac-concorde
+ground_fuel_km=86.8
+cruise_altitude_meters=18300
+aux_fuel_per_hour=0
+fuel_ref_weight=117 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=2170
 power=100440
-# Fuel: 13996 mL per km at 2170 km/h (M: Olympus 593 at M2: SFC 1.195 lb/lbf/h). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=13996
+fuel_per_km=10739 # see New/ai/fuel/air-reaudit.md
 calibration_speed=2170
 tractive_effort=558
 freight=Passagiere
@@ -15,7 +18,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=100
-weight=127
+weight=78.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=3548985394
 upgrade_cost=360542100
@@ -52,7 +55,7 @@ max_loading_time=2000
 # @ ISA+10C, Runway dry = +10%
 minimum_runway_length=3400
 
-air_resistance=45
+air_resistance=42
 sound=ddub-concorde.wav
 range=7223
 replenishment_seconds=2100

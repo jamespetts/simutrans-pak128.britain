@@ -2,6 +2,11 @@
 # http://www.b737.org.uk/737maxdiffs.htm
 obj=vehicle
 name=boeing-737-max-9
+air_resistance=65
+ground_fuel_km=33.6
+cruise_altitude_meters=12497
+aux_fuel_per_hour=167893
+fuel_ref_weight=61 # see New/ai/fuel/air-reaudit.md
 copyright=PlanespotterA320
 # https://3dwarehouse.sketchup.com/model/1900e97c-2a95-4b72-acaf-11a818915244/United-Airlines-Boeing-737-MAX-9?hl=en
 waytype=air
@@ -9,8 +14,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=839
 power=46842
-# Fuel: 3712 mL per km at 839 km/h (S: 737 MAX 9 at 1,220 km sector: 3.30 kg/km, x0.90, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3712
+fuel_per_km=3215 # see New/ai/fuel/air-reaudit.md
 calibration_speed=839
 tractive_effort=260
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=162
 payload[2]=0
 payload[3]=16
 payload[4]=0
-weight=47.6
+weight=46.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1258143226
 upgrade_cost=37744297
@@ -74,6 +78,11 @@ EmptyImage[NE]=./images/boeing-737-max-9_NE.0.0
 ---
 obj=vehicle
 name=boeing-737-max-9-high-density
+air_resistance=68
+ground_fuel_km=33.6
+cruise_altitude_meters=12497
+aux_fuel_per_hour=167893
+fuel_ref_weight=64 # see New/ai/fuel/air-reaudit.md
 copyright=PlanespotterA320
 # https://3dwarehouse.sketchup.com/model/1900e97c-2a95-4b72-acaf-11a818915244/United-Airlines-Boeing-737-MAX-9?hl=en
 waytype=air
@@ -81,13 +90,12 @@ engine_type=turbine
 # LRC (TAS)
 speed=839
 power=46842
-# Fuel: 3712 mL per km at 839 km/h (S: 737 MAX 9 at 1,220 km sector: 3.30 kg/km, x0.90, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3712
+fuel_per_km=3372 # see New/ai/fuel/air-reaudit.md
 calibration_speed=839
 tractive_effort=260
 freight=Passagiere
 payload[0]=220
-weight=47.6
+weight=46.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1511808655
 upgrade_cost=45354280

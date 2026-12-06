@@ -1,6 +1,9 @@
 # http://website.lineone.net/~tom_lee/madgewildfire.htm
 obj=vehicle
 name=PSMadgeWildfire
+aux_fuel_per_hour=45630
+water_resistance=78116
+fuel_ref_weight=450 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=jamespetts
 waytype=water
 engine_type=steam

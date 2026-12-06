@@ -1,6 +1,11 @@
 # http://www.steamlocomotive.com/locobase.php?country=Great_Britain&wheel=2-2-0&railroad=lm
 obj=vehicle
 name=LMR-Rocket
+aux_fuel_per_hour=10350
+air_resistance=470
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=10952 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=48
@@ -9,12 +14,11 @@ speed=48
 # Max. speed given as 30mph with a gross weight of 21t
 # Assumed level ground. Actual figure is 11.55Kw12 - rounded up.
 power=12
-# Fuel: 5500 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LMR Rocket.
-fuel_per_km=5500
+fuel_per_km=0 # fuel_per_km retired
 range=151 # range: lmr-rocket; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=48
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 copyright=Kieron
 intro_year=1829

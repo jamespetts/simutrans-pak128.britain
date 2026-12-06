@@ -1,5 +1,6 @@
 obj=vehicle
 name=WagonBulk
+air_resistance=123 # 0.6125 x 2.000 x 100 = 122.5, rounded to 123; tare 1 t, length 3 units, freight Kohle, intro 1750. ESTIMATE: four-wheel wagon behind the horse
 copyright=James
 waytype=road
 freight=Kohle
@@ -27,7 +28,7 @@ intro_year=1750
 intro_month=1
 retire_year=1918
 retire_month=3
-rolling_resistance=175
+rolling_resistance=135
 
 Constraint[Prev][0]=road-horse-cleveland-bay-double
 Constraint[Prev][1]=road-horse-friesian-double
@@ -114,6 +115,7 @@ FreightImage[0][NE]=./images/horse-wagon-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=WagonLong
+air_resistance=123 # 0.6125 x 2.000 x 100 = 122.5, rounded to 123; tare 1 t, length 3 units, freight Bretter, intro 1750. ESTIMATE: four-wheel wagon behind the horse
 copyright=James
 waytype=road
 freight=Bretter
@@ -140,7 +142,7 @@ intro_year=1750
 intro_month=1
 retire_year=1918
 retire_month=3
-rolling_resistance=175
+rolling_resistance=135
 
 min_loading_time=240
 max_loading_time=360
@@ -206,6 +208,7 @@ FreightImage[0][NE]=./images/horse-wagon-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=WagonPiece
+air_resistance=123 # 0.6125 x 2.000 x 100 = 122.5, rounded to 123; tare 1 t, length 3 units, freight vegetables, intro 1750. ESTIMATE: four-wheel wagon behind the horse
 copyright=James
 waytype=road
 freight=vegetables
@@ -232,7 +235,7 @@ intro_year=1750
 intro_month=1
 retire_year=1918
 retire_month=3
-rolling_resistance=175
+rolling_resistance=135
 
 min_loading_time=240
 max_loading_time=360
@@ -277,6 +280,7 @@ FreightImage[NE]=./images/horse-wagon-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=WagonCool
+air_resistance=123 # 0.6125 x 2.000 x 100 = 122.5, rounded to 123; tare 1 t, length 3 units, freight fish, intro 1750. ESTIMATE: four-wheel wagon behind the horse
 copyright=James
 waytype=road
 freight=fish
@@ -303,7 +307,7 @@ intro_year=1750
 intro_month=1
 retire_year=1918
 retire_month=3
-rolling_resistance=175
+rolling_resistance=135
 
 min_loading_time=240
 max_loading_time=360

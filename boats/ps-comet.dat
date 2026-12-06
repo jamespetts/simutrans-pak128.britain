@@ -1,14 +1,17 @@
 obj=vehicle
 name=PSComet
+aux_fuel_per_hour=342
+water_resistance=1
+fuel_ref_weight=29 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_b.wav
-speed=15
-power=55
+speed=9
+power=3 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 2419 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
-fuel_per_km=2419
+fuel_per_km=807 # cruise burn at speed and fuel_ref_weight
 calibration_speed=15
 freight=Passagiere
 payload[0]=0

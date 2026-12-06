@@ -2,6 +2,11 @@
 # http://www.airliners.net/aircraft-data/boeing-787-8-dreamliner/407
 obj=vehicle
 name=boeing-787-10
+air_resistance=169
+ground_fuel_km=36.1
+cruise_altitude_meters=13137
+aux_fuel_per_hour=358074
+fuel_ref_weight=184 # see New/ai/fuel/air-reaudit.md
 copyright=Maberick Rocha
 # https://3dwarehouse.sketchup.com/model/ufe49a6a4-44c9-4b18-8252-8f19677e350f/KLM-BOEING-787-10-DreamLiner
 waytype=air
@@ -9,8 +14,7 @@ engine_type=turbine
 speed=903
 # Power data not available - inferred from tractive force
 power=118149
-# Fuel: 7421 mL per km at 903 km/h (S: 787-10 at 10,240 km sector: 6.12 kg/km, x0.97, /0.80; GEn). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=7421
+fuel_per_km=7378 # see New/ai/fuel/air-reaudit.md
 calibration_speed=903
 tractive_effort=640
 freight=Passagiere
@@ -21,7 +25,7 @@ payload[1]=150
 payload[2]=44
 payload[3]=47
 payload[4]=8
-weight=136.9
+weight=135.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # US$306m (2015 - Wikipedia)
 cost=4026362207

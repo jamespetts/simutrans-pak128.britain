@@ -1,15 +1,20 @@
 obj=vehicle
 name=BR-Class66
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20170
+air_resistance=630
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=247 # fuel recalibration 2026-12-03: D205-electric; fuel 2026-12-04: output boundary x0.50 (289 -> 145); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel
 speed=120
-gear=50
+gear=85 # gear 2026-12-04: 0.5000 -> 0.8500 (diesel-electric)
 power=2385
-# Fuel: 4147 mL per km at 120 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=4147
+fuel_per_km=0 # fuel_per_km retired
 range=1973 # range: br-cl66; measured; high confidence; Build-specification band 5,670-8,180 L. Published capacity replaces the Type 5 band estimate.
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=120
+calibration_speed=0 # calibration_speed retired
 tractive_effort=409
 length=12
 copyright=Kieron
@@ -27,7 +32,7 @@ weight=126
 axles=6
 cost=47932959
 upgrade_cost=19900331
-runningcost=26
+runningcost=44 # runningcost 2026-12-05: 0.4 x 586.24 GBP/yr / 88,900 km x 19,201.2 = 50.65; wear rebase M 1.31 -> 44; measured duty replaces 150,000
 fixed_cost=29585
 initial_overhaul_cost=5296043
 max_overhaul_cost=5296043
@@ -35,7 +40,7 @@ overhauls_before_max_cost=0
 max_distance_between_overhauls=21027 # 1,600,000 km rebuild / 76.0917 (Railway Gazette, 1 April 1998)
 starting_availability=95 # availability: derived 95%; BR Class 66, heavy freight (Class 66 curve); low confidence
 minimum_availability=93 # availability: derived 95%; BR Class 66, heavy freight (Class 66 curve); low confidence
-max_running_cost=34
+max_running_cost=57 # max_running_cost 2026-12-05: M 1.31 x rebased base 44 = 57; measured 1.6 million km rebuild at 88,900 km/yr
 overhaul_month_tenths=8
 sound=treacher-rail-class-66.wav
 

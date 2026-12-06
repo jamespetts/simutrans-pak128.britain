@@ -1,6 +1,11 @@
 # See Ahrons, p. 33
 obj=vehicle
 name=sdr-mineral-engine
+aux_fuel_per_hour=13080
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=6876 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=30
@@ -8,12 +13,11 @@ speed=30
 power=27
 # Tractive effort value calculated from data from Ahrons (p. 22)
 # Loss factor set to 0.5, pressure was 70lb.
-# Fuel: 12500 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for SDR mineral engine.
-fuel_per_km=12500
+fuel_per_km=0 # fuel_per_km retired
 range=100 # range: sdr-mineral-engine; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=30
+calibration_speed=0 # calibration_speed retired
 tractive_effort=14
 copyright=James/JamesPetts
 intro_year=1838
@@ -63,6 +67,12 @@ EmptyImage[NE]=./locomotives/sdr-mineral-engine_NE.0.0
 
 obj=vehicle
 name=sdr-mineral-engine-tender
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=46
 copyright=James

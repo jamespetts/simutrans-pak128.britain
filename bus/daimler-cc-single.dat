@@ -2,6 +2,13 @@
 # CC30 sleeve valve engine
 obj=vehicle
 name=daimler-cc-single
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=890
+air_resistance=274 # 0.6125 x 4.480 x 100 = 274.4, rounded to 274; tare 3.5 t, length 4 units, freight Passagiere, intro 1912, petrol. ESTIMATE: single-deck body before 1930, about 2.0 m wide and 2.8 m
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=583 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (661 -> 331); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -11,13 +18,12 @@ overcrowded_capacity=2
 speed=20
 # Townsin p. 17
 power=22
-# Fuel: 600 mL per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=600
+fuel_per_km=0 # fuel_per_km retired
 range=152 # range: Daimler CC omnibus; extrapolated; very low confidence; Measured-value route: Route: Townsin 'The Daimler'; Commercial Motor 1912 Daimler show descriptions; Coventry Transport Museum Daimler records. | Estimate rung 5; anchor: the 1907-1919 double-deck petrol omnibus tank band of 20-30 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 weight=3.5
 axles=2
 length=4

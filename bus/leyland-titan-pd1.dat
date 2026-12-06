@@ -2,6 +2,13 @@
 # E.181 diesel engine, 7.4l (former tank engine)
 obj=vehicle
 name=leyland-titan-pd1
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1850
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 7.0 t, length 5 units, freight Passagiere, intro 1946, diesel. ESTIMATE: double-deck body 1930-1979, about 2.44 m wide
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=266 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -12,13 +19,12 @@ overcrowded_capacity=5
 speed=50
 # 100BHP - Phillips p. 74
 power=74
-# Fuel: 290 mL per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=290
+fuel_per_km=0 # fuel_per_km retired
 range=549 # range: Leyland Titan PD1/PD2/PD3 (diesel); inherited; medium confidence; range_km=549 (PD1/PD2 at 290 mL/km) and 530 (PD3/1 at 300 mL/km). The named figure is the PD2/12 standard tank; PD1 and PD3 are the same chassis family and inherit it. Edinburgh's 28-gal lightweight tanks (28 gal = 127.3 L -> 439/424 km) were a weight-reduction special and are not the class value. Supersedes the previous estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=12
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 # Guessed. Steel body
 weight=7.0
 axles=2

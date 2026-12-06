@@ -4,17 +4,21 @@
 
 obj=vehicle
 name=LNWR-Sampson
+aux_fuel_per_hour=27460
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3110 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=110
 # Extrapolated
 power=174
-# Fuel: 9860 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Sampson.
-fuel_per_km=9860
+fuel_per_km=0 # fuel_per_km retired
 range=338 # range: lnwr-sampson; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=110
+calibration_speed=0 # calibration_speed retired
 tractive_effort=39
 copyright=James/jamespetts
 intro_year=1863
@@ -75,6 +79,12 @@ EmptyImage[NE][1]=./locomotives/lnwr-sampson_NE.0.0
 
 obj=vehicle
 name=LNWR-Sampson-Tender
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=110
 copyright=James

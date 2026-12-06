@@ -1,5 +1,10 @@
 obj=vehicle
 name=LNWR-Precursor
+aux_fuel_per_hour=42350
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2615 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=146
@@ -7,12 +12,11 @@ speed=146
 # reprinted by Charles Fryer, "British Locomotive Practice and Performance", p. 96. 
 power=290
 # Tractive effort from Wikipedia: http://en.wikipedia.org/wiki/LNWR_Whale_Precursor_Class
-# Fuel: 10400 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Precursor.
-fuel_per_km=10400
+fuel_per_km=0 # fuel_per_km retired
 range=375 # range: lnwr-precursor; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=146
+calibration_speed=0 # calibration_speed retired
 tractive_effort=81
 copyright=James/jamespetts
 intro_year=1904

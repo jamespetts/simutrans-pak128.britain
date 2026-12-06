@@ -1,12 +1,16 @@
 obj=vehicle
 name=BR-Class91(NXEC)
+aux_fuel_per_hour=40600
+air_resistance=417
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1282 # fuel recalibration 2026-12-03: AC-LEGACY
 engine_type=electric
 speed=225
 gear=350
 power=4700
-# Fuel: 16069 Wh per km at 225 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=16069
-calibration_speed=225
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron
 intro_year=1988
 intro_month=1

@@ -1,5 +1,10 @@
 obj=vehicle
 name=MR-800
+aux_fuel_per_hour=32700
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2812 # fuel recalibration 2026-12-03: STEAM-bituminous
 # Rebuilt version: see Ahrons p. 189
 engine_type=steam
 smoke=Steam
@@ -11,12 +16,11 @@ tractive_effort=53
 # This was on the flat. This is average, not top, speed, so is too low for calibration purposes.
 # Therefore, extrapolated.
 power=208
-# Fuel: 9350 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 800 class (rebuilt).
-fuel_per_km=9350
+fuel_per_km=0 # fuel_per_km retired
 range=215 # range: mr-800; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=125
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron/JamesPetts
 intro_year=1875
 intro_month=3

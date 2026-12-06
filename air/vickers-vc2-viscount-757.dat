@@ -1,19 +1,23 @@
 obj=vehicle
 name=vickers-vc2-viscount-757
+air_resistance=75
+ground_fuel_km=20.4
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=26 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=509
 power=4180
-# Fuel: 2645 mL per km at 509 km/h (M: Viscount 700, 4x Dart RDa.3). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=2645
+fuel_per_km=2596 # see New/ai/fuel/air-reaudit.md
 calibration_speed=509
 tractive_effort=30
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=70
-weight=22
+weight=18.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=248348393
 upgrade_cost=124174197

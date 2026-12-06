@@ -4,6 +4,13 @@
 # Baldwin p. 50 shows a 18-seat G in LT livery.
 obj=vehicle
 name=dennis-gl
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1060
+air_resistance=274 # 0.6125 x 4.480 x 100 = 274.4, rounded to 274; tare 2.6 t, length 3 units, freight Passagiere, intro 1929, petrol. ESTIMATE: single-deck body before 1930, about 2.0 m wide and 2.8 m
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Passagiere
@@ -12,13 +19,12 @@ overcrowded_capacity=0
 engine_type=petrol
 # Updated OHV engine: 42hp. See Baldwin p. 48
 power=31
-# Fuel: 300 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=300
+fuel_per_km=0 # fuel_per_km retired
 range=442 # range: Dennis E/F/G/GL/H petrol buses; extrapolated; very low confidence; Measured-value route: Route: Dennis Society history (dennissociety.org.uk); countrybus.org Dennis DE/DF/DG pages (archived copies cited in the .dat files); Commercial Motor 1925-1930 Dennis descriptions. Five distinct models share this row pending evidence; a value must be per-model once found. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=10
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=2.6
 axle_load=2

@@ -1,15 +1,18 @@
 # See http://website.lineone.net/~tom_lee/columba%20dining.htm
 obj=vehicle
 name=RMSColumba
+aux_fuel_per_hour=187156
+water_resistance=141941
+fuel_ref_weight=1116 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=jamespetts
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_a.wav
 speed=39
-power=650
+power=1641 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 16358 g per km at 39 km/h. Basis and sources: New/ai/fuel/water.md
-fuel_per_km=16358
+fuel_per_km=41268 # cruise burn at speed and fuel_ref_weight
 calibration_speed=39
 freight=Passagiere
 payload[0]=0

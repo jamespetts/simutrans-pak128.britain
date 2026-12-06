@@ -1,14 +1,17 @@
 # https://en.wikipedia.org/wiki/Beechcraft_Model_18
 obj=vehicle
 name=beechcraft-18
+ground_fuel_km=7.2
+cruise_altitude_meters=7925
+aux_fuel_per_hour=0
+fuel_ref_weight=4 # see New/ai/fuel/air-reaudit.md
 copyright=Neil Wilson
 # http://www.sharecg.com/v/47789/browse/5/3D-Model/Beechcraft-Beech-18-C-45
 waytype=air
 engine_type=petrol
 speed=298
 power=604
-# Fuel: 558 mL per km at 298 km/h (M: Beech 18, 2x450 hp; also D18C). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=558
+fuel_per_km=584 # see New/ai/fuel/air-reaudit.md
 calibration_speed=298
 tractive_effort=5
 freight=Passagiere
@@ -16,7 +19,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=0
 payload[3]=8
-weight=3.2
+weight=2.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=12844458
 upgrade_cost=6422229
@@ -43,7 +46,7 @@ min_loading_time=1600
 max_loading_time=1600
 catering_level=0
 
-air_resistance=50
+air_resistance=41
 
 minimum_runway_length=428
 
@@ -70,21 +73,24 @@ EmptyImage[NE]=./images/beech-18_NE.0.0
 
 obj=vehicle
 name=beechcraft-18-mail
+ground_fuel_km=7.2
+cruise_altitude_meters=7925
+aux_fuel_per_hour=0
+fuel_ref_weight=4 # see New/ai/fuel/air-reaudit.md
 copyright=Neil Wilson
 # http://www.sharecg.com/v/47789/browse/5/3D-Model/Beechcraft-Beech-18-C-45
 waytype=air
 engine_type=petrol
 speed=298
 power=604
-# Fuel: 558 mL per km at 298 km/h (M: Beech 18, 2x450 hp; also D18C). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=558
+fuel_per_km=584 # see New/ai/fuel/air-reaudit.md
 calibration_speed=298
 tractive_effort=5
 freight=Post
 # payload: 750kg
 payload[0]=0
 payload[1]=1250
-weight=3.2
+weight=2.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=18914438
 upgrade_cost=9457219
@@ -106,7 +112,7 @@ retire_month=11
 min_loading_time=1600
 max_loading_time=1800
 
-air_resistance=50
+air_resistance=41
 
 minimum_runway_length=428
 

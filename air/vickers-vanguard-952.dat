@@ -6,13 +6,16 @@
 # This should be a Vanguard 951, not 952.
 obj=vehicle
 name=vickers-vanguard-952
+ground_fuel_km=26.5
+cruise_altitude_meters=4572
+aux_fuel_per_hour=0
+fuel_ref_weight=52 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=turbine
 speed=663
 power=16540
-# Fuel: 5257 mL per km at 663 km/h (M: Vanguard, 4x Tyne; very high aspect ratio). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5257
+fuel_per_km=4180 # see New/ai/fuel/air-reaudit.md
 calibration_speed=663
 tractive_effort=32
 #gear=1
@@ -23,7 +26,7 @@ payload[1]=0
 payload[2]=109
 payload[3]=0
 payload[4]=18
-weight=56
+weight=38.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # Approx. £1m in 1960
 cost=450584083
@@ -64,7 +67,7 @@ upgrade[1]=vickers-vanguard-952-cool
 # @ ISA+10C, Runway dry = +10%
 minimum_runway_length=2591
 
-air_resistance=45
+air_resistance=88
 
 sound=robin-pinnock-vickers-viscount.wav
 range=2945
@@ -91,13 +94,16 @@ EmptyImage[NE]=./images/vickers-vanguard-952-bea_NE.0.0
 # but players may want this option.
 obj=vehicle
 name=vickers-vanguard-952-piece
+ground_fuel_km=26.5
+cruise_altitude_meters=4572
+aux_fuel_per_hour=0
+fuel_ref_weight=57 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=turbine
 speed=663
 power=16540
-# Fuel: 5257 mL per km at 663 km/h (M: Vanguard, 4x Tyne; very high aspect ratio). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5257
+fuel_per_km=4582 # see New/ai/fuel/air-reaudit.md
 calibration_speed=663
 tractive_effort=32
 #gear=1
@@ -106,7 +112,7 @@ freight=Bucher
 # as being lower than that of the 953C: assume 14t
 payload=17
 # Guessed as being lower than the weight of an empty passenger aircraft
-weight=55
+weight=38.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=450584083
 upgrade_cost=225292042 # family recomputation: vickers-vanguard-952-2
@@ -135,7 +141,7 @@ max_loading_time=2800
 upgrade[0]=vickers-vanguard-952-piece
 upgrade[1]=vickers-vanguard-952-cool
 
-air_resistance=45
+air_resistance=97
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=2286
@@ -164,13 +170,16 @@ EmptyImage[NE]=./images/vickers-vanguard-952-bea_NE.0.0
 # This should be a Vanguard 951, not 952.
 obj=vehicle
 name=vickers-vanguard-952-cool
+ground_fuel_km=26.5
+cruise_altitude_meters=4572
+aux_fuel_per_hour=0
+fuel_ref_weight=58 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=turbine
 speed=663
 power=16540
-# Fuel: 5257 mL per km at 663 km/h (M: Vanguard, 4x Tyne; very high aspect ratio). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5257
+fuel_per_km=4663 # see New/ai/fuel/air-reaudit.md
 calibration_speed=663
 tractive_effort=32
 #gear=1
@@ -179,7 +188,7 @@ freight=fish
 # as being lower than that of the 953C: assume 14t
 payload=34
 # Guessed as being lower than the weight of an empty passenger aircraft
-weight=55
+weight=38.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=450584083
 upgrade_cost=225292042 # family recomputation: vickers-vanguard-952-2
@@ -208,7 +217,7 @@ max_loading_time=2800
 upgrade[0]=vickers-vanguard-952-piece
 upgrade[1]=vickers-vanguard-952-cool
 
-air_resistance=45
+air_resistance=99
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=2286

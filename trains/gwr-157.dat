@@ -2,16 +2,19 @@
 # See also Ahrons p. 210
 obj=vehicle
 name=gwr-157
+aux_fuel_per_hour=36500
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2497 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=135
 # Extrapolated
 power=243
 # Calculated from data given at Ahrons p. 266 with a loss factor of 0.79
-# Fuel: 9010 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 157 'Cobham' class; coal range at full bunker about 366 km.
-fuel_per_km=9010
-calibration_speed=135
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=366
 replenishment_seconds=5400
 tractive_effort=46

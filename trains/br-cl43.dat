@@ -1,15 +1,20 @@
 obj=vehicle
 name=BR-Class43
+force_output_ratio=100
+power_output_ratio=85
+aux_fuel_per_hour=16640
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=258 # fuel 2026-12-04: output boundary; 303 x 0.85 = 257.55, rounded 258
 engine_type=diesel
 smoke=Diesel
 speed=200
-gear=50
+gear=100
 power=1678
-# Fuel: 1836 mL per km at 200 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1836
+fuel_per_km=0 # fuel_per_km retired
 range=2451 # range: br-cl43; measured; high confidence; Dwell 1500 s. Tank of one power car, which is the unit the pakset models. Published capacity replaces the Type 5 band estimate.
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=200
+calibration_speed=0 # calibration_speed retired
 tractive_effort=80
 copyright=Kieron/Rollmaterial
 intro_year=1976
@@ -23,7 +28,7 @@ payload=150
 length=10
 brake_force=55
 rolling_resistance=13
-air_resistance=108
+air_resistance=404
 
 weight=70
 axles=4
@@ -197,16 +202,21 @@ EmptyImage[NE][12]=./locomotives/br-cl43-front-vt_NE.0.0
 
 obj=vehicle
 name=BR-Class43Rear
+force_output_ratio=100
+power_output_ratio=85
+aux_fuel_per_hour=16640
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=258 # fuel 2026-12-04: output boundary; 303 x 0.85 = 257.55, rounded 258
 engine_type=diesel
-gear=50
+gear=100
 smoke=Diesel
 speed=200
 power=1678
-# Fuel: 1836 mL per km at 200 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1836
+fuel_per_km=0 # fuel_per_km retired
 range=2451 # range: br-cl43; measured; high confidence; Dwell 1500 s. Tank of one power car, which is the unit the pakset models. Published capacity replaces the Type 5 band estimate.
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=200
+calibration_speed=0 # calibration_speed retired
 tractive_effort=80
 copyright=Kieron/Rollmaterial
 intro_year=1976
@@ -220,7 +230,7 @@ payload=150
 length=10
 brake_force=55
 rolling_resistance=13
-air_resistance=108
+air_resistance=404
 
 weight=70
 axles=4

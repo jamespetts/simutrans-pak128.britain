@@ -2,16 +2,18 @@
 obj=vehicle
 waytype=tram_track
 name=merryweather-standard-1
+air_resistance=492
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+aux_fuel_per_hour=7000 # aux: measured steam tram standby
+fuel_per_kwh=4420 # fuel recalibration 2026-12-03: STEAM-TRAM
 engine_type=steam
 smoke=Steam
 speed=12
 power=11
 # Maximum output: the Kitson no. 3's documented 42 hp duty rating, scaled by engine weight.
-# The steam sheet's power column holds the service average, not this maximum; see New/ai/fuel/steam-tram.md.
-# Fuel: 1600 g of coke per km in street service, 4.8 kg/h per sq ft of grate at 12 km/h.
-# Kinnear Clark, Tramways (1894), company coal accounts; see New/ai/fuel/steam-tram.md.
-fuel_per_km=1600
-calibration_speed=12
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 # Coal space: rear bunker, about 0.97 cubic metres for a three-unit body, 470 kg/m3 of lump coke.
 # Capacity 275 kg gives a coal range of 172 km at 1600 g/km. See New/ai/fuel/steam-tram.md.
 range=172

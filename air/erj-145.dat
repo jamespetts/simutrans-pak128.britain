@@ -2,6 +2,10 @@
 # http://www.airliners.net/aircraft-data/embraer-erj-145/198
 obj=vehicle
 name=erj-145
+ground_fuel_km=33.3
+cruise_altitude_meters=11278
+aux_fuel_per_hour=65236
+fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/73072
@@ -9,13 +13,12 @@ waytype=air
 engine_type=turbine
 speed=833
 power=11340
-# Fuel: 1744 mL per km at 833 km/h (S: ERJ-145 at 1,107 km sector: 1.55 kg/km, x0.90, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1744
+fuel_per_km=1505 # see New/ai/fuel/air-reaudit.md
 calibration_speed=833
 tractive_effort=63
 freight=Passagiere
 payload=50
-weight=12.1
+weight=12.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=319449899
 upgrade_cost=167769252
@@ -41,7 +44,7 @@ min_loading_time=2320
 max_loading_time=2320
 catering_level=1
 
-air_resistance=67
+air_resistance=18
 
 # http://www.embraercommercialjets.com.cn/AircraftPDF/E145_Performance.pdf
 minimum_runway_length=1380

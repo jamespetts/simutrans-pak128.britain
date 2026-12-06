@@ -1,18 +1,23 @@
 # https://railcar.co.uk/type/ac-cars-railbus/summary
 obj=vehicle
 name=ac-railbus
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2910
+air_resistance=581
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=273 # fuel recalibration 2026-12-03: D228-mechanical; fuel 2026-12-04: output boundary x0.50 (310 -> 155); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel
 # See the driving instructions here - max. 57.55mph
 # https://railcar.co.uk/type/ac-cars-railbus/numbering
 speed=92
 power=110
-# Fuel: 277 mL per km at 92 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=277
+fuel_per_km=0 # fuel_per_km retired
 range=2310 # range: ac-railbus; extrapolated; very low confidence; Dwell 600 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=600 # replenishment: 600 s diesel multiple unit; DERIVED
-calibration_speed=92
-gear=50
+calibration_speed=0 # calibration_speed retired
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (diesel-mechanical)
 tractive_effort=21
 copyright=JamesPetts
 intro_year=1958
@@ -31,15 +36,15 @@ weight=11.2
 axles=2
 cost=3690031
 upgrade_cost=1291511
-runningcost=22
-fixed_cost=10338
-initial_overhaul_cost=576921
-max_overhaul_cost=824201
+runningcost=34 # runningcost 2026-12-05: 22 -> 34 at MU traction premium 1.5305 (diesel); derived; applied
+fixed_cost=15822 # fixed_cost 2026-12-05: 10338 -> 15822 at MU traction premium 1.5305 (diesel); derived; applied
+initial_overhaul_cost=882956 # initial_overhaul_cost 2026-12-05: 576921 -> 882956 at MU traction premium 1.5305 (diesel); derived; applied
+max_overhaul_cost=1261408 # max_overhaul_cost 2026-12-05: 824201 -> 1261408 at MU traction premium 1.5305 (diesel); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=89 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 minimum_availability=88 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
-max_running_cost=26
+max_running_cost=40 # max_running_cost 2026-12-05: 26 -> 40 at MU traction premium 1.5305 (diesel); derived; applied
 overhaul_month_tenths=7
 # TODO: Find a suitable sound for this
 #sound=

@@ -1,6 +1,11 @@
 # See Ahrons p. 52 for details. 
 obj=vehicle
 name=LNWR-crewe-type
+aux_fuel_per_hour=18700
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4261 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=92
@@ -10,12 +15,11 @@ speed=92
 power=83
 # Calculated from data from Ahrons, p. 52
 # Loss factor set at 0.7
-# Fuel: 7690 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Crewe type.
-fuel_per_km=7690
+fuel_per_km=0 # fuel_per_km retired
 range=185 # range: lnwr-crewe-type; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=92
+calibration_speed=0 # calibration_speed retired
 tractive_effort=12
 copyright=James/jamespetts
 intro_year=1845

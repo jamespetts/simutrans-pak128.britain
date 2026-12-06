@@ -1,6 +1,10 @@
 # https://en.wikipedia.org/wiki/Boeing_247
 obj=vehicle
 name=boeing-247
+ground_fuel_km=7.3
+cruise_altitude_meters=7742
+aux_fuel_per_hour=0
+fuel_ref_weight=5 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/69994
@@ -8,8 +12,7 @@ waytype=air
 engine_type=petrol
 speed=304
 power=738
-# Fuel: 722 mL per km at 304 km/h (M: Boeing 247, 2x550 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=722
+fuel_per_km=664 # see New/ai/fuel/air-reaudit.md
 calibration_speed=304
 tractive_effort=7
 freight=Passagiere
@@ -18,8 +21,8 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=10
-weight=4.5
-air_resistance=40
+weight=4.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+air_resistance=49
 #length=8
 cost=14913540
 upgrade_cost=7456770
@@ -74,6 +77,10 @@ EmptyImage[NE]=./images/boeing-247_NE.0.0
 
 obj=vehicle
 name=boeing-247-mail
+ground_fuel_km=7.3
+cruise_altitude_meters=7742
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/69994
@@ -81,16 +88,15 @@ waytype=air
 engine_type=petrol
 speed=304
 power=738
-# Fuel: 722 mL per km at 304 km/h (M: Boeing 247, 2x550 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=722
+fuel_per_km=797 # see New/ai/fuel/air-reaudit.md
 calibration_speed=304
 tractive_effort=7
 freight=Post
 # Payload: 1750kg
 payload[0]=0
 payload[1]=1600
-weight=4.5
-air_resistance=40
+weight=4.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+air_resistance=59
 #length=8
 cost=22414720
 upgrade_cost=11207360

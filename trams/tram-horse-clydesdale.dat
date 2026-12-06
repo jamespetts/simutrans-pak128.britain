@@ -1,6 +1,12 @@
 # https://en.wikipedia.org/wiki/Clydesdale_horse
 obj=vehicle
 name=tram-horse-clydesdale-single
+air_resistance=64
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 speed=11
 gear=50
@@ -66,6 +72,12 @@ EmptyImage[NE]=./images/horse-clydesdale-single_NE.0.0
 
 obj=vehicle
 name=tram-horse-clydesdale-double
+air_resistance=71
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 speed=11
 gear=50

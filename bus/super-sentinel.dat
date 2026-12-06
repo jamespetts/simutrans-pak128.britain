@@ -5,6 +5,12 @@
 # Sentinels.
 obj=vehicle
 name=super-sentinel-bulk
+aux_fuel_per_hour=5510
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.8 t, length 4 units, freight Kohle, intro 1923, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1811 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -13,11 +19,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=6
 power=68
-# Fuel: 1600 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1600
+fuel_per_km=0 # fuel_per_km retired
 range=294 # range: Super-Sentinel steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: the Commercial Motor full description of the Super-Sentinel chassis cited in the 27 November 1923 show report ('We have already described the Super-Sentinel chassis in full in this journal') - find it in the Commercial Motor archive for June-November 1923; or the Sentinel Waggon Works (1920) Ltd catalogues via the Sentinel Drivers Club archive. The 20 November 1923 road test measures consumption only (325 lb over 55 miles). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=6.8
@@ -113,6 +118,12 @@ FreightImage[0][NE]=./images/super-sentinel-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=super-sentinel-long
+aux_fuel_per_hour=5510
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.8 t, length 4 units, freight Bretter, intro 1923, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1811 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -120,11 +131,10 @@ waytype=road
 freight=Bretter
 payload=6
 power=68
-# Fuel: 1600 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1600
+fuel_per_km=0 # fuel_per_km retired
 range=294 # range: Super-Sentinel steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: the Commercial Motor full description of the Super-Sentinel chassis cited in the 27 November 1923 show report ('We have already described the Super-Sentinel chassis in full in this journal') - find it in the Commercial Motor archive for June-November 1923; or the Sentinel Waggon Works (1920) Ltd catalogues via the Sentinel Drivers Club archive. The 20 November 1923 road test measures consumption only (325 lb over 55 miles). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=6.8
@@ -189,6 +199,12 @@ FreightImage[0][NE]=./images/super-sentinel-flat-loaded-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=super-sentinel-piece
+aux_fuel_per_hour=5510
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.8 t, length 4 units, freight Bucher, intro 1923, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1811 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -196,11 +212,10 @@ waytype=road
 freight=Bucher
 payload=8
 power=68
-# Fuel: 1600 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1600
+fuel_per_km=0 # fuel_per_km retired
 range=294 # range: Super-Sentinel steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: the Commercial Motor full description of the Super-Sentinel chassis cited in the 27 November 1923 show report ('We have already described the Super-Sentinel chassis in full in this journal') - find it in the Commercial Motor archive for June-November 1923; or the Sentinel Waggon Works (1920) Ltd catalogues via the Sentinel Drivers Club archive. The 20 November 1923 road test measures consumption only (325 lb over 55 miles). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=6.8
@@ -255,6 +270,12 @@ FreightImage[NE]=./images/super-sentinel-flat-loaded-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=super-sentinel-cool
+aux_fuel_per_hour=5510
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.8 t, length 4 units, freight meat, intro 1923, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1811 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -262,11 +283,10 @@ waytype=road
 freight=meat
 payload=15
 power=68
-# Fuel: 1600 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1600
+fuel_per_km=0 # fuel_per_km retired
 range=294 # range: Super-Sentinel steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: the Commercial Motor full description of the Super-Sentinel chassis cited in the 27 November 1923 show report ('We have already described the Super-Sentinel chassis in full in this journal') - find it in the Commercial Motor archive for June-November 1923; or the Sentinel Waggon Works (1920) Ltd catalogues via the Sentinel Drivers Club archive. The 20 November 1923 road test measures consumption only (325 lb over 55 miles). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=6.8
@@ -320,6 +340,12 @@ FreightImage[NE]=./images/super-sentinel-flat-loaded-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=super-sentinel-livestock
+aux_fuel_per_hour=5510
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.8 t, length 4 units, freight livestock, intro 1923, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1811 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -327,11 +353,10 @@ waytype=road
 freight=livestock
 payload=12
 power=68
-# Fuel: 1600 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1600
+fuel_per_km=0 # fuel_per_km retired
 range=294 # range: Super-Sentinel steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: the Commercial Motor full description of the Super-Sentinel chassis cited in the 27 November 1923 show report ('We have already described the Super-Sentinel chassis in full in this journal') - find it in the Commercial Motor archive for June-November 1923; or the Sentinel Waggon Works (1920) Ltd catalogues via the Sentinel Drivers Club archive. The 20 November 1923 road test measures consumption only (325 lb over 55 miles). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=6.8
@@ -377,6 +402,12 @@ EmptyImage[NE]=./images/super-sentinel-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=super-sentinel-tanker
+aux_fuel_per_hour=5510
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.8 t, length 4 units, freight Oel, intro 1923, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1811 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -385,11 +416,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=6
 power=68
-# Fuel: 1600 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1600
+fuel_per_km=0 # fuel_per_km retired
 range=294 # range: Super-Sentinel steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: the Commercial Motor full description of the Super-Sentinel chassis cited in the 27 November 1923 show report ('We have already described the Super-Sentinel chassis in full in this journal') - find it in the Commercial Motor archive for June-November 1923; or the Sentinel Waggon Works (1920) Ltd catalogues via the Sentinel Drivers Club archive. The 20 November 1923 road test measures consumption only (325 lb over 55 miles). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=6.8

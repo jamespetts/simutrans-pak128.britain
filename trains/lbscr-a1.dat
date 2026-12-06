@@ -1,5 +1,10 @@
 obj=vehicle
 name=LBSCR-A1
+aux_fuel_per_hour=17750
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2591 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=85
@@ -8,12 +13,11 @@ power=126
 # http://orion.math.iastate.edu/jdhsmith/term/slgblbsc.htm 
 # See also Ahrons p. 202
 # http://www.smileatyou.com/1/5/96/46/1-5-96-46-1.html
-# Fuel: 7700 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR A1 Class.
-fuel_per_km=7700
+fuel_per_km=0 # fuel_per_km retired
 range=132 # range: lbscr-a1; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=85
+calibration_speed=0 # calibration_speed retired
 tractive_effort=34
 copyright=Kieron
 intro_year=1872
@@ -116,18 +120,22 @@ EmptyImage[NE][5]=./locomotives/lbscr-a1-br_NE.0.0
 
 obj=vehicle
 name=LBSCR-A1X
+aux_fuel_per_hour=17750
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2368 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=85
 # Extrapolated
 power=134
 # http://en.wikipedia.org/wiki/LB%26SCR_A1_class
-# Fuel: 7470 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR A1X Class.
-fuel_per_km=7470
+fuel_per_km=0 # fuel_per_km retired
 range=137 # range: lbscr-a1; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=85
+calibration_speed=0 # calibration_speed retired
 tractive_effort=48
 copyright=Kieron
 intro_year=1911

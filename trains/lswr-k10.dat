@@ -1,16 +1,20 @@
 obj=vehicle
 name=LSWR-K10
+aux_fuel_per_hour=38000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2631 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=110
 # Extrapolated
 power=247
-# Fuel: 11820 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LSWR K10.
-fuel_per_km=11820
+fuel_per_km=0 # fuel_per_km retired
 range=430 # range: lswr-k10; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=110
+calibration_speed=0 # calibration_speed retired
 tractive_effort=88
 copyright=James/JamesPetts
 intro_year=1899

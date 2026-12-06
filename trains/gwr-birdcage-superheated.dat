@@ -2,16 +2,19 @@
 # http://www.greatwestern.org.uk/m_in_242.htm
 obj=vehicle
 name=gwr-birdcage-superheated
+aux_fuel_per_hour=38860
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2032 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=98
 # Extrapolated
 power=306
 # https://en.wikipedia.org/wiki/GWR_3600_Class
-# Fuel: 11110 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 3600 'Birdcage' (s'heated); coal range at full bunker about 270 km.
-fuel_per_km=11110
-calibration_speed=98
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=270
 replenishment_seconds=5400
 tractive_effort=85

@@ -1,16 +1,20 @@
 obj=vehicle
 name=gwr-swindon-railcar
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=3370
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=282 # fuel recalibration 2026-12-03: D235-mechanical; fuel 2026-12-04: output boundary x0.50 (320 -> 160); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel
 speed=112
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (diesel-mechanical)
 # http://www.greatwestern.org.uk/aec3.htm
 power=154
-# Fuel: 329 mL per km at 112 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=329
+fuel_per_km=0 # fuel_per_km retired
 range=2487 # range: gwr-swindon-railcar; measured; medium confidence; Dwell 600 s. The underlying historical source for the 180 gallon annotation is not recorded in the pakset, hence medium confidence.
 replenishment_seconds=600 # replenishment: 600 s diesel multiple unit; DERIVED
-calibration_speed=112
+calibration_speed=0 # calibration_speed retired
 tractive_effort=28
 copyright=Kieron/JamesPetts
 intro_year=1940
@@ -29,15 +33,15 @@ weight=33.1
 axles=4
 cost=4253225
 upgrade_cost=1275968
-runningcost=14
-fixed_cost=6649
-initial_overhaul_cost=371022
-max_overhaul_cost=530089
+runningcost=21 # runningcost 2026-12-05: 14 -> 21 at MU traction premium 1.5305 (diesel); derived; applied
+fixed_cost=10176 # fixed_cost 2026-12-05: 6649 -> 10176 at MU traction premium 1.5305 (diesel); derived; applied
+initial_overhaul_cost=567835 # initial_overhaul_cost 2026-12-05: 371022 -> 567835 at MU traction premium 1.5305 (diesel); derived; applied
+max_overhaul_cost=811281 # max_overhaul_cost 2026-12-05: 530089 -> 811281 at MU traction premium 1.5305 (diesel); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=89 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 minimum_availability=88 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
-max_running_cost=16
+max_running_cost=24 # max_running_cost 2026-12-05: 16 -> 24 at MU traction premium 1.5305 (diesel); derived; applied
 overhaul_month_tenths=5
 sound=laurie-gwr-railcar.wav
 
@@ -49,7 +53,7 @@ min_loading_time=25
 max_loading_time=90
 comfort[0]=0
 comfort[1]=115
-air_resistance=112
+air_resistance=597
 
 staff[2]=1
 

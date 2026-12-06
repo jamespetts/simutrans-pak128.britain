@@ -1,5 +1,10 @@
 obj=vehicle
 name=GWR-Hall
+aux_fuel_per_hour=53660
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1826 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 # Slower than the Saint because of the smaller drivers.
@@ -12,10 +17,8 @@ speed=137
 # by in-game tests adjusted for by gradient. That is to be preferred
 # given the better efficiency given. 
 power=410
-# Fuel: 10940 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 4900 Hall Class; coal range at full bunker about 557 km.
-fuel_per_km=10940
-calibration_speed=137
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=557
 replenishment_seconds=5400
 tractive_effort=121
@@ -101,6 +104,7 @@ EmptyImage[NE][3]=./locomotives/gwr-hall-modified-br-revised_NE.0.0
 
 obj=vehicle
 name=GWR-Hall-Tender
+air_resistance=595
 speed=137
 power=0
 copyright=James

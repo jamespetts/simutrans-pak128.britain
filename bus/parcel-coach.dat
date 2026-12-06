@@ -2,6 +2,7 @@
 # These were only for mail, not passengers
 obj=vehicle
 name=ParcelCoach
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 1.3 t, length 4 units, freight Post, intro 1883. ESTIMATE: coach body behind the horse team
 copyright=James/jamespetts
 waytype=road
 freight=Post
@@ -27,7 +28,7 @@ intro_year=1883
 intro_month=11
 retire_year=1912
 retire_month=3
-rolling_resistance=115
+rolling_resistance=75
 brake_force=1
 
 min_loading_time=60

@@ -1,15 +1,20 @@
 obj=vehicle
 name=Sheffield-VosslohTramtrain(Front)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16670
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # https://en.wikipedia.org/wiki/British_Rail_Class_399
 # Tractive and brake forces calculated from acceleration
 # 4 doors, total weight 66t
 power=290
-# Fuel: 3295 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3295
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=32
 brake_force=20
 copyright=James
@@ -65,14 +70,19 @@ EmptyImage[NE]=./images/sheffield-vossloh-tramtrain-front.1.3
 ---
 obj=vehicle
 name=Sheffield-VosslohTramtrain(Middle)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16670
+air_resistance=438
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # https://en.wikipedia.org/wiki/British_Rail_Class_399
 power=290
-# Fuel: 3295 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3295
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=32
 brake_force=40
 copyright=James
@@ -127,14 +137,19 @@ EmptyImage[NE]=./images/sheffield-vossloh-tramtrain-middle.1.3
 ---
 obj=vehicle
 name=Sheffield-VosslohTramtrain(Rear)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16670
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=100
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # https://en.wikipedia.org/wiki/British_Rail_Class_399
 power=290
-# Fuel: 3295 Wh per km at 100 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3295
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=32
 brake_force=20
 copyright=James

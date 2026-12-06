@@ -1,14 +1,17 @@
 obj=vehicle
 name=LSWR-D15
+aux_fuel_per_hour=53660
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2576 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=147
 # Extrapolated
 power=343
-# Fuel: 12030 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LSWR D15; coal range at full bunker about 341 km.
-fuel_per_km=12030
-calibration_speed=147
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=341
 replenishment_seconds=5400
 tractive_effort=99

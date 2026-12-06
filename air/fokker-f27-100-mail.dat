@@ -1,12 +1,14 @@
 obj=vehicle
 name=fokker-f27-100-mail
+ground_fuel_km=17.5
+aux_fuel_per_hour=0
+fuel_ref_weight=18 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=437
 power=2386
-# Fuel: 1437 mL per km at 437 km/h (M: F27-100, 2x Dart RDa.6). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1437
+fuel_per_km=1936 # see New/ai/fuel/air-reaudit.md
 calibration_speed=437
 tractive_effort=10
 #gear=1
@@ -14,7 +16,7 @@ freight=Post
 #payload 5.25t
 payload[0]=0
 payload[1]=5250
-weight=12
+weight=11.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 cost=124136852
 upgrade_cost=62068426
 runningcost=0
@@ -36,7 +38,7 @@ retire_month=6
 min_loading_time=2000
 max_loading_time=2000
 
-air_resistance=45
+air_resistance=70
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=1755

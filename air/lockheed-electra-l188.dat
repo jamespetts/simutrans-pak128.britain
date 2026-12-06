@@ -3,14 +3,18 @@
 # http://www.wattsmedia.com/1968/images/l188tech.jpg
 obj=vehicle
 name=lockheed-electra-l188
+air_resistance=72
+ground_fuel_km=24.1
+cruise_altitude_meters=8656
+aux_fuel_per_hour=0
+fuel_ref_weight=35 # see New/ai/fuel/air-reaudit.md
 copyright=niltondc
 # https://3dwarehouse.sketchup.com/model/6238a084882d848823ec80b94592ceeb/Lockheed-L188-Electra-II
 waytype=air
 engine_type=turbine
 speed=602
 power=11200
-# Fuel: 2743 mL per km at 602 km/h (M: L-188 Electra, 4x501-D13). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=2743
+fuel_per_km=3216 # see New/ai/fuel/air-reaudit.md
 calibration_speed=602
 tractive_effort=43
 freight=Passagiere
@@ -24,7 +28,7 @@ payload[1]=0
 payload[2]=60
 payload[3]=0
 payload[4]=14
-weight=26.0
+weight=26.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=284667345
 upgrade_cost=8539960
@@ -89,14 +93,18 @@ EmptyImage[NE]=./images/lockheed-electra-l188_NE.0.0
 
 obj=vehicle
 name=lockheed-electra-l188-high-density
+air_resistance=74
+ground_fuel_km=24.1
+cruise_altitude_meters=8656
+aux_fuel_per_hour=0
+fuel_ref_weight=36 # see New/ai/fuel/air-reaudit.md
 copyright=niltondc
 # https://3dwarehouse.sketchup.com/model/6238a084882d848823ec80b94592ceeb/Lockheed-L188-Electra-II
 waytype=air
 engine_type=turbine
 speed=602
 power=11200
-# Fuel: 2743 mL per km at 602 km/h (M: L-188 Electra, 4x501-D13). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=2743
+fuel_per_km=3308 # see New/ai/fuel/air-reaudit.md
 calibration_speed=602
 tractive_effort=43
 freight=Passagiere
@@ -108,7 +116,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=98
-weight=26.0
+weight=26.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=363167311
 upgrade_cost=10895080

@@ -1,5 +1,8 @@
 obj=vehicle
 name=POSuperEuropeanMixed
+aux_fuel_per_hour=214732
+water_resistance=279735
+fuel_ref_weight=20670 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=diesel

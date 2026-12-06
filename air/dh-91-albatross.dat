@@ -3,6 +3,11 @@
 # https://oldmachinepress.com/2015/12/30/de-havilland-dh-91-albatross/
 obj=vehicle
 name=dh-91-albatross
+air_resistance=95
+ground_fuel_km=8.1
+cruise_altitude_meters=6553
+aux_fuel_per_hour=0
+fuel_ref_weight=12 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/75762
@@ -10,8 +15,7 @@ waytype=air
 engine_type=petrol
 speed=338
 power=1411
-# Fuel: 899 mL per km at 338 km/h (M: DH.91 Albatross, 4x Gipsy Six). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=899
+fuel_per_km=1275 # see New/ai/fuel/air-reaudit.md
 calibration_speed=338
 tractive_effort=11
 freight=Passagiere
@@ -21,7 +25,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=22
-weight=9.6
+weight=9.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=53164308
 upgrade_cost=26582154
@@ -75,19 +79,23 @@ EmptyImage[NE]=./images/dh-91-albatross_NE.0.0
 
 obj=vehicle
 name=dh-91-albatross-mail
+air_resistance=111
+ground_fuel_km=8.1
+cruise_altitude_meters=6553
+aux_fuel_per_hour=0
+fuel_ref_weight=14 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=petrol
 speed=338
 power=1568
-# Fuel: 899 mL per km at 338 km/h (M: DH.91 Albatross, 4x Gipsy Six). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=899
+fuel_per_km=1487 # see New/ai/fuel/air-reaudit.md
 calibration_speed=338
 tractive_effort=16
 freight=Post
 payload[0]=0
 payload[1]=3500
-weight=9.6
+weight=9.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=79515330
 upgrade_cost=39757665

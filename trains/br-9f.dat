@@ -1,5 +1,10 @@
 obj=vehicle
 name=BR-9F
+aux_fuel_per_hour=86000
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1760 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=110
@@ -8,10 +13,8 @@ speed=110
 # efficiency, which is not accurate, so extrapolated on the basis of 
 # 7% thermal efficiency instead.
 power=601
-# Fuel: 23020 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for BR 9F; coal range at full bunker about 309 km.
-fuel_per_km=23020
-calibration_speed=110
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=309
 replenishment_seconds=5400
 tractive_effort=176

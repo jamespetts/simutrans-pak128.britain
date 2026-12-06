@@ -1,14 +1,16 @@
 obj=vehicle
 name=LMS-Stanier-7P
+aux_fuel_per_hour=113750
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1939 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=160
 # Extrapolated
 power=777
-# Fuel: 15870 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Princess Coronation; coal range at full bunker about 643 km.
-fuel_per_km=15870
-calibration_speed=160
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=643
 replenishment_seconds=5400
 tractive_effort=180
@@ -39,7 +41,7 @@ minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on 
 max_running_cost=30
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
-air_resistance=108
+air_resistance=752
 increase_maintenance_after_years=14
 years_before_maintenance_max_reached=10
 
@@ -75,15 +77,18 @@ EmptyImage[NE][1]=./locomotives/lms-stanier-7p-blue_NE.0.0
 
 obj=vehicle
 name=LMS-Stanier-7P-non-streamlined
+aux_fuel_per_hour=113750
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1939 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=160
 # Extrapolated
 power=773
-# Fuel: 15870 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Princess Coronation; coal range at full bunker about 643 km.
-fuel_per_km=15870
-calibration_speed=160
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=643
 replenishment_seconds=5400
 tractive_effort=180

@@ -2,6 +2,11 @@
 # http://www.pa-mar.net/rpg/pulp/vehicles/junkers_f13a.html
 obj=vehicle
 name=junkers-f13
+air_resistance=35
+ground_fuel_km=3.8
+cruise_altitude_meters=5000
+aux_fuel_per_hour=0
+fuel_ref_weight=1 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-0
 # https://www.blendswap.com/blends/view/68180
@@ -9,8 +14,7 @@ waytype=air
 engine_type=petrol
 speed=160
 power=126
-# Fuel: 188 mL per km at 160 km/h (M: Junkers F.13, 1x126 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=188
+fuel_per_km=189 # see New/ai/fuel/air-reaudit.md
 calibration_speed=160
 tractive_effort=2
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=4
-weight=1.1
+weight=1.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=3427611
 upgrade_cost=1713806
@@ -73,20 +77,24 @@ EmptyImage[NE]=./images/junkers-f13_NE.0.0
 
 obj=vehicle
 name=junkers-f13-mail
+air_resistance=71
+ground_fuel_km=3.8
+cruise_altitude_meters=5000
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=petrol
 speed=160
 power=126
-# Fuel: 188 mL per km at 160 km/h (M: Junkers F.13, 1x126 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=188
+fuel_per_km=378 # see New/ai/fuel/air-reaudit.md
 calibration_speed=160
 tractive_effort=2
 freight=Post
 # Max. payload 500kg
 payload[0]=0
 payload[1]=650
-weight=1.1
+weight=1.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=5222161
 upgrade_cost=2611081

@@ -3,16 +3,19 @@
 # https://en.wikipedia.org/wiki/GWR_2021_Class
 obj=vehicle
 name=gwr-2021
+aux_fuel_per_hour=26960
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2447 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=82
 power=197
 # Calculated using data from: https://en.wikipedia.org/wiki/GWR_2021_Class
 # assuming boiler pressure of 150psi and loss factor of 0.8.
-# Fuel: 11740 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 2021 Class; coal range at full bunker about 239 km.
-fuel_per_km=11740
-calibration_speed=82
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=239
 replenishment_seconds=5400
 tractive_effort=72

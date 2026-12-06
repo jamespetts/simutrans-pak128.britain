@@ -2,14 +2,18 @@
 # http://www.varig-airlines.com/en/constellation.htm
 obj=vehicle
 name=lockheed-l1049-g-super-constellation
+air_resistance=170
+ground_fuel_km=13.1
+cruise_altitude_meters=6888
+aux_fuel_per_hour=0
+fuel_ref_weight=56 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/uff46f999-2374-451e-9d33-b691db43a7fc/Lockheed-L-1049G-Super-Constellation-QANTAS-1957
 waytype=air
 engine_type=petrol
 speed=547
 power=9696
-# Fuel: 4133 mL per km at 547 km/h (M: L-1049G, 4x3,250 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4133
+fuel_per_km=5939 # see New/ai/fuel/air-reaudit.md
 calibration_speed=547
 tractive_effort=69
 freight=Passagiere
@@ -18,7 +22,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=62
-weight=36.1
+weight=31.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=152357113
 upgrade_cost=4570754
@@ -79,14 +83,18 @@ EmptyImage[NE]=./images/lockheed-l1049-g-super-constellation_NE.0.0
 
 obj=vehicle
 name=lockheed-l1049-g-super-constellation-high-density
+air_resistance=179
+ground_fuel_km=13.1
+cruise_altitude_meters=6888
+aux_fuel_per_hour=0
+fuel_ref_weight=59 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/uff46f999-2374-451e-9d33-b691db43a7fc/Lockheed-L-1049G-Super-Constellation-QANTAS-1957
 waytype=air
 engine_type=petrol
 speed=547
 power=9696
-# Fuel: 4133 mL per km at 547 km/h (M: L-1049G, 4x3,250 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4133
+fuel_per_km=6257 # see New/ai/fuel/air-reaudit.md
 calibration_speed=547
 tractive_effort=69
 freight=Passagiere
@@ -94,7 +102,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=0
 payload[3]=95
-weight=36.1
+weight=31.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=220568190
 upgrade_cost=6617026

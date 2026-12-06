@@ -4,6 +4,13 @@
 # 8ft wide
 obj=vehicle
 name=MCWQ1
+power_output_ratio=84 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=4000
+air_resistance=450 # 0.6125 x 7.344 x 100 = 449.8, rounded to 450; is_tall=1, tare 10.1 t, length 6 units, freight Passagiere, intro 1948, electric. ESTIMATE: double-deck trolleybus body; booms add lit
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1108 # fuel 2026-12-04: output boundary; 1389 x 0.80 = 1111.2, rounded 1111; fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=electric
@@ -14,11 +21,10 @@ speed=55
 # Trolleybuses generally had only 1 motor:
 # http://www.ltmcollection.org/museum/object/link.html?_IXMAXHITS_=1&IXinv=1981/528&IXexpand=designservice	
 power=89
-# Fuel: 1400 Wh per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
-calibration_speed=55
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=65
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.7980 (trolleybus service calibration 0.798 from the 1949 Commercial Motor Road Test No. 370 Sunbeam F4.SD at 10.25 t, 0-20 mph in 6.4 s)
 weight=10.1
 axles=3
 length=6

@@ -1,21 +1,23 @@
 # http://www.airliners.net/aircraft-data/fokker-f-27-fairchild-f-27-fh-227/217
 obj=vehicle
 name=Fokker-F27-500
+ground_fuel_km=19.6
+aux_fuel_per_hour=0
+fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
 copyright=Sky KoreSCL
 # https://3dwarehouse.sketchup.com/model/4200da53-9aa6-4fb8-9097-c925b21f0266/Aeronor-Chile-CC-CBS-Fokker-F-27-Friendship-1981
 waytype=air
 engine_type=turbine
 speed=490
 power=2850
-# Fuel: 1437 mL per km at 490 km/h (M: F27-500, 2x Dart Mk 536). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1437
+fuel_per_km=1828 # see New/ai/fuel/air-reaudit.md
 calibration_speed=490
 tractive_effort=10
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=52
-weight=12
+weight=12.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=167999309
 upgrade_cost=4079019
@@ -45,7 +47,7 @@ max_loading_time=1000
 
 catering_level=2
 
-air_resistance=45
+air_resistance=53
 
 # http://www.brinkley.cc/AC/f275.htm
 minimum_runway_length=1189
@@ -75,20 +77,22 @@ EmptyImage[NE]=./images/fokker-f27-500_NE.0.0
 
 obj=vehicle
 name=Fokker-F27-500-high-density
+ground_fuel_km=19.6
+aux_fuel_per_hour=0
+fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
 copyright=Sky KoreSCL
 # https://3dwarehouse.sketchup.com/model/4200da53-9aa6-4fb8-9097-c925b21f0266/Aeronor-Chile-CC-CBS-Fokker-F-27-Friendship-1981
 waytype=air
 engine_type=turbine
 speed=490
 power=1425
-# Fuel: 1437 mL per km at 490 km/h (M: F27-500, 2x Dart Mk 536). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1437
+fuel_per_km=1828 # see New/ai/fuel/air-reaudit.md
 calibration_speed=490
 tractive_effort=10
 freight=Passagiere
 payload[0]=0
 payload[1]=60
-weight=12
+weight=12.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=167999309
 upgrade_cost=4617989
@@ -117,7 +121,7 @@ max_loading_time=1000
 
 catering_level=1
 
-air_resistance=45
+air_resistance=53
 
 # http://www.brinkley.cc/AC/f275.htm
 minimum_runway_length=1189

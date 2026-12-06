@@ -1,12 +1,16 @@
 obj=vehicle
 name=BR-Class90(GNER)
+aux_fuel_per_hour=32840
+air_resistance=456
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1282 # fuel recalibration 2026-12-03: AC-LEGACY
 engine_type=electric
 speed=175
 gear=130
-power=5860
-# Fuel: 16396 Wh per km at 175 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=16396
-calibration_speed=175
+power=3730
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron
 intro_year=1987
 intro_month=1
@@ -37,13 +41,17 @@ EmptyImage[NE]=./images/br-cl90-gner.0.7
 --
 obj=vehicle
 name=BR-Class90(NationalExpress)
+aux_fuel_per_hour=32840
+air_resistance=456
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1282 # fuel recalibration 2026-12-03: AC-LEGACY
 engine_type=electric
 speed=175
 gear=130
-power=5860
-# Fuel: 16396 Wh per km at 175 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=16396
-calibration_speed=175
+power=3730
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron
 intro_year=1987
 intro_month=1

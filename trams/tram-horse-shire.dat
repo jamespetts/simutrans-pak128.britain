@@ -2,6 +2,12 @@
 # http://www.cotebrookshirehorses.co.uk/p/207/shire_horse_history
 obj=vehicle
 name=tram-horse-shire-single
+air_resistance=64
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 speed=10
 gear=57
@@ -67,6 +73,12 @@ EmptyImage[NE]=./images/horse-shire-single_NE.0.0
 
 obj=vehicle
 name=tram-horse-shire-double
+air_resistance=71
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 # Max. speed given for Bristol horse tramways is 6mph:
 # http://en.wikipedia.org/wiki/File:Bristol_tram_model_arp.jpg

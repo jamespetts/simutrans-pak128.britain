@@ -1,13 +1,18 @@
 obj=vehicle
 name=Sheffield-Supertram(Front)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16670
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # http://en.wikipedia.org/wiki/Siemens-Duewag_Supertram
 power=277
-# Fuel: 3935 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3935
-calibration_speed=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=19
 copyright=James
 intro_year=1992
@@ -65,16 +70,21 @@ EmptyImage[NE]=./images/sheffield-supertram-front.1.3
 ---
 obj=vehicle
 name=Sheffield-Supertram(Middle)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16670
+air_resistance=438
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # http://en.wikipedia.org/wiki/Siemens-Duewag_Supertram
 # acceleration 1.3, decceleration 1.5
 # http://web.archive.org/web/20160303170204/http://www.supertram.com/uploads/vehicleinfo.pdf
 power=554
-# Fuel: 7869 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=7869
-calibration_speed=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=38
 copyright=James
 intro_year=1992
@@ -128,14 +138,19 @@ EmptyImage[NE]=./images/sheffield-supertram-middle.1.3
 ---
 obj=vehicle
 name=Sheffield-Supertram(Rear)
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16670
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # http://en.wikipedia.org/wiki/Siemens-Duewag_Supertram
 power=277
-# Fuel: 3935 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3935
-calibration_speed=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=19
 copyright=James
 intro_year=1992

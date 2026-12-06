@@ -1,12 +1,16 @@
 obj=vehicle
 name=BR-Class91
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=40600
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: AC-LEGACY; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=225
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=4700
-# Fuel: 16069 Wh per km at 225 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=16069
-calibration_speed=225
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron/Rollmaterial
 intro_year=1988
 intro_month=1
@@ -18,7 +22,7 @@ payload=0
 length=11
 brake_force=65
 rolling_resistance=13
-air_resistance=108
+air_resistance=417
 
 weight=84
 axles=4

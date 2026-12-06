@@ -2,18 +2,22 @@
 # http://en.wikipedia.org/wiki/Dinorwic_Alice_Class
 obj=vehicle
 name=Hunslet-Alice
+aux_fuel_per_hour=4200
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4105 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=40
 # Extrapolated
 power=13
 # https://www.bala-lake-railway.co.uk/stock/Alice/alice.html
-# Fuel: 2750 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Hunslet 'Alice' Class.
-fuel_per_km=2750
+fuel_per_km=0 # fuel_per_km retired
 range=189 # range: ng-hunslet-alice; extrapolated; very low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=1200 # replenishment: 1200 s narrow-gauge steam; ESTIMATE rung 4
-calibration_speed=40
+calibration_speed=0 # calibration_speed retired
 tractive_effort=11
 copyright=James/jamespetts
 # See Ffestiniog illustrated stock list p. 40

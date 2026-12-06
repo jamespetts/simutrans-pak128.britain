@@ -2,16 +2,20 @@
 # See also Ahrons p. 9
 obj=vehicle
 name=lancashire-witch
+aux_fuel_per_hour=21600
+air_resistance=470
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=9520 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=25
 power=20
-# Fuel: 17280 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Lancashire Witch.
-fuel_per_km=17280
+fuel_per_km=0 # fuel_per_km retired
 range=61 # range: lancashire-witch; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=25
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 copyright=Kieron/JamesPetts
 intro_year=1828
@@ -61,6 +65,12 @@ EmptyImage[NE]=./locomotives/lancashire-witch_NE.0.0
 
 obj=vehicle
 name=lancashire-witch-tender
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=25
 copyright=Kieron/JamesPetts

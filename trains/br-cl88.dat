@@ -1,15 +1,31 @@
-# TODO: In reality, these are bi-mode vehicles.
-# Make this electro-diesel when bi-mode capability is added to the code.
+# Stadler Class 88 dual-mode (electric / diesel-electric) Bo'Bo' locomotive for Direct
+# Rail Services, the UKDUAL development of the Class 68. Ten built 2015-2016, in
+# service from 2017. Electric 4,000 kW at the rail under 25 kV AC; Caterpillar C27
+# diesel 708 kW at the engine shaft; 160 km/h; 317 kN starting tractive effort.
+# Spec: Stadler UKDUAL data sheet LUKDUALBRLLDRS0816e
+# (https://www.stadlerrail.com/api/docs/x/8ce7408fec/class88_en.pdf).
+# Bi-mode conversion 2026-12-05 [USER-DIRECTION:2026-12-05]: the engine's multi-mode
+# arrays replace the electric-only fields. Derivations, the fuel-tank conflict and
+# the residual range issue: New/ai/fuel/auxiliary-rates-land.md section 5 and
+# New/ai/consistency-anomalies.md A33.
 obj=vehicle
 name=BR-Class88
-engine_type=electric
-speed=160
-power=4700
-# Fuel: 14704 Wh per km at 160 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=14704
-calibration_speed=160
+power_output_ratio=100, 85 # electric power is at the rail (100); diesel 708 kW is at the engine shaft, 0.85 shaft-to-rail
+aux_fuel_per_hour=35000, 9285 # electric 0.008 x 4000 + 3 = 35.0 kW = 35000 Wh/h; diesel idle 9.285 L/h at 708 kW by the blended locomotive law = 9285 mL/h (auxiliary-rates-land.md section 5)
+air_resistance=626
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35, 0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1316, 240 # electric: rail-boundary 1316 Wh/rail kWh; diesel: 200 g/kWh / 0.835 kg/L = 239.5 -> 240 mL per engine-output kWh, the Class 93/99 D200-electric value
+engine_type=electric, diesel
+smoke=Diesel-light
+speed=160, 160
+power=4000, 708
+fuel_per_km=0 # fuel_per_km retired
+range=0, 805 # range[diesel]: the operator's real-duty range (500 miles, DRS); the 2,500 L tank at the 3,106 mL/km service rate; the engine's reference charge models a smaller tank, the accepted range/tank residual (pass-2026-12-04 section 3.2)
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
+calibration_speed=0 # calibration_speed retired
 tractive_effort=317
-gear=80
+gear=100, 100 # gear 2026-12-04: 1.0000 at rail (electric) and literal (diesel); the diesel shaft-to-rail loss is in power_output_ratio=85
 copyright=James
 intro_year=2014
 intro_month=2
@@ -24,21 +40,23 @@ weight=86
 axles=4
 cost=103922425
 upgrade_cost=36372849
-runningcost=18
-fixed_cost=18926
-initial_overhaul_cost=3388248
-max_overhaul_cost=3388248
+runningcost=30 # runningcost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
+fixed_cost=31214 # fixed_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
+initial_overhaul_cost=5588163 # initial_overhaul_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
+max_overhaul_cost=5588163 # max_overhaul_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
 overhauls_before_max_cost=0
 max_distance_between_overhauls=13799
 starting_availability=92 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=33 # max_running_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
 overhaul_month_tenths=8
 sound=video47-class-92.wav
 
 can_lead_from_rear=0
 bidirectional=1
-way_constraint_permissive[2]=2
+
+# The 25 kV AC overhead restriction applies only while the electric mode is active.
+way_constraint_permissive_mode[0][2]=2
 
 # Unknown
 Constraint[Prev][0]=none

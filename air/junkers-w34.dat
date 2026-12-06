@@ -2,6 +2,11 @@
 # http://www.wehrmacht-history.com/luftwaffe/transports/junkers-w-34-transport.htm
 obj=vehicle
 name=junkers-w34
+air_resistance=50
+ground_fuel_km=4.6
+cruise_altitude_meters=6300
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-0
 # https://www.blendswap.com/blends/view/68261
@@ -9,8 +14,7 @@ waytype=air
 engine_type=petrol
 speed=190
 power=298
-# Fuel: 319 mL per km at 190 km/h (M: Junkers W.34, 1x300 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=319
+fuel_per_km=378 # see New/ai/fuel/air-reaudit.md
 calibration_speed=190
 tractive_effort=4
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=6
-weight=1.9
+weight=1.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=5206012
 upgrade_cost=2603006
@@ -75,20 +79,24 @@ EmptyImage[NE]=./images/junkers-w34_NE.0.0
 
 obj=vehicle
 name=junkers-w34-mail
+air_resistance=50
+ground_fuel_km=4.6
+cruise_altitude_meters=6300
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=petrol
 speed=190
 power=298
-# Fuel: 319 mL per km at 190 km/h (M: Junkers W.34, 1x300 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=319
+fuel_per_km=378 # see New/ai/fuel/air-reaudit.md
 calibration_speed=190
 tractive_effort=4
 freight=Post
 # Max. payload for cargo not given
 payload[0]=0
 payload[1]=1100
-weight=1.9
+weight=1.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=8805206
 upgrade_cost=4402603

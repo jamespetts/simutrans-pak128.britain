@@ -1,6 +1,11 @@
 # http://www.gwr.org.uk/no440s.html
 obj=vehicle
 name=GWR-City
+aux_fuel_per_hour=39290
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2266 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=150
@@ -12,10 +17,8 @@ speed=150
 # 300kW for 102.3mph or 241kW for 92mph
 power=300
 # http://en.wikipedia.org/wiki/GWR_3700_Class
-# Fuel: 9060 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 3700 'City'; coal range at full bunker about 504 km.
-fuel_per_km=9060
-calibration_speed=150
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=504
 replenishment_seconds=5400
 tractive_effort=79

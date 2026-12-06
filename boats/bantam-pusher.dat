@@ -1,5 +1,8 @@
 obj=vehicle
 name=BantamPusher
+aux_fuel_per_hour=1488
+water_resistance=1
+fuel_ref_weight=60 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 engine_type=diesel
 smoke=Diesel
 speed=8
@@ -18,7 +21,7 @@ length=2
 
 weight=10
 cost=1023439
-upgrade_cost=4037233 # family recomputation: bantampusher
+upgrade_cost=1023439 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 1023439; bound not a measurement; measured bill still outstanding
 runningcost=0 # family recomputation: bantampusher
 fixed_cost=292 # family recomputation: bantampusher
 initial_overhaul_cost=204688 # family recomputation: bantampusher

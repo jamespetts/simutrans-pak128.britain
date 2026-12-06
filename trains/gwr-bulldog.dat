@@ -1,6 +1,11 @@
 # http://www.gwr.org.uk/no440s.html
 obj=vehicle
 name=GWR-Bulldog
+aux_fuel_per_hour=38750
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2368 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=127
@@ -8,10 +13,8 @@ speed=127
 power=282
 # Calculated using figures from: http://orion.math.iastate.edu/jdhsmith/term/slgbgw.htm
 # Loss factor set to 0.8. See also: http://www.gwr.org.uk/no440s.html
-# Fuel: 10490 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 3300 'Bulldog'; coal range at full bunker about 436 km.
-fuel_per_km=10490
-calibration_speed=127
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=436
 replenishment_seconds=5400
 tractive_effort=90

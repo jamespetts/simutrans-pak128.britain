@@ -2,16 +2,19 @@
 # Little data available, so assume a goods version of the 157 "Sharp" class with 5ft0 wheels
 obj=vehicle
 name=gwr-131
+aux_fuel_per_hour=26750
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2846 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=82
 # Extrapolated
 power=171
 # Assumed to be an 0-6-0 version of the 157 "Sharp" class class with 5ft0 wheels
-# Fuel: 11660 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 131 Class; coal range at full bunker about 283 km.
-fuel_per_km=11660
-calibration_speed=82
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=283
 replenishment_seconds=5400
 tractive_effort=45

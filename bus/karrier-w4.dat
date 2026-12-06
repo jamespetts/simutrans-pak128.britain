@@ -1,5 +1,12 @@
 obj=vehicle
 name=karrier-w4
+power_output_ratio=84 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=4000
+air_resistance=450 # 0.6125 x 7.344 x 100 = 449.8, rounded to 450; is_tall=1, tare 7.5 t, length 5 units, freight Passagiere, intro 1942, electric. ESTIMATE: double-deck trolleybus body; booms add litt
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1108 # fuel 2026-12-04: output boundary; 1389 x 0.80 = 1111.2, rounded 1111; fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts
 waytype=road
 engine_type=electric
@@ -8,11 +15,10 @@ payload=56
 overcrowded_capacity=4
 speed=48
 power=63
-# Fuel: 1250 Wh per km at 48 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1250
-calibration_speed=48
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=35
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.7980 (trolleybus service calibration 0.798 from the 1949 Commercial Motor Road Test No. 370 Sunbeam F4.SD at 10.25 t, 0-20 mph in 6.4 s)
 weight=7.5
 axles=2
 length=5

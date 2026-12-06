@@ -1,15 +1,18 @@
 # http://www.dalmadan.com/?p=1240
 obj=vehicle
 name=PSChevalier
+aux_fuel_per_hour=38321
+water_resistance=46717
+fuel_ref_weight=500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=jamespetts
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_b.wav
 speed=25
-power=600
+power=336 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 10148 g per km at 25 km/h. Basis and sources: New/ai/fuel/water.md
-fuel_per_km=10148
+fuel_per_km=18266 # cruise burn at speed and fuel_ref_weight
 calibration_speed=25
 freight=Passagiere
 payload[0]=0

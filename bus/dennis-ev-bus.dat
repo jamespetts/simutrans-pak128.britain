@@ -1,6 +1,13 @@
 # http://web.archive.org/web/20210512083015/http://www.countrybus.org/Dennis/DE.html
 obj=vehicle
 name=dennis-ev-bus
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1640
+air_resistance=274 # 0.6125 x 4.480 x 100 = 274.4, rounded to 274; tare 6.1 t, length 4 units, freight Passagiere, intro 1929, petrol. ESTIMATE: single-deck body before 1930, about 2.0 m wide and 2.8 m
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -11,13 +18,12 @@ overcrowded_capacity=3
 speed=65
 # Guessed to be the same as the Arrow at 100hp. Information on this is inconsistent.
 power=75
-# Fuel: 370 mL per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=370
+fuel_per_km=0 # fuel_per_km retired
 range=329 # range: Dennis Ace/Dart(1929)/EV/FS petrol singles; extrapolated; very low confidence; Measured-value route: Route: countrybus.org Dennis DA/DC/DE pages (archived copies cited in the .dat); old-bus-photos.co.uk Dennis Dart article (cited in the .dat); Commercial Motor 1929-1930 Dennis descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 # Guessed
 weight=6.1
 axles=2

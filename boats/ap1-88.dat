@@ -1,5 +1,9 @@
 obj=vehicle
 name=BHC-AP1-88_100
+air_resistance=2157
+aux_fuel_per_hour=18122
+fuel_model=3 # fuel_model 3 = linear speed exponent
+fuel_ref_weight=47.6 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=petrol
@@ -63,6 +67,10 @@ EmptyImage[NE]=./images/ap1-88.1.7
 ---
 obj=vehicle
 name=BHC-AP1-88_400(Piece)
+air_resistance=2157
+aux_fuel_per_hour=18122
+fuel_model=3 # fuel_model 3 = linear speed exponent
+fuel_ref_weight=69 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=petrol
@@ -130,6 +138,10 @@ FreightImage[NE]=./images/ap1-88-cargo-piece.1.7
 ---
 obj=vehicle
 name=BHC-AP1-88_400(Cool)
+air_resistance=2157
+aux_fuel_per_hour=18122
+fuel_model=3 # fuel_model 3 = linear speed exponent
+fuel_ref_weight=69 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=petrol

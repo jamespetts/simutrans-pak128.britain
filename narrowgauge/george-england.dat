@@ -2,6 +2,11 @@
 # http://www.festipedia.org.uk/wiki/England_Engines
 obj=vehicle
 name=George-England
+aux_fuel_per_hour=5060
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4718 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=45
@@ -9,12 +14,11 @@ speed=45
 # Calibration gives a power of 8, but this is clearly too low in practice.
 power=14
 # Calculated from values from "Ffestiniog & Welsh Highland Railways - illustrated stock list" (2011 ed.) p. 20
-# Fuel: 2930 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for FR George England.
-fuel_per_km=2930
+fuel_per_km=0 # fuel_per_km retired
 range=191 # range: ng-george-england; extrapolated; very low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=1200 # replenishment: 1200 s narrow-gauge steam; ESTIMATE rung 4
-calibration_speed=45
+calibration_speed=0 # calibration_speed retired
 tractive_effort=17
 copyright=James/jamespetts
 intro_year=1863
@@ -103,6 +107,12 @@ EmptyImage[SW][3]=./images/george-england-scarlet_NE.0.0
 
 obj=vehicle
 name=George-England-tender
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=45
 #gear=200

@@ -1,13 +1,17 @@
 obj=vehicle
 name=BR-Class73
+power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=11470,5100
+air_resistance=628
+cut_off_speed=0,0 # cut_off_speed retired
+regen_braking_percent=0,0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319, 274 # fuel recalibration 2026-12-03: DC-1930-89; D228-electric; fuel 2026-12-04: output boundary; electric 1389 x 0.80 = 1111; diesel 321 x 0.50 = 161; fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric, diesel
 speed=145
-gear=80, 50
+gear=95, 85 # gear 2026-12-04: mode 0 (electric) 0.8000 -> 0.9500 (electric final drive); mode 1 (diesel) 0.5000 -> 0.8500 (diesel-electric)
 power=1059, 447
-# Electric: 5155 Wh per km at 145 km/h. Basis and sources: New/ai/fuel/rail.md
-# Diesel: 715 mL per km at 145 km/h from the same derivation.
-fuel_per_km=5155, 715
-calibration_speed=145
+fuel_per_km=0,0 # fuel_per_km retired
+calibration_speed=0,0 # calibration_speed retired
 tractive_effort=178, 160
 range=0, 2162
 replenishment_seconds=1500

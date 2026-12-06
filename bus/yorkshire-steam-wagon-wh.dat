@@ -1,6 +1,12 @@
 # http://www.leedsengine.info/leeds/histy.asp
 obj=vehicle
 name=yorkshire-steam-wagon-wh-bulk
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 7.1 t, length 4 units, freight Kohle, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2230 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -9,11 +15,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=6
 power=65
-# Fuel: 1400 g per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
+fuel_per_km=0 # fuel_per_km retired
 range=193 # range: Yorkshire WH steam wagon; extrapolated; very low confidence; Measured-value route: ,OPEN QUESTION FOR THE USER: is the pakset yorkshire-steam-wagon-wh the Light-Six six-wheeler (WJ)? The pakset data (1931 intro, pneumatic speed, 7.1 t) fits the WJ as well as the WH; the file name says WH and the last WH left the works in 1937 (matches retire_year). If the user confirms WJ, apply 6 cwt (0.305 t) -> range 218 km at 1400 g/km (8 cwt = 0.406 t -> 290 km). Otherwise route: Yorkshire catalogue reprint (Road Loco Society) and West Yorkshire Archive Service order books via leedsengine.info. | Estimate rung 4; anchor: The Commercial Motor, 10 November 1931, p.38: the Yorkshire Light-Six six-wheeler had 6-8 cwt coal bunkers Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=55
 weight=7.1
@@ -108,6 +113,12 @@ FreightImage[0][NE]=./images/yorkshire-steam-wagon-wh-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=yorkshire-steam-wagon-wh-long
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 7.1 t, length 4 units, freight Bretter, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2230 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -115,11 +126,10 @@ waytype=road
 freight=Bretter
 payload=6
 power=65
-# Fuel: 1400 g per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
+fuel_per_km=0 # fuel_per_km retired
 range=193 # range: Yorkshire WH steam wagon; extrapolated; very low confidence; Measured-value route: ,OPEN QUESTION FOR THE USER: is the pakset yorkshire-steam-wagon-wh the Light-Six six-wheeler (WJ)? The pakset data (1931 intro, pneumatic speed, 7.1 t) fits the WJ as well as the WH; the file name says WH and the last WH left the works in 1937 (matches retire_year). If the user confirms WJ, apply 6 cwt (0.305 t) -> range 218 km at 1400 g/km (8 cwt = 0.406 t -> 290 km). Otherwise route: Yorkshire catalogue reprint (Road Loco Society) and West Yorkshire Archive Service order books via leedsengine.info. | Estimate rung 4; anchor: The Commercial Motor, 10 November 1931, p.38: the Yorkshire Light-Six six-wheeler had 6-8 cwt coal bunkers Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=55
 weight=7.1
@@ -182,6 +192,12 @@ FreightImage[0][NE]=./images/yorkshire-steam-wagon-wh-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=yorkshire-steam-wagon-wh-piece
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 7.1 t, length 4 units, freight Bucher, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2230 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -189,11 +205,10 @@ waytype=road
 freight=Bucher
 payload=8
 power=65
-# Fuel: 1400 g per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
+fuel_per_km=0 # fuel_per_km retired
 range=193 # range: Yorkshire WH steam wagon; extrapolated; very low confidence; Measured-value route: ,OPEN QUESTION FOR THE USER: is the pakset yorkshire-steam-wagon-wh the Light-Six six-wheeler (WJ)? The pakset data (1931 intro, pneumatic speed, 7.1 t) fits the WJ as well as the WH; the file name says WH and the last WH left the works in 1937 (matches retire_year). If the user confirms WJ, apply 6 cwt (0.305 t) -> range 218 km at 1400 g/km (8 cwt = 0.406 t -> 290 km). Otherwise route: Yorkshire catalogue reprint (Road Loco Society) and West Yorkshire Archive Service order books via leedsengine.info. | Estimate rung 4; anchor: The Commercial Motor, 10 November 1931, p.38: the Yorkshire Light-Six six-wheeler had 6-8 cwt coal bunkers Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=55
 weight=7.1
@@ -236,6 +251,12 @@ EmptyImage[NE]=./images/yorkshire-steam-wagon-wh-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=yorkshire-steam-wagon-wh-cool
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 7.1 t, length 4 units, freight meat, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2230 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -243,11 +264,10 @@ waytype=road
 freight=meat
 payload=14
 power=65
-# Fuel: 1400 g per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
+fuel_per_km=0 # fuel_per_km retired
 range=193 # range: Yorkshire WH steam wagon; extrapolated; very low confidence; Measured-value route: ,OPEN QUESTION FOR THE USER: is the pakset yorkshire-steam-wagon-wh the Light-Six six-wheeler (WJ)? The pakset data (1931 intro, pneumatic speed, 7.1 t) fits the WJ as well as the WH; the file name says WH and the last WH left the works in 1937 (matches retire_year). If the user confirms WJ, apply 6 cwt (0.305 t) -> range 218 km at 1400 g/km (8 cwt = 0.406 t -> 290 km). Otherwise route: Yorkshire catalogue reprint (Road Loco Society) and West Yorkshire Archive Service order books via leedsengine.info. | Estimate rung 4; anchor: The Commercial Motor, 10 November 1931, p.38: the Yorkshire Light-Six six-wheeler had 6-8 cwt coal bunkers Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=55
 weight=7.1
@@ -289,6 +309,12 @@ EmptyImage[NE]=./images/yorkshire-steam-wagon-wh-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=yorkshire-steam-wagon-wh-livestock
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 7.1 t, length 4 units, freight livestock, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2230 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -296,11 +322,10 @@ waytype=road
 freight=livestock
 payload=12
 power=65
-# Fuel: 1400 g per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
+fuel_per_km=0 # fuel_per_km retired
 range=193 # range: Yorkshire WH steam wagon; extrapolated; very low confidence; Measured-value route: ,OPEN QUESTION FOR THE USER: is the pakset yorkshire-steam-wagon-wh the Light-Six six-wheeler (WJ)? The pakset data (1931 intro, pneumatic speed, 7.1 t) fits the WJ as well as the WH; the file name says WH and the last WH left the works in 1937 (matches retire_year). If the user confirms WJ, apply 6 cwt (0.305 t) -> range 218 km at 1400 g/km (8 cwt = 0.406 t -> 290 km). Otherwise route: Yorkshire catalogue reprint (Road Loco Society) and West Yorkshire Archive Service order books via leedsengine.info. | Estimate rung 4; anchor: The Commercial Motor, 10 November 1931, p.38: the Yorkshire Light-Six six-wheeler had 6-8 cwt coal bunkers Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=55
 weight=7.1
@@ -344,6 +369,12 @@ EmptyImage[NE]=./images/yorkshire-steam-wagon-wh-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=yorkshire-steam-wagon-wh-tanker
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 7.1 t, length 4 units, freight Oel, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2230 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -352,11 +383,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=6
 power=65
-# Fuel: 1400 g per km at 55 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1400
+fuel_per_km=0 # fuel_per_km retired
 range=193 # range: Yorkshire WH steam wagon; extrapolated; very low confidence; Measured-value route: ,OPEN QUESTION FOR THE USER: is the pakset yorkshire-steam-wagon-wh the Light-Six six-wheeler (WJ)? The pakset data (1931 intro, pneumatic speed, 7.1 t) fits the WJ as well as the WH; the file name says WH and the last WH left the works in 1937 (matches retire_year). If the user confirms WJ, apply 6 cwt (0.305 t) -> range 218 km at 1400 g/km (8 cwt = 0.406 t -> 290 km). Otherwise route: Yorkshire catalogue reprint (Road Loco Society) and West Yorkshire Archive Service order books via leedsengine.info. | Estimate rung 4; anchor: The Commercial Motor, 10 November 1931, p.38: the Yorkshire Light-Six six-wheeler had 6-8 cwt coal bunkers Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=55
 weight=7.1

@@ -1,6 +1,11 @@
 # https://en.wikipedia.org/wiki/GWR_455_Class
 obj=vehicle
 name=gwr-metro
+aux_fuel_per_hour=28780
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2622 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=95
@@ -8,10 +13,8 @@ speed=95
 power=189
 # Calculated from data at Ahrons p. 199.
 # Loss factor set to 0.77
-# Fuel: 10430 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 'Metro' tank; coal range at full bunker about 269 km.
-fuel_per_km=10430
-calibration_speed=95
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=269
 replenishment_seconds=5400
 tractive_effort=50

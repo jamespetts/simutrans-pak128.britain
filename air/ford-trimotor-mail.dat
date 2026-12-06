@@ -1,12 +1,15 @@
 obj=vehicle
 name=FordTrimotorMail
+ground_fuel_km=4.8
+cruise_altitude_meters=5029
+aux_fuel_per_hour=0
+fuel_ref_weight=4 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
 speed=198
 power=940
-# Fuel: 955 mL per km at 198 km/h (M: Ford Trimotor, 3x300 hp; capacity/range check 870 L / 885). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=955
+fuel_per_km=730 # see New/ai/fuel/air-reaudit.md
 calibration_speed=198
 tractive_effort=17
 #gear=1
@@ -14,7 +17,7 @@ freight=Post
 #payload 1.2t
 payload[0]=0
 payload[1]=1200
-weight=4
+weight=3.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=21193457
 upgrade_cost=10596728
@@ -36,7 +39,7 @@ retire_month=5
 min_loading_time=2000
 max_loading_time=2400
 
-air_resistance=67
+air_resistance=93
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=1600

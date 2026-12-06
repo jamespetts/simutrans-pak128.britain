@@ -1,16 +1,20 @@
 obj=vehicle
 name=MR-2631
+aux_fuel_per_hour=51350
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2529 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=145
 # Extrapolated
 power=349
-# Fuel: 12190 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 2631 Class.
-fuel_per_km=12190
+fuel_per_km=0 # fuel_per_km retired
 range=409 # range: mr-2631; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=145
+calibration_speed=0 # calibration_speed retired
 tractive_effort=86
 copyright=James/JamesPetts
 intro_year=1901

@@ -1,12 +1,17 @@
 obj=vehicle
 name=1898TubeStockFront
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=4000
+air_resistance=477
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1188 # fuel recalibration 2026-12-03: DC-PRE-1930; fuel 2026-12-04: output boundary x0.80 (1250 -> 1000); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=50
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=50
-# Fuel: 750 Wh per km at 50 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=750
-calibration_speed=50
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=26
 length=8
 copyright=James
@@ -24,15 +29,15 @@ weight=20
 axles=4
 cost=444096
 upgrade_cost=155433
-runningcost=4
-fixed_cost=2359
-initial_overhaul_cost=131614
-max_overhaul_cost=188135
+runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=2006 # fixed_cost 2026-12-05: 2359 -> 2006 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=111906 # initial_overhaul_cost 2026-12-05: 131614 -> 111906 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=159963 # max_overhaul_cost 2026-12-05: 188135 -> 159963 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=4
+max_running_cost=3 # max_running_cost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=10
 sound=lul-1938-stock-ff3170.wav
 
@@ -68,6 +73,12 @@ EmptyImage[NE]=./images/wcr-1898.0.7
 --
 obj=vehicle
 name=1898TubeStockMiddle
+air_resistance=477
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=electric
 speed=50
 length=8
@@ -86,15 +97,15 @@ weight=16
 axles=4
 cost=2569699
 upgrade_cost=899294
-runningcost=4
-fixed_cost=2359
-initial_overhaul_cost=131614
-max_overhaul_cost=188135
+runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=2006 # fixed_cost 2026-12-05: 2359 -> 2006 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=111906 # initial_overhaul_cost 2026-12-05: 131614 -> 111906 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=159963 # max_overhaul_cost 2026-12-05: 188135 -> 159963 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=4
+max_running_cost=3 # max_running_cost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=10
 
 
@@ -129,13 +140,18 @@ EmptyImage[NE]=./images/wcr-1898.1.7
 --
 obj=vehicle
 name=1898TubeStockRear
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=4000
+air_resistance=477
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1188 # fuel recalibration 2026-12-03: DC-PRE-1930; fuel 2026-12-04: output boundary x0.80 (1250 -> 1000); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=50
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=50
-# Fuel: 750 Wh per km at 50 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=750
-calibration_speed=50
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=26
 length=8
 copyright=James
@@ -153,15 +169,15 @@ weight=20
 axles=4
 cost=444096
 upgrade_cost=155433
-runningcost=4
-fixed_cost=2359
-initial_overhaul_cost=131614
-max_overhaul_cost=188135
+runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=2006 # fixed_cost 2026-12-05: 2359 -> 2006 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=111906 # initial_overhaul_cost 2026-12-05: 131614 -> 111906 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=159963 # max_overhaul_cost 2026-12-05: 188135 -> 159963 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=4
+max_running_cost=3 # max_running_cost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=10
 sound=lul-1938-stock-ff3170.wav
 

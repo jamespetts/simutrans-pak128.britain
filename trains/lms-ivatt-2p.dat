@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-Ivatt-2P-Tank
+aux_fuel_per_hour=33750
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1925 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 # Extrapolated
 power=238
-# Fuel: 10980 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Ivatt 2P; coal range at full bunker about 278 km.
-fuel_per_km=10980
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=278
 replenishment_seconds=5400
 tractive_effort=77
@@ -72,15 +75,18 @@ EmptyImage[NE][1]=./locomotives/lms-ivatt-2p-br_NE.0.0
 
 obj=vehicle
 name=LMS-Ivatt-2P-Tank-Push-Pull
+aux_fuel_per_hour=32700
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2513 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 # Extrapolated
 power=229
-# Fuel: 11460 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 2P Tank; coal range at full bunker about 266 km.
-fuel_per_km=11460
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=266
 replenishment_seconds=5400
 tractive_effort=77

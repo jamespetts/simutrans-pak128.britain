@@ -3,6 +3,12 @@
 obj=vehicle
 # https://en.wikipedia.org/wiki/Hindenburg-class_airship
 name=zeppelin-lz-129
+air_resistance=2307
+ground_fuel_km=3.2
+cruise_altitude_meters=198
+aux_fuel_per_hour=0
+fuel_model=5 # engine fuel_model 5 = lighter than air
+fuel_ref_weight=8 # see New/ai/fuel/air-reaudit.md
 copyright=Clive9
 # https://www.blendswap.com/blends/view/83520
 # CC-BY
@@ -11,8 +17,7 @@ engine_type=diesel
 # This is taken from the LZ-130, as the range is based on this.
 speed=135
 power=2940
-# Fuel: 3852 mL per km at 135 km/h (M: LZ 129: 4x1,050 hp diesel at ~55%, BSFC 0.42 lb/hp/h, die). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3852
+fuel_per_km=3852 # see New/ai/fuel/air-reaudit.md
 calibration_speed=135
 tractive_effort=87
 freight=Passagiere
@@ -24,7 +29,7 @@ payload[4]=50
 # The realistic weight does not work with contemporary grass runways/taxiways.
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
-weight=5
+weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
 # For landing pads
 axle_load=1
 cost=105963246

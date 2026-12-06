@@ -1,15 +1,18 @@
 obj=vehicle
 name=LMS-2P
+aux_fuel_per_hour=40160
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2123 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=140
 # Extrapolated
 power=228
 # http://en.wikipedia.org/wiki/LMS_Class_2P_4-4-0
-# Fuel: 13320 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 2P; coal range at full bunker about 308 km.
-fuel_per_km=13320
-calibration_speed=140
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=308
 replenishment_seconds=5400
 tractive_effort=79
@@ -71,6 +74,7 @@ EmptyImage[NE][1]=./locomotives/mr-483-br_NE.0.0
 
 obj=vehicle
 name=LMS-2P-Tender
+air_resistance=595
 speed=140
 power=0
 copyright=James

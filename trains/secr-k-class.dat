@@ -1,14 +1,17 @@
 obj=vehicle
 name=secr-k-class
+aux_fuel_per_hour=49060
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2070 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 # Extrapolated
 power=368
-# Fuel: 15250 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for SECR K Class; coal range at full bunker about 167 km.
-fuel_per_km=15250
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=167
 replenishment_seconds=5400
 tractive_effort=106

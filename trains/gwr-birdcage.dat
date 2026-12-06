@@ -2,16 +2,19 @@
 # http://www.greatwestern.org.uk/m_in_242.htm
 obj=vehicle
 name=gwr-birdcage
+aux_fuel_per_hour=38860
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2437 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=98
 # Extrapolated
 power=274
 # Assuming that the tractive effort given in Wikipedia of 85 is the superheated version
-# Fuel: 11930 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GER 3600 'Birdcage' Class; coal range at full bunker about 252 km.
-fuel_per_km=11930
-calibration_speed=98
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=252
 replenishment_seconds=5400
 tractive_effort=81

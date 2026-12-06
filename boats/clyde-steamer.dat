@@ -2,13 +2,16 @@
 # but the style suggests that it is a 20th century vessel.
 obj=vehicle
 name=ClydeSteamer
+aux_fuel_per_hour=25547
+water_resistance=48006
+fuel_ref_weight=320 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_b.wav
 speed=26
-power=1000
+power=224 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 13154 g per km at 26 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=13154
 calibration_speed=26

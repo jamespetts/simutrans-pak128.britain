@@ -3,17 +3,21 @@
 # These were later classified as E3
 obj=vehicle
 name=gnr-h-class
+aux_fuel_per_hour=29600
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3079 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=120
 # Extrapolated
 power=170
-# Fuel: 8730 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR H Class.
-fuel_per_km=8730
+fuel_per_km=0 # fuel_per_km retired
 range=371 # range: gnr-h-class; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=120
+calibration_speed=0 # calibration_speed retired
 tractive_effort=48
 copyright=James/jamespetts
 intro_year=1867

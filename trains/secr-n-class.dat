@@ -1,14 +1,17 @@
 obj=vehicle
 name=SECR-N-Class
+aux_fuel_per_hour=49060
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2070 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=110
 # Extrapolated
 power=368
-# Fuel: 13860 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for SECR N Class; coal range at full bunker about 368 km.
-fuel_per_km=13860
-calibration_speed=110
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=368
 replenishment_seconds=5400
 tractive_effort=116
@@ -100,6 +103,7 @@ EmptyImage[NE][4]=./locomotives/secr-n-class-br_NE.0.0
 
 obj=vehicle
 name=SECR-N-Class-Tender
+air_resistance=595
 speed=110
 power=0
 copyright=James/JamesPetts

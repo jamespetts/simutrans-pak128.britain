@@ -2,19 +2,25 @@
 # This is the 1.5t version
 obj=vehicle
 name=MorrisLDPiece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=770
+air_resistance=123 # 0.6125 x 2.016 x 100 = 123.5, rounded to 123; tare 2 t, length 3 units, freight Bucher, intro 1952, petrol. ESTIMATE: full-height panel body on a light chassis, square and upright
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Bucher
 payload=12
 engine_type=petrol
 power=41
-# Fuel: 120 mL per km at 77 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=120
+fuel_per_km=0 # fuel_per_km retired
 range=413 # range: Morris LD van (petrol); extrapolated; very low confidence; Measured-value route: Route: BMC Morris LD handbooks; period Commercial Motor Morris LD reports. | Estimate rung 5; anchor: the 1940-1959 light-van tank band of 10-18 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=77
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=77
 weight=2
 cost=312886
@@ -55,19 +61,25 @@ EmptyImage[NE]=./images/morris-ld-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=MorrisLDCool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=770
+air_resistance=123 # 0.6125 x 2.016 x 100 = 123.5, rounded to 123; tare 2 t, length 3 units, freight meat, intro 1952, petrol. ESTIMATE: full-height panel body on a light chassis, square and upright
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=meat
 payload=12
 engine_type=petrol
 power=41
-# Fuel: 120 mL per km at 77 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=120
+fuel_per_km=0 # fuel_per_km retired
 range=413 # range: Morris LD van (petrol); extrapolated; very low confidence; Measured-value route: Route: BMC Morris LD handbooks; period Commercial Motor Morris LD reports. | Estimate rung 5; anchor: the 1940-1959 light-van tank band of 10-18 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=77
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=77
 weight=2
 cost=797354
@@ -107,19 +119,25 @@ EmptyImage[NE]=./images/morris-ld-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=MorrisLDPost
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=770
+air_resistance=123 # 0.6125 x 2.016 x 100 = 123.5, rounded to 123; tare 2 t, length 3 units, freight Post, intro 1952, petrol. ESTIMATE: full-height panel body on a light chassis, square and upright
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Post
 payload=340
 engine_type=petrol
 power=41
-# Fuel: 120 mL per km at 76 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=120
+fuel_per_km=0 # fuel_per_km retired
 range=413 # range: Morris LD van (petrol); extrapolated; very low confidence; Measured-value route: Route: BMC Morris LD handbooks; period Commercial Motor Morris LD reports. | Estimate rung 5; anchor: the 1940-1959 light-van tank band of 10-18 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=76
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=76
 weight=2
 cost=427947

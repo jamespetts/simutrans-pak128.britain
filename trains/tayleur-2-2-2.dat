@@ -5,6 +5,11 @@
 # slightly larger dimensions. 
 obj=vehicle
 name=tayleur-2-2-2
+aux_fuel_per_hour=15860
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=6514 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=85
@@ -13,12 +18,11 @@ speed=85
 power=47
 # Calculated from data from Ahrons, p. 35
 # Loss factor set at 0.5
-# Fuel: 7200 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Tayleur 2-2-2.
-fuel_per_km=7200
+fuel_per_km=0 # fuel_per_km retired
 range=119 # range: tayleur-2-2-2; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=85
+calibration_speed=0 # calibration_speed retired
 tractive_effort=8
 copyright=James/JamesPetts
 intro_year=1840

@@ -1,5 +1,8 @@
 obj=vehicle
 name=Island
+aux_fuel_per_hour=1280
+water_resistance=11384
+fuel_ref_weight=69 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Kieron
 waytype=water
 engine_type=diesel
@@ -14,7 +17,7 @@ payload[1]=50
 weight=69
 length=13
 cost=7931990
-upgrade_cost=11955257 # family recomputation: island
+upgrade_cost=7931990 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 7931990; bound not a measurement; measured bill still outstanding
 runningcost=0 # family recomputation: island
 fixed_cost=0 # family recomputation: island
 initial_overhaul_cost=158640 # family recomputation: island

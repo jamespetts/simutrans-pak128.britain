@@ -1,17 +1,21 @@
 obj=vehicle
 name=MR-483
+aux_fuel_per_hour=40380
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2576 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=142
 # Extrapolated
 power=278
 # http://en.wikipedia.org/wiki/Midland_Railway_483_Class
-# Fuel: 10100 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 483 Class.
-fuel_per_km=10100
+fuel_per_km=0 # fuel_per_km retired
 range=395 # range: mr-483; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=142
+calibration_speed=0 # calibration_speed retired
 tractive_effort=78
 copyright=James
 # The Wikipedia article is unclear on the introduction date.
@@ -90,6 +94,7 @@ EmptyImage[NE][2]=./locomotives/mr-483-br_NE.0.0
 
 obj=vehicle
 name=MR-483-Tender
+air_resistance=595
 speed=135
 power=0
 copyright=James

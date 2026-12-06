@@ -1,5 +1,10 @@
 obj=vehicle
 name=LNWR-Cauliflower
+aux_fuel_per_hour=31660
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2701 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=95
@@ -7,12 +12,11 @@ speed=95
 power=206
 # Calculated from data from Ahrons, p. 222
 # Loss factor set at 0.8
-# Fuel: 11720 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Cauliflower.
-fuel_per_km=11720
+fuel_per_km=0 # fuel_per_km retired
 range=433 # range: lnwr-cauliflower; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=95
+calibration_speed=0 # calibration_speed retired
 tractive_effort=64
 copyright=James/jamespetts
 intro_year=1880
@@ -81,6 +85,12 @@ EmptyImage[NE][2]=./locomotives/lnwr-18in-goods-engine-br_NE.0.0
 
 obj=vehicle
 name=LNWR-Cauliflower-tender
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=95
 copyright=James/jamespetts

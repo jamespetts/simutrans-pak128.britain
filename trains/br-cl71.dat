@@ -1,12 +1,17 @@
 obj=vehicle
 name=BR-Class71
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=16760
+air_resistance=626
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: DC-1930-89; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=145
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=1720
-# Fuel: 8373 Wh per km at 145 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=8373
-calibration_speed=145
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=195
 copyright=Kieron
 intro_year=1958

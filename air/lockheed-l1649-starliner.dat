@@ -2,14 +2,18 @@
 # http://www.zoggavia.com/uploads/Lufthansa_Superstar_Interior_Arrangement.jpg
 obj=vehicle
 name=lockheed-l1649-starliner
+air_resistance=325
+ground_fuel_km=11.2
+cruise_altitude_meters=7224
+aux_fuel_per_hour=0
+fuel_ref_weight=78 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/u70078171-5f64-4f63-b874-726e0f6d125f/Lufthansa-Lockheed-L1649-Starliner-D-ALAN-1957
 waytype=air
 engine_type=petrol
 speed=467
 power=10140
-# Fuel: 4935 mL per km at 467 km/h (M: L-1649 Starliner, 4x3,400 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4935
+fuel_per_km=7967 # see New/ai/fuel/air-reaudit.md
 calibration_speed=467
 tractive_effort=72
 freight=Passagiere
@@ -18,7 +22,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=59
 payload[4]=8
-weight=45.6
+weight=41.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # US$3m (Wikipedia)
 cost=502977581
@@ -80,14 +84,18 @@ EmptyImage[NE]=./images/lockheed-l1649-starliner_NE.0.0
 
 obj=vehicle
 name=lockheed-l1649-starliner-high-density
+air_resistance=333
+ground_fuel_km=11.2
+cruise_altitude_meters=7224
+aux_fuel_per_hour=0
+fuel_ref_weight=80 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/u70078171-5f64-4f63-b874-726e0f6d125f/Lufthansa-Lockheed-L1649-Starliner-D-ALAN-1957
 waytype=air
 engine_type=petrol
 speed=467
 power=10140
-# Fuel: 4935 mL per km at 467 km/h (M: L-1649 Starliner, 4x3,400 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4935
+fuel_per_km=8172 # see New/ai/fuel/air-reaudit.md
 calibration_speed=467
 tractive_effort=72
 freight=Passagiere
@@ -95,7 +103,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=0
 payload[3]=99
-weight=45.6
+weight=41.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # US$3m (Wikipedia)
 cost=502977581

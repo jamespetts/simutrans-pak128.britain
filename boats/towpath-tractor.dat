@@ -1,5 +1,8 @@
 obj=vehicle
 name=TowpathTractor
+aux_fuel_per_hour=1024
+water_resistance=6147
+fuel_ref_weight=10 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 engine_type=diesel
 smoke=Diesel
 speed=14

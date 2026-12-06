@@ -1,6 +1,7 @@
 # http://www.ltmcollection.org/resources/index.html?IXglossary=Public%20transport%20in%20Victorian%20London%3A%20Part%20One%3A%20Overground
 obj=vehicle
 name=short-stagecoach
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 0.7 t, length 4 units, freight Passagiere, intro 1775. ESTIMATE: coach body behind the horse team
 copyright=James&jamespetts
 waytype=road
 freight=Passagiere
@@ -29,7 +30,7 @@ retire_year=1840
 retire_month=4
 brake_force=0
 # Eight wheels!
-rolling_resistance=125
+rolling_resistance=85
 
 comfort[0]=0
 comfort[1]=0

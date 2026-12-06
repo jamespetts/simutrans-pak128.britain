@@ -1,6 +1,13 @@
 # http://morrisregister.co.uk/3538eight5cwt/
 obj=vehicle
 name=MorrisEightPiece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=670
+air_resistance=81 # 0.6125 x 1.320 x 100 = 80.9, rounded to 81; tare 0.9 t, length 3 units, freight Bucher, intro 1934, petrol. ESTIMATE: van body on a car chassis of the 1926-1948 period, upright and
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -8,12 +15,11 @@ freight=Bucher
 payload=5
 engine_type=petrol
 power=22
-# Fuel: 100 mL per km at 80 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=100
+fuel_per_km=0 # fuel_per_km retired
 range=364 # range: Morris Eight van (petrol); extrapolated; very low confidence; Measured-value route: Route: Morris Eight van handbooks/owner's club data; period Commercial Motor Morris Eight reports. | Estimate rung 5; anchor: the 1919-1939 light-van tank band of 8-15 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=80
-gear=50
+calibration_speed=0 # calibration_speed retired
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 tractive_effort=4
 speed=80
 weight=0.9
@@ -55,18 +61,24 @@ EmptyImage[NE]=./images/morris-eight-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=MorrisEightCool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=670
+air_resistance=81 # 0.6125 x 1.320 x 100 = 80.9, rounded to 81; tare 0.9 t, length 3 units, freight meat, intro 1934, petrol. ESTIMATE: van body on a car chassis of the 1926-1948 period, upright and n
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
 payload=5
 engine_type=petrol
 power=22
-# Fuel: 100 mL per km at 80 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=100
+fuel_per_km=0 # fuel_per_km retired
 range=364 # range: Morris Eight van (petrol); extrapolated; very low confidence; Measured-value route: Route: Morris Eight van handbooks/owner's club data; period Commercial Motor Morris Eight reports. | Estimate rung 5; anchor: the 1919-1939 light-van tank band of 8-15 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=80
-gear=50
+calibration_speed=0 # calibration_speed retired
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 tractive_effort=4
 speed=80
 weight=0.9
@@ -107,18 +119,24 @@ EmptyImage[NE]=./images/morris-eight-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=MorrisEightPost
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=670
+air_resistance=81 # 0.6125 x 1.320 x 100 = 80.9, rounded to 81; tare 0.9 t, length 3 units, freight Post, intro 1934, petrol. ESTIMATE: van body on a car chassis of the 1926-1948 period, upright and n
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Post
 payload=160
 engine_type=petrol
 power=22
-# Fuel: 100 mL per km at 80 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=100
+fuel_per_km=0 # fuel_per_km retired
 range=364 # range: Morris Eight van (petrol); extrapolated; very low confidence; Measured-value route: Route: Morris Eight van handbooks/owner's club data; period Commercial Motor Morris Eight reports. | Estimate rung 5; anchor: the 1919-1939 light-van tank band of 8-15 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=80
-gear=50
+calibration_speed=0 # calibration_speed retired
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 tractive_effort=4
 speed=80
 weight=0.9

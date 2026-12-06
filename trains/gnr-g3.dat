@@ -1,16 +1,20 @@
 obj=vehicle
 name=gnr-g3
+aux_fuel_per_hour=38000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2620 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=140
 # Extrapolated
 power=250
-# Fuel: 9350 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR G3 Class.
-fuel_per_km=9350
+fuel_per_km=0 # fuel_per_km retired
 range=543 # range: gnr-g3; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=140
+calibration_speed=0 # calibration_speed retired
 tractive_effort=68
 copyright==Kieron/JamesPetts
 intro_year=1900

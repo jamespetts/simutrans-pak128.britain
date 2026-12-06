@@ -1,12 +1,16 @@
 obj=vehicle
 name=boeing-707-320c
+air_resistance=96
+ground_fuel_km=35.4
+cruise_altitude_meters=12802
+aux_fuel_per_hour=211802
+fuel_ref_weight=101 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=885
 power=57600
-# Fuel: 5898 mL per km at 885 km/h (M: JT3D turbofan). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5898
+fuel_per_km=8533 # see New/ai/fuel/air-reaudit.md
 calibration_speed=885
 tractive_effort=320
 #gear=1
@@ -14,7 +18,7 @@ freight=Post
 #payload 17,8t
 payload[0]=0
 payload[1]=17800
-weight=98
+weight=64.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1102495463
 upgrade_cost=558519950

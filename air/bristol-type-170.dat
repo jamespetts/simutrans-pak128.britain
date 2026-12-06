@@ -1,12 +1,16 @@
 obj=vehicle
 name=bristol-type-170
+air_resistance=239
+ground_fuel_km=6.1
+cruise_altitude_meters=1524
+aux_fuel_per_hour=0
+fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
 copyright=Milko/Jamespetts
 waytype=air
 engine_type=petrol
 speed=254
 power=2659
-# Fuel: 1746 mL per km at 254 km/h (M: Bristol 170 Freighter, 2x Bristol Hercules). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1746
+fuel_per_km=2167 # see New/ai/fuel/air-reaudit.md
 calibration_speed=254
 tractive_effort=38
 freight=Passagiere
@@ -15,7 +19,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=0
 payload[3]=44
-weight=14.4
+weight=12.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=60332416
 upgrade_cost=30166208

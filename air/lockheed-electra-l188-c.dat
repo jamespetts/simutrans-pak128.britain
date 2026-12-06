@@ -2,14 +2,18 @@
 # http://www.aviastar.org/air/usa/lok_l-188.php
 obj=vehicle
 name=lockheed-electra-l188-c
+air_resistance=74
+ground_fuel_km=24.1
+cruise_altitude_meters=8656
+aux_fuel_per_hour=0
+fuel_ref_weight=36 # see New/ai/fuel/air-reaudit.md
 copyright=707
 # https://3dwarehouse.sketchup.com/model/325f0b5ace799075bc0909d98a1ff2b4/Pacific-Southwest-Airlines-PSA-Lockheed-L-188C-Electra
 waytype=air
 engine_type=turbine
 speed=602
 power=11200
-# Fuel: 2943 mL per km at 602 km/h (M: L-188C Electra, 4x501-D13). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=2943
+fuel_per_km=3308 # see New/ai/fuel/air-reaudit.md
 calibration_speed=602
 tractive_effort=43
 freight=Passagiere
@@ -18,7 +22,7 @@ payload[1]=0
 payload[2]=60
 payload[3]=0
 payload[4]=14
-weight=27.9
+weight=26.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=287826480
 upgrade_cost=8634835
@@ -80,21 +84,25 @@ EmptyImage[NE]=./images/lockheed-electra-l188-c_NE.0.0
 
 obj=vehicle
 name=lockheed-electra-l188-c-high-density
+air_resistance=78
+ground_fuel_km=24.1
+cruise_altitude_meters=8656
+aux_fuel_per_hour=0
+fuel_ref_weight=38 # see New/ai/fuel/air-reaudit.md
 copyright=707
 # https://3dwarehouse.sketchup.com/model/325f0b5ace799075bc0909d98a1ff2b4/Pacific-Southwest-Airlines-PSA-Lockheed-L-188C-Electra
 waytype=air
 engine_type=turbine
 speed=602
 power=11200
-# Fuel: 2943 mL per km at 602 km/h (M: L-188C Electra, 4x501-D13). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=2943
+fuel_per_km=3491 # see New/ai/fuel/air-reaudit.md
 calibration_speed=602
 tractive_effort=43
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=104
-weight=27.9
+weight=26.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=386611525
 upgrade_cost=11598366

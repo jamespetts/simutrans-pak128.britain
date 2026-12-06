@@ -1,15 +1,18 @@
 obj=vehicle
 name=GWR-Churchward-Star
+aux_fuel_per_hour=54170
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2319 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=150
 # Extrapolated
 power=399
 # http://en.wikipedia.org/wiki/GWR_4000_Class
-# Fuel: 12340 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 4000 'Star'; coal range at full bunker about 576 km.
-fuel_per_km=12340
-calibration_speed=150
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=576
 replenishment_seconds=5400
 tractive_effort=124
@@ -128,18 +131,22 @@ EmptyImage[NE][6]=./locomotives/gwr-churchward-star-br_NE.0.0
 
 obj=vehicle
 name=GWR-Churchward-Star-superheated
+aux_fuel_per_hour=54170
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1867 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=150
 # Extrapolated
 power=445
 # http://en.wikipedia.org/wiki/GWR_4000_Class
-# Fuel: 11070 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GWR 4000 'Star' (s'heated).
-fuel_per_km=11070
+fuel_per_km=0 # fuel_per_km retired
 range=541 # range: gwr-churchward-star; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=150
+calibration_speed=0 # calibration_speed retired
 tractive_effort=124
 copyright=Kieron
 intro_year=1910
@@ -258,6 +265,7 @@ EmptyImage[NE][6]=./locomotives/gwr-churchward-star-br_NE.0.0
 #  tender: http://www.gwr.org.uk/no-tenders.html
 obj=vehicle
 name=GWR-Churchward-Star-Tender
+air_resistance=595
 speed=150
 power=0
 copyright=Kieron

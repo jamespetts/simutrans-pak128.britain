@@ -1,15 +1,18 @@
 obj=vehicle
 name=SR-Schools
+aux_fuel_per_hour=56000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2105 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 # This is an actual recorded top speed: see https://en.wikipedia.org/wiki/SR_V_Schools_class
 speed=153
 # Extrapolated
 power=525
-# Fuel: 14460 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for SR Class V 'Schools'; coal range at full bunker about 353 km.
-fuel_per_km=14460
-calibration_speed=153
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=353
 replenishment_seconds=5400
 tractive_effort=112

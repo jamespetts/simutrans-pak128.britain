@@ -1,13 +1,18 @@
 obj=vehicle
 name=Toastrack
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1500
+air_resistance=460
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: TRAM-DC; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=32
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # No data - guessed
 power=23
-# Fuel: 898 Wh per km at 32 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=898
-calibration_speed=32
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=26
 copyright=James
 intro_year=1890
@@ -23,7 +28,7 @@ length=4
 weight=7.5
 axles=4
 cost=214305
-upgrade_cost=297544
+upgrade_cost=214305 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 214305; bound not a measurement; measured bill still outstanding
 runningcost=6
 fixed_cost=1307
 initial_overhaul_cost=59347

@@ -2,14 +2,18 @@
 # http://www.convairjet.com/specs.html
 obj=vehicle
 name=convair-cv990
+air_resistance=75
+ground_fuel_km=35.8
+cruise_altitude_meters=10668
+aux_fuel_per_hour=202401
+fuel_ref_weight=80 # see New/ai/fuel/air-reaudit.md
 copyright=707 and AirbusA330
 # https://3dwarehouse.sketchup.com/model/b4575e5e6161fd497b164268a44f7712/Spantax-SA-Convair-CV-990A-Coronado
 waytype=air
 engine_type=turbine
 speed=895
 power=39504
-# Fuel: 5409 mL per km at 895 km/h (M: CJ-805-23 aft-fan). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5409
+fuel_per_km=7616 # see New/ai/fuel/air-reaudit.md
 calibration_speed=895
 tractive_effort=286
 freight=Passagiere
@@ -18,7 +22,7 @@ payload[1]=0
 payload[2]=80
 payload[3]=0
 payload[4]=12
-weight=51.2
+weight=60.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=651540835
 upgrade_cost=325770418
@@ -77,21 +81,25 @@ EmptyImage[NE]=./images/convair-cv990_NE.0.0
 
 obj=vehicle
 name=convair-cv990-high-density
+air_resistance=77
+ground_fuel_km=35.8
+cruise_altitude_meters=10668
+aux_fuel_per_hour=202401
+fuel_ref_weight=82 # see New/ai/fuel/air-reaudit.md
 copyright=707 and AirbusA330
 # https://3dwarehouse.sketchup.com/model/b4575e5e6161fd497b164268a44f7712/Spantax-SA-Convair-CV-990A-Coronado
 waytype=air
 engine_type=turbine
 speed=895
 power=39504
-# Fuel: 5409 mL per km at 895 km/h (M: CJ-805-23 aft-fan). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5409
+fuel_per_km=7807 # see New/ai/fuel/air-reaudit.md
 calibration_speed=895
 tractive_effort=286
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=121
-weight=51.2
+weight=60.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=826252110
 upgrade_cost=413126055

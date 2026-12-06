@@ -3,17 +3,21 @@
 # http://enuii.com/vulcan_foundry/photographs/Drawings/no%2010%20leicester%20&%20swannington%20%27Vulcan%27%201835.jpg
 obj=vehicle
 name=vulcan
+aux_fuel_per_hour=18890
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=7072 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=44
 # Estimated
 power=54
-# Fuel: 17330 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Vulcan.
-fuel_per_km=17330
+fuel_per_km=0 # fuel_per_km retired
 range=53 # range: vulcan; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=44
+calibration_speed=0 # calibration_speed retired
 tractive_effort=11
 copyright=Kieron/JamesPetts
 intro_year=1834

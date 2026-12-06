@@ -11,13 +11,18 @@
 # 6 doors (should have lower loading time than variobahn)
 obj=vehicle
 name=bombardier-incentro-front
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=25000
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # 2026-12-06 audit: the 2026-12-03 pass set 35 on every post-1990 electric class without the class-by-class documentation check the rule required
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
 power=180
-# Fuel: 2557 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2557
-calibration_speed=80
-gear=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 tractive_effort=29
 copyright=James
 intro_year=2004
@@ -76,6 +81,12 @@ EmptyImage[NE]=./images/bombardier-incentro-front.1.3
 
 obj=vehicle
 name=bombardier-incentro-middle1
+air_resistance=438
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=electric
 speed=80
 copyright=James
@@ -133,6 +144,12 @@ EmptyImage[NE]=./images/bombardier-incentro-middle.1.3
 
 obj=vehicle
 name=bombardier-incentro-middle2
+air_resistance=438
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=electric
 speed=80
 copyright=James
@@ -190,6 +207,12 @@ EmptyImage[NE]=./images/bombardier-incentro-middle.1.3
 
 obj=vehicle
 name=bombardier-incentro-panto
+air_resistance=438
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=electric
 speed=80
 copyright=James
@@ -247,13 +270,18 @@ EmptyImage[NE]=./images/bombardier-incentro-panto.1.3
 
 obj=vehicle
 name=bombardier-incentro-rear
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=25000
+air_resistance=396
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # 2026-12-06 audit: the 2026-12-03 pass set 35 on every post-1990 electric class without the class-by-class documentation check the rule required
+fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=80
 power=180
-# Fuel: 2557 Wh per km at 80 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=2557
-calibration_speed=80
-gear=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 tractive_effort=29
 copyright=James
 intro_year=2004

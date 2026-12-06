@@ -1,15 +1,20 @@
 obj=vehicle
 name=LightRoadLocomotive
+aux_fuel_per_hour=4200
+air_resistance=384 # 0.6125 x 6.270 x 100 = 384.0, rounded to 384; is_tall=1, tare 5 t, length 3 units, intro 1857, steam. ESTIMATE: road locomotive, boiler, chimney and canopy
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=jamespetts&JamesHood
 engine_type=steam
 smoke=Steam
 waytype=road
 power=8
-# Fuel: 6260 g per km at 15 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=6260
+fuel_per_km=0 # fuel_per_km retired
 range=65 # range: Road locomotive and traction engine; extrapolated; very low confidence; Measured-value route: Route: this pakset entry is a type (light and heavy road locomotives across 75 years), not one class; a class value would need a named engine family (for example Aveling & Porter or Burrell road locomotive works specifications from the maker catalogues at the Steam Traction archives or the National Traction Engine Trust records). The Fowler 1893 steam waggon figure found in search (300 gal water, 10 cwt coal) is a different vehicle and is not applied. | Estimate rung 5; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=15
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
 speed=15
 weight=5
@@ -53,16 +58,21 @@ EmptyImage[NE]=./images/road-engine-light_NE.0.0,0,24
 
 obj=vehicle
 name=HeavyRoadLocomotive
+aux_fuel_per_hour=4200
+air_resistance=384 # 0.6125 x 6.270 x 100 = 384.0, rounded to 384; is_tall=1, tare 7 t, length 4 units, intro 1876, steam. ESTIMATE: road locomotive, boiler, chimney and canopy
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=jamespetts&JamesHood
 engine_type=steam
 smoke=Steam
 waytype=road
 power=10
-# Fuel: 7000 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=7000
+fuel_per_km=0 # fuel_per_km retired
 range=59 # range: Road locomotive and traction engine; extrapolated; very low confidence; Measured-value route: Route: this pakset entry is a type (light and heavy road locomotives across 75 years), not one class; a class value would need a named engine family (for example Aveling & Porter or Burrell road locomotive works specifications from the maker catalogues at the Steam Traction archives or the National Traction Engine Trust records). The Fowler 1893 steam waggon figure found in search (300 gal water, 10 cwt coal) is a different vehicle and is not applied. | Estimate rung 5; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=27
 speed=20
 weight=7

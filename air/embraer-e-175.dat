@@ -1,19 +1,23 @@
 # https://en.wikipedia.org/wiki/Embraer_E-Jet_family
 obj=vehicle
 name=embraer-e-175
+air_resistance=34
+ground_fuel_km=31.9
+cruise_altitude_meters=12497
+aux_fuel_per_hour=96708
+fuel_ref_weight=29 # see New/ai/fuel/air-reaudit.md
 copyright=Dre737
 # https://3dwarehouse.sketchup.com/model/70a7a06a-da1f-4dde-b843-1dc097cfc297/Flybe-Embraer-ERJ-175
 waytype=air
 engine_type=turbine
 speed=797
 power=11340
-# Fuel: 3150 mL per km at 797 km/h (S: E-175 at 1,120 km sector: 2.80 kg/km, x0.90, /0.80; CF34-). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3150
+fuel_per_km=2676 # see New/ai/fuel/air-reaudit.md
 calibration_speed=797
 tractive_effort=63
 freight=Passagiere
 payload=78
-weight=21.9
+weight=21.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=533013719
 upgrade_cost=266506860

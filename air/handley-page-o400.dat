@@ -1,12 +1,16 @@
 obj=vehicle
 name=HandleyPageO400
+air_resistance=264
+ground_fuel_km=3.1
+cruise_altitude_meters=2591
+aux_fuel_per_hour=0
+fuel_ref_weight=5 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
 speed=131
 power=482
-# Fuel: 1223 mL per km at 131 km/h (M: HP O/400, 2x360 hp Eagle; capacity/range check 1,136 L / ). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1223
+fuel_per_km=1101 # see New/ai/fuel/air-reaudit.md
 calibration_speed=131
 tractive_effort=13
 freight=Passagiere
@@ -15,7 +19,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=8
-weight=4
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=10414044
 upgrade_cost=5207022

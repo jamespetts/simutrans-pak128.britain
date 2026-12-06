@@ -1,5 +1,10 @@
 obj=vehicle
 name=LBSCR-B1-Gladstone
+aux_fuel_per_hour=40160
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2420 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=130
@@ -7,12 +12,11 @@ speed=130
 power=275
 # http://www.semgonline.com/steam/gladstone_dat.html
 # See also Ahrons p. 273
-# Fuel: 10260 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR B1 'Gladstone'.
-fuel_per_km=10260
+fuel_per_km=0 # fuel_per_km retired
 range=398 # range: lbscr-b1-gladstone; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=130
+calibration_speed=0 # calibration_speed retired
 tractive_effort=63
 copyright=James
 intro_year=1882

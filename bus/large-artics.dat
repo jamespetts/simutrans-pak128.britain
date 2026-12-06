@@ -1,17 +1,23 @@
 obj=vehicle
 name=LeylandDAF95Artic
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2910
+air_resistance=259 # 0.6125 x 4.224 x 100 = 258.7, rounded to 259; tare 12 t, length 3 units, intro 1987, diesel
+rolling_resistance=15 # rolling resistance: articulated lorry on radial tyres, 0.0055
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 engine_type=diesel
 smoke=Diesel-light
 power=282
-# Fuel: 390 mL per km at 88 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=390
+fuel_per_km=0 # fuel_per_km retired
 range=962 # range: Leyland DAF 95 artic (diesel); extrapolated; very low confidence; Measured-value route: Route: Leyland DAF 95 brochures (DAF heritage); DAF 95 owner handbooks (the 95 XF era tanks are documented at 400-700 L depending on chassis - get the figure for the pakset chassis). | Estimate rung 5; anchor: the modern lorry tank band of 200-400 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=88
+calibration_speed=0 # calibration_speed retired
 tractive_effort=32
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=88
 weight=12
 axles=3
@@ -59,18 +65,24 @@ Constraint[Next][6]=LargeArticTrailerCars
 -------------------------------------
 obj=vehicle
 name=LeylandDAF95ArticMail
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2910
+air_resistance=259 # 0.6125 x 4.224 x 100 = 258.7, rounded to 259; tare 12 t, length 3 units, freight Post, intro 1987, diesel
+rolling_resistance=15 # rolling resistance: articulated lorry on radial tyres, 0.0055
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 engine_type=diesel
 smoke=Diesel-light
 power=282
-# Fuel: 390 mL per km at 88 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=390
+fuel_per_km=0 # fuel_per_km retired
 range=962 # range: Leyland DAF 95 artic (diesel); extrapolated; very low confidence; Measured-value route: Route: Leyland DAF 95 brochures (DAF heritage); DAF 95 owner handbooks (the 95 XF era tanks are documented at 400-700 L depending on chassis - get the figure for the pakset chassis). | Estimate rung 5; anchor: the modern lorry tank band of 200-400 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=88
+calibration_speed=0 # calibration_speed retired
 tractive_effort=32
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=88
 weight=12
 axles=3
@@ -115,18 +127,24 @@ Constraint[Next][0]=LargeArticTrailerMail
 
 obj=vehicle
 name=DAFXFArtic
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2950
+air_resistance=259 # 0.6125 x 4.224 x 100 = 258.7, rounded to 259; tare 12 t, length 3 units, intro 2000, diesel
+rolling_resistance=15 # rolling resistance: articulated lorry on radial tyres, 0.0055
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=250 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 engine_type=diesel
 smoke=Diesel-light
 power=355
-# Fuel: 400 mL per km at 90 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=400
+fuel_per_km=0 # fuel_per_km retired
 range=1250 # range: DAF XF artic (diesel); extrapolated; very low confidence; Measured-value route: Route: DAF XF tractor brochures (PDF at daf.com - blocked here); operator specifications (the XF is usually quoted with 400-700 L twin tanks - but find the figure for the pakset 355 kW chassis; do not apply a type average). | Estimate rung 5; anchor: the modern lorry tank band of 300-500 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=90
+calibration_speed=0 # calibration_speed retired
 tractive_effort=38
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=90
 weight=12
 axles=3
@@ -173,18 +191,24 @@ Constraint[Next][6]=LargeArticTrailerCars
 -------------------------------------
 obj=vehicle
 name=DAFXFArticMail
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2950
+air_resistance=259 # 0.6125 x 4.224 x 100 = 258.7, rounded to 259; tare 12 t, length 3 units, freight Post, intro 2000, diesel
+rolling_resistance=15 # rolling resistance: articulated lorry on radial tyres, 0.0055
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=250 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 engine_type=diesel
 smoke=Diesel-light
 power=355
-# Fuel: 400 mL per km at 90 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=400
+fuel_per_km=0 # fuel_per_km retired
 range=1250 # range: DAF XF artic (diesel); extrapolated; very low confidence; Measured-value route: Route: DAF XF tractor brochures (PDF at daf.com - blocked here); operator specifications (the XF is usually quoted with 400-700 L twin tanks - but find the figure for the pakset 355 kW chassis; do not apply a type average). | Estimate rung 5; anchor: the modern lorry tank band of 300-500 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=90
+calibration_speed=0 # calibration_speed retired
 tractive_effort=38
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=90
 weight=12
 length=3
@@ -228,6 +252,8 @@ Constraint[Next][0]=LargeArticTrailerMail
 # Three axle trailers
 obj=vehicle
 name=LargeArticTrailerBulk
+rolling_resistance=15
+air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 7 t, length 6 units, freight Kohle, intro 1987
 copyright=JamesHood
 waytype=road
 freight=Kohle
@@ -321,6 +347,8 @@ freightimage[0][NE]=./images/large-artic-trailer-bulk-grain_NE.0.0,0,24
 
 obj=vehicle
 name=LargeArticTrailerLong
+rolling_resistance=15
+air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Bretter, intro 1987
 copyright=JamesHood
 waytype=road
 freight=Bretter
@@ -383,6 +411,8 @@ freightimage[0][NE]=./images/large-artic-trailer-long-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=LargeArticTrailerPiece
+rolling_resistance=15
+air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight Bucher, intro 1987
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -425,6 +455,8 @@ EmptyImage[NE]=./images/large-artic-trailer-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=LargeArticTrailerCool
+rolling_resistance=15
+air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight meat, intro 1987
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -467,6 +499,8 @@ EmptyImage[NE]=./images/large-artic-trailer-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=LargeArticTrailerLivestock
+rolling_resistance=15
+air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight livestock, intro 1987
 copyright=JamesHood
 waytype=road
 freight=livestock
@@ -510,6 +544,8 @@ EmptyImage[NE]=./images/large-artic-trailer-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=LargeArticTrailerFluid
+rolling_resistance=15
+air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Oel, intro 1987
 copyright=JamesHood
 waytype=road
 freight=Oel
@@ -553,6 +589,8 @@ EmptyImage[NE]=./images/large-artic-trailer-tanker_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=LargeArticTrailerCars
+rolling_resistance=15
+air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight Autos, intro 1987
 copyright=JamesHood
 waytype=road
 freight=Autos
@@ -605,6 +643,8 @@ freightimage[0][NE]=./images/large-artic-trailer-cars-loaded_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=LargeArticTrailerMail
+rolling_resistance=15
+air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight Post, intro 1987
 copyright=JamesHood
 waytype=road
 freight=Post

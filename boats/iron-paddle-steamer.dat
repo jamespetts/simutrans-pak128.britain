@@ -1,5 +1,8 @@
 obj=vehicle
 name=IronPaddleSteamer
+aux_fuel_per_hour=10264
+water_resistance=24451
+fuel_ref_weight=45 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam

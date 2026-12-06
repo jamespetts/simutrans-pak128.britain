@@ -3,6 +3,13 @@
 # The later version of the AEC Regent 1 (STL), as fitted with diesel engines
 obj=vehicle
 name=aec-regent-stl-late
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1800
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 6.9 t, length 5 units, freight Passagiere, intro 1936, diesel. ESTIMATE: double-deck body 1930-1979, about 2.44 m wide
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=266 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -13,13 +20,12 @@ overcrowded_capacity=5
 speed=50
 # Assuming AEC171 7.7l engine, which has 95HP: http://www.classicbuses.co.uk/T.html
 power=70
-# Fuel: 250 mL per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=250
+fuel_per_km=0 # fuel_per_km retired
 range=718 # range: AEC Regent I STL (diesel); extrapolated; very low confidence; Measured-value route: Route: countrybus.org STL10 pages (archived copy cited in the .dat); London Bus Museum STL 441 record. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 # Guessed as mid-point between ST and RT
 weight=6.9
 axles=2

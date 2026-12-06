@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-7F
+aux_fuel_per_hour=45680
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1955 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=95
 # Extrapolated
 power=372
-# Fuel: 15340 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 7F Class; coal range at full bunker about 267 km.
-fuel_per_km=15340
-calibration_speed=95
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=267
 replenishment_seconds=5400
 tractive_effort=132
@@ -70,6 +73,7 @@ EmptyImage[NE][1]=./locomotives/lms-7f-br_NE.0.0
 
 obj=vehicle
 name=LMS-7F-Tender
+air_resistance=595
 speed=95
 power=0
 copyright=James

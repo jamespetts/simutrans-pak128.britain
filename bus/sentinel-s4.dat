@@ -3,6 +3,12 @@
 # when the fixed cost is added.
 obj=vehicle
 name=SentinelSBulk
+aux_fuel_per_hour=5930
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.4 t, length 4 units, freight Kohle, intro 1933, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2176 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -11,11 +17,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=6
 power=76
-# Fuel: 1500 g per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1500
+fuel_per_km=0 # fuel_per_km retired
 range=169 # range: Sentinel S4 steam wagon; measured; high confidence; range_km=169 at fuel_per_km 1500 g/km. Published full-bunker range 190 miles (306 km) at the 1933 test rate of 2.94 lb/mile - recorded in notes per the brief because the pakset consumption differs; capacity is used for the range. Water 170 gal (about 57 miles at test).
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.4
@@ -108,6 +113,12 @@ FreightImage[0][NE]=./images/sentinel-s4-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=SentinelSLong
+aux_fuel_per_hour=5930
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.4 t, length 4 units, freight Bretter, intro 1933, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2176 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -115,11 +126,10 @@ waytype=road
 freight=Bretter
 payload=6
 power=76
-# Fuel: 1500 g per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1500
+fuel_per_km=0 # fuel_per_km retired
 range=169 # range: Sentinel S4 steam wagon; measured; high confidence; range_km=169 at fuel_per_km 1500 g/km. Published full-bunker range 190 miles (306 km) at the 1933 test rate of 2.94 lb/mile - recorded in notes per the brief because the pakset consumption differs; capacity is used for the range. Water 170 gal (about 57 miles at test).
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.4
@@ -183,6 +193,12 @@ FreightImage[0][NE]=./images/sentinel-s4-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=SentinelSPiece
+aux_fuel_per_hour=5930
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.4 t, length 4 units, freight Bucher, intro 1933, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2176 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -190,11 +206,10 @@ waytype=road
 freight=Bucher
 payload=8
 power=76
-# Fuel: 1500 g per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1500
+fuel_per_km=0 # fuel_per_km retired
 range=169 # range: Sentinel S4 steam wagon; measured; high confidence; range_km=169 at fuel_per_km 1500 g/km. Published full-bunker range 190 miles (306 km) at the 1933 test rate of 2.94 lb/mile - recorded in notes per the brief because the pakset consumption differs; capacity is used for the range. Water 170 gal (about 57 miles at test).
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.4
@@ -238,6 +253,12 @@ EmptyImage[NE]=./images/sentinel-s4-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=SentinelSCool
+aux_fuel_per_hour=5930
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.4 t, length 4 units, freight meat, intro 1933, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2176 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -245,11 +266,10 @@ waytype=road
 freight=meat
 payload=14
 power=76
-# Fuel: 1500 g per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1500
+fuel_per_km=0 # fuel_per_km retired
 range=169 # range: Sentinel S4 steam wagon; measured; high confidence; range_km=169 at fuel_per_km 1500 g/km. Published full-bunker range 190 miles (306 km) at the 1933 test rate of 2.94 lb/mile - recorded in notes per the brief because the pakset consumption differs; capacity is used for the range. Water 170 gal (about 57 miles at test).
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.4
@@ -292,6 +312,12 @@ EmptyImage[NE]=./images/sentinel-s4-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=SentinelSLivestock
+aux_fuel_per_hour=5930
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.4 t, length 4 units, freight livestock, intro 1933, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2176 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -299,11 +325,10 @@ waytype=road
 freight=livestock
 payload=12
 power=76
-# Fuel: 1500 g per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1500
+fuel_per_km=0 # fuel_per_km retired
 range=169 # range: Sentinel S4 steam wagon; measured; high confidence; range_km=169 at fuel_per_km 1500 g/km. Published full-bunker range 190 miles (306 km) at the 1933 test rate of 2.94 lb/mile - recorded in notes per the brief because the pakset consumption differs; capacity is used for the range. Water 170 gal (about 57 miles at test).
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.4
@@ -348,6 +373,12 @@ EmptyImage[NE]=./images/sentinel-s4-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=SentinelSTanker
+aux_fuel_per_hour=5930
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.4 t, length 4 units, freight Oel, intro 1933, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2176 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -356,11 +387,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=6
 power=76
-# Fuel: 1500 g per km at 65 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=1500
+fuel_per_km=0 # fuel_per_km retired
 range=169 # range: Sentinel S4 steam wagon; measured; high confidence; range_km=169 at fuel_per_km 1500 g/km. Published full-bunker range 190 miles (306 km) at the 1933 test rate of 2.94 lb/mile - recorded in notes per the brief because the pakset consumption differs; capacity is used for the range. Water 170 gal (about 57 miles at test).
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=65
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.4

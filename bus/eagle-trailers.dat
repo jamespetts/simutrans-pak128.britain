@@ -1,5 +1,6 @@
 obj=vehicle
 name=EagleTrailerBulk
+air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Kohle, intro 1857. ESTIMATE: small drawbar trailer of 1857
 copyright=James
 waytype=road
 freight=Kohle
@@ -26,7 +27,7 @@ intro_year=1857
 intro_month=6
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=300
 max_loading_time=960
@@ -102,6 +103,7 @@ FreightImage[0][NE]=./images/eagle-wagon-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=EagleTrailerLong
+air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Bretter, intro 1857. ESTIMATE: small drawbar trailer of 1857
 copyright=James
 waytype=road
 freight=Bretter
@@ -127,7 +129,7 @@ intro_year=1857
 intro_month=6
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=300
 max_loading_time=960
@@ -183,6 +185,7 @@ FreightImage[0][NE]=./images/eagle-wagon-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerPiece
+air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight vegetables, intro 1857. ESTIMATE: small drawbar trailer of 1857
 copyright=James
 waytype=road
 freight=vegetables
@@ -208,7 +211,7 @@ intro_year=1857
 intro_month=6
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=300
 max_loading_time=960
@@ -243,6 +246,7 @@ FreightImage[NE]=./images/eagle-wagon-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerCool
+air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight fish, intro 1857. ESTIMATE: small drawbar trailer of 1857
 copyright=James
 waytype=road
 freight=fish
@@ -268,7 +272,7 @@ intro_year=1857
 intro_month=6
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=300
 max_loading_time=960
@@ -302,6 +306,7 @@ FreightImage[NE]=./images/eagle-wagon-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerLivestock
+air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight livestock, intro 1857. ESTIMATE: small drawbar trailer of 1857
 copyright=James
 waytype=road
 freight=livestock
@@ -327,7 +332,7 @@ intro_year=1857
 intro_month=6
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=300
 max_loading_time=960
@@ -361,6 +366,7 @@ FreightImage[NE]=./images/eagle-wagon-livestock_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerFluid
+air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Oel, intro 1857. ESTIMATE: small drawbar trailer of 1857
 copyright=James
 waytype=road
 freight=Oel
@@ -387,7 +393,7 @@ intro_year=1857
 intro_month=6
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=300
 max_loading_time=960

@@ -7,6 +7,7 @@
 # This is the early type, with a ladder up to the back. 
 obj=vehicle
 name=OmnibusDoubleKnifeboard
+air_resistance=198 # 0.6125 x 3.240 x 100 = 198.5, rounded to 198; is_tall=1, tare 0.8 t, length 3 units, freight Passagiere, intro 1851. ESTIMATE: horse omnibus body behind the horse team
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Passagiere
@@ -33,7 +34,7 @@ intro_year=1851
 intro_month=3
 retire_year=1870
 retire_month=4
-rolling_resistance=120
+rolling_resistance=80
 brake_force=1
 is_tall=1
 

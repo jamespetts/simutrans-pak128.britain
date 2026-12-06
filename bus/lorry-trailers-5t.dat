@@ -1,5 +1,6 @@
 obj=vehicle
 name=lorry-trailer-5t-bulk
+air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight Kohle, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
 copyright=jamespetts
 waytype=road
 freight=Kohle
@@ -26,7 +27,7 @@ intro_year=1907
 intro_month=2
 retire_year=1933
 retire_month=5
-rolling_resistance=180
+rolling_resistance=140
 
 min_loading_time=115
 max_loading_time=420
@@ -197,6 +198,7 @@ FreightImage[0][NE]=./images/lorry-trailer-5t-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-long
+air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight Bretter, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
 copyright=jamespetts
 waytype=road
 freight=Bretter
@@ -222,7 +224,7 @@ intro_year=1907
 intro_month=2
 retire_year=1933
 retire_month=5
-rolling_resistance=180
+rolling_resistance=140
 
 min_loading_time=115
 max_loading_time=420
@@ -363,6 +365,7 @@ FreightImage[0][NE]=./images/lorry-trailer-5t-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-piece
+air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight vegetables, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
 copyright=jamespetts
 waytype=road
 freight=vegetables
@@ -388,7 +391,7 @@ intro_year=1907
 intro_month=2
 retire_year=1933
 retire_month=5
-rolling_resistance=180
+rolling_resistance=140
 
 min_loading_time=115
 max_loading_time=420
@@ -518,6 +521,7 @@ FreightImage[NE]=./images/lorry-trailer-5t-flat-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-cool
+air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight fish, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
 copyright=jamespetts
 waytype=road
 freight=fish
@@ -543,7 +547,7 @@ intro_year=1907
 intro_month=2
 retire_year=1933
 retire_month=5
-rolling_resistance=180
+rolling_resistance=140
 
 min_loading_time=115
 max_loading_time=420
@@ -672,6 +676,7 @@ FreightImage[NE]=./images/lorry-trailer-5t-flat-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-livestock
+air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 4 units, freight livestock, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
 copyright=jamespetts
 waytype=road
 freight=livestock
@@ -697,7 +702,7 @@ intro_year=1907
 intro_month=2
 retire_year=1933
 retire_month=5
-rolling_resistance=180
+rolling_resistance=140
 
 min_loading_time=115
 max_loading_time=420

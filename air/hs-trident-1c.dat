@@ -3,6 +3,11 @@
 # http://www.shockcone.co.uk/hs121/trident/variants.htm
 obj=vehicle
 name=hs-trident-1c
+air_resistance=43
+ground_fuel_km=33.9
+cruise_altitude_meters=10668
+aux_fuel_per_hour=124290
+fuel_ref_weight=41 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10 and Garza Industries
 # https://3dwarehouse.sketchup.com/model/u0e56c886-6be6-4418-b93c-cd797cf03c20/BEA-Trident-1C-G-ARPI
 # https://3dwarehouse.sketchup.com/model/u93d3025b-2bb0-44ea-9eda-e85c1efd272c/BEA-Hawker-Siddeley-Tident-2E-1964
@@ -14,8 +19,7 @@ engine_type=turbine
 # Boeing 707's economical cruising speed to its maximum cruising speed (slightly above 0.9). 
 speed=848
 power=24080
-# Fuel: 3207 mL per km at 848 km/h (M: Spey RB.168, cruise SFC 0.66). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3207
+fuel_per_km=3277 # see New/ai/fuel/air-reaudit.md
 calibration_speed=848
 tractive_effort=138
 #gear=1
@@ -26,7 +30,7 @@ payload[1]=0
 payload[2]=72
 payload[3]=0
 payload[4]=16
-weight=30.5
+weight=30.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=519557620
 upgrade_cost=15586749
@@ -101,6 +105,11 @@ EmptyImage[NE][1]=./images/hs-trident-1c-bea-late_NE.0.0
 
 obj=vehicle
 name=hs-trident-1c-high-density
+air_resistance=44
+ground_fuel_km=33.9
+cruise_altitude_meters=10668
+aux_fuel_per_hour=124290
+fuel_ref_weight=42 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10 and Garza Industries
 # https://3dwarehouse.sketchup.com/model/u0e56c886-6be6-4418-b93c-cd797cf03c20/BEA-Trident-1C-G-ARPI
 # https://3dwarehouse.sketchup.com/model/u93d3025b-2bb0-44ea-9eda-e85c1efd272c/BEA-Hawker-Siddeley-Tident-2E-1964
@@ -112,8 +121,7 @@ engine_type=turbine
 # Boeing 707's economical cruising speed to its maximum cruising speed (slightly above 0.9). 
 speed=848
 power=24080
-# Fuel: 3207 mL per km at 848 km/h (M: Spey RB.168, cruise SFC 0.66). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3207
+fuel_per_km=3357 # see New/ai/fuel/air-reaudit.md
 calibration_speed=848
 tractive_effort=138
 #gear=1
@@ -121,7 +129,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=109
-weight=30.5
+weight=30.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=625482512
 upgrade_cost=18764455

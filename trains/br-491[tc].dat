@@ -1,6 +1,7 @@
 # http://www.kernowmodelrailcentre.com/p/54986/32-640Z-Bachmann-Class-438-4-TC-Unit-number-416-BR-Blue
 obj=vehicle
 name=BR-491[TC]Front
+air_resistance=553
 speed=145
 copyright=Kieron/JamesPetts
 intro_year=1966
@@ -22,7 +23,7 @@ axles=4
 cost=7200406
 upgrade_cost=2520041
 upgrade_price=2520041
-runningcost=23
+runningcost=21 # runningcost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
 fixed_cost=12401
 initial_overhaul_cost=691982
 max_overhaul_cost=988517
@@ -30,7 +31,7 @@ overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=25
+max_running_cost=23 # max_running_cost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
 overhaul_month_tenths=5
 sound=x24tohayes-epb.wav
 
@@ -68,6 +69,7 @@ EmptyImage[NE]=./railcars/br-491-a-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Brake
+air_resistance=581
 speed=145
 copyright=Kieron/JamesPetts
 intro_year=1966
@@ -129,6 +131,7 @@ EmptyImage[NE]=./railcars/br-421-mbso-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Middle
+air_resistance=581
 speed=145
 copyright=Kieron/JamesPetts
 intro_year=1966
@@ -187,6 +190,7 @@ EmptyImage[NE]=./carriages/br-mk1-sk-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Buffet
+air_resistance=581
 speed=145
 copyright=Kieron/JamesPetts
 intro_year=1966
@@ -248,6 +252,7 @@ EmptyImage[NE]=./carriages/br-mk1-rmb-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Rear
+air_resistance=553
 speed=145
 copyright=Kieron/JamesPetts
 intro_year=1966
@@ -268,7 +273,7 @@ axles=4
 cost=7200406
 upgrade_cost=2520041
 upgrade_price=2520041
-runningcost=23
+runningcost=21 # runningcost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
 fixed_cost=12401
 initial_overhaul_cost=691982
 max_overhaul_cost=988517
@@ -276,7 +281,7 @@ overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=25
+max_running_cost=23 # max_running_cost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
 overhaul_month_tenths=5
 sound=x24tohayes-epb.wav
 

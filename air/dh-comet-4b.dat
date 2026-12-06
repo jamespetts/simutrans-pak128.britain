@@ -1,6 +1,11 @@
 # https://en.wikipedia.org/wiki/De_Havilland_Comet
 obj=vehicle
 name=dh-comet-4b
+air_resistance=49
+ground_fuel_km=34.1
+cruise_altitude_meters=12802
+aux_fuel_per_hour=135731
+fuel_ref_weight=48 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83922
@@ -8,8 +13,7 @@ waytype=air
 engine_type=turbine
 speed=853
 power=28195
-# Fuel: 4859 mL per km at 853 km/h (M: Avon RA.29 turbojet). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4859
+fuel_per_km=5243 # see New/ai/fuel/air-reaudit.md
 calibration_speed=853
 tractive_effort=187
 #gear=1
@@ -21,7 +25,7 @@ payload[2]=47
 payload[3]=0
 payload[4]=24
 # http://www.oocities.org/capecanaveral/lab/8803/fcomette.htm
-weight=36.1
+weight=34.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=459102069
 upgrade_cost=13773022
@@ -83,6 +87,11 @@ EmptyImage[NE]=./images/dh-comet-4b_NE.0.0
 
 obj=vehicle
 name=dh-comet-4b-high-density
+air_resistance=52
+ground_fuel_km=34.1
+cruise_altitude_meters=12802
+aux_fuel_per_hour=135731
+fuel_ref_weight=51 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83922
@@ -90,8 +99,7 @@ waytype=air
 engine_type=turbine
 speed=853
 power=28195
-# Fuel: 4859 mL per km at 853 km/h (M: Avon RA.29 turbojet). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4859
+fuel_per_km=5571 # see New/ai/fuel/air-reaudit.md
 calibration_speed=853
 tractive_effort=187
 #gear=1
@@ -101,7 +109,7 @@ payload[0]=0
 payload[1]=0
 payload[2]=119
 # http://www.oocities.org/capecanaveral/lab/8803/fcomette.htm
-weight=36.1
+weight=34.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=718401457
 upgrade_cost=21551963

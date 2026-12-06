@@ -1,21 +1,25 @@
 # http://www.airliners.net/aircraft-data/british-aerospace-atp/58
 obj=vehicle
 name=bae-atp
+air_resistance=74
+ground_fuel_km=17.5
+cruise_altitude_meters=4575
+aux_fuel_per_hour=0
+fuel_ref_weight=19 # see New/ai/fuel/air-reaudit.md
 copyright=Romyel
 # https://3dwarehouse.sketchup.com/model/7a13a7e4c3cc5fb898459325335edae9/asian-spirit-bae-atp
 waytype=air
 engine_type=turbine
 speed=437
 power=3956
-# Fuel: 1526 mL per km at 437 km/h (M: BAe ATP, 2x PW126). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1526
+fuel_per_km=1921 # see New/ai/fuel/air-reaudit.md
 calibration_speed=437
 tractive_effort=28
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=64
-weight=14.1
+weight=13.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=286337498
 upgrade_cost=6157790
@@ -72,20 +76,24 @@ EmptyImage[NE]=./images/bae-atp_NE.0.0
 
 obj=vehicle
 name=bae-atp-high-density
+air_resistance=78
+ground_fuel_km=17.5
+cruise_altitude_meters=4575
+aux_fuel_per_hour=0
+fuel_ref_weight=20 # see New/ai/fuel/air-reaudit.md
 copyright=Romyel
 # https://3dwarehouse.sketchup.com/model/7a13a7e4c3cc5fb898459325335edae9/asian-spirit-bae-atp
 waytype=air
 engine_type=turbine
 speed=437
 power=3956
-# Fuel: 1526 mL per km at 437 km/h (M: BAe ATP, 2x PW126). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1526
+fuel_per_km=2022 # see New/ai/fuel/air-reaudit.md
 calibration_speed=437
 tractive_effort=28
 freight=Passagiere
 payload[0]=0
 payload[1]=72
-weight=14.1
+weight=13.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=227328537
 upgrade_cost=6819896

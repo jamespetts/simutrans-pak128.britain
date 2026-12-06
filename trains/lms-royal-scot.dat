@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-royal-scot
+aux_fuel_per_hour=63160
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2513 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=155
 # Extrapolated
 power=612
-# Fuel: 19840 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Royal Scot; coal range at full bunker about 282 km.
-fuel_per_km=19840
-calibration_speed=155
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=282
 replenishment_seconds=5400
 tractive_effort=148
@@ -85,6 +88,7 @@ EmptyImage[NE][2]=./locomotives/lms-royal-scot-br_NE.0.0
 
 obj=vehicle
 name=LMS-royal-scot-tender
+air_resistance=595
 speed=155
 power=0
 copyright=James

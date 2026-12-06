@@ -1,5 +1,8 @@
 obj=vehicle
 name=Loch
+aux_fuel_per_hour=3571
+water_resistance=18318
+fuel_ref_weight=279 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Kieron
 waytype=water
 engine_type=diesel
@@ -15,7 +18,7 @@ payload[1]=203
 weight=206
 length=15
 cost=20527232
-upgrade_cost=23119217 # family recomputation: loch
+upgrade_cost=20527232 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 20527232; bound not a measurement; measured bill still outstanding
 runningcost=0 # family recomputation: loch
 fixed_cost=0 # family recomputation: loch
 initial_overhaul_cost=410545 # family recomputation: loch

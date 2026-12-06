@@ -1,12 +1,16 @@
 obj=vehicle
 name=atr-42-500f-post
+air_resistance=55
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=15 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=3580
-# Fuel: 1418 mL per km at 450 km/h (S: ATR 42-500 at 560 km sector: 1.26 kg/km, x0.90 climb corr). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1418
+fuel_per_km=1150 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=29
 #gear=1
@@ -14,7 +18,7 @@ freight=Post
 #payload 3.35t
 payload[0]=0
 payload[1]=3350
-weight=14
+weight=11.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=125119918
 upgrade_cost=62559959
@@ -62,20 +66,24 @@ EmptyImage[NE]=images/ATR_42_500F_DHLWhite_Cargo.0.3
 
 obj=vehicle
 name=atr-42-500f-piece
+air_resistance=63
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=3580
-# Fuel: 1418 mL per km at 450 km/h (S: ATR 42-500 at 560 km sector: 1.26 kg/km, x0.90 climb corr). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1418
+fuel_per_km=1304 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=29
 #gear=1
 freight=Bucher
 #payload 3.35t
 payload=35
-weight=14
+weight=11.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=129962580
 upgrade_cost=64981290 # family recomputation: atr-42-500f-2
@@ -123,20 +131,24 @@ EmptyImage[NE]=images/ATR_42_500F_DHLYellow_Cargo.0.3
 
 obj=vehicle
 name=atr-42-500f-cool
+air_resistance=63
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=3580
-# Fuel: 1418 mL per km at 450 km/h (S: ATR 42-500 at 560 km sector: 1.26 kg/km, x0.90 climb corr). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1418
+fuel_per_km=1304 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=29
 #gear=1
 freight=meat
 #payload 3.35t
 payload=35
-weight=14
+weight=11.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=129962580
 upgrade_cost=64981290 # family recomputation: atr-42-500f-2

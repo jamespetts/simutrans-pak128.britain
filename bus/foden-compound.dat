@@ -1,5 +1,11 @@
 obj=vehicle
 name=FodenCompoundBulk
+aux_fuel_per_hour=3520
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.3 t, length 4 units, freight Kohle, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -8,11 +14,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=5
 power=33
-# Fuel: 2700 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2700
+fuel_per_km=0 # fuel_per_km retired
 range=104 # range: Foden compound overtype steam wagon; extrapolated; very low confidence; Measured-value route: Route: Foden Society / Foden works data (Sandbach); Grace's Guide Foden pages; Commercial Motor 1910-1911 Foden articles (the 16 February 1911 'Concerning steam wagons generally' gives coal per mile for the Maypole fleet but no bunker capacity). | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=5.3
@@ -105,6 +110,12 @@ FreightImage[0][NE]=./images/foden-compound-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=FodenCompoundLong
+aux_fuel_per_hour=3520
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.3 t, length 4 units, freight Bretter, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -112,11 +123,10 @@ waytype=road
 freight=Bretter
 payload=5
 power=33
-# Fuel: 2700 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2700
+fuel_per_km=0 # fuel_per_km retired
 range=104 # range: Foden compound overtype steam wagon; extrapolated; very low confidence; Measured-value route: Route: Foden Society / Foden works data (Sandbach); Grace's Guide Foden pages; Commercial Motor 1910-1911 Foden articles (the 16 February 1911 'Concerning steam wagons generally' gives coal per mile for the Maypole fleet but no bunker capacity). | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=5.3
@@ -179,6 +189,12 @@ FreightImage[0][NE]=./images/foden-compound-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FodenCompoundPiece
+aux_fuel_per_hour=3520
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.3 t, length 4 units, freight Bucher, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -186,11 +202,10 @@ waytype=road
 freight=Bucher
 payload=7
 power=33
-# Fuel: 2700 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2700
+fuel_per_km=0 # fuel_per_km retired
 range=104 # range: Foden compound overtype steam wagon; extrapolated; very low confidence; Measured-value route: Route: Foden Society / Foden works data (Sandbach); Grace's Guide Foden pages; Commercial Motor 1910-1911 Foden articles (the 16 February 1911 'Concerning steam wagons generally' gives coal per mile for the Maypole fleet but no bunker capacity). | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=5.3
@@ -242,6 +257,12 @@ FreightImage[NE]=./images/foden-compound-flat-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FodenCompoundCool
+aux_fuel_per_hour=3520
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.3 t, length 4 units, freight meat, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -249,11 +270,10 @@ waytype=road
 freight=meat
 payload=12
 power=33
-# Fuel: 2700 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2700
+fuel_per_km=0 # fuel_per_km retired
 range=104 # range: Foden compound overtype steam wagon; extrapolated; very low confidence; Measured-value route: Route: Foden Society / Foden works data (Sandbach); Grace's Guide Foden pages; Commercial Motor 1910-1911 Foden articles (the 16 February 1911 'Concerning steam wagons generally' gives coal per mile for the Maypole fleet but no bunker capacity). | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=5.3
@@ -306,6 +326,12 @@ FreightImage[NE]=./images/foden-compound-flat-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FodenCompoundLivestock
+aux_fuel_per_hour=3520
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.3 t, length 4 units, freight livestock, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -313,11 +339,10 @@ waytype=road
 freight=livestock
 payload=9
 power=33
-# Fuel: 2700 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2700
+fuel_per_km=0 # fuel_per_km retired
 range=104 # range: Foden compound overtype steam wagon; extrapolated; very low confidence; Measured-value route: Route: Foden Society / Foden works data (Sandbach); Grace's Guide Foden pages; Commercial Motor 1910-1911 Foden articles (the 16 February 1911 'Concerning steam wagons generally' gives coal per mile for the Maypole fleet but no bunker capacity). | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=5.3
@@ -360,6 +385,12 @@ EmptyImage[NE]=./images/foden-compound-livestock_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FodenCompoundTanker
+aux_fuel_per_hour=3520
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.3 t, length 4 units, freight Oel, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -368,11 +399,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=5
 power=33
-# Fuel: 2700 g per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2700
+fuel_per_km=0 # fuel_per_km retired
 range=104 # range: Foden compound overtype steam wagon; extrapolated; very low confidence; Measured-value route: Route: Foden Society / Foden works data (Sandbach); Grace's Guide Foden pages; Commercial Motor 1910-1911 Foden articles (the 16 February 1911 'Concerning steam wagons generally' gives coal per mile for the Maypole fleet but no bunker capacity). | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
 weight=5.3

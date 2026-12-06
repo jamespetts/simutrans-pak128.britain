@@ -2,6 +2,13 @@
 # https://www.gracesguide.co.uk/images/0/04/Im19220306MTR-Dennis.jpg
 obj=vehicle
 name=dennis-30cwt-van-piece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=600
+air_resistance=196 # 0.6125 x 3.200 x 100 = 196.0, rounded to 196; tare 2.3 t, length 3 units, freight Bucher, intro 1912, petrol. ESTIMATE: upright flat-fronted body on a solid-tyre chassis before 193
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=583 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (661 -> 331); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -9,13 +16,12 @@ payload=5
 engine_type=petrol
 # Guessed
 power=18
-# Fuel: 220 mL per km at 34 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=220
+fuel_per_km=0 # fuel_per_km retired
 range=132 # range: Dennis 30 cwt van (solid tyres); extrapolated; very low confidence; Measured-value route: Route: Dennis Society history; Grace's Guide Dennis 1922 advert (cited in the .dat); Commercial Motor 1912-1922 Dennis descriptions. | Estimate rung 5; anchor: the 1907-1919 light-van tank band of 6-12 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=34
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
 weight=2.3
 axle_load=2
@@ -62,6 +68,13 @@ EmptyImage[NE]=./images/dennis-30cwt-van-piece_NE.0.0,0,24
 
 obj=vehicle
 name=dennis-30cwt-van-cool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=600
+air_resistance=196 # 0.6125 x 3.200 x 100 = 196.0, rounded to 196; tare 2.3 t, length 3 units, freight meat, intro 1912, petrol. ESTIMATE: upright flat-fronted body on a solid-tyre chassis before 1930
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=583 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (661 -> 331); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
@@ -69,13 +82,12 @@ payload=5
 engine_type=petrol
 # Guessed
 power=18
-# Fuel: 220 mL per km at 34 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=220
+fuel_per_km=0 # fuel_per_km retired
 range=132 # range: Dennis 30 cwt van (solid tyres); extrapolated; very low confidence; Measured-value route: Route: Dennis Society history; Grace's Guide Dennis 1922 advert (cited in the .dat); Commercial Motor 1912-1922 Dennis descriptions. | Estimate rung 5; anchor: the 1907-1919 light-van tank band of 6-12 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=34
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
 weight=2.3
 axle_load=2
@@ -121,6 +133,13 @@ EmptyImage[NE]=./images/dennis-30cwt-van-piece_NE.0.0,0,24
 
 obj=vehicle
 name=dennis-30cwt-van-post
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=600
+air_resistance=196 # 0.6125 x 3.200 x 100 = 196.0, rounded to 196; tare 2.3 t, length 3 units, freight Post, intro 1912, petrol. ESTIMATE: upright flat-fronted body on a solid-tyre chassis before 1930
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=583 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (661 -> 331); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Post
@@ -128,13 +147,12 @@ payload=225
 engine_type=petrol
 # Guessed
 power=18
-# Fuel: 220 mL per km at 34 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=220
+fuel_per_km=0 # fuel_per_km retired
 range=132 # range: Dennis 30 cwt van (solid tyres); extrapolated; very low confidence; Measured-value route: Route: Dennis Society history; Grace's Guide Dennis 1922 advert (cited in the .dat); Commercial Motor 1912-1922 Dennis descriptions. | Estimate rung 5; anchor: the 1907-1919 light-van tank band of 6-12 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=34
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
 weight=2.3
 axle_load=2

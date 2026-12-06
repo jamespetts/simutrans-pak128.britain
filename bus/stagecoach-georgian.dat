@@ -3,6 +3,7 @@
 # http://www.mkheritage.co.uk/sga/coaching/Royal-Mail.html
 obj=vehicle
 name=stagecoach-georgian
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 0.85 t, length 3 units, freight Passagiere, intro 1770. ESTIMATE: coach body behind the horse team
 copyright=James
 waytype=road
 freight=Passagiere
@@ -34,7 +35,7 @@ intro_month=4
 retire_year=1798
 retire_month=7
 brake_force=0
-rolling_resistance=150
+rolling_resistance=110
 
 # Better suspension
 # Outside

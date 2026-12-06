@@ -1,6 +1,11 @@
 # http://www.festipedia.org.uk/wiki/Double_Fairlie
 obj=vehicle
 name=DoubleFairlie
+aux_fuel_per_hour=20050
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4109 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=60
@@ -10,12 +15,11 @@ speed=60
 # be too low.
 power=60
 # http://www.ffestiniograilway.co.uk/locos/merddinemrys.htm
-# Fuel: 8210 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for FR Double Fairlie.
-fuel_per_km=8210
+fuel_per_km=0 # fuel_per_km retired
 range=292 # range: ng-double-fairlie; extrapolated; very low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=1200 # replenishment: 1200 s narrow-gauge steam; ESTIMATE rung 4
-calibration_speed=60
+calibration_speed=0 # calibration_speed retired
 tractive_effort=27
 copyright=James
 intro_year=1872

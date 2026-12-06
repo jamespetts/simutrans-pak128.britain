@@ -1,10 +1,13 @@
 obj=vehicle
 name=ClydePufferBulk
+aux_fuel_per_hour=8554
+water_resistance=9173
+fuel_ref_weight=147 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 3780 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3780
@@ -110,11 +113,14 @@ FreightImage[0][NE]=./images/clyde-puffer-grain.1.7
 ----------------------------------------
 obj=vehicle
 name=ClydePufferLong
+aux_fuel_per_hour=8554
+water_resistance=9173
+fuel_ref_weight=147 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 3780 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3780
@@ -189,11 +195,14 @@ FreightImage[0][NE]=./images/clyde-puffer-steel.1.7
 ----------------------------------------
 obj=vehicle
 name=ClydePufferPiece
+aux_fuel_per_hour=8554
+water_resistance=9173
+fuel_ref_weight=147 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 3780 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3780
@@ -256,11 +265,14 @@ FreightImage[NE]=./images/clyde-puffer-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=ClydePufferCool
+aux_fuel_per_hour=8554
+water_resistance=9173
+fuel_ref_weight=147 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 3780 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3780
@@ -323,11 +335,14 @@ FreightImage[NE]=./images/clyde-puffer-cool.1.7
 ----------------------------------------
 obj=vehicle
 name=ClydePufferLivestock
+aux_fuel_per_hour=8554
+water_resistance=9173
+fuel_ref_weight=147 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 3780 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3780
@@ -390,11 +405,14 @@ FreightImage[NE]=./images/clyde-puffer-livestock.1.7
 ----------------------------------------
 obj=vehicle
 name=ClydePufferOil
+aux_fuel_per_hour=8554
+water_resistance=9173
+fuel_ref_weight=147 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=75 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 3780 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3780

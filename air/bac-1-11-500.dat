@@ -1,12 +1,16 @@
 obj=vehicle
 name=bac-1-11-500
+air_resistance=50
+ground_fuel_km=29.7
+cruise_altitude_meters=10668
+aux_fuel_per_hour=106233
+fuel_ref_weight=37 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=742
 power=20160
-# Fuel: 3605 mL per km at 742 km/h (M: Spey RB.163). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3605
+fuel_per_km=3380 # see New/ai/fuel/air-reaudit.md
 calibration_speed=742
 tractive_effort=112
 #gear=1
@@ -14,7 +18,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=119
-weight=30
+weight=24.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=516658887
 upgrade_cost=258329443

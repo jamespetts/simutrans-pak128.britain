@@ -1,13 +1,17 @@
 #http://www.airliners.net/aircraft-data/boeing-747-400/100
 obj=vehicle
 name=boeing-747-400
+air_resistance=244
+ground_fuel_km=36.3
+cruise_altitude_meters=10668
+aux_fuel_per_hour=434964
+fuel_ref_weight=269 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=185580
-# Fuel: 13471 mL per km at 907 km/h (S: 747-400 at 11,000 km sector: 11.11 kg/km, x0.97, /0.80; C). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=13471
+fuel_per_km=13510 # see New/ai/fuel/air-reaudit.md
 calibration_speed=907
 tractive_effort=1031
 freight=Passagiere
@@ -16,7 +20,7 @@ payload[1]=313
 payload[2]=0
 payload[3]=80
 payload[4]=23
-weight=263
+weight=178.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=3284653561
 upgrade_cost=1642326780 # family recomputation: boeing-747-400
@@ -76,13 +80,17 @@ EmptyImage[NE]=../images/747_400_BritishAirways.0.3,-62,-92
 ---
 obj=vehicle
 name=boeing-747-400-high-density
+air_resistance=254
+ground_fuel_km=36.3
+cruise_altitude_meters=10668
+aux_fuel_per_hour=434964
+fuel_ref_weight=280 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=185580
-# Fuel: 13471 mL per km at 907 km/h (S: 747-400 at 11,000 km sector: 11.11 kg/km, x0.97, /0.80; C). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=13471
+fuel_per_km=14062 # see New/ai/fuel/air-reaudit.md
 calibration_speed=907
 tractive_effort=1031
 freight=Passagiere
@@ -91,7 +99,7 @@ payload[1]=544
 payload[2]=0
 payload[3]=0
 payload[4]=24
-weight=263
+weight=178.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=3284653561
 upgrade_cost=1642326780 # family recomputation: boeing-747-400

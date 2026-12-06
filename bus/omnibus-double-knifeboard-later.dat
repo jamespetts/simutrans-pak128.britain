@@ -6,6 +6,7 @@
 # This is the later type with the proper staircase
 obj=vehicle
 name=omnibus-double-knifeboard-later
+air_resistance=198 # 0.6125 x 3.240 x 100 = 198.5, rounded to 198; is_tall=1, tare 0.9 t, length 4 units, freight Passagiere, intro 1868. ESTIMATE: horse omnibus body behind the horse team
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Passagiere
@@ -32,7 +33,7 @@ intro_year=1868
 intro_month=7
 retire_year=1883
 retire_month=2
-rolling_resistance=115
+rolling_resistance=75
 brake_force=1
 is_tall=1
 

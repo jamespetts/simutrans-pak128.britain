@@ -5,14 +5,18 @@
 # http://1000aircraftphotos.com/HistoryBriefs/SE210Caravelle.htm
 obj=vehicle
 name=super-caravelle
+air_resistance=49
+ground_fuel_km=32.0
+cruise_altitude_meters=11500
+aux_fuel_per_hour=124290
+fuel_ref_weight=42 # see New/ai/fuel/air-reaudit.md
 copyright=707
 # https://3dwarehouse.sketchup.com/model/94804a279170d17d62b600da24e0965/Air-France-1976-Sud-Aviation-SE-210-Caravelle-III
 waytype=air
 engine_type=turbine
 speed=800
 power=20400
-# Fuel: 3377 mL per km at 800 km/h (M: JT8D). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3377
+fuel_per_km=4473 # see New/ai/fuel/air-reaudit.md
 calibration_speed=800
 tractive_effort=129
 freight=Passagiere
@@ -21,7 +25,7 @@ payload[1]=0
 payload[2]=88
 payload[3]=0
 payload[4]=16
-weight=30.0
+weight=30.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=396658180
 upgrade_cost=198329090
@@ -76,14 +80,18 @@ EmptyImage[NE]=./images/super-caravelle_NE.0.0
 ---
 obj=vehicle
 name=super-caravelle-high-density
+air_resistance=50
+ground_fuel_km=32.0
+cruise_altitude_meters=11500
+aux_fuel_per_hour=124290
+fuel_ref_weight=43 # see New/ai/fuel/air-reaudit.md
 copyright=707
 # https://3dwarehouse.sketchup.com/model/94804a279170d17d62b600da24e0965/Air-France-1976-Sud-Aviation-SE-210-Caravelle-III
 waytype=air
 engine_type=turbine
 speed=800
 power=20400
-# Fuel: 3377 mL per km at 800 km/h (M: JT8D). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3377
+fuel_per_km=4580 # see New/ai/fuel/air-reaudit.md
 calibration_speed=800
 tractive_effort=129
 freight=Passagiere
@@ -92,7 +100,7 @@ payload[1]=0
 payload[2]=115
 payload[3]=0
 payload[4]=0
-weight=30.0
+weight=30.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=432785363
 upgrade_cost=216392682

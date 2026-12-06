@@ -1,16 +1,19 @@
 # http://www.lner.info/locos/H/h2.shtml
 obj=vehicle
 name=Metropolitan-h-class
+aux_fuel_per_hour=41030
+air_resistance=581
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2161 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 # Extrapolated
 power=302
 # http://en.wikipedia.org/wiki/Metropolitan_Railway_H_Class
-# Fuel: 13050 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for Metropolitan H Class; coal range at full bunker about 311 km.
-fuel_per_km=13050
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=311
 replenishment_seconds=5400
 tractive_effort=82

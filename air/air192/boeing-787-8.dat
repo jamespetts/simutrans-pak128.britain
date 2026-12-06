@@ -2,6 +2,11 @@
 # http://www.airliners.net/aircraft-data/boeing-787-8-dreamliner/407
 obj=vehicle
 name=boeing-787-8
+air_resistance=145
+ground_fuel_km=36.1
+cruise_altitude_meters=13137
+aux_fuel_per_hour=329600
+fuel_ref_weight=158 # see New/ai/fuel/air-reaudit.md
 copyright=Zero4mike	
 # CC-BY
 # https://www.blendswap.com/blends/view/26936
@@ -10,8 +15,7 @@ engine_type=turbine
 speed=903
 # Power data not available - inferred from tractive force
 power=103381
-# Fuel: 6523 mL per km at 903 km/h (S: 787-8 at 8,610 km sector: 5.38 kg/km, x0.97, /0.80; Trent). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=6523
+fuel_per_km=6450 # see New/ai/fuel/air-reaudit.md
 calibration_speed=903
 tractive_effort=560
 freight=Passagiere
@@ -20,7 +24,7 @@ payload[1]=154
 payload[2]=25
 payload[3]=35
 payload[4]=0
-weight=119.9
+weight=120.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=2955297228
 upgrade_cost=1477648614 # family recomputation: boeing-787-8
@@ -73,6 +77,11 @@ EmptyImage[NE]=../images/boeing-787-8_NE.0.0,0,-32
 ---
 obj=vehicle
 name=boeing-787-8-high-density
+air_resistance=149
+ground_fuel_km=36.1
+cruise_altitude_meters=13137
+aux_fuel_per_hour=329600
+fuel_ref_weight=163 # see New/ai/fuel/air-reaudit.md
 copyright=Zero4mike	
 # CC-BY
 # https://www.blendswap.com/blends/view/26936
@@ -81,15 +90,14 @@ engine_type=turbine
 speed=903
 # Power data not available - inferred from tractive force
 power=103381
-# Fuel: 6523 mL per km at 903 km/h (S: 787-8 at 8,610 km sector: 5.38 kg/km, x0.97, /0.80; Trent). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=6523
+fuel_per_km=6655 # see New/ai/fuel/air-reaudit.md
 calibration_speed=903
 tractive_effort=560
 freight=Passagiere
 payload[0]=0
 payload[1]=259
 payload[2]=32
-weight=119.9
+weight=120.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=2955297228
 upgrade_cost=1477648614 # family recomputation: boeing-787-8

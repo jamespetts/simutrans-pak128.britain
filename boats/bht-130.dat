@@ -1,5 +1,9 @@
 obj=vehicle
 name=BHT-130
+air_resistance=2172
+aux_fuel_per_hour=18243
+fuel_model=3 # fuel_model 3 = linear speed exponent
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=petrol

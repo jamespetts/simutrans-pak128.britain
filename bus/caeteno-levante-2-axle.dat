@@ -6,6 +6,13 @@
 # road vehicles with separate chassis and bodies after the chassis rather than the body.
 obj=vehicle
 name=caetano-levante-2-axle
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=3510
+air_resistance=310 # 0.6125 x 5.060 x 100 = 309.9, rounded to 310; tare 16.3 t, length 7 units, freight Passagiere, intro 2005, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=215 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=Matthew&JamesPetts
 waytype=road
 engine_type=diesel
@@ -17,13 +24,12 @@ payload=50
 speed=96
 # https://en.wikipedia.org/wiki/Volvo_B9R
 power=283
-# Fuel: 300 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=300
+fuel_per_km=0 # fuel_per_km retired
 range=1667 # range: Caetano Levante (2-axle and 3-axle); extrapolated; very low confidence; Measured-value route: Route: National Express Caetano Levante specification data (busandcoach.com articles cited in the .dat); Volvo B9R/B12B chassis brochures (PDF - blocked here). | Estimate rung 5; anchor: the modern coach tank band of 300-500 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
-calibration_speed=96
+calibration_speed=0 # calibration_speed retired
 tractive_effort=28
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 # Guessed
 weight=16.3
 axles=2

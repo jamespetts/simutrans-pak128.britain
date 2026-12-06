@@ -1,14 +1,17 @@
 obj=vehicle
 name=LNER-A1
+aux_fuel_per_hour=88660
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2087 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=155
 # Extrapolated
 power=587
-# Fuel: 14740 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A1 Class; coal range at full bunker about 550 km.
-fuel_per_km=14740
-calibration_speed=155
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=550
 replenishment_seconds=5400
 tractive_effort=133

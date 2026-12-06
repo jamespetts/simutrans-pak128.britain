@@ -1,21 +1,24 @@
 # https://en.wikipedia.org/wiki/Fokker_50
 obj=vehicle
 name=fokker-f50
+ground_fuel_km=18.2
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=18 # see New/ai/fuel/air-reaudit.md
 copyright=Syb R.
 # https://3dwarehouse.sketchup.com/model/38195e54-1fd7-4c59-8c30-b47890d8d073/KLM-Cityhopper-Fokker-50
 waytype=air
 engine_type=turbine
 speed=454
 power=3728
-# Fuel: 1383 mL per km at 454 km/h (M: Fokker 50, 2x PW125B). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1383
+fuel_per_km=1858 # see New/ai/fuel/air-reaudit.md
 calibration_speed=454
 tractive_effort=26
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=50
-weight=12.5
+weight=13.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=163891489
 upgrade_cost=81945745
@@ -43,7 +46,7 @@ max_loading_time=1000
 
 catering_level=2
 
-air_resistance=45
+air_resistance=65
 
 # http://www.brinkley.cc/AC/f275.htm
 minimum_runway_length=1189
@@ -71,20 +74,23 @@ EmptyImage[NE]=./images/fokker-f50_NE.0.0
 
 obj=vehicle
 name=fokker-f50-high-density
+ground_fuel_km=18.2
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=19 # see New/ai/fuel/air-reaudit.md
 copyright=Syb R.
 # https://3dwarehouse.sketchup.com/model/38195e54-1fd7-4c59-8c30-b47890d8d073/KLM-Cityhopper-Fokker-50
 waytype=air
 engine_type=turbine
 speed=454
 power=3728
-# Fuel: 1383 mL per km at 454 km/h (M: Fokker 50, 2x PW125B). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1383
+fuel_per_km=1962 # see New/ai/fuel/air-reaudit.md
 calibration_speed=454
 tractive_effort=26
 freight=Passagiere
 payload[0]=0
 payload[1]=58
-weight=12.5
+weight=13.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=186399065
 upgrade_cost=93199533
@@ -111,7 +117,7 @@ max_loading_time=1000
 
 catering_level=1
 
-air_resistance=45
+air_resistance=69
 
 # http://www.brinkley.cc/AC/f275.htm
 minimum_runway_length=1189

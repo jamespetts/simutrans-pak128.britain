@@ -3,6 +3,13 @@
 # https://en.wikipedia.org/wiki/Volvo_B10M
 obj=vehicle
 name=volvo-b10m-coach
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2970
+air_resistance=310 # 0.6125 x 5.060 x 100 = 309.9, rounded to 310; tare 15.6 t, length 7 units, freight Passagiere, intro 1991, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=215 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=Michael Wilson
 waytype=road
 engine_type=diesel
@@ -12,13 +19,12 @@ payload=49
 speed=96
 # http://www.volvodemort.com/technical/engine.html
 power=203
-# Fuel: 300 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=300
+fuel_per_km=0 # fuel_per_km retired
 range=1500 # range: Volvo B10M and B12M coaches; measured; low confidence; range_km=1500 (B10M at 300 mL/km) and 1406 (B12M at 320 mL/km) on the 450 L UK coach specification. The B12M coach (2002-2010) is not separately documented and inherits as the same Volvo mid-engined coach chassis family; the B12B IFS brochure cited in New/bus/caeteno-levante-3-axle.dat is a dead link (404) and could not be checked. capacity_low=285 is the smallest documented tank option. Extraction-only verification; low confidence. Supersedes the previous estimate.
 replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
-calibration_speed=96
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 weight=15.6
 axles=2
 length=7

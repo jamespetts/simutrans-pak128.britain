@@ -2,6 +2,11 @@
 # http://www.b737.org.uk/737maxdiffs.htm
 obj=vehicle
 name=boeing-737-max-7
+air_resistance=61
+ground_fuel_km=33.6
+cruise_altitude_meters=12497
+aux_fuel_per_hour=165317
+fuel_ref_weight=57 # see New/ai/fuel/air-reaudit.md
 copyright=Putu Mulya D.
 # https://3dwarehouse.sketchup.com/model/u36b2e77b-d3af-4e3f-ae68-21412f593280/Sriwijaya-air-B-737-MAX-7
 waytype=air
@@ -9,8 +14,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=839
 power=42879
-# Fuel: 3814 mL per km at 839 km/h (S: 737 MAX 7 at 1,100 km sector: 3.39 kg/km, x0.90, /0.80; L). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3814
+fuel_per_km=3229 # see New/ai/fuel/air-reaudit.md
 calibration_speed=839
 tractive_effort=238
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=130
 payload[2]=0
 payload[3]=8
 payload[4]=0
-weight=41.1
+weight=45.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1009001516
 upgrade_cost=30269965
@@ -74,6 +78,11 @@ EmptyImage[NE]=./images/boeing-737-max-7_NE.0.0
 ---
 obj=vehicle
 name=boeing-737-max-7-high-density
+air_resistance=63
+ground_fuel_km=33.6
+cruise_altitude_meters=12497
+aux_fuel_per_hour=165317
+fuel_ref_weight=59 # see New/ai/fuel/air-reaudit.md
 copyright=Putu Mulya D.
 # https://3dwarehouse.sketchup.com/model/u36b2e77b-d3af-4e3f-ae68-21412f593280/Sriwijaya-air-B-737-MAX-7
 waytype=air
@@ -81,13 +90,12 @@ engine_type=turbine
 # LRC (TAS)
 speed=839
 power=42879
-# Fuel: 3814 mL per km at 839 km/h (S: 737 MAX 7 at 1,100 km sector: 3.39 kg/km, x0.90, /0.80; L). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3814
+fuel_per_km=3342 # see New/ai/fuel/air-reaudit.md
 calibration_speed=839
 tractive_effort=238
 freight=Passagiere
 payload[0]=172
-weight=41.1
+weight=45.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1221291360
 upgrade_cost=36638700

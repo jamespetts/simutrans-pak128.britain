@@ -2,14 +2,18 @@
 # http://www.boeing.com/history/products/model-307-stratoliner.page
 obj=vehicle
 name=boeing-307-stratoliner
+air_resistance=136
+ground_fuel_km=8.3
+cruise_altitude_meters=5334
+aux_fuel_per_hour=0
+fuel_ref_weight=18 # see New/ai/fuel/air-reaudit.md
 copyright=Nick B.
 # https://3dwarehouse.sketchup.com/model/11b1ef0f9fe3f65fe80771be8faac585/Boeing-307-Stratoliner
 waytype=air
 engine_type=petrol
 speed=346
 power=2952
-# Fuel: 1927 mL per km at 346 km/h (M: Boeing 307 Stratoliner, 4x1,100 hp Cyclone). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1927
+fuel_per_km=2203 # see New/ai/fuel/air-reaudit.md
 calibration_speed=346
 tractive_effort=22
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=33
-weight=15.9
+weight=13.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=102973969
 upgrade_cost=38623202

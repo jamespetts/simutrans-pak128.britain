@@ -1,18 +1,23 @@
 # See "London Tramways" (John Reed, pub. Capital Transport, ISBN 1-85414-179-1) pp. 80-1
 obj=vehicle
 name=feltham
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=4000
+air_resistance=460
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: TRAM-DC; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 # Very little information on maximum speed.
 # Speed will be limited by the limit of the track
 # so this higher speed will only be possible on
 # dedicated railway track.
 speed=65
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 # 2x 70hp motors = 104kW
 power=104
-# Fuel: 1882 Wh per km at 65 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1882
-calibration_speed=65
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=38
 copyright=James/jamespetts
 intro_year=1930
@@ -30,7 +35,7 @@ is_tall=1
 weight=20
 axles=4
 cost=344474
-upgrade_cost=463676
+upgrade_cost=344474 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 344474; bound not a measurement; measured bill still outstanding
 runningcost=8
 fixed_cost=1681
 initial_overhaul_cost=76304

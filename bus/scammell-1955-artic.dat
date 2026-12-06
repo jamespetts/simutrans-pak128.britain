@@ -1,17 +1,23 @@
 obj=vehicle
 name=ScammellHighwayman
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1850
+air_resistance=316 # 0.6125 x 5.160 x 100 = 316.1, rounded to 316; tare 8 t, length 2 units, intro 1955, diesel. ESTIMATE: cab-over tractor unit of the 1950s and 1960s before roof fairings
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 engine_type=diesel
 smoke=Diesel-light
 power=120
-# Fuel: 320 mL per km at 68 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=320
+fuel_per_km=0 # fuel_per_km retired
 range=710 # range: Scammell Handyman and Highwayman (diesel); extrapolated; very low confidence; Measured-value route: Route: Commercial Motor Scammell Handyman/Highwayman road tests (1955-1960s) - test panels state tank capacity; Scammell Register. | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=68
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=68
 weight=8
 length=2
@@ -55,18 +61,24 @@ Constraint[Next][6]=Scammell1955TrailerCars
 -------------------------------------
 obj=vehicle
 name=ScammellHandyman
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2030
+air_resistance=316 # 0.6125 x 5.160 x 100 = 316.1, rounded to 316; tare 8 t, length 2 units, intro 1955, diesel. ESTIMATE: cab-over tractor unit of the 1950s and 1960s before roof fairings
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 engine_type=diesel
 smoke=Diesel-light
 power=145
-# Fuel: 350 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=350
+fuel_per_km=0 # fuel_per_km retired
 range=649 # range: Scammell Handyman and Highwayman (diesel); extrapolated; very low confidence; Measured-value route: Route: Commercial Motor Scammell Handyman/Highwayman road tests (1955-1960s) - test panels state tank capacity; Scammell Register. | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 length=2
@@ -110,6 +122,8 @@ Constraint[Next][6]=Scammell1955TrailerCars
 -------------------------------------
 obj=vehicle
 name=Scammell1955TrailerBulk
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight Kohle, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern one
 copyright=JamesHood
 waytype=road
 freight=Kohle
@@ -204,6 +218,8 @@ freightimage[0][NE]=./images/scammell-highwayman-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=Scammell1955TrailerLong
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight Bretter, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern one
 copyright=JamesHood
 waytype=road
 freight=Bretter
@@ -268,6 +284,8 @@ freightimage[0][NE]=./images/scammell-highwayman-long-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=Scammell1955TrailerPiece
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight Bucher, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern one
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -313,6 +331,8 @@ EmptyImage[NE]=./images/scammell-highwayman-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=Scammell1955TrailerCool
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight meat, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern one
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -357,6 +377,8 @@ EmptyImage[NE]=./images/scammell-highwayman-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=Scammell1955TrailerLivestock
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight livestock, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern o
 copyright=JamesHood
 waytype=road
 freight=livestock
@@ -403,6 +425,8 @@ EmptyImage[NE]=./images/scammell-highwayman-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=Scammell1955TrailerFluid
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight Oel, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern one
 copyright=JamesHood
 waytype=road
 freight=Oel
@@ -448,6 +472,8 @@ EmptyImage[NE]=./images/scammell-highwayman-tanker_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=Scammell1955TrailerCars
+rolling_resistance=55
+air_resistance=398 # 0.6125 x 1.300 x 100 = 79.6, rounded to 80; tare 5 t, length 5 units, freight Autos, intro 1955. ESTIMATE: semi-trailer increment of the 1950s and 1960s, boxier than a modern one
 copyright=JamesHood
 waytype=road
 freight=Autos

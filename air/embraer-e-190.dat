@@ -1,19 +1,23 @@
 # https://en.wikipedia.org/wiki/Embraer_E-Jet_family
 obj=vehicle
 name=embraer-e-190
+air_resistance=40
+ground_fuel_km=33.2
+cruise_altitude_meters=12497
+aux_fuel_per_hour=115411
+fuel_ref_weight=37 # see New/ai/fuel/air-reaudit.md
 copyright=Zielinski Czeslaw
 # https://3dwarehouse.sketchup.com/model/87d67d80d85916d493a695ed0795aa6c/Embraer-190
 waytype=air
 engine_type=turbine
 speed=829
 power=16020
-# Fuel: 3645 mL per km at 829 km/h (S: E-190 at 1,124 km sector: 3.24 kg/km, x0.90, /0.80; CF34-). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3645
+fuel_per_km=3112 # see New/ai/fuel/air-reaudit.md
 calibration_speed=829
 tractive_effort=89
 freight=Passagiere
 payload=100
-weight=27.8
+weight=27.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=675897464
 upgrade_cost=337948732

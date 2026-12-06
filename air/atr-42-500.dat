@@ -1,18 +1,22 @@
 obj=vehicle
 name=atr-42-500
+air_resistance=55
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=15 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=3580
-# Fuel: 1418 mL per km at 450 km/h (S: ATR 42-500 at 560 km sector: 1.26 kg/km, x0.90 climb corr). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1418
+fuel_per_km=1150 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=29
 freight=Passagiere
 payload[0]=0
 payload[1]=48
-weight=14
+weight=11.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=170902145
 upgrade_cost=85451073

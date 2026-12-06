@@ -3,13 +3,17 @@
 # This is *not* the 120B - that had turbofan engines.
 obj=vehicle
 name=Boeing_707_120
+air_resistance=78
+ground_fuel_km=35.4
+cruise_altitude_meters=12802
+aux_fuel_per_hour=190383
+fuel_ref_weight=82 # see New/ai/fuel/air-reaudit.md
 copyright=Milko/jamespetts
 waytype=air
 engine_type=turbine
 speed=885
 power=43200
-# Fuel: 5920 mL per km at 885 km/h (M: JT3C turbojet, cruise SFC ~0.88). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5920
+fuel_per_km=8374 # see New/ai/fuel/air-reaudit.md
 calibration_speed=885
 tractive_effort=240
 #gear=1
@@ -20,7 +24,7 @@ payload[1]=0
 payload[2]=105
 payload[3]=0
 payload[4]=32
-weight=84
+weight=55.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=767257023
 upgrade_cost=383628512 # family recomputation: boeing-707-120
@@ -104,13 +108,17 @@ EmptyImage[NE][2]=../images/Boeing_707_120_dan-air-red-tail.1.1,-31,-46
 
 obj=vehicle
 name=boeing-707-120-high-density
+air_resistance=81
+ground_fuel_km=35.4
+cruise_altitude_meters=12802
+aux_fuel_per_hour=190383
+fuel_ref_weight=85 # see New/ai/fuel/air-reaudit.md
 copyright=Milko/jamespetts
 waytype=air
 engine_type=turbine
 speed=885
 power=43200
-# Fuel: 5920 mL per km at 885 km/h (M: JT3C turbojet, cruise SFC ~0.88). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5920
+fuel_per_km=8680 # see New/ai/fuel/air-reaudit.md
 calibration_speed=885
 tractive_effort=240
 #gear=1
@@ -119,7 +127,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=174
-weight=84
+weight=55.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=767257023
 upgrade_cost=383628512 # family recomputation: boeing-707-120

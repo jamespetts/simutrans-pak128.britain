@@ -3,6 +3,13 @@
 # http://web.archive.org/web/20210512085632/http://www.countrybus.org/Dennis/DM.html
 obj=vehicle
 name=dennis-30cwt-bus
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=990
+air_resistance=274 # 0.6125 x 4.480 x 100 = 274.4, rounded to 274; tare 2.5 t, length 3 units, freight Passagiere, intro 1924, petrol. ESTIMATE: single-deck body before 1930, about 2.0 m wide and 2.8 m
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Passagiere
@@ -11,13 +18,12 @@ overcrowded_capacity=0
 engine_type=petrol
 # C type engine: 36hp. See Baldwin p. 35
 power=27
-# Fuel: 295 mL per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=295
+fuel_per_km=0 # fuel_per_km retired
 range=370 # range: Dennis 30 cwt bus; extrapolated; very low confidence; Measured-value route: Route: countrybus.org Dennis DM page (archived copy cited in the .dat); the Dennis 30 cwt commercial chassis literature may state the tank - it is the van chassis (see the Dennis 30 cwt van rows). | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=50
 weight=2.5
 axle_load=2

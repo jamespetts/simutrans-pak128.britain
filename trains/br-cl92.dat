@@ -1,12 +1,17 @@
 obj=vehicle
 name=BR-Class92
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=43320
+air_resistance=626
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1079 # fuel recalibration 2026-12-03: DC-MODERN; fuel 2026-12-04: output boundary x0.80 (1136 -> 909); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=140
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=5040
-# Fuel: 28421 Wh per km at 140 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=28421
-calibration_speed=140
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=360
 copyright=Kieron
 intro_year=1994

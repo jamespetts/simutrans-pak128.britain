@@ -1,14 +1,17 @@
 obj=vehicle
 name=LNER-A4(Silver)
+aux_fuel_per_hour=88660
+air_resistance=511
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=175
 gear=300
 power=2550
-# Fuel: 16270 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A4 Class; coal range at full bunker about 498 km.
-fuel_per_km=16270
-calibration_speed=175
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=498
 copyright=Kieron
 intro_year=1935
@@ -43,15 +46,18 @@ EmptyImage[NE]=./images/lner-a4-silver.0.7
 ---
 obj=vehicle
 name=LNER-A4(Apple)
+aux_fuel_per_hour=88660
+air_resistance=511
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=175
 gear=300
 power=2550
-# Fuel: 16270 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A4 Class; coal range at full bunker about 498 km.
-fuel_per_km=16270
-calibration_speed=175
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=498
 copyright=Kieron
 intro_year=1935
@@ -85,15 +91,18 @@ EmptyImage[NE]=./images/lner-a4-apple.0.7
 ---
 obj=vehicle
 name=LNER-A4(Black)
+aux_fuel_per_hour=88660
+air_resistance=511
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=175
 gear=300
 power=2550
-# Fuel: 16270 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A4 Class; coal range at full bunker about 498 km.
-fuel_per_km=16270
-calibration_speed=175
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=498
 copyright=Kieron
 intro_year=1935
@@ -127,15 +136,18 @@ EmptyImage[NE]=./images/lner-a4-black.0.7
 ---
 obj=vehicle
 name=LNER-A4(BRBlue)
+aux_fuel_per_hour=88660
+air_resistance=511
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=175
 gear=300
 power=2550
-# Fuel: 16270 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A4 Class; coal range at full bunker about 498 km.
-fuel_per_km=16270
-calibration_speed=175
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=498
 copyright=Kieron
 intro_year=1935
@@ -169,15 +181,18 @@ EmptyImage[NE]=./images/lner-a4-brblue.0.7
 ---
 obj=vehicle
 name=LNER-A4(BRGreen)
+aux_fuel_per_hour=88660
+air_resistance=511
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=175
 gear=300
 power=2550
-# Fuel: 16270 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A4 Class; coal range at full bunker about 498 km.
-fuel_per_km=16270
-calibration_speed=175
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=498
 copyright=Kieron
 intro_year=1935

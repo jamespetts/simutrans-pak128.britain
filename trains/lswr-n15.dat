@@ -1,15 +1,18 @@
 obj=vehicle
 name=LSWR-N15
+aux_fuel_per_hour=60750
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2142 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=142
 # Extrapolated
 power=420
 # https://en.wikipedia.org/wiki/LSWR_N15_class
-# Fuel: 12680 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LSWR N15; coal range at full bunker about 402 km.
-fuel_per_km=12680
-calibration_speed=142
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=402
 replenishment_seconds=5400
 tractive_effort=106
@@ -102,6 +105,7 @@ EmptyImage[NE][4]=./locomotives/sr-n15-br_NE.0.0
 
 obj=vehicle
 name=LSWR-N15-Tender
+air_resistance=595
 speed=142
 power=0
 copyright=James/JamesPetts

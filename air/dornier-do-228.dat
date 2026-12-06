@@ -2,6 +2,10 @@
 # https://www.airlines-inform.com/commercial-aircraft/Dornier-228.html
 obj=vehicle
 name=dornier-do-228
+ground_fuel_km=14.8
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=5 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83744
@@ -9,14 +13,13 @@ waytype=air
 engine_type=turbine
 speed=371
 power=1163
-# Fuel: 940 mL per km at 371 km/h (S: Do 228 at 560 km sector: 0.94 kg/km, x0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=940
+fuel_per_km=798 # see New/ai/fuel/air-reaudit.md
 calibration_speed=371
 tractive_effort=10
 freight=Passagiere
 payload[0]=0
 payload[1]=19
-weight=4.2
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=67028167
 upgrade_cost=33514084
@@ -39,7 +42,7 @@ min_loading_time=1800
 max_loading_time=1800
 catering_level=0
 
-air_resistance=50
+air_resistance=27
 
 minimum_runway_length=800
 
@@ -66,6 +69,10 @@ EmptyImage[NE]=./images/dornier-do-228_NE.0.0
 
 obj=vehicle
 name=dornier-do-228-mail
+ground_fuel_km=14.8
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83744
@@ -73,14 +80,13 @@ waytype=air
 engine_type=turbine
 speed=371
 power=1163
-# Fuel: 940 mL per km at 371 km/h (S: Do 228 at 560 km sector: 0.94 kg/km, x0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=940
+fuel_per_km=957 # see New/ai/fuel/air-reaudit.md
 calibration_speed=371
 tractive_effort=10
 freight=Post
 payload[0]=0
 payload[1]=2700
-weight=4.2
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=90902347
 upgrade_cost=45451173
@@ -101,7 +107,7 @@ min_loading_time=1800
 max_loading_time=2000
 catering_level=0
 
-air_resistance=50
+air_resistance=33
 
 minimum_runway_length=800
 

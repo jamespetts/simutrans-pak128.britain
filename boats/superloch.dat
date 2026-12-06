@@ -1,5 +1,8 @@
 obj=vehicle
 name=Super-Loch
+aux_fuel_per_hour=13929
+water_resistance=14774
+fuel_ref_weight=1300 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Kieron
 waytype=water
 engine_type=diesel

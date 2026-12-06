@@ -1,6 +1,10 @@
 # http://www.irishseashipping.com/features/manannannorman/manannannorman.htm
 obj=vehicle
 name=Incat112m
+fuel_model=3
+air_resistance=8409
+aux_fuel_per_hour=243750
+fuel_ref_weight=2650 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=diesel

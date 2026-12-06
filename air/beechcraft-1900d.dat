@@ -2,20 +2,23 @@
 # http://www.flugzeuginfo.net/acdata_php/acdata_1900_en.php
 obj=vehicle
 name=beechcraft-1900d
+ground_fuel_km=21.3
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 copyright=2001kraft-old
 # https://www.cgtrader.com/items/159850/download-page
 waytype=air
 engine_type=turbine
 speed=533
 power=1908
-# Fuel: 1063 mL per km at 533 km/h (S: Beech 1900D at 419 km sector: 1.00 kg/km, x0.85 climb cor). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1063
+fuel_per_km=784 # see New/ai/fuel/air-reaudit.md
 calibration_speed=533
 tractive_effort=12
 freight=Passagiere
 payload[0]=0
 payload[1]=19
-weight=4.9
+weight=4.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=74030749
 upgrade_cost=37015374
@@ -41,7 +44,7 @@ min_loading_time=1800
 max_loading_time=1800
 catering_level=0
 
-air_resistance=50
+air_resistance=16
 
 # http://www.aero-news.net/index.cfm?do=main.textpost&id=732cbc6e-a18e-4523-b985-cedc2277d071
 minimum_runway_length=1162
@@ -69,20 +72,23 @@ EmptyImage[NE]=./images/beechcraft-1900d_NE.0.0
 
 obj=vehicle
 name=beechcraft-1900d-mail
+ground_fuel_km=21.3
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=7 # see New/ai/fuel/air-reaudit.md
 copyright=2001kraft-old
 # https://www.cgtrader.com/items/159850/download-page
 waytype=air
 engine_type=turbine
 speed=533
 power=1908
-# Fuel: 1063 mL per km at 533 km/h (S: Beech 1900D at 419 km sector: 1.00 kg/km, x0.85 climb cor). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1063
+fuel_per_km=915 # see New/ai/fuel/air-reaudit.md
 calibration_speed=533
 tractive_effort=12
 freight=Post
 payload[0]=0
 payload[1]=2800
-weight=4.9
+weight=4.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=103613576
 upgrade_cost=51806788
@@ -106,7 +112,7 @@ min_loading_time=1800
 max_loading_time=1800
 catering_level=0
 
-air_resistance=50
+air_resistance=18
 
 # http://www.aero-news.net/index.cfm?do=main.textpost&id=732cbc6e-a18e-4523-b985-cedc2277d071
 minimum_runway_length=1162

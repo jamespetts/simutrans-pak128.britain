@@ -2,16 +2,21 @@
 # https://en.wikipedia.org/wiki/British_Rail_10800
 obj=vehicle
 name=BR-Class10800
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=7740
+air_resistance=630
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=282 # fuel recalibration 2026-12-03: D235-mechanical; fuel 2026-12-04: output boundary x0.50 (320 -> 160); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel
 speed=110
 power=617
-# Fuel: 1302 mL per km at 110 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1302
+fuel_per_km=0 # fuel_per_km retired
 range=4015 # range: lms-10800; measured; high confidence; Dwell 1500 s. Published capacity replaces the Type 3 band estimate.
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=110
-gear=50
+calibration_speed=0 # calibration_speed retired
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (diesel-mechanical)
 tractive_effort=153
 copyright=Junna/Cake/JamesPetts
 intro_year=1950

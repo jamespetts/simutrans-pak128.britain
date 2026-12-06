@@ -1,5 +1,12 @@
 obj=vehicle
 name=OptareAlero
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2010
+air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 5 t, length 5 units, freight Passagiere, intro 2001, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=215 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=MatthewWilson
 #Original image by James Petts & James Hood
 waytype=road
@@ -10,13 +17,12 @@ payload=16
 overcrowded_capacity=0
 speed=75
 power=93
-# Fuel: 260 mL per km at 75 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=260
+fuel_per_km=0 # fuel_per_km retired
 range=269 # range: Optare Alero; measured; low confidence; range_km=269 at fuel_per_km 260 mL/km with the standard 70 L tank (462 km with the optional 120 L tank). The Alero is the 7.255 m two-seat-row minibus with the Iveco 2.8 diesel; its tank is much smaller than the Solo's. Verification extraction-only; confidence low. Supersedes the previous estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=75
+calibration_speed=0 # calibration_speed retired
 tractive_effort=15
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 weight=5
 axles=2
 length=5

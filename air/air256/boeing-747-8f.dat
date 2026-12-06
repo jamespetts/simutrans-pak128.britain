@@ -2,14 +2,18 @@
 # http://www.boeing.com/assets/pdf/commercial/airports/acaps/747_8.pdf
 obj=vehicle
 name=boeing-747-8f-piece
+air_resistance=369
+ground_fuel_km=36.6
+cruise_altitude_meters=13137
+aux_fuel_per_hour=504867
+fuel_ref_weight=412 # see New/ai/fuel/air-reaudit.md
 copyright=Maberick Rocha
 # https://3dwarehouse.sketchup.com/model/u06b58560-172a-463f-8109-563b82657d4f/Korean-Air-Cargo-Boeing-747-8F?hl=en
 waytype=air
 engine_type=turbine
 speed=914
 power=213120
-# Fuel: 12780 mL per km at 914 km/h (S: 747-8 at 11,000 km sector: 10.54 kg/km, x0.97, /0.80; GEn). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=12780
+fuel_per_km=17310 # see New/ai/fuel/air-reaudit.md
 calibration_speed=914
 tractive_effort=1184
 freight=Bucher
@@ -17,7 +21,7 @@ freight=Bucher
 # However, this seems inconsistent with Milko's payloads.
 # Adopt a factor of Milko's payloads for the time being.
 payload=1008
-weight=197.1
+weight=220.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=202955759
 upgrade_cost=101477880 # family recomputation: boeing-747-8f
@@ -62,14 +66,18 @@ EmptyImage[NE]=../images/boeing-747-8f_NE.0.0,-62,-92
 ---
 obj=vehicle
 name=boeing-747-8f-cool
+air_resistance=369
+ground_fuel_km=36.6
+cruise_altitude_meters=13137
+aux_fuel_per_hour=504867
+fuel_ref_weight=412 # see New/ai/fuel/air-reaudit.md
 copyright=Maberick Rocha
 # https://3dwarehouse.sketchup.com/model/u06b58560-172a-463f-8109-563b82657d4f/Korean-Air-Cargo-Boeing-747-8F?hl=en
 waytype=air
 engine_type=turbine
 speed=914
 power=213120
-# Fuel: 12780 mL per km at 914 km/h (S: 747-8 at 11,000 km sector: 10.54 kg/km, x0.97, /0.80; GEn). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=12780
+fuel_per_km=17310 # see New/ai/fuel/air-reaudit.md
 calibration_speed=914
 tractive_effort=1184
 freight=fish
@@ -77,7 +85,7 @@ freight=fish
 # However, this seems inconsistent with Milko's payloads.
 # Adopt a factor of Milko's payloads for the time being.
 payload=1008
-weight=197.1
+weight=220.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=202955759
 upgrade_cost=101477880 # family recomputation: boeing-747-8f

@@ -11,16 +11,21 @@
 # Balancing target rows: New/ai/cost-balancing/class69-targets.csv (user-approved 2026-12-02)
 obj=vehicle
 name=BR-Class69
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20170
+air_resistance=630
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=240 # fuel recalibration 2026-12-03: D200-electric; fuel 2026-12-04: output boundary x0.50 (282 -> 141); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel
 speed=130 # ORR: maximum service speed 80 mph (130 km/h)
-gear=50
+gear=85 # gear 2026-12-04: 0.5000 -> 0.8500 (diesel-electric)
 power=2385 # EMD 12N-710G3B-T2, 3,200 hp; identical to BR-Class66
-fuel_per_km=3829 # fuel_per_km 3829 mL/km at 130 km/h: 2,385 x 205 / 835 / 130 x 1000 x 0.85; DERIVED
+fuel_per_km=0 # fuel_per_km retired
 range=1358 # range 1358: 5,200,000 mL / 3,829 mL/km; DERIVED
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED; 5,200 l tank above the convention band
-calibration_speed=130
-cut_off_speed=0
+calibration_speed=0 # calibration_speed retired
+cut_off_speed=0 # cut_off_speed retired
 tractive_effort=342 # ESTIMATE, band 275-409 kN; midpoint of the stated Class 56 to Class 66 range
 length=11 # 19.355 m over buffers; donor sprite length
 copyright=JamesPetts
@@ -37,7 +42,7 @@ axles=6
 cost=36528241 # cost: GBP 2.1m each (2021, Tiller) deflated at the vehicle-purchase index; STATED price, derived conversion
 upgrade_price=33035396 # upgrade_price: GBP 2.1m each (2021, Tiller) deflated at the general index; the raw value differs from the cost row only because the two fields sit on different price series
 upgrade_cost=33035396 # alias of upgrade_price, same value (the applied example's pattern)
-runningcost=27 # runningcost: 0.4 x 0.61 x A / 88,900 x 19,201.2 = 27; rung 5 ESTIMATE
+runningcost=24 # runningcost 2026-12-05: target 27.40 rebased by M 1.31 -> 24; the 2026-12-02 row had set the target as the base
 fixed_cost=16008 # fixed_cost: ladder 520 at 2020 flat; 0.6 x 0.61 x A x 84.109 = 16,008; rung 5 ESTIMATE
 initial_overhaul_cost=7368770 # initial_overhaul_cost: event = 0.39 x 520 x 18 = 3,650.40 GBP x 2,018.62 = 7,368,770; rung 5 ESTIMATE
 max_overhaul_cost=7368770 # max_overhaul_cost = initial_overhaul_cost (flat heavy event); rung 5 ESTIMATE
@@ -48,7 +53,7 @@ starting_availability=93 # availability: 93/91 within-cycle pair; D7 lower bound
 minimum_availability=91 # availability: 93/91 within-cycle pair; D7 lower bound on the Class 70 early-problems precedent; interpolated, low confidence; decay start 0 (no flat period measured)
 availability_decay_start_km=0 # availability decay start 0 (no flat period measured)
 maintenance_interval_km=0 # maintenance_interval_km 0 = engine default yearly interval; no measured exam rung for the class
-max_running_cost=35 # max_running_cost: M 1.31 (Class 66 18-year override) x 27 = 35
+max_running_cost=31 # max_running_cost 2026-12-05: M 1.31 x rebased base 24 = 31
 overhaul_month_tenths=8 # overhaul_month_tenths 8: applied rail-locomotive works duration
 increase_maintenance_after_years=30 # increase_maintenance_after_years 30: engine default for track made explicit; Tiller expects 30 years' life from the rebuilds
 sound=treacher-rail-class-66.wav # EMD 710 engine family, as BR-Class66

@@ -2,6 +2,13 @@
 # https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro350H
 obj=vehicle
 name=dennis-enviro350h-1-door
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2450
+air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 18 t, length 6 units, freight Passagiere, intro 2010, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=215 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=MattWilson&JamesPetts
 speed=64
 intro_year=2010
@@ -13,11 +20,10 @@ freight=Passagiere
 payload=46
 overcrowded_capacity=18
 power=138
-# Fuel: 380 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=380
-calibration_speed=64
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=31
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 length=6
 range=100
 replenishment_seconds=180
@@ -63,6 +69,13 @@ EmptyImage[NE]=./images/dennis-enviro350h_NE.0.0,0,24
 
 obj=vehicle
 name=dennis-enviro350h-2-door
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2450
+air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 18 t, length 6 units, freight Passagiere, intro 2010, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=215 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (284 -> 142); fuel 2026-12-04: reconverted for the literal gear
 copyright=MattWilson&JamesPetts
 speed=64
 intro_year=2010
@@ -74,11 +87,10 @@ freight=Passagiere
 payload=40
 overcrowded_capacity=24
 power=138
-# Fuel: 380 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=380
-calibration_speed=64
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=31
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 length=6
 range=100
 replenishment_seconds=180

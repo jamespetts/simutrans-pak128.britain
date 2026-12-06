@@ -1,6 +1,9 @@
 # https://en.wikipedia.org/wiki/TSS_The_Queen
 obj=vehicle
 name=SECRQueen
+aux_fuel_per_hour=323212
+water_resistance=234395
+fuel_ref_weight=2270 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam

@@ -1,5 +1,10 @@
 obj=vehicle
 name=PuffingBilly
+aux_fuel_per_hour=8850
+air_resistance=470
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=10952 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=10
@@ -7,12 +12,11 @@ speed=10
 # https://ia600309.us.archive.org/17/items/evolutionofsteam00nokerich/evolutionofsteam00nokerich.pdf
 power=8
 # http://www.steamlocomotive.com/locobase.php?country=Great_Britain&wheel=0-4-0&railroad=wylam
-# Fuel: 17540 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Puffing Billy.
-fuel_per_km=17540
+fuel_per_km=0 # fuel_per_km retired
 range=39 # range: puffingbilly; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=10
+calibration_speed=0 # calibration_speed retired
 tractive_effort=1
 copyright=James
 intro_year=1813

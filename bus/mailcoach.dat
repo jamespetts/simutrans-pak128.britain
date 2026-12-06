@@ -2,6 +2,7 @@
 # http://www.dailymail.co.uk/news/article-3333750/Last-surviving-Royal-Mail-coach-goes-sale-70-000.html
 obj=vehicle
 name=MailCoach
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 1.15 t, length 2 units, freight Passagiere, intro 1787. ESTIMATE: coach body behind the horse team
 copyright=James
 waytype=road
 # The post is now in a separate boot
@@ -33,7 +34,7 @@ intro_month=4
 retire_year=1799
 retire_month=12
 brake_force=0
-rolling_resistance=150
+rolling_resistance=110
 
 # Leaf springs
 comfort[0]=0

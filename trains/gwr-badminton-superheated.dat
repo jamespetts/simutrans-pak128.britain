@@ -2,6 +2,11 @@
 # https://en.wikipedia.org/wiki/GWR_4100_Class
 obj=vehicle
 name=gwr-badminton-superheated
+aux_fuel_per_hour=38860
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1915 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=140
@@ -9,10 +14,8 @@ speed=140
 power=325
 # Calculated using figures from: http://orion.math.iastate.edu/jdhsmith/term/slgbgw.htm
 # Loss factor set to 0.85.
-# Fuel: 8890 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 4100 'Badminton' (s'htd); coal range at full bunker about 800 km.
-fuel_per_km=8890
-calibration_speed=140
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=800
 replenishment_seconds=5400
 tractive_effort=86

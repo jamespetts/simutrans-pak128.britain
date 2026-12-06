@@ -1,5 +1,8 @@
 obj=vehicle
 name=DieselBargeBulk
+aux_fuel_per_hour=744
+water_resistance=1
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -178,6 +181,9 @@ FreightImage[0][NE][1]=./images/diesel-barge-bw-light-cover.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselBargeLong
+aux_fuel_per_hour=744
+water_resistance=1
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -300,6 +306,9 @@ FreightImage[0][NE][1]=./images/diesel-barge-bw-light-cover.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselBargePiece
+aux_fuel_per_hour=744
+water_resistance=1
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -400,6 +409,9 @@ FreightImage[NE][1]=./images/diesel-barge-bw-green-cover.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselBargeCool
+aux_fuel_per_hour=744
+water_resistance=1
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -500,6 +512,9 @@ FreightImage[NE][1]=./images/diesel-barge-bw-blue-cover.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselBargeOil
+aux_fuel_per_hour=744
+water_resistance=1
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -600,6 +615,9 @@ FreightImage[NE][1]=./images/diesel-barge-bw-light-cover.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselBargeLivestock
+aux_fuel_per_hour=744
+water_resistance=1
+fuel_ref_weight=70 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel

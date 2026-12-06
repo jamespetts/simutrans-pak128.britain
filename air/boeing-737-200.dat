@@ -2,6 +2,11 @@
 # http://www.airliners.net/aircraft-data/boeing-737-100200/91
 obj=vehicle
 name=boeing-737-200
+air_resistance=49
+ground_fuel_km=31.1
+cruise_altitude_meters=11278
+aux_fuel_per_hour=115411
+fuel_ref_weight=40 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # https://www.blendswap.com/blends/view/75609
 # (Modified by lengthening)
@@ -10,8 +15,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=778
 power=25560
-# Fuel: 3769 mL per km at 778 km/h (E: 737-200, 3.35 kg/km at 939 km, x0.90, /0.80; anchored on ). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3769
+fuel_per_km=3943 # see New/ai/fuel/air-reaudit.md
 calibration_speed=778
 tractive_effort=142
 #gear=1
@@ -21,7 +25,7 @@ payload[1]=0
 payload[2]=73
 payload[3]=0
 payload[4]=24
-weight=27.4
+weight=27.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=545997753
 upgrade_cost=272998876 # family recomputation: boeing-737-200
@@ -79,6 +83,11 @@ EmptyImage[NE]=./images/boeing-737-200_NE.0.0
 ---
 obj=vehicle
 name=boeing-737-200-high-density
+air_resistance=51
+ground_fuel_km=31.1
+cruise_altitude_meters=11278
+aux_fuel_per_hour=115411
+fuel_ref_weight=41 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # https://www.blendswap.com/blends/view/75609
 # (Modified by lengthening)
@@ -87,8 +96,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=778
 power=25560
-# Fuel: 3769 mL per km at 778 km/h (E: 737-200, 3.35 kg/km at 939 km, x0.90, /0.80; anchored on ). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3769
+fuel_per_km=4041 # see New/ai/fuel/air-reaudit.md
 calibration_speed=778
 tractive_effort=142
 #gear=1
@@ -96,7 +104,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=115
-weight=27.4
+weight=27.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=545997753
 upgrade_cost=272998876 # family recomputation: boeing-737-200

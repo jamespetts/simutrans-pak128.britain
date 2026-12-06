@@ -1,5 +1,8 @@
 obj=vehicle
 name=SteamNarrowboatBulk
+aux_fuel_per_hour=1521
+water_resistance=1
+fuel_ref_weight=30 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=steam
@@ -187,6 +190,9 @@ FreightImage[0][NE][1]=./images/steam-narrowboat-bulk-bw-grain.1.3
 ----------------------------------------
 obj=vehicle
 name=SteamNarrowboatLong
+aux_fuel_per_hour=1521
+water_resistance=1
+fuel_ref_weight=30 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=steam
@@ -336,6 +342,9 @@ FreightImage[0][NE][1]=./images/steam-narrowboat-long-bw-steel.1.3
 ----------------------------------------
 obj=vehicle
 name=SteamNarrowboatPiece
+aux_fuel_per_hour=1521
+water_resistance=1
+fuel_ref_weight=30 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=steam
@@ -428,6 +437,9 @@ EmptyImage[NE][1]=./images/steam-narrowboat-covered-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=SteamNarrowboatCool
+aux_fuel_per_hour=1521
+water_resistance=1
+fuel_ref_weight=30 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=steam
@@ -521,6 +533,9 @@ EmptyImage[NE][1]=./images/steam-narrowboat-covered-cool-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=SteamNarrowboatOil
+aux_fuel_per_hour=1521
+water_resistance=1
+fuel_ref_weight=30 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=steam
@@ -613,6 +628,9 @@ EmptyImage[NE][1]=./images/steam-narrowboat-tanker-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=SteamNarrowboatLivestock
+aux_fuel_per_hour=1521
+water_resistance=1
+fuel_ref_weight=30 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=steam

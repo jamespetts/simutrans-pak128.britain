@@ -1,18 +1,24 @@
 obj=vehicle
 name=FordEscortPiece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=770
+air_resistance=63 # 0.6125 x 1.026 x 100 = 62.8, rounded to 63; tare 0.9 t, length 3 units, freight Bucher, intro 1986, petrol
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=429 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (487 -> 244); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Bucher
 payload=6
 engine_type=petrol
 power=37
-# Fuel: 85 mL per km at 105 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=85
+fuel_per_km=0 # fuel_per_km retired
 range=612 # range: Ford Escort van (petrol); extrapolated; very low confidence; Measured-value route: Route: Ford Escort van owner's handbooks (Ford UK specification tables state tank capacity). | Estimate rung 5; anchor: the modern light-van tank band of 50-80 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=105
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=105
 weight=0.9
 axles=2
@@ -54,19 +60,25 @@ EmptyImage[NE]=./images/ford-escort-van-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FordEscortCool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=770
+air_resistance=63 # 0.6125 x 1.026 x 100 = 62.8, rounded to 63; tare 0.9 t, length 3 units, freight meat, intro 1986, petrol
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=429 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (487 -> 244); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=meat
 payload=6
 engine_type=petrol
 power=37
-# Fuel: 85 mL per km at 105 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=85
+fuel_per_km=0 # fuel_per_km retired
 range=612 # range: Ford Escort van (petrol); extrapolated; very low confidence; Measured-value route: Route: Ford Escort van owner's handbooks (Ford UK specification tables state tank capacity). | Estimate rung 5; anchor: the modern light-van tank band of 50-80 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=105
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=105
 weight=0.9
 axles=2
@@ -107,18 +119,24 @@ EmptyImage[NE]=./images/ford-escort-van-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FordEscortPost
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=770
+air_resistance=63 # 0.6125 x 1.026 x 100 = 62.8, rounded to 63; tare 0.9 t, length 3 units, freight Post, intro 1986, petrol
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=429 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (487 -> 244); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Post
 payload=220
 engine_type=petrol
 power=37
-# Fuel: 85 mL per km at 105 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=85
+fuel_per_km=0 # fuel_per_km retired
 range=612 # range: Ford Escort van (petrol); extrapolated; very low confidence; Measured-value route: Route: Ford Escort van owner's handbooks (Ford UK specification tables state tank capacity). | Estimate rung 5; anchor: the modern light-van tank band of 50-80 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=105
-gear=50
+calibration_speed=0 # calibration_speed retired
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=105
 weight=0.9
 tractive_effort=5

@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-Fowler-4P-Tank
+aux_fuel_per_hour=53660
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2087 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=126
 # Extrapolated
 power=377
-# Fuel: 13070 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 4P Tank (Fowler); coal range at full bunker about 275 km.
-fuel_per_km=13070
-calibration_speed=126
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=275
 replenishment_seconds=5400
 tractive_effort=106
@@ -83,15 +86,18 @@ EmptyImage[NE][2]=./locomotives/lms-fowler-4p-tank-br_NE.0.0
 
 obj=vehicle
 name=LMS-Stanier-4P-Tank
+aux_fuel_per_hour=53660
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2087 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=126
 # Extrapolated
 power=377
-# Fuel: 13070 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 4P Tank (Fowler); coal range at full bunker about 275 km.
-fuel_per_km=13070
-calibration_speed=126
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=275
 replenishment_seconds=5400
 tractive_effort=110
@@ -156,16 +162,19 @@ EmptyImage[NE][1]=./locomotives/lms-stanier-4p-br_NE.0.0
 
 obj=vehicle
 name=LMS-Stanier-4P-Tank-3-cylinder
+aux_fuel_per_hour=53660
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1970 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=126
 # Extrapolated
 power=377
 # Calculated figure: data not otherwise available.
-# Fuel: 13070 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 3 cylinder 4P Tank; coal range at full bunker about 272 km.
-fuel_per_km=13070
-calibration_speed=126
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=272
 replenishment_seconds=5400
 tractive_effort=168
@@ -229,15 +238,18 @@ EmptyImage[NE][1]=./locomotives/lms-stanier-4p-br_NE.0.0
 
 obj=vehicle
 name=LMS-Fairburn-4P-Tank
+aux_fuel_per_hour=53660
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2071 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=126
 # Extrapolated
 power=349
-# Fuel: 13620 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Fairburn 4P Tank; coal range at full bunker about 264 km.
-fuel_per_km=13620
-calibration_speed=126
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=264
 replenishment_seconds=5400
 tractive_effort=109

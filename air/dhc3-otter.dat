@@ -1,6 +1,10 @@
 # https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-3_Otter
 obj=vehicle
 name=dhc3-otter
+ground_fuel_km=4.7
+cruise_altitude_meters=5730
+aux_fuel_per_hour=0
+fuel_ref_weight=3 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/75392
@@ -8,14 +12,13 @@ waytype=air
 engine_type=petrol
 speed=195
 power=448
-# Fuel: 335 mL per km at 195 km/h (M: DHC-3 Otter, 1x600 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=335
+fuel_per_km=518 # see New/ai/fuel/air-reaudit.md
 calibration_speed=195
 tractive_effort=3
 freight=Post
 payload[0]=0
 payload[1]=1900
-weight=2.0
+weight=1.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=19051704
 upgrade_cost=9525852
@@ -37,7 +40,7 @@ retire_month=11
 min_loading_time=1600
 max_loading_time=1850
 
-air_resistance=50
+air_resistance=72
 
 # The only available data is for the Turbo Otter:
 # https://www.airinuit.com/en/fleet/de-havilland-turbo-otter-dhc-3

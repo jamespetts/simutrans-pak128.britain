@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-Stanier-Mogul
+aux_fuel_per_hour=56000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1924 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=125
 # Extrapolated
 power=409
-# Fuel: 12770 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS Stanier Mogul; coal range at full bunker about 399 km.
-fuel_per_km=12770
-calibration_speed=125
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=399
 replenishment_seconds=5400
 tractive_effort=117
@@ -73,6 +76,7 @@ EmptyImage[NE][1]=./locomotives/lms-stanier-mogul-br_NE.0.0
 
 obj=vehicle
 name=LMS-Stanier-Mogul-Tender
+air_resistance=595
 speed=125
 power=0
 copyright=Kieron/JamesPetts

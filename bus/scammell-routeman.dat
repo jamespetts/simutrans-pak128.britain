@@ -1,5 +1,12 @@
 obj=vehicle
 name=ScammellRoutemanBulk
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1550
+air_resistance=305 # 0.6125 x 4.982 x 100 = 305.1, rounded to 305; tare 8 t, length 5 units, freight Kohle, intro 1955, diesel
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Kohle
@@ -8,13 +15,12 @@ payload=16
 engine_type=diesel
 smoke=Diesel-light
 power=84
-# Fuel: 280 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=280
+fuel_per_km=0 # fuel_per_km retired
 range=627 # range: Scammell Routeman (diesel); extrapolated; very low confidence; Measured-value route: Route: Scammell Routeman literature (Scammell Register; Commercial Motor 1955-1960s Scammell tests). | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 axle_load=7
@@ -106,6 +112,13 @@ FreightImage[0][NE]=./images/scammel-routeman-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=ScammellRoutemanLong
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1550
+air_resistance=305 # 0.6125 x 4.982 x 100 = 305.1, rounded to 305; tare 8 t, length 5 units, freight Bretter, intro 1955, diesel
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Bretter
@@ -113,13 +126,12 @@ payload=16
 engine_type=diesel
 smoke=Diesel-light
 power=84
-# Fuel: 280 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=280
+fuel_per_km=0 # fuel_per_km retired
 range=627 # range: Scammell Routeman (diesel); extrapolated; very low confidence; Measured-value route: Route: Scammell Routeman literature (Scammell Register; Commercial Motor 1955-1960s Scammell tests). | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 axle_load=7
@@ -182,6 +194,13 @@ FreightImage[0][NE]=./images/scammel-routeman-long-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ScammellRoutemanPiece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1550
+air_resistance=305 # 0.6125 x 4.982 x 100 = 305.1, rounded to 305; tare 8 t, length 5 units, freight Bucher, intro 1955, diesel
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -189,13 +208,12 @@ payload=20
 engine_type=diesel
 smoke=Diesel-light
 power=84
-# Fuel: 280 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=280
+fuel_per_km=0 # fuel_per_km retired
 range=627 # range: Scammell Routeman (diesel); extrapolated; very low confidence; Measured-value route: Route: Scammell Routeman literature (Scammell Register; Commercial Motor 1955-1960s Scammell tests). | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 axle_load=5
@@ -239,6 +257,13 @@ EmptyImage[NE]=./images/scammel-routeman-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ScammellRoutemanCool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1550
+air_resistance=305 # 0.6125 x 4.982 x 100 = 305.1, rounded to 305; tare 8 t, length 5 units, freight meat, intro 1955, diesel
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -246,13 +271,12 @@ payload=20
 engine_type=diesel
 smoke=Diesel-light
 power=84
-# Fuel: 280 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=280
+fuel_per_km=0 # fuel_per_km retired
 range=627 # range: Scammell Routeman (diesel); extrapolated; very low confidence; Measured-value route: Route: Scammell Routeman literature (Scammell Register; Commercial Motor 1955-1960s Scammell tests). | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 axle_load=5
@@ -296,6 +320,13 @@ EmptyImage[NE]=./images/scammel-routeman-cool_NE.0.0,0,24
 
 obj=vehicle
 name=ScammellRoutemanLivestock
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1550
+air_resistance=305 # 0.6125 x 4.982 x 100 = 305.1, rounded to 305; tare 8 t, length 5 units, freight livestock, intro 1955, diesel
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=livestock
@@ -303,13 +334,12 @@ payload=20
 engine_type=diesel
 smoke=Diesel-light
 power=84
-# Fuel: 280 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=280
+fuel_per_km=0 # fuel_per_km retired
 range=627 # range: Scammell Routeman (diesel); extrapolated; very low confidence; Measured-value route: Route: Scammell Routeman literature (Scammell Register; Commercial Motor 1955-1960s Scammell tests). | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 axle_load=5
@@ -353,6 +383,13 @@ EmptyImage[NE]=./images/scammel-routeman-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=ScammellRoutemanFluid
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1550
+air_resistance=305 # 0.6125 x 4.982 x 100 = 305.1, rounded to 305; tare 8 t, length 5 units, freight Oel, intro 1955, diesel
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Oel
@@ -361,13 +398,12 @@ payload=21
 engine_type=diesel
 smoke=Diesel-light
 power=84
-# Fuel: 280 mL per km at 79 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=280
+fuel_per_km=0 # fuel_per_km retired
 range=627 # range: Scammell Routeman (diesel); extrapolated; very low confidence; Measured-value route: Route: Scammell Routeman literature (Scammell Register; Commercial Motor 1955-1960s Scammell tests). | Estimate rung 5; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=79
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=79
 weight=8
 axle_load=7

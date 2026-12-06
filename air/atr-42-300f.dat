@@ -1,19 +1,23 @@
 obj=vehicle
 name=atr-42-300f-post
+air_resistance=48
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=13 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=2980
-# Fuel: 1282 mL per km at 450 km/h (M: ATR 42-300, 2x PW120). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1282
+fuel_per_km=1292 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=24
 freight=Post
 #payload 2.1t
 payload[0]=0
 payload[1]=2100
-weight=12
+weight=10.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=75566916
 upgrade_cost=37783458
@@ -62,20 +66,24 @@ EmptyImage[NE]=images/ATR_42_300F_FedEx_Post.0.3
 -------------
 obj=vehicle
 name=atr-42-300f-piece
+air_resistance=59
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=16 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=2980
-# Fuel: 1282 mL per km at 450 km/h (M: ATR 42-300, 2x PW120). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1282
+fuel_per_km=1591 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=24
 #gear=1
 freight=Bucher
 #payload 2.1t
 payload=25
-weight=12
+weight=10.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=87898645
 upgrade_cost=43949323 # family recomputation: atr-42-300f-2
@@ -124,20 +132,24 @@ EmptyImage[NE]=images/ATR_42_300F_FedEx_Post.0.3
 -------------
 obj=vehicle
 name=atr-42-300f-cool
+air_resistance=59
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=16 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=2980
-# Fuel: 1282 mL per km at 450 km/h (M: ATR 42-300, 2x PW120). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1282
+fuel_per_km=1591 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=24
 #gear=1
 freight=meat
 #payload 2.1t
 payload=25
-weight=12
+weight=10.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=87898645
 upgrade_cost=43949323 # family recomputation: atr-42-300f-2

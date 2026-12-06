@@ -11,20 +11,24 @@
 # Balancing target rows: New/ai/cost-balancing/class93-class99-targets.csv
 obj=vehicle
 name=BR-Class99
+aux_fuel_per_hour=52360,17240
+air_resistance=628
+regen_braking_percent=35,0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1316, 240 # fuel 2026-12-04: reconverted after the gear fix; 1316 x 1.00 = 1316, 282 x 0.85 = 239.7 -> 240
 engine_type=electric, diesel
 smoke=Diesel-light
 speed=120
-gear=80, 50
+gear=100, 100 # gear 2026-12-04: 100, 100 replaces the copied br-cl73 values 80, 50; published powers are at wheel (electric) and engine shaft (diesel)
+power_output_ratio=100, 85 # power_output_ratio 2026-12-04: electric 100 (at wheel), diesel 85 (shaft-to-rail); the diesel fuel rate uses the same 85
 power=6170, 1790
-# Fuel: common service power 1,293 kW at the rail (1,790 kW diesel shaft x 0.85 service duty
 # x 0.85 diesel-electric transmission). Electric 1,293 / 0.76 / 120 x 1000 = 14,181 Wh/km;
 # diesel 1,790 x 195 / 835 / 120 x 1000 x 0.85 = 2,961 mL/km. Basis:
 # New/ai/vehicle-cost/class93-class99-evidence.md
-fuel_per_km=14181, 2961
+fuel_per_km=0,0 # fuel_per_km retired
 range=0, 1013 # range[diesel]: 3,000,000 mL / 2,961 mL/km; DERIVED
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=120
-cut_off_speed=0
+calibration_speed=0,0 # calibration_speed retired
+cut_off_speed=0,0 # cut_off_speed retired
 tractive_effort=500
 length=12 # 21.5 m working value; unverified (no published dimensions)
 copyright=JamesPetts
@@ -40,10 +44,10 @@ weight=113
 axles=6
 cost=68526645 # cost: GBP 4.7m each (2024) deflated at the vehicle-purchase index; STATED price, derived conversion
 upgrade_cost=23984326 # upgrade_cost: 35% of cost, the applied diesel/electric locomotive share (br-cl73, br-cl88, br-cl92)
-runningcost=27 # runningcost: 0.4 x 0.61 x A / 88,900 x 19,201.2 = 27; rung 5 ESTIMATE
-fixed_cost=16008 # fixed_cost: ladder 520 at 2020 flat; 0.6 x 0.61 x A x 84.109 = 16,008; rung 5 ESTIMATE
-initial_overhaul_cost=7368770 # initial_overhaul_cost: event = 0.39 x 520 x 18 = 3,650.40 GBP x 2,018.62 = 7,368,770; rung 5 ESTIMATE
-max_overhaul_cost=7368770 # max_overhaul_cost = initial_overhaul_cost (flat heavy event); rung 5 ESTIMATE
+runningcost=47 # runningcost 2026-12-05: A 520.01 -> 1,014, k 1.949972; electric series 1476/1103/1014 at 1950/1977/2020
+fixed_cost=31215 # fixed_cost 2026-12-05: A 520.01 -> 1,014, k 1.949972; electric series 1476/1103/1014 at 1950/1977/2020
+initial_overhaul_cost=14368898 # initial_overhaul_cost 2026-12-05: A 520.01 -> 1,014, k 1.949972; electric series 1476/1103/1014 at 1950/1977/2020
+max_overhaul_cost=14368898 # max_overhaul_cost 2026-12-05: A 520.01 -> 1,014, k 1.949972; electric series 1476/1103/1014 at 1950/1977/2020
 overhauls_before_max_cost=1 # overhauls_before_max_cost 1: class-override heavy event; flat cost makes the sigmoid inert
 max_distance_between_overhauls=21027 # max_distance_between_overhauls: 1,600,000 km rebuild / 76.0917 = 21,027 game km (18-year Class 66 mapping); ESTIMATE rung 5
 max_months_between_overhauls=216 # max_months_between_overhauls: 18-year heavy event = 216 months
@@ -51,7 +55,7 @@ starting_availability=95 # availability: 95/93 within-cycle pair; interpolated a
 minimum_availability=93 # availability: 95/93 within-cycle pair; interpolated at the top of the D7 band (Class 66 95/93, Class 68 94/92, Class 70 93/91); low confidence; decay start 0 (no flat period measured)
 availability_decay_start_km=0 # availability decay start 0 (no flat period measured)
 maintenance_interval_km=0 # maintenance_interval_km 0 = engine default yearly interval; no measured exam rung for D7
-max_running_cost=35 # max_running_cost: M 1.31 (Class 66 18-year override) x 27 = 35
+max_running_cost=60 # max_running_cost 2026-12-05: A 520.01 -> 1,014, k 1.949972; electric series 1476/1103/1014 at 1950/1977/2020
 overhaul_month_tenths=8 # overhaul_month_tenths 8: applied rail-locomotive works duration
 increase_maintenance_after_years=30 # increase_maintenance_after_years 30: engine default for track, made explicit
 sound=video47-class-92.wav

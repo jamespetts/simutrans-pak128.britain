@@ -1,11 +1,14 @@
 obj=vehicle
 name=WoodenPaddleSteamer
+aux_fuel_per_hour=4220
+water_resistance=8653
+fuel_ref_weight=45 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 smoke=Steam
 speed=15
-power=90
+power=37 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 5712 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=5712
 calibration_speed=15

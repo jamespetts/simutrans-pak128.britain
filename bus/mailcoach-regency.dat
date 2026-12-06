@@ -5,6 +5,7 @@
 # http://www.themotormuseuminminiature.co.uk/1827-standard-pattern-mail-coach.php
 obj=vehicle
 name=mailcoach-regency
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 1.2 t, length 2 units, freight Passagiere, intro 1795. ESTIMATE: coach body behind the horse team
 copyright=James
 waytype=road
 # The post is now in a separate boot
@@ -38,7 +39,7 @@ intro_month=12
 #retire_month=6
 retire_year=1883
 retire_month=11
-rolling_resistance=115
+rolling_resistance=75
 brake_force=1
 
 # Leaf springs

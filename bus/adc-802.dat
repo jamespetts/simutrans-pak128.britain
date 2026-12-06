@@ -4,6 +4,13 @@
 # CV35 engine
 obj=vehicle
 name=adc-802
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1140
+air_resistance=427 # 0.6125 x 6.970 x 100 = 426.9, rounded to 427; is_tall=1, tare 9.5 t, length 5 units, freight Passagiere, intro 1927, petrol. ESTIMATE: double-deck body before 1930, about 2.0 m wid
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -12,13 +19,12 @@ payload=58
 overcrowded_capacity=6
 speed=32
 power=36
-# Fuel: 560 mL per km at 32 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=560
+fuel_per_km=0 # fuel_per_km retired
 range=195 # range: ADC 416/423/424/802; extrapolated; very low confidence; Measured-value route: Route: countrybus.org ADC page (archived copy cited in the .dat: web.archive.org/web/20190220170115/http://www.countrybus.org/ADC/ADC.html); Commercial Motor 1927-1928 ADC descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=32
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 # Guessed
 weight=9.5
 axles=3

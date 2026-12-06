@@ -1,11 +1,14 @@
 obj=vehicle
 name=LargeSteelRiverSteamer
+aux_fuel_per_hour=17035
+water_resistance=45199
+fuel_ref_weight=200 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=jamespetts
 waytype=water
 engine_type=steam
 smoke=Steam
 speed=25
-power=500
+power=224 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 7838 g per km at 25 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=7838
 range=4593 # range: LargeSteelRiverSteamer; extrapolated; very low confidence; Estimate rung 5; anchor: The Marine Review, April 1930: a 503 GRT ferry carried 28 t of coal Differentiated within the band by the class power/weight; still an estimate.

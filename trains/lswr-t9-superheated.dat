@@ -1,14 +1,17 @@
 obj=vehicle
 name=LSWR-T9-superheated
+aux_fuel_per_hour=46800
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2053 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=145
 # Extrapolated
 power=318
-# Fuel: 9930 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LSWR T9 (s'heated); coal range at full bunker about 514 km.
-fuel_per_km=9930
-calibration_speed=145
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=514
 replenishment_seconds=5400
 tractive_effort=81

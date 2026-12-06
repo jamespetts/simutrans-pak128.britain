@@ -3,6 +3,13 @@
 # See Baldwin p. 30
 obj=vehicle
 name=dennis-4t-bus-single
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1110
+air_resistance=274 # 0.6125 x 4.480 x 100 = 274.4, rounded to 274; tare 5.3 t, length 4 units, freight Passagiere, intro 1921, petrol. ESTIMATE: single-deck body before 1930, about 2.0 m wide and 2.8 m
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -13,13 +20,12 @@ overcrowded_capacity=3
 speed=20
 # Guessed to be the same as the double deck 4t bus - but uncertain
 power=34
-# Fuel: 430 mL per km at 20 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=430
+fuel_per_km=0 # fuel_per_km retired
 range=296 # range: Dennis 4-ton bus (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: countrybus.org Dennis D4t page (archived webcache copy cited in the .dat); London Bus Museum exhibit D142 record; Commercial Motor 1921-1928 Dennis descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=20
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 # Guessed
 weight=5.3
 axles=2

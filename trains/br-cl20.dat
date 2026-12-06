@@ -1,15 +1,20 @@
 obj=vehicle
 name=BR-Class20
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=10050
+air_resistance=630
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=274 # fuel recalibration 2026-12-03: D228-electric; fuel 2026-12-04: output boundary x0.50 (321 -> 161); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel-heavy
 speed=120
-gear=50
+gear=85 # gear 2026-12-04: 0.5000 -> 0.8500 (diesel-electric)
 power=746
-# Fuel: 1442 mL per km at 120 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1442
+fuel_per_km=0 # fuel_per_km retired
 range=1198 # range: br-cl20; measured; high confidence; Dwell 1500 s. 20084 ran with extra tanks, 1,040 imp gal in total; the class figure is 380 imp gal. Published capacity replaces the Type 1 band estimate.
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=120
+calibration_speed=0 # calibration_speed retired
 tractive_effort=186
 copyright=Kieron
 intro_year=1957

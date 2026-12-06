@@ -2,6 +2,10 @@
 # https://airandspace.si.edu/collection-objects/lockheed-vega-5b-amelia-earhart
 obj=vehicle
 name=lockheed-vega
+ground_fuel_km=6.8
+cruise_altitude_meters=5791
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger and Самолеты
 # CC-BY-SA
 # http://www.3dsociety.ru/3dmodels/3d-model-lockheed-vega
@@ -12,8 +16,7 @@ waytype=air
 engine_type=petrol
 speed=285
 power=302
-# Fuel: 274 mL per km at 285 km/h (M: Lockheed Vega, 1x450 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=274
+fuel_per_km=307 # see New/ai/fuel/air-reaudit.md
 calibration_speed=285
 tractive_effort=3
 freight=Passagiere
@@ -22,8 +25,8 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=6
-weight=1.5
-air_resistance=40
+weight=1.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+air_resistance=22
 #length=8
 cost=5321074
 upgrade_cost=2660537
@@ -77,6 +80,10 @@ EmptyImage[NE]=./images/lockheed-vega_NE.0.0
 
 obj=vehicle
 name=lockheed-vega-mail
+ground_fuel_km=6.8
+cruise_altitude_meters=5791
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/84032
@@ -84,8 +91,7 @@ waytype=air
 engine_type=petrol
 speed=285
 power=302
-# Fuel: 274 mL per km at 285 km/h (M: Lockheed Vega, 1x450 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=274
+fuel_per_km=307 # see New/ai/fuel/air-reaudit.md
 calibration_speed=285
 tractive_effort=3
 freight=Post
@@ -93,7 +99,7 @@ freight=Post
 payload[0]=0
 payload[1]=1500
 weight=1.5
-air_resistance=40
+air_resistance=22
 #length=8
 cost=11778628
 upgrade_cost=5889314

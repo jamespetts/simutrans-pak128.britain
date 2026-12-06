@@ -1,6 +1,11 @@
 obj=vehicle
 # NOTE: These are the 4-4-0 experimental types described by Ahrons pp. 120-1.
 name=LBSCR-West-End-tank
+aux_fuel_per_hour=15260
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3284 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=80
@@ -8,12 +13,11 @@ speed=80
 power=89	
 # Calculated from data in http://www.steamindex.com/locotype/lbscrloc.htm  
 # with loss factor of 0.75
-# Fuel: 6960 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR West End tank.
-fuel_per_km=6960
+fuel_per_km=0 # fuel_per_km retired
 range=218 # range: lbscr-west-end-tank; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=80
+calibration_speed=0 # calibration_speed retired
 tractive_effort=32
 copyright=James/jamespetts
 intro_year=1859

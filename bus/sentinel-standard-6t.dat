@@ -3,6 +3,12 @@
 # Dimensions for this are not available, so using those of the Super Sentinel
 obj=vehicle
 name=sentinel-standard-6t-bulk
+aux_fuel_per_hour=4370
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.6 t, length 4 units, freight Kohle, intro 1906, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -11,11 +17,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=6
 power=30
-# Fuel: 3300 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3300
+fuel_per_km=0 # fuel_per_km retired
 range=124 # range: Sentinel standard steam wagon (STD class); extrapolated; very low confidence; Measured-value route: Route: Sentinel Drivers Club archive (catalogue scans: 'Original catalogue produced by The Sentinel Waggon Works Ltd'); Steam Scenes STD class register (13 surviving STD wagons); Commercial Motor show reports 1906-1912. The 1911 operator letters (CM 16 February 1911) give running costs but no capacity. | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6
@@ -109,6 +114,12 @@ FreightImage[0][NE]=./images/sentinel-standard-6t-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=sentinel-standard-6t-long
+aux_fuel_per_hour=4370
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.6 t, length 4 units, freight Bretter, intro 1906, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -116,11 +127,10 @@ waytype=road
 freight=Bretter
 payload=6
 power=30
-# Fuel: 3300 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3300
+fuel_per_km=0 # fuel_per_km retired
 range=124 # range: Sentinel standard steam wagon (STD class); extrapolated; very low confidence; Measured-value route: Route: Sentinel Drivers Club archive (catalogue scans: 'Original catalogue produced by The Sentinel Waggon Works Ltd'); Steam Scenes STD class register (13 surviving STD wagons); Commercial Motor show reports 1906-1912. The 1911 operator letters (CM 16 February 1911) give running costs but no capacity. | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6
@@ -183,6 +193,12 @@ FreightImage[0][NE]=./images/sentinel-standard-6t-flat-loaded-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-standard-6t-piece
+aux_fuel_per_hour=4370
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.6 t, length 4 units, freight Bucher, intro 1906, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -190,11 +206,10 @@ waytype=road
 freight=Bucher
 payload=8
 power=30
-# Fuel: 3300 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3300
+fuel_per_km=0 # fuel_per_km retired
 range=124 # range: Sentinel standard steam wagon (STD class); extrapolated; very low confidence; Measured-value route: Route: Sentinel Drivers Club archive (catalogue scans: 'Original catalogue produced by The Sentinel Waggon Works Ltd'); Steam Scenes STD class register (13 surviving STD wagons); Commercial Motor show reports 1906-1912. The 1911 operator letters (CM 16 February 1911) give running costs but no capacity. | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6
@@ -247,6 +262,12 @@ FreightImage[NE]=./images/sentinel-standard-6t-flat-loaded-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-standard-6t-cool
+aux_fuel_per_hour=4370
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.6 t, length 4 units, freight meat, intro 1906, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -254,11 +275,10 @@ waytype=road
 freight=meat
 payload=15
 power=30
-# Fuel: 3300 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3300
+fuel_per_km=0 # fuel_per_km retired
 range=124 # range: Sentinel standard steam wagon (STD class); extrapolated; very low confidence; Measured-value route: Route: Sentinel Drivers Club archive (catalogue scans: 'Original catalogue produced by The Sentinel Waggon Works Ltd'); Steam Scenes STD class register (13 surviving STD wagons); Commercial Motor show reports 1906-1912. The 1911 operator letters (CM 16 February 1911) give running costs but no capacity. | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6
@@ -310,6 +330,12 @@ FreightImage[NE]=./images/sentinel-standard-6t-flat-loaded-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-standard-6t-livestock
+aux_fuel_per_hour=4370
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.6 t, length 4 units, freight livestock, intro 1906, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -317,11 +343,10 @@ waytype=road
 freight=livestock
 payload=12
 power=30
-# Fuel: 3300 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3300
+fuel_per_km=0 # fuel_per_km retired
 range=124 # range: Sentinel standard steam wagon (STD class); extrapolated; very low confidence; Measured-value route: Route: Sentinel Drivers Club archive (catalogue scans: 'Original catalogue produced by The Sentinel Waggon Works Ltd'); Steam Scenes STD class register (13 surviving STD wagons); Commercial Motor show reports 1906-1912. The 1911 operator letters (CM 16 February 1911) give running costs but no capacity. | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6
@@ -374,6 +399,12 @@ FreightImage[NE]=./images/sentinel-standard-6t-livestock-loaded_NE.0.0,0,24
 
 obj=vehicle
 name=sentinel-standard-6t-tanker
+aux_fuel_per_hour=4370
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.6 t, length 4 units, freight Oel, intro 1906, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -382,11 +413,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=6
 power=30
-# Fuel: 3300 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3300
+fuel_per_km=0 # fuel_per_km retired
 range=124 # range: Sentinel standard steam wagon (STD class); extrapolated; very low confidence; Measured-value route: Route: Sentinel Drivers Club archive (catalogue scans: 'Original catalogue produced by The Sentinel Waggon Works Ltd'); Steam Scenes STD class register (13 surviving STD wagons); Commercial Motor show reports 1906-1912. The 1911 operator letters (CM 16 February 1911) give running costs but no capacity. | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6

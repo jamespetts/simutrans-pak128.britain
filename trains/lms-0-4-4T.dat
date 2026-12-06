@@ -1,15 +1,18 @@
 obj=vehicle
 name=LMS-0-4-4T
+aux_fuel_per_hour=32700
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2513 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 # Extrapolated
 power=232
 # http://en.wikipedia.org/wiki/LMS_Stanier_Class_2_0-4-4T
-# Fuel: 11460 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 2P Tank; coal range at full bunker about 266 km.
-fuel_per_km=11460
-calibration_speed=100
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=266
 replenishment_seconds=5400
 tractive_effort=76

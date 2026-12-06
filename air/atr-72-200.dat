@@ -1,19 +1,23 @@
 obj=vehicle
 name=atr-72-200
+air_resistance=66
+ground_fuel_km=18.0
+cruise_altitude_meters=7600
+aux_fuel_per_hour=0
+fuel_ref_weight=18 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=3220
-# Fuel: 1495 mL per km at 450 km/h (M: ATR 72-200, 2x PW124). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1495
+fuel_per_km=1790 # see New/ai/fuel/air-reaudit.md
 calibration_speed=450
 tractive_effort=25
 #gear=1
 freight=Passagiere
 payload[0]=0
 payload[1]=70
-weight=15
+weight=12.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=224304650
 upgrade_cost=112152325

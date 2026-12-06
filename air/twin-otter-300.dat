@@ -2,6 +2,10 @@
 # http://webcache.googleusercontent.com/search?q=cache:jCnLSwyOypwJ:blog.arlit.co/2017/01/23/top-10-most-common-air-taxi-aircraft/+&cd=8&hl=en&ct=clnk&gl=uk&client=firefox-b
 obj=vehicle
 name=twin-otter-300
+ground_fuel_km=11.1
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=4 # see New/ai/fuel/air-reaudit.md
 copyright=Sky KoreSCL & .H.
 # https://3dwarehouse.sketchup.com/model/cb52fa98-bde6-41bf-9bb9-d81c72dc95ab/Aerov%C3%ADas-DAP-CC-CHV-de-Havilland-Canada-Twin-Otter-DHC-6-300
 # https://3dwarehouse.sketchup.com/model/d432f207fb22804858fe6ec8fb4e28b/British-Airways-De-Havilland-Canada-DHC-6-Twin-Otter-Series-310
@@ -9,8 +13,7 @@ waytype=air
 engine_type=turbine
 speed=278
 power=920
-# Fuel: 749 mL per km at 278 km/h (M: DHC-6-300 Twin Otter, 2x PT6A-27; slow, high-drag airfram). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=749
+fuel_per_km=705 # see New/ai/fuel/air-reaudit.md
 calibration_speed=278
 tractive_effort=4
 #gear=1
@@ -18,7 +21,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=20
-weight=3.4
+weight=2.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=60707878
 upgrade_cost=30353939
@@ -45,7 +48,7 @@ max_loading_time=1600
 
 catering_level=0
 
-air_resistance=50
+air_resistance=39
 
 # @ ISA (sea level, 0Centigrades), Runway Dry
 #minimum_runway_length=2484

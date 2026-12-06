@@ -5,6 +5,12 @@
 # http://www.steamscenes.org.uk/engines/thornycroft/wagon/39/1/
 obj=vehicle
 name=ThornycroftWagonBulk
+aux_fuel_per_hour=3690
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 3.3 t, length 2 units, freight Kohle, intro 1900, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -13,11 +19,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=3
 power=15
-# Fuel: 3000 g per km at 12 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3000
+fuel_per_km=0 # fuel_per_km retired
 range=67 # range: Thornycroft steam wagon (3-ton overtype); extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive Thornycroft records; Commercial Motor archive descriptions of the Thornycroft 3-ton steam wagon 1900-1905; Grace's Guide Thornycroft. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=12
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=12
 weight=3.3
@@ -110,6 +115,12 @@ FreightImage[0][NE]=./images/thorneycroft-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=ThornycroftWagonLong
+aux_fuel_per_hour=3690
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 3.3 t, length 2 units, freight Bretter, intro 1900, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -117,11 +128,10 @@ waytype=road
 freight=Bretter
 payload=3
 power=15
-# Fuel: 3000 g per km at 12 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3000
+fuel_per_km=0 # fuel_per_km retired
 range=67 # range: Thornycroft steam wagon (3-ton overtype); extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive Thornycroft records; Commercial Motor archive descriptions of the Thornycroft 3-ton steam wagon 1900-1905; Grace's Guide Thornycroft. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=12
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=12
 weight=3.3
@@ -184,6 +194,12 @@ FreightImage[0][NE]=./images/thorneycroft-wagon-long-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftWagonPiece
+aux_fuel_per_hour=3690
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 3.3 t, length 2 units, freight Bucher, intro 1900, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -191,11 +207,10 @@ waytype=road
 freight=Bucher
 payload=4
 power=15
-# Fuel: 3000 g per km at 12 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3000
+fuel_per_km=0 # fuel_per_km retired
 range=67 # range: Thornycroft steam wagon (3-ton overtype); extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive Thornycroft records; Commercial Motor archive descriptions of the Thornycroft 3-ton steam wagon 1900-1905; Grace's Guide Thornycroft. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=12
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=12
 weight=3.3
@@ -238,6 +253,12 @@ EmptyImage[NE]=./images/thorneycroft-wagon-piece-empty_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftWagonCool
+aux_fuel_per_hour=3690
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 3.3 t, length 2 units, freight meat, intro 1900, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -245,11 +266,10 @@ waytype=road
 freight=meat
 payload=7
 power=15
-# Fuel: 3000 g per km at 12 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3000
+fuel_per_km=0 # fuel_per_km retired
 range=67 # range: Thornycroft steam wagon (3-ton overtype); extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive Thornycroft records; Commercial Motor archive descriptions of the Thornycroft 3-ton steam wagon 1900-1905; Grace's Guide Thornycroft. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=12
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=12
 weight=3.3
@@ -291,6 +311,12 @@ EmptyImage[NE]=./images/thorneycroft-wagon-piece-empty_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftWagonLivestock
+aux_fuel_per_hour=3690
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 3.3 t, length 2 units, freight livestock, intro 1900, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -298,11 +324,10 @@ waytype=road
 freight=livestock
 payload=5
 power=15
-# Fuel: 3000 g per km at 12 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=3000
+fuel_per_km=0 # fuel_per_km retired
 range=67 # range: Thornycroft steam wagon (3-ton overtype); extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive Thornycroft records; Commercial Motor archive descriptions of the Thornycroft 3-ton steam wagon 1900-1905; Grace's Guide Thornycroft. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=12
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=12
 weight=3.3

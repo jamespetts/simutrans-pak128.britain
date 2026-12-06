@@ -1,14 +1,17 @@
 obj=vehicle
 name=BR-4MT-Tank
+aux_fuel_per_hour=52970
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1956 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=126
 # Extrapolated
 power=312
-# Fuel: 13460 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for BR 4MT Tank; coal range at full bunker about 265 km.
-fuel_per_km=13460
-calibration_speed=126
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=265
 replenishment_seconds=5400
 tractive_effort=111

@@ -1,5 +1,11 @@
 obj=vehicle
 name=ThornycroftSteamVanPiece
+aux_fuel_per_hour=3010
+air_resistance=215 # 0.6125 x 3.510 x 100 = 215.0, rounded to 215; tare 1.0 t, length 3 units, freight Bucher, intro 1896, steam. ESTIMATE: small steam van of 1896, boiler and canopy
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -8,11 +14,10 @@ freight=Bucher
 payload=3
 axle_load=3
 power=4
-# Fuel: 900 g per km at 16 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=900
+fuel_per_km=0 # fuel_per_km retired
 range=222 # range: Thornycroft steam van; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive (Thornycroft technical publications and engineering drawings); Grace's Guide Thornycroft pages reproducing period Commercial Motor descriptions; Science Museum Group object records for the 1896 Thornycroft steam van. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=16
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=16
 weight=1.0
@@ -55,6 +60,12 @@ EmptyImage[NE]=./images/thorneycroft-steam-van_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftSteamVanCool
+aux_fuel_per_hour=3010
+air_resistance=215 # 0.6125 x 3.510 x 100 = 215.0, rounded to 215; tare 1.0 t, length 3 units, freight meat, intro 1896, steam. ESTIMATE: small steam van of 1896, boiler and canopy
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -62,11 +73,10 @@ waytype=road
 freight=meat
 payload=3
 power=4
-# Fuel: 900 g per km at 16 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=900
+fuel_per_km=0 # fuel_per_km retired
 range=222 # range: Thornycroft steam van; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive (Thornycroft technical publications and engineering drawings); Grace's Guide Thornycroft pages reproducing period Commercial Motor descriptions; Science Museum Group object records for the 1896 Thornycroft steam van. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=16
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=16
 weight=1.0
@@ -109,6 +119,12 @@ EmptyImage[NE]=./images/thorneycroft-steam-van_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftSteamVanMail
+aux_fuel_per_hour=3010
+air_resistance=215 # 0.6125 x 3.510 x 100 = 215.0, rounded to 215; tare 1.0 t, length 3 units, freight Post, intro 1896, steam. ESTIMATE: small steam van of 1896, boiler and canopy
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -116,11 +132,10 @@ waytype=road
 freight=Post
 payload=100
 power=4
-# Fuel: 900 g per km at 16 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=900
+fuel_per_km=0 # fuel_per_km retired
 range=222 # range: Thornycroft steam van; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive (Thornycroft technical publications and engineering drawings); Grace's Guide Thornycroft pages reproducing period Commercial Motor descriptions; Science Museum Group object records for the 1896 Thornycroft steam van. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=16
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=16
 weight=1.0

@@ -2,18 +2,22 @@
 
 obj=vehicle
 name=Garrett-K1-front
+aux_fuel_per_hour=27160
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3284 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=60
 # Extrapolated
 power=113
 # http://en.wikipedia.org/wiki/TGR_K_class
-# Fuel: 12330 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for TGR K Class (2ft gauge).
-fuel_per_km=12330
+fuel_per_km=0 # fuel_per_km retired
 range=324 # range: ng-garrett-k1; extrapolated; very low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=1200 # replenishment: 1200 s narrow-gauge steam; ESTIMATE rung 4
-calibration_speed=60
+calibration_speed=0 # calibration_speed retired
 tractive_effort=72
 copyright=James/jamespetts
 intro_year=1909
@@ -65,6 +69,12 @@ EmptyImage[SW]=./images/garrett-k1-front_NE.0.0
 
 obj=vehicle
 name=Garrett-K1-middle
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 smoke=Steam
 speed=60
@@ -114,6 +124,12 @@ EmptyImage[SW]=./images/garrett-k1-middle_NE.0.0
 
 obj=vehicle
 name=Garrett-K1-rear
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 smoke=Steam
 speed=60

@@ -2,6 +2,13 @@
 # Single entrance
 obj=vehicle
 name=leyland-atlantean-pdr2-1-entrance
+power_output_ratio=74 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2320
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 10.0 t, length 6 units, freight Passagiere, intro 1966, diesel. ESTIMATE: double-deck body 1930-1979, about 2.44 m wid
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=207 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -13,13 +20,12 @@ overcrowded_capacity=12
 speed=64
 # Leyland O.680
 power=112
-# Fuel: 310 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=310
+fuel_per_km=0 # fuel_per_km retired
 range=513 # range: Leyland Atlantean family (PDR1/PDR2/AN68); inherited; low confidence; range_km=513 (fuel_per_km 310 mL/km), 539 (295) and 497 (320). The named figure is the 1958 PDR1/1; PDR2 and AN68 inherit as the same chassis family - no per-mark figure was found. Verification is extraction-only (single scanned brochure), so confidence is low. Supersedes the previous estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=64
+calibration_speed=0 # calibration_speed retired
 tractive_effort=14
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.6512 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 weight=10.0
 axles=2
 length=6
@@ -230,6 +236,13 @@ EmptyImage[NE][16]=./images/leyland-atlantean-pdr2-1-entrance-birmingham_NE.0.0,
 
 obj=vehicle
 name=leyland-atlantean-pdr2-2-entrance
+power_output_ratio=74 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2320
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 10.0 t, length 6 units, freight Passagiere, intro 1966, diesel. ESTIMATE: double-deck body 1930-1979, about 2.44 m wid
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=207 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -240,13 +253,12 @@ overcrowded_capacity=13
 speed=64
 # Leyland O.680
 power=112
-# Fuel: 310 mL per km at 64 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=310
+fuel_per_km=0 # fuel_per_km retired
 range=513 # range: Leyland Atlantean family (PDR1/PDR2/AN68); inherited; low confidence; range_km=513 (fuel_per_km 310 mL/km), 539 (295) and 497 (320). The named figure is the 1958 PDR1/1; PDR2 and AN68 inherit as the same chassis family - no per-mark figure was found. Verification is extraction-only (single scanned brochure), so confidence is low. Supersedes the previous estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=64
+calibration_speed=0 # calibration_speed retired
 tractive_effort=14
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.6512 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 weight=10.0
 axles=2
 length=6

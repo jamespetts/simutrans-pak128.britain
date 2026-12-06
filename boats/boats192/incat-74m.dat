@@ -1,6 +1,10 @@
 # http://www.boats.com/boat-details/INCAT-Wave-Piercing-Catamaran-Ferry/122795431
 obj=vehicle
 name=Incat74m
+fuel_model=3
+air_resistance=6219
+aux_fuel_per_hour=145238
+fuel_ref_weight=900 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=diesel

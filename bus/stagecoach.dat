@@ -3,6 +3,7 @@
 # http://www.fotolibra.com/gallery/68390/early-stage-coach-illustration/
 obj=vehicle
 name=StageCoach
+air_resistance=160 # 0.6125 x 2.610 x 100 = 159.9, rounded to 160; tare 1.35 t, length 4 units, freight Passagiere, intro 1750. ESTIMATE: coach body behind the horse team
 copyright=James
 waytype=road
 freight=Passagiere
@@ -35,7 +36,7 @@ intro_month=1
 retire_year=1789
 retire_month=6
 brake_force=0
-rolling_resistance=182
+rolling_resistance=142
 
 # Apparently, these have a *very* hard/bumpy ride.
 # Outside

@@ -1,6 +1,12 @@
 # https://en.wikipedia.org/wiki/Optare_Solo
 obj=vehicle
 name=optare-solo-ev
+aux_fuel_per_hour=2000
+air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 7.1 t, length 5 units, freight Passagiere, intro 2009, battery
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # application miss: the rule named battery buses but the object was written 0
+fuel_per_kwh=588 # fuel recalibration 2026-12-03: BATTERY; fuel 2026-12-04: output boundary x0.50 (1176 -> 588)
 copyright=MattWilson&JamesPetts
 speed=70
 intro_year=2009
@@ -11,9 +17,8 @@ freight=Passagiere
 payload=27
 overcrowded_capacity=12
 power=85
-# Fuel: 800 Wh per km at 70 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=800
-calibration_speed=70
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=23
 gear=50
 length=5

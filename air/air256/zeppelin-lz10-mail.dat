@@ -1,5 +1,11 @@
 obj=vehicle
 name=Zeppelin_LZ10_Mail
+air_resistance=1922
+ground_fuel_km=1.7
+cruise_altitude_meters=198
+aux_fuel_per_hour=0
+fuel_model=5 # engine fuel_model 5 = lighter than air
+fuel_ref_weight=9 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
@@ -7,8 +13,7 @@ engine_type=petrol
 speed=70
 # 3x108kW=324kW max, SHP=0,9*kW
 power=292
-# Fuel: 959 mL per km at 73 km/h (M: LZ 10). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=959
+fuel_per_km=959 # see New/ai/fuel/air-reaudit.md
 calibration_speed=73
 tractive_effort=11
 #gear=1
@@ -22,7 +27,7 @@ payload[1]=7000
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
 #weight=21
-weight=5
+weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
 # For landing pads
 axle_load=1
 cost=63212982

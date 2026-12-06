@@ -1,18 +1,22 @@
 # "Kemp Town" tank
 obj=vehicle
 name=LBSCR-light-tank
+aux_fuel_per_hour=21600
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3110 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=76
 # Extrapolated 
 power=93
 # Calculated from data obtained from http://www.steamindex.com/locotype/lbscrloc.htm
-# Fuel: 11460 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR Kemp Town tank.
-fuel_per_km=11460
+fuel_per_km=0 # fuel_per_km retired
 range=133 # range: lbscr-light-tank; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=76
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
 copyright=Kieron/JamesPetts
 intro_year=1869

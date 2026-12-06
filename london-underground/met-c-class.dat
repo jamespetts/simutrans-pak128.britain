@@ -2,18 +2,22 @@
 # These are closely based on the SECR Q Class, and some data are taken from there.
 obj=vehicle
 name=Metropolitan-C-Class
+aux_fuel_per_hour=29600
+air_resistance=581
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2420 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=89
 # Extrapolated: see data here: https://orion.math.iastate.edu/jdhsmith/term/slgbsecr.htm
 power=216
 # http://en.wikipedia.org/wiki/SER_Q_class
-# Fuel: 11770 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for Met C Class.
-fuel_per_km=11770
+fuel_per_km=0 # fuel_per_km retired
 range=123 # range: london-underground/met-c-class; measured; low confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median. Weak row: see basis.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=89
+calibration_speed=0 # calibration_speed retired
 tractive_effort=68
 copyright=James/jamespetts
 intro_year=1891

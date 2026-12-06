@@ -3,6 +3,11 @@
 # http://www.airliners.net/aircraft-data/boeing-737-800900/96
 obj=vehicle
 name=boeing-737-800
+air_resistance=57
+ground_fuel_km=33.7
+cruise_altitude_meters=11887
+aux_fuel_per_hour=154838
+fuel_ref_weight=54 # see New/ai/fuel/air-reaudit.md
 copyright=CJI and Sketch VC10
 # https://3dwarehouse.sketchup.com/model/u158321b5-ab38-4493-941e-ec9c49c5b069/Comair-Limited-Boeing-737-800-ZS-ZWI-2015 (BA livery)
 # CC-BY-SA
@@ -12,8 +17,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=843
 power=38736
-# Fuel: 4039 mL per km at 843 km/h (S: 737-800 at 930 km sector: 3.59 kg/km, x0.90, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4039
+fuel_per_km=3264 # see New/ai/fuel/air-reaudit.md
 calibration_speed=843
 tractive_effort=215
 #gear=1
@@ -23,7 +27,7 @@ payload[1]=148
 payload[2]=0
 payload[3]=12
 payload[4]=0
-weight=41.1
+weight=41.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=930037269
 upgrade_cost=465018634
@@ -87,6 +91,11 @@ EmptyImage[NE][1]=./images/boeing-737-800-ba_NE.0.0
 ---
 obj=vehicle
 name=boeing-737-800-high-density
+air_resistance=59
+ground_fuel_km=33.7
+cruise_altitude_meters=11887
+aux_fuel_per_hour=154838
+fuel_ref_weight=56 # see New/ai/fuel/air-reaudit.md
 copyright=Matt M. and AirbusA330 
 # https://3dwarehouse.sketchup.com/model/ud069e0e2-fad2-4647-9df3-cc3a96c8b41b/Ryanair-Boeing-737-800WL-Aircraft
 waytype=air
@@ -94,14 +103,13 @@ engine_type=turbine
 # LRC (TAS)
 speed=843
 power=38736
-# Fuel: 4039 mL per km at 843 km/h (S: 737-800 at 930 km sector: 3.59 kg/km, x0.90, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4039
+fuel_per_km=3386 # see New/ai/fuel/air-reaudit.md
 calibration_speed=843
 tractive_effort=215
 #gear=1
 freight=Passagiere
 payload[0]=184
-weight=41.1
+weight=41.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1049844188
 upgrade_cost=524922094

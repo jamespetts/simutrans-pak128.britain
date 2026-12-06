@@ -3,6 +3,13 @@
 
 obj=vehicle
 name=LivestockDrover
+air_resistance=62 # 0.6125 x 1.020 x 100 = 62.5, rounded to 62; tare 0.75 t, length 2 units, freight livestock, intro 1700, bio. ESTIMATE: drover on foot with livestock, the frontal body of the combin
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 copyright=JamesPetts&JamesHood
 engine_type=bio
 waytype=road

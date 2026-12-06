@@ -1,17 +1,21 @@
 obj=vehicle
 name=LNWR-Jubilee
+aux_fuel_per_hour=40160
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2767 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=135
 # Extrapolated.
 power=248
 # Tractive effort from Wikipedia: http://en.wikipedia.org/wiki/LNWR_Jubilee_Class
-# Fuel: 10190 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Jubilee.
-fuel_per_km=10190
+fuel_per_km=0 # fuel_per_km retired
 range=499 # range: lnwr-jubilee-class; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=135
+calibration_speed=0 # calibration_speed retired
 tractive_effort=130
 copyright=James/jamespetts
 intro_year=1897

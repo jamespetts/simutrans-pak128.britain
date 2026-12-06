@@ -2,6 +2,13 @@
 # This also had a diesel option
 obj=vehicle
 name=ThornycroftStagBulk
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight Kohle, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
@@ -10,13 +17,12 @@ payload=12
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=6
@@ -108,6 +114,13 @@ FreightImage[0][NE]=./images/thornycroft-stag-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=ThornycroftStagLong
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight Bretter, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
@@ -115,13 +128,12 @@ payload=12
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=6
@@ -184,6 +196,13 @@ FreightImage[0][NE]=./images/thornycroft-stag-long-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftStagPiece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight Bucher, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -191,13 +210,12 @@ payload=14
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=5
@@ -241,6 +259,13 @@ EmptyImage[NE]=./images/thornycroft-stag-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftStagCool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight meat, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
@@ -248,13 +273,12 @@ payload=14
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=5
@@ -297,6 +321,13 @@ EmptyImage[NE]=./images/thornycroft-stag-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftStagLivestock
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight livestock, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
@@ -304,13 +335,12 @@ payload=14
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=4
@@ -353,6 +383,13 @@ EmptyImage[NE]=./images/thornycroft-stag-livestock_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftStagFluid
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight Oel, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Oel
@@ -361,13 +398,12 @@ payload=14
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=6
@@ -410,6 +446,13 @@ EmptyImage[NE]=./images/thornycroft-stag-tanker_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftStagCars
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1240
+air_resistance=299 # 0.6125 x 4.875 x 100 = 298.6, rounded to 299; tare 7 t, length 5 units, freight Autos, intro 1934, petrol. ESTIMATE: rigid lorry under 8 t, about 2.3 m wide and 3.2 m high
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Autos
@@ -417,13 +460,12 @@ payload=1
 engine_type=petrol
 # 104hp for the petrol version
 power=76
-# Fuel: 360 mL per km at 56 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=360
+fuel_per_km=0 # fuel_per_km retired
 range=446 # range: Thornycroft Stag (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1934-1938 Thornycroft Stag descriptions/tests. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=56
+calibration_speed=0 # calibration_speed retired
 tractive_effort=16
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=56
 weight=7
 axle_load=5

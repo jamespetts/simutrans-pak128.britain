@@ -3,20 +3,23 @@
 # http://www.asslpk.com/beech-1900c.html
 obj=vehicle
 name=beechcraft-1900c
+ground_fuel_km=19.8
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=7 # see New/ai/fuel/air-reaudit.md
 copyright=2001kraft-old
 # https://www.cgtrader.com/items/159850/download-page
 waytype=air
 engine_type=turbine
 speed=495
 power=1640
-# Fuel: 775 mL per km at 495 km/h (M: Beech 1900C, 2x PT6A-65B). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=775
+fuel_per_km=1037 # see New/ai/fuel/air-reaudit.md
 calibration_speed=495
 tractive_effort=10
 freight=Passagiere
 payload[0]=0
 payload[1]=19
-weight=4.4
+weight=4.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=68523962
 upgrade_cost=34261981
@@ -42,7 +45,7 @@ min_loading_time=1800
 max_loading_time=1800
 catering_level=0
 
-air_resistance=50
+air_resistance=21
 
 # http://www.aero-news.net/index.cfm?do=main.textpost&id=732cbc6e-a18e-4523-b985-cedc2277d071
 minimum_runway_length=1216
@@ -70,20 +73,23 @@ EmptyImage[NE]=./images/beechcraft-1900c_NE.0.0
 
 obj=vehicle
 name=beechcraft-1900c-mail
+ground_fuel_km=19.8
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=7 # see New/ai/fuel/air-reaudit.md
 copyright=2001kraft-old
 # https://www.cgtrader.com/items/159850/download-page
 waytype=air
 engine_type=turbine
 speed=495
 power=1640
-# Fuel: 775 mL per km at 495 km/h (M: Beech 1900C, 2x PT6A-65B). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=775
+fuel_per_km=1037 # see New/ai/fuel/air-reaudit.md
 calibration_speed=495
 tractive_effort=10
 freight=Post
 payload[0]=0
 payload[1]=2800
-weight=4.9
+weight=4.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=95908516
 upgrade_cost=47954258
@@ -106,7 +112,7 @@ min_loading_time=1800
 max_loading_time=2000
 catering_level=0
 
-air_resistance=50
+air_resistance=21
 
 # http://www.aero-news.net/index.cfm?do=main.textpost&id=732cbc6e-a18e-4523-b985-cedc2277d071
 minimum_runway_length=1162

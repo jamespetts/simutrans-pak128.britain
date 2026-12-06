@@ -1,6 +1,13 @@
 # http://www.countrybus.org/T-regal/T2.htm
 obj=vehicle
 name=aec-regal-t-coach
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1180
+air_resistance=309 # 0.6125 x 5.040 x 100 = 308.7, rounded to 309; tare 6.3 t, length 4 units, freight Passagiere, intro 1930, petrol. ESTIMATE: coach body before 1970, lower and more rounded than a bu
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -12,13 +19,12 @@ overcrowded_capacity=0
 # suggests 4)
 speed=84
 power=39
-# Fuel: 215 mL per km at 84 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=215
+fuel_per_km=0 # fuel_per_km retired
 range=507 # range: AEC Regal T-type (petrol); extrapolated; very low confidence; Measured-value route: Route: countrybus.org T-regal pages T1/T2 (archived copies cited in the .dat; T1 fetched 30 November 2026 - history only, no tank figure); Green Line Regal coach literature. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=84
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 # One of these at the London 'Bus Museum is marked as 6t - the cwt marking is unclear on my photograph.
 # See also https://www.flickr.com/photos/14730981@N08/6831960262/in/album-72157629573765473/
 weight=6.3

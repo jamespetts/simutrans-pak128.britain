@@ -1,14 +1,17 @@
 obj=vehicle
 name=PSWaverley2
+aux_fuel_per_hour=68977
+water_resistance=103700
+fuel_ref_weight=698 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=jamespetts
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_b.wav
 speed=35
-power=700
+power=907 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 15590 g per km at 35 km/h. Basis and sources: New/ai/fuel/water.md
-fuel_per_km=15590
+fuel_per_km=20189 # cruise burn at speed and fuel_ref_weight
 calibration_speed=35
 freight=Passagiere
 payload[0]=0

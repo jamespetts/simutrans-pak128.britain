@@ -3079,3 +3079,20 @@ intro_month[115][0] = 5
 livery[115][1] = Elizabeth-line
 intro_year[115][1] = 2017
 intro_month[115][1] = 5
+
+# Fuel and movement model parameters, 2026-12-04. These are coefficients of
+# the one-force physics model, not measurements. Each trailing vehicle's
+# standalone air_resistance contributes this percentage of its value to the
+# consist. Water is fixed at 100 per cent in the engine. The reserve keys are
+# the general aircraft and water fuel reserves; the bollard-pull default is
+# used only where a vessel states no tractive_effort.
+trailing_drag_percent_track = 20
+trailing_drag_percent_road = 20
+trailing_drag_percent_tram = 20
+trailing_drag_percent_narrowgauge = 20
+trailing_drag_percent_maglev = 20
+trailing_drag_percent_monorail = 20
+water_bollard_pull_factor_percent = 200
+fuel_reserve_percent = 5
+fuel_reserve_minutes = 30
+fuel_reserve_speed_kmh = 0

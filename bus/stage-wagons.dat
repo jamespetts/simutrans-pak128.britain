@@ -1,5 +1,6 @@
 obj=vehicle
 name=StageWagonPiece
+air_resistance=135 # 0.6125 x 2.200 x 100 = 134.8, rounded to 135; tare 1 t, length 4 units, freight vegetables, intro 1750. ESTIMATE: stage wagon behind the horse
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=vegetables
@@ -24,7 +25,7 @@ overhaul_month_tenths=5
 intro_year=1750
 intro_month=1
 retire_year=1842
-rolling_resistance=175
+rolling_resistance=135
 
 min_loading_time=180
 max_loading_time=480
@@ -62,6 +63,7 @@ FreightImage[NE]=./images/stage-wagon-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=StageWagonCool
+air_resistance=135 # 0.6125 x 2.200 x 100 = 134.8, rounded to 135; tare 1 t, length 4 units, freight fish, intro 1750. ESTIMATE: stage wagon behind the horse
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=fish
@@ -86,7 +88,7 @@ overhaul_month_tenths=5
 intro_year=1750
 intro_month=1
 retire_year=1842
-rolling_resistance=175
+rolling_resistance=135
 
 min_loading_time=180
 max_loading_time=480
@@ -123,6 +125,7 @@ FreightImage[NE]=./images/stage-wagon-piece_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=StageWagonMail
+air_resistance=135 # 0.6125 x 2.200 x 100 = 134.8, rounded to 135; tare 1 t, length 4 units, freight Post, intro 1750. ESTIMATE: stage wagon behind the horse
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Post
@@ -147,7 +150,7 @@ overhaul_month_tenths=5
 intro_year=1750
 intro_month=1
 retire_year=1842
-rolling_resistance=175
+rolling_resistance=135
 
 min_loading_time=60
 max_loading_time=135

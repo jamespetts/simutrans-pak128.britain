@@ -1,13 +1,17 @@
 # http://www.boeing.com/resources/boeingdotcom/company/about_bca/startup/pdf/historical/747-100_-200_-300_-SP_passenger.pdf
 obj=vehicle
 name=boeing-747-100
+air_resistance=234
+ground_fuel_km=36.3
+cruise_altitude_meters=10668
+aux_fuel_per_hour=421118
+fuel_ref_weight=258 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=139320
-# Fuel: 13024 mL per km at 907 km/h (M: JT9D, L/D 15.3). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=13024
+fuel_per_km=16165 # see New/ai/fuel/air-reaudit.md
 calibration_speed=907
 tractive_effort=774
 #gear=1
@@ -17,7 +21,7 @@ payload[1]=0
 payload[2]=260
 payload[3]=74
 payload[4]=18
-weight=234
+weight=170.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=3355622554
 upgrade_cost=1677811277 # family recomputation: boeing-747-100
@@ -76,13 +80,17 @@ EmptyImage[NE]=../images/747_100_BOAC.0.3,-62,-92
 ---
 obj=vehicle
 name=boeing-747-100-high-density
+air_resistance=239
+ground_fuel_km=36.3
+cruise_altitude_meters=10668
+aux_fuel_per_hour=421118
+fuel_ref_weight=263 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=139320
-# Fuel: 13024 mL per km at 907 km/h (M: JT9D, L/D 15.3). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=13024
+fuel_per_km=16478 # see New/ai/fuel/air-reaudit.md
 calibration_speed=907
 tractive_effort=774
 #gear=1
@@ -92,7 +100,7 @@ payload[1]=0
 payload[2]=388
 payload[3]=0
 payload[4]=32
-weight=234
+weight=170.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=3355622554
 upgrade_cost=1677811277 # family recomputation: boeing-747-100

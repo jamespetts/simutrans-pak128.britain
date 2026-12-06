@@ -2,6 +2,11 @@
 # https://c1.staticflickr.com/3/2581/4127943633_854e27d962_b.jpg
 obj=vehicle
 name=gwr-river
+aux_fuel_per_hour=35860
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2394 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=131
@@ -9,10 +14,8 @@ speed=131
 power=252
 # Calculated from data at https://en.wikipedia.org/wiki/GWR_River_Class 
 # (assumed 160psi boiler pressure) with a loss factor of 0.8
-# Fuel: 9210 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 69 'River' Class; coal range at full bunker about 496 km.
-fuel_per_km=9210
-calibration_speed=131
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=496
 replenishment_seconds=5400
 tractive_effort=50

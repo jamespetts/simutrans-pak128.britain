@@ -1,12 +1,17 @@
 obj=vehicle
 name=DLR-B07Front
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=40000
+air_resistance=429
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1079 # fuel recalibration 2026-12-03: DC-MODERN; fuel 2026-12-04: output boundary x0.80 (1136 -> 909); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=85
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=150
-# Fuel: 1203 Wh per km at 85 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1203
-calibration_speed=85
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=40
 copyright=Kieron
 intro_year=2007
@@ -23,15 +28,15 @@ weight=15
 axles=4
 cost=4860829
 upgrade_cost=1701290
-runningcost=41
-fixed_cost=23192
-initial_overhaul_cost=1294337
-max_overhaul_cost=1849053
+runningcost=35 # runningcost 2026-12-05: 41 -> 35 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=19719 # fixed_cost 2026-12-05: 23192 -> 19719 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=1100519 # initial_overhaul_cost 2026-12-05: 1294337 -> 1100519 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1572170 # max_overhaul_cost 2026-12-05: 1849053 -> 1572170 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=47
+max_running_cost=40 # max_running_cost 2026-12-05: 47 -> 40 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 sound=video47-dlr.wav
 
@@ -65,13 +70,18 @@ EmptyImage[NE]=./images/dlr-b07.0.7
 
 obj=vehicle
 name=DLR-B07Rear
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=40000
+air_resistance=429
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=35 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1079 # fuel recalibration 2026-12-03: DC-MODERN; fuel 2026-12-04: output boundary x0.80 (1136 -> 909); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=85
-gear=80
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 power=150
-# Fuel: 1203 Wh per km at 85 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1203
-calibration_speed=85
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 tractive_effort=40
 copyright=Kieron
 intro_year=2007
@@ -88,15 +98,15 @@ weight=15
 axles=4
 cost=4860829
 upgrade_cost=1701290
-runningcost=41
-fixed_cost=23192
-initial_overhaul_cost=1294337
-max_overhaul_cost=1849053
+runningcost=35 # runningcost 2026-12-05: 41 -> 35 at MU traction premium 0.8503 (electric); derived; applied
+fixed_cost=19719 # fixed_cost 2026-12-05: 23192 -> 19719 at MU traction premium 0.8503 (electric); derived; applied
+initial_overhaul_cost=1100519 # initial_overhaul_cost 2026-12-05: 1294337 -> 1100519 at MU traction premium 0.8503 (electric); derived; applied
+max_overhaul_cost=1572170 # max_overhaul_cost 2026-12-05: 1849053 -> 1572170 at MU traction premium 0.8503 (electric); derived; applied
 overhauls_before_max_cost=3
 max_distance_between_overhauls=12616
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=47
+max_running_cost=40 # max_running_cost 2026-12-05: 47 -> 40 at MU traction premium 0.8503 (electric); derived; applied
 overhaul_month_tenths=5
 sound=video47-dlr.wav
 

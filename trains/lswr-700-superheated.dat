@@ -1,14 +1,17 @@
 obj=vehicle
 name=LSWR-700-class-superheated
+aux_fuel_per_hour=38540
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2123 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=85
 # Extrapolated
 power=257
-# Fuel: 12150 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LSWR 700 Class (s'heated); coal range at full bunker about 420 km.
-fuel_per_km=12150
-calibration_speed=85
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=420
 replenishment_seconds=5400
 tractive_effort=105

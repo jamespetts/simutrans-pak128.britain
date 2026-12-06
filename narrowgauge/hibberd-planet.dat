@@ -2,17 +2,22 @@
 
 obj=vehicle
 name=Hibberd-Planet
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2250
+air_resistance=382
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=282 # fuel recalibration 2026-12-03: D235-mechanical; fuel 2026-12-04: output boundary x0.50 (320 -> 160); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (diesel-mechanical)
 smoke=Diesel
 speed=60
 power=134
 # Guessed value
-# Fuel: 535 mL per km at 60 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=535
+fuel_per_km=0 # fuel_per_km retired
 range=748 # range: ng-hibberd-planet; extrapolated; very low confidence; Dwell 480 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=480 # replenishment: 480 s narrow-gauge diesel; DERIVED
-calibration_speed=60
+calibration_speed=0 # calibration_speed retired
 tractive_effort=45
 copyright=James
 # See Ffestiniog illustrated stock list p. 28

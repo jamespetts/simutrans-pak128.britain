@@ -1,5 +1,10 @@
 obj=vehicle
 name=MR-27
+aux_fuel_per_hour=29600
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3079 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=122
@@ -7,12 +12,11 @@ speed=122
 power=170
 # Calculated from data from Ahrons, p. 145
 # Loss factor set at 0.75, at 140lbs boiler pressure. 
-# Fuel: 8590 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 27 Class.
-fuel_per_km=8590
+fuel_per_km=0 # fuel_per_km retired
 range=383 # range: mr-27; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=122
+calibration_speed=0 # calibration_speed retired
 tractive_effort=36
 copyright=James/jamespetts
 intro_year=1864

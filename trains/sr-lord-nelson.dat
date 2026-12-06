@@ -1,14 +1,17 @@
 obj=vehicle
 name=SR-Lord-Nelson
+aux_fuel_per_hour=68060
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2053 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=145
 # Extrapolated
 power=500
-# Fuel: 14170 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for SR 'Lord Nelson'; coal range at full bunker about 360 km.
-fuel_per_km=14170
-calibration_speed=145
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=360
 replenishment_seconds=5400
 tractive_effort=149
@@ -94,6 +97,7 @@ EmptyImage[NE][3]=./locomotives/sr-lord-nelson-br_NE.0.0
 
 obj=vehicle
 name=SR-Lord-Nelson-Tender
+air_resistance=595
 speed=145
 power=0
 copyright=James

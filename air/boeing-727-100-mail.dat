@@ -1,19 +1,22 @@
 obj=vehicle
 name=boeing-727-100-mail
+air_resistance=66
+ground_fuel_km=34.0
+aux_fuel_per_hour=149485
+fuel_ref_weight=64 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=851
 power=33480
-# Fuel: 5503 mL per km at 851 km/h (M: JT8D-9, cruise SFC 0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5503
+fuel_per_km=6179 # see New/ai/fuel/air-reaudit.md
 calibration_speed=851
 tractive_effort=186
 freight=Post
 #payload=14.7t
 payload[0]=0
 payload[1]=14700
-weight=53
+weight=39.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=810644166
 upgrade_cost=405322083

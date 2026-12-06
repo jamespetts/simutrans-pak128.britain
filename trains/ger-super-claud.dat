@@ -1,15 +1,18 @@
 obj=vehicle
 name=ger-super-claud
+aux_fuel_per_hour=41470
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1986 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=148
 # Extrapolated
 power=309
 # http://www.lner.info/locos/D/d14d15d16.php
-# Fuel: 8900 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GER H88 'Super Claud'; coal range at full bunker about 461 km.
-fuel_per_km=8900
-calibration_speed=148
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=461
 replenishment_seconds=5400
 tractive_effort=76

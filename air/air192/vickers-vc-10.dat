@@ -3,6 +3,11 @@
 # http://www.vc10.net/History/historyBOAC.html
 obj=vehicle
 name=vickers-vc10
+air_resistance=83
+ground_fuel_km=37.2
+cruise_altitude_meters=11582
+aux_fuel_per_hour=209469
+fuel_ref_weight=96 # see New/ai/fuel/air-reaudit.md
 copyright=Dominic Browne
 # CC-BY-SA (the original Blender model; modified and rendered by jamespetts)
 waytype=air
@@ -10,8 +15,7 @@ engine_type=turbine
 speed=930
 # Power data not available - inferred from tractive force
 power=67752
-# Fuel: 7180 mL per km at 930 km/h (M: Conway). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=7180
+fuel_per_km=7659 # see New/ai/fuel/air-reaudit.md
 calibration_speed=930
 tractive_effort=376
 freight=Passagiere
@@ -21,7 +25,7 @@ payload[1]=0
 payload[2]=97
 payload[3]=0
 payload[4]=12
-weight=123.2
+weight=63.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=935103369
 upgrade_cost=467551685 # family recomputation: vickers-vc10
@@ -91,6 +95,11 @@ EmptyImage[NE][1]=../images/vickers-vc10-ba_NE.0.0,0,-32
 
 obj=vehicle
 name=vickers-vc10-high-density
+air_resistance=85
+ground_fuel_km=37.2
+cruise_altitude_meters=11582
+aux_fuel_per_hour=209469
+fuel_ref_weight=98 # see New/ai/fuel/air-reaudit.md
 copyright=Dominic Browne
 # CC-BY-SA (the original Blender model; modified and rendered by jamespetts)
 waytype=air
@@ -98,8 +107,7 @@ engine_type=turbine
 speed=930
 # Power data not available - inferred from tractive force
 power=67752
-# Fuel: 7180 mL per km at 930 km/h (M: Conway). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=7180
+fuel_per_km=7819 # see New/ai/fuel/air-reaudit.md
 calibration_speed=930
 tractive_effort=376
 freight=Passagiere
@@ -107,7 +115,7 @@ freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=135
-weight=123.2
+weight=63.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=935103369
 upgrade_cost=467551685 # family recomputation: vickers-vc10

@@ -2,16 +2,19 @@
 # Little data available, so assume a goods version of the 69 class with 5ft0 wheels
 obj=vehicle
 name=gwr-57
+aux_fuel_per_hour=24750
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2846 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=75
 # Extrapolated
 power=156
 # Assumed to be an 0-6-0 version of the 69 class with 5ft0 wheels
-# Fuel: 11870 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 57 Class; coal range at full bunker about 278 km.
-fuel_per_km=11870
-calibration_speed=75
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=278
 replenishment_seconds=5400
 tractive_effort=44

@@ -1,14 +1,16 @@
 obj=vehicle
 name=LNER-B17-5
+aux_fuel_per_hour=56000
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2019 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=150
 # Extrapolated
 power=416
-# Fuel: 11200 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER B17-5 Class; coal range at full bunker about 366 km.
-fuel_per_km=11200
-calibration_speed=150
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=366
 replenishment_seconds=5400
 tractive_effort=100
@@ -40,7 +42,7 @@ minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on 
 max_running_cost=30
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
-air_resistance=108
+air_resistance=752
 increase_maintenance_after_years=14
 years_before_maintenance_max_reached=11
 

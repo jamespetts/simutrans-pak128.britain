@@ -1,14 +1,18 @@
 # https://en.wikipedia.org/wiki/Boeing_377_Stratocruiser
 obj=vehicle
 name=boeing-377
+air_resistance=202
+ground_fuel_km=11.6
+cruise_altitude_meters=9754
+aux_fuel_per_hour=0
+fuel_ref_weight=52 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/bfa52c24ed71614f48a7b7802dc31138/BOAC-Boeing-377-stratocruiser
 waytype=air
 engine_type=petrol
 speed=483
 power=9396
-# Fuel: 5182 mL per km at 483 km/h (M: Boeing 377 Stratocruiser, 4x3,500 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5182
+fuel_per_km=5523 # see New/ai/fuel/air-reaudit.md
 calibration_speed=483
 tractive_effort=52
 freight=Passagiere
@@ -20,7 +24,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=84
-weight=43.7
+weight=37.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # US$1,225,000 (1945) (according to Wikipedia)
 cost=272710830

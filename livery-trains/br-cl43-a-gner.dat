@@ -1,13 +1,17 @@
 obj=vehicle
 name=BR-Class43(GNER)
+aux_fuel_per_hour=16640
+air_resistance=404
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=303 # fuel recalibration 2026-12-03: D215-electric
 engine_type=diesel
 smoke=Diesel
 speed=200
 gear=370
-power=2010
-# Fuel: 1836 mL per km at 200 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1836
-calibration_speed=200
+power=1678
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron
 intro_year=1976
 intro_month=1
@@ -47,14 +51,18 @@ EmptyImage[NE]=./images/br-cl43-gner.0.7
 --
 obj=vehicle
 name=BR-Class43Rear(GNER)
+aux_fuel_per_hour=16640
+air_resistance=404
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=303 # fuel recalibration 2026-12-03: D215-electric
 engine_type=diesel
 smoke=Diesel
 speed=200
 gear=370
-power=2010
-# Fuel: 1836 mL per km at 200 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=1836
-calibration_speed=200
+power=1678
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 copyright=Kieron
 intro_year=1976
 intro_month=1

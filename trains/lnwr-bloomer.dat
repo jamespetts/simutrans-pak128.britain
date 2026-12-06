@@ -4,6 +4,11 @@
 # these later.
 obj=vehicle
 name=LNWR-Bloomer
+aux_fuel_per_hour=33750
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3973 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 # Ahrons (p. 231) records the maximum service speed of a Bloomer being 72mph (115km/h), and a start to stop average of 52mph (83km/h) with 7 6-wheelers.
@@ -15,12 +20,11 @@ tractive_effort=26
 # NOTE: Ahrons at p. 130 gives figures suggesting a power of 101Kw, 
 # but these figures are probably inaccurate: see ibid p. 131.
 power=160
-# Fuel: 7940 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Bloomer.
-fuel_per_km=7940
+fuel_per_km=0 # fuel_per_km retired
 range=256 # range: lnwr-bloomer; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=115
+calibration_speed=0 # calibration_speed retired
 copyright=James
 intro_year=1851
 intro_month=5

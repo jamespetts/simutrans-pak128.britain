@@ -1,19 +1,23 @@
 obj=vehicle
 name=vickers-vc2-viscount-802
+air_resistance=72
+ground_fuel_km=21.2
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=27 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=530
 power=4774
-# Fuel: 2886 mL per km at 530 km/h (M: Viscount 800, 4x Dart RDa.7). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=2886
+fuel_per_km=2696 # see New/ai/fuel/air-reaudit.md
 calibration_speed=530
 tractive_effort=32
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=80
-weight=25
+weight=19.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=297923600
 upgrade_cost=148961800

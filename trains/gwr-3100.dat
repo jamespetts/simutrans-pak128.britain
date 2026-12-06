@@ -2,16 +2,19 @@
 obj=vehicle
 # This is the 3100 class; the name is a legacy from when there was only one type of GWR prairie tank in the pakset.
 name=GWR-Prairie-Tank
+aux_fuel_per_hour=38000
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2294 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=105
 # Extrapolated
 power=285
 # http://www.gwr.org.uk/no-prairies.html
-# Fuel: 12470 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 3100 Class; coal range at full bunker about 273 km.
-fuel_per_km=12470
-calibration_speed=105
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=273
 replenishment_seconds=5400
 tractive_effort=105

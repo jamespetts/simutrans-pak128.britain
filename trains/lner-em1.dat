@@ -1,12 +1,17 @@
 obj=vehicle
 name=LNER-ClassEM1
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=14200
+air_resistance=674
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1319 # fuel recalibration 2026-12-03: DC-1930-89; fuel 2026-12-04: output boundary x0.80 (1389 -> 1111); fuel 2026-12-04: reconverted for the literal gear
 engine_type=electric
 speed=105
 power=1400
-# Fuel: 9412 Wh per km at 105 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=9412
-calibration_speed=105
-gear=80
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
+gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)
 tractive_effort=200
 copyright=James
 intro_year=1940

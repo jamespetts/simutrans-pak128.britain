@@ -1,5 +1,11 @@
 obj=vehicle
 name=zeppelin-lz6
+air_resistance=1145
+ground_fuel_km=1.7
+cruise_altitude_meters=198
+aux_fuel_per_hour=0
+fuel_model=5 # engine fuel_model 5 = lighter than air
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 # LZ6 ha un motore in meno dell'LZ10 e cabina più piccola
 copyright=Milko
 waytype=air
@@ -8,8 +14,7 @@ engine_type=petrol
 speed=70
 # 270HP=202kW max, SHP=0,9*kW
 power=182
-# Fuel: 571 mL per km at 70 km/h (M: LZ 6). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=571
+fuel_per_km=571 # see New/ai/fuel/air-reaudit.md
 calibration_speed=70
 tractive_effort=7
 freight=Passagiere
@@ -24,7 +29,7 @@ payload[4]=20
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
 #weight=21
-weight=5
+weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
 # For landing pads
 axle_load=1
 cost=20870478

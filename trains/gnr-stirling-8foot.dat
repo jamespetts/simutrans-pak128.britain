@@ -2,6 +2,11 @@
 # been set here for (nearly) all features even if not used.
 obj=vehicle
 name=GNR-Stirling8Foot
+aux_fuel_per_hour=33020
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2825 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=135
@@ -12,11 +17,10 @@ speed=135
 power=203
 # Calculated from information on http://en.wikipedia.org/wiki/GNR_Stirling_4-2-2
 # Loss factor set at 0.75
-# Fuel: 7660 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR Stirling 8ft single G class.
-fuel_per_km=7660
+fuel_per_km=0 # fuel_per_km retired
 range=465 # range: gnr-stirling-8foot; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
-calibration_speed=135
+calibration_speed=0 # calibration_speed retired
 tractive_effort=45
 copyright=Kieron
 intro_year=1870

@@ -1,18 +1,20 @@
 # http://www.lnwrs.org.uk/GoodsLocos/Loco05.php
 obj=vehicle
 name=LNWR-coal-tank
+aux_fuel_per_hour=31660
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2701 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=82
 # Extrapolated
 power=206
-# http://en.wikipedia.org/wiki/LNWR_Webb_Coal_Tank
-# Fuel: 13580 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNWR Coal tank.
-fuel_per_km=13580
+fuel_per_km=0 # fuel_per_km retired
 range=149 # range: lnwr-coal-tank; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=82
+calibration_speed=0 # calibration_speed retired
 tractive_effort=74
 copyright=Kieron/JamesPetts
 intro_year=1881

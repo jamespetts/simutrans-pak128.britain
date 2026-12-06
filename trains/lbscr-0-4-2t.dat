@@ -1,5 +1,10 @@
 obj=vehicle
 name=LBSCR-0-4-2T
+aux_fuel_per_hour=16730
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3356 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=78
@@ -7,12 +12,11 @@ speed=78
 power=95
 # Calculated from data in http://www.steamindex.com/locotype/lbscrloc.htm  
 # with loss factor of 0.71
-# Fuel: 7760 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR 0-4-2ST.
-fuel_per_km=7760
+fuel_per_km=0 # fuel_per_km retired
 range=227 # range: lbscr-0-4-2t; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=78
+calibration_speed=0 # calibration_speed retired
 tractive_effort=26
 copyright=James/jamespetts
 intro_year=1855

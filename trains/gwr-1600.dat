@@ -1,16 +1,19 @@
 # https://en.wikipedia.org/wiki/GWR_1600_Class
 obj=vehicle
 name=gwr-1600
+aux_fuel_per_hour=27360
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2319 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=85
 # Extrapolated
 power=196
 # https://en.wikipedia.org/wiki/GWR_1600_Class
-# Fuel: 10690 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 1600 Class; coal range at full bunker about 281 km.
-fuel_per_km=10690
-calibration_speed=85
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=281
 replenishment_seconds=5400
 tractive_effort=82

@@ -1,5 +1,6 @@
 obj=vehicle
 name=lorry-trailer-early-bulk
+air_resistance=490 # 0.6125 x 1.600 x 100 = 98.0, rounded to 98; tare 0.7 t, length 3 units, freight Kohle, intro 1900. ESTIMATE: drawbar trailer before 1930, smaller body
 copyright=jamespetts
 waytype=road
 freight=Kohle
@@ -26,7 +27,7 @@ intro_year=1900
 intro_month=7
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=95
 max_loading_time=365
@@ -179,6 +180,7 @@ FreightImage[0][NE]=./images/lorry-trailer-early-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=lorry-trailer-early-long
+air_resistance=490 # 0.6125 x 1.600 x 100 = 98.0, rounded to 98; tare 0.7 t, length 3 units, freight Bretter, intro 1900. ESTIMATE: drawbar trailer before 1930, smaller body
 copyright=jamespetts
 waytype=road
 freight=Bretter
@@ -204,7 +206,7 @@ intro_year=1900
 intro_month=7
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=95
 max_loading_time=365
@@ -327,6 +329,7 @@ FreightImage[0][NE]=./images/lorry-trailer-early-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-early-piece
+air_resistance=490 # 0.6125 x 1.600 x 100 = 98.0, rounded to 98; tare 0.7 t, length 3 units, freight vegetables, intro 1900. ESTIMATE: drawbar trailer before 1930, smaller body
 copyright=jamespetts
 waytype=road
 freight=vegetables
@@ -352,7 +355,7 @@ intro_year=1900
 intro_month=7
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=95
 max_loading_time=365
@@ -464,6 +467,7 @@ FreightImage[NE]=./images/lorry-trailer-early-flat-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-early-cool
+air_resistance=490 # 0.6125 x 1.600 x 100 = 98.0, rounded to 98; tare 0.7 t, length 3 units, freight fish, intro 1900. ESTIMATE: drawbar trailer before 1930, smaller body
 copyright=jamespetts
 waytype=road
 freight=fish
@@ -489,7 +493,7 @@ intro_year=1900
 intro_month=7
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=95
 max_loading_time=365
@@ -600,6 +604,7 @@ FreightImage[NE]=./images/lorry-trailer-early-flat-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-early-livestock
+air_resistance=490 # 0.6125 x 1.600 x 100 = 98.0, rounded to 98; tare 0.7 t, length 3 units, freight livestock, intro 1900. ESTIMATE: drawbar trailer before 1930, smaller body
 copyright=jamespetts
 waytype=road
 freight=livestock
@@ -625,7 +630,7 @@ intro_year=1900
 intro_month=7
 retire_year=1932
 retire_month=3
-rolling_resistance=120
+rolling_resistance=80
 
 min_loading_time=95
 max_loading_time=365

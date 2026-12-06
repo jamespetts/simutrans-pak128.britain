@@ -1,15 +1,18 @@
 obj=vehicle
 name=SR-U1-Class
+aux_fuel_per_hour=49060
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2131 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=117
 tractive_effort=113
 # Extrapolated
 power=358
-# Fuel: 13030 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for SR U1 Class; coal range at full bunker about 391 km.
-fuel_per_km=13030
-calibration_speed=117
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=391
 replenishment_seconds=5400
 copyright=James
@@ -94,6 +97,7 @@ EmptyImage[NE][3]=./locomotives/sr-u1-class-br_NE.0.0
 
 obj=vehicle
 name=SR-U1-Class-Tender
+air_resistance=595
 speed=147
 power=0
 copyright=James

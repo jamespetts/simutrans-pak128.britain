@@ -1,5 +1,10 @@
 obj=vehicle
 name=MR-1
+aux_fuel_per_hour=27040
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3182 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=113
@@ -7,12 +12,11 @@ speed=113
 power=156
 # Calculated from data from Ahrons, p. 113
 # Loss factor set at 0.7, assumed 120lbs boiler pressure. 
-# Fuel: 8790 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 1 Class.
-fuel_per_km=8790
+fuel_per_km=0 # fuel_per_km retired
 range=375 # range: mr-1; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=113
+calibration_speed=0 # calibration_speed retired
 tractive_effort=27
 copyright=James/jamespetts
 intro_year=1856
@@ -73,6 +77,12 @@ EmptyImage[NE][1]=./locomotives/mr-1_NE.0.0
 
 obj=vehicle
 name=MR-1-tender
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=steam
 speed=113
 copyright=James/jamespetts

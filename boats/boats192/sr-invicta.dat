@@ -1,6 +1,9 @@
 # https://en.wikipedia.org/wiki/SS_Invicta_(1939)
 obj=vehicle
 name=SRInvicta
+aux_fuel_per_hour=467810
+water_resistance=263699
+fuel_ref_weight=4810 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
@@ -86,6 +89,9 @@ EmptyImage[NE][1]=../images/sr-invicta-sealink_NE.0.0,-31,-46
 --
 obj=vehicle
 name=SRInvictaOil
+aux_fuel_per_hour=342637
+water_resistance=263699
+fuel_ref_weight=4810 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=diesel

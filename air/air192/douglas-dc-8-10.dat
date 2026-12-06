@@ -2,6 +2,10 @@
 # https://en.wikipedia.org/wiki/Douglas_DC-8
 obj=vehicle
 name=douglas-dc-8-10
+air_resistance=85
+ground_fuel_km=35.8
+aux_fuel_per_hour=190383
+fuel_ref_weight=91 # see New/ai/fuel/air-reaudit.md
 copyright=James
 waytype=air
 engine_type=turbine
@@ -11,8 +15,7 @@ speed=895
 # Thrust-ratio from the 707-420 precedent (closest kin); see open questions.
 power=43724
 # 4x 13,500 lbf JT3C-6
-# Fuel: 5962 mL per km at 895 km/h (M: JT3C/JT4A turbojet). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5962
+fuel_per_km=9186 # see New/ai/fuel/air-reaudit.md
 calibration_speed=895
 tractive_effort=240
 freight=Passagiere
@@ -23,7 +26,7 @@ payload[3]=0
 payload[4]=24
 # OEW 119,797 lb
 # https://en.wikipedia.org/wiki/Douglas_DC-8
-weight=54.3
+weight=55.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # Per-seat scaled from 1958-59 Comet/Caravelle precedents; see open questions.
 cost=847554572

@@ -1,16 +1,20 @@
 obj=vehicle
 name=ltsr-87-class
+aux_fuel_per_hour=49060
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1851 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=130
 # Extrapolated
 power=392
-# Fuel: 11730 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LTSR 87 Class.
-fuel_per_km=11730
+fuel_per_km=0 # fuel_per_km retired
 range=349 # range: ltsr-87-class; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=130
+calibration_speed=0 # calibration_speed retired
 tractive_effort=84
 copyright=JamesPetts
 intro_year=1912

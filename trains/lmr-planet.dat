@@ -1,6 +1,11 @@
 # http://www.steamlocomotive.com/locobase.php?country=Great_Britain&wheel=2-2-0&railroad=lm
 obj=vehicle
 name=LMR-Planet
+aux_fuel_per_hour=12530
+air_resistance=470
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=9981 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 # Average speed is 56km/h: see
@@ -15,12 +20,11 @@ speed=59
 power=18
 # Tractive effort value calculated from data from Ahrons (p. 19)
 # Loss factor set to 0.5, pressure assumed to be 50lb
-# Fuel: 6100 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LMR Planet.
-fuel_per_km=6100
+fuel_per_km=0 # fuel_per_km retired
 range=164 # range: lmr-planet; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=59
+calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 copyright=Kieron
 intro_year=1830

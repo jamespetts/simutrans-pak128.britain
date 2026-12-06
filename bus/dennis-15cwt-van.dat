@@ -2,6 +2,13 @@
 # See "The Illustrated History of Dennis buses and trucks" by Nick Baldwin, p. 8
 obj=vehicle
 name=dennis-15cwt-van-piece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=450
+air_resistance=196 # 0.6125 x 3.200 x 100 = 196.0, rounded to 196; tare 2 t, length 3 units, freight Bucher, intro 1904, petrol. ESTIMATE: upright flat-fronted body on a solid-tyre chassis before 1930
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=669 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (759 -> 380); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -9,13 +16,12 @@ payload=2
 engine_type=petrol
 # 12hp (Baldwin, p. 8)
 power=9
-# Fuel: 165 mL per km at 30 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=165
+fuel_per_km=0 # fuel_per_km retired
 range=176 # range: Dennis 15 cwt van (petrol); extrapolated; very low confidence; Measured-value route: Route: Dennis Society history (dennissociety.org.uk, cited in the .dat); Grace's Guide Dennis pages reproducing 1904-1912 descriptions. A chassis tank figure would also serve the Dennis 15 cwt omnibus once the shared chassis is documented. | Estimate rung 5; anchor: the 1907-1919 light-van tank band of 6-12 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=30
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=30
 weight=2
 axles=2
@@ -61,6 +67,13 @@ EmptyImage[NE]=./images/dennis-15cwt-van-piece_NE.0.0,0,24
 
 obj=vehicle
 name=dennis-15cwt-van-cool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=450
+air_resistance=196 # 0.6125 x 3.200 x 100 = 196.0, rounded to 196; tare 2 t, length 3 units, freight meat, intro 1904, petrol. ESTIMATE: upright flat-fronted body on a solid-tyre chassis before 1930
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=669 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (759 -> 380); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
@@ -68,13 +81,12 @@ payload=2
 engine_type=petrol
 # 12hp (Baldwin, p. 8)
 power=9
-# Fuel: 165 mL per km at 30 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=165
+fuel_per_km=0 # fuel_per_km retired
 range=176 # range: Dennis 15 cwt van (petrol); extrapolated; very low confidence; Measured-value route: Route: Dennis Society history (dennissociety.org.uk, cited in the .dat); Grace's Guide Dennis pages reproducing 1904-1912 descriptions. A chassis tank figure would also serve the Dennis 15 cwt omnibus once the shared chassis is documented. | Estimate rung 5; anchor: the 1907-1919 light-van tank band of 6-12 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=30
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=30
 weight=2
 axles=2
@@ -121,6 +133,13 @@ EmptyImage[NE]=./images/dennis-15cwt-van-cool_NE.0.0,0,24
 
 obj=vehicle
 name=dennis-15cwt-van-post
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=450
+air_resistance=196 # 0.6125 x 3.200 x 100 = 196.0, rounded to 196; tare 2 t, length 3 units, freight Post, intro 1904, petrol. ESTIMATE: upright flat-fronted body on a solid-tyre chassis before 1930
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=669 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (759 -> 380); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Post
@@ -128,13 +147,12 @@ payload=70
 engine_type=petrol
 # 12hp (Baldwin, p. 8)
 power=9
-# Fuel: 165 mL per km at 30 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=165
+fuel_per_km=0 # fuel_per_km retired
 range=176 # range: Dennis 15 cwt van (petrol); extrapolated; very low confidence; Measured-value route: Route: Dennis Society history (dennissociety.org.uk, cited in the .dat); Grace's Guide Dennis pages reproducing 1904-1912 descriptions. A chassis tank figure would also serve the Dennis 15 cwt omnibus once the shared chassis is documented. | Estimate rung 5; anchor: the 1907-1919 light-van tank band of 6-12 UK gallons Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=30
+calibration_speed=0 # calibration_speed retired
 tractive_effort=2
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=30
 weight=2
 axles=2

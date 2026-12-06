@@ -1,15 +1,18 @@
 obj=vehicle
 name=Metropolitan-g-class
+aux_fuel_per_hour=41030
+air_resistance=581
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2127 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=95
 # Extrapolated
 power=307
 # http://en.wikipedia.org/wiki/Metropolitan_Railway_G_Class
-# Fuel: 13740 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for Metropolitan G Class; coal range at full bunker about 335 km.
-fuel_per_km=13740
-calibration_speed=95
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=335
 replenishment_seconds=5400
 tractive_effort=91

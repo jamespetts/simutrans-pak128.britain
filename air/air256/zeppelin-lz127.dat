@@ -2,6 +2,12 @@
 # http://www.airships.net/lz127-graf-zeppelin/
 obj=vehicle
 name=zeppelin-lz127
+air_resistance=2760
+ground_fuel_km=2.8
+cruise_altitude_meters=198
+aux_fuel_per_hour=0
+fuel_model=5 # engine fuel_model 5 = lighter than air
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
@@ -9,8 +15,7 @@ engine_type=petrol
 speed=117
 # 5x530CV=1961kW max, SHP=0,9*kW
 power=1765
-# Fuel: 3846 mL per km at 117 km/h (M: LZ 127: 5x570 hp Maybach, 4 running at ~60%, BSFC 0.45; c). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3846
+fuel_per_km=3846 # see New/ai/fuel/air-reaudit.md
 calibration_speed=117
 tractive_effort=52
 freight=Passagiere
@@ -25,7 +30,7 @@ payload[4]=20
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
 #weight=68
-weight=5
+weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
 # For landing pads
 axle_load=1
 cost=52025808

@@ -1,12 +1,15 @@
 obj=vehicle
 name=SSGreatWestern
+aux_fuel_per_hour=63754
+water_resistance=1
+fuel_ref_weight=2300 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 smoke=Steam
 sound=ship-horn_a.wav
 speed=20
-power=850
+power=559 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 59990 g per km at 20 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=59990
 range=13336 # range: SSGreatWestern; measured; high confidence; Full-bunker dwell 240,000 s: 800 t at 12 t/h, the measured manual rate of 1 ton per heaver-hour (Zimmerman, Mechanical Handling 1922 p.4) for a 12-man basket gang; band 120,000-240,000 s at 12-24 t/h (the 24 t/h Zimmerman gang includes steam winches not fitted in 1838). Service interval: one Bristol-New York crossing per bunkering (Farr); no game-km conversion established. Correction for fuel/water-derivation.md 1.3 (recorded, not applied there): the voyage used 456 t 12 cwt, not 400 t. No legacy pakset range (range=0).
@@ -18,7 +21,7 @@ payload[1]=0
 payload[2]=20
 payload[3]=0
 payload[4]=128
-weight=500
+weight=2300 # PHYSICS: also changes buoyancy and acceleration; separate review
 length=12
 cost=137168335
 upgrade_cost=2512168 # family recomputation: ssgreatwestern
@@ -69,6 +72,7 @@ EmptyImage[NE]=../images/ss-great-western_NE.0.0,-31,-46
 ----
 obj=vehicle
 name=SSGreatWesternAddMail
+water_resistance=1
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the Passenger liner budget (H 340; D_c 37; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp on the Passenger liner budget (H 340; D_c 37; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01

@@ -1,10 +1,13 @@
 obj=vehicle
 name=PSIndustryPiece
+aux_fuel_per_hour=2509
+water_resistance=8839
+fuel_ref_weight=50 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=22 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 3578 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3578
 calibration_speed=15
@@ -68,11 +71,14 @@ FreightImage[NE]=./images/ps-industry-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=PSIndustryCool
+aux_fuel_per_hour=2509
+water_resistance=8839
+fuel_ref_weight=50 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=22 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 3578 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3578
 calibration_speed=15
@@ -135,11 +141,14 @@ FreightImage[NE]=./images/ps-industry-cool.1.7
 ----------------------------------------
 obj=vehicle
 name=PSIndustryMail
+aux_fuel_per_hour=2509
+water_resistance=8839
+fuel_ref_weight=50 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=steam
 speed=15
-power=200
+power=22 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 # Fuel: 3578 g per km at 15 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=3578
 calibration_speed=15

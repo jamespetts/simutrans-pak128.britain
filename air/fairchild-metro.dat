@@ -3,6 +3,10 @@
 # http://all-aero.com/index.php/contactus/10845-swearingen-sa227-merlin--metro
 obj=vehicle
 name=fairchild-metroliner
+ground_fuel_km=20.6
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83744
@@ -10,15 +14,14 @@ waytype=air
 engine_type=turbine
 speed=515
 power=1491
-# Fuel: 673 mL per km at 515 km/h (M: Fairchild Metro, 2x TPE331). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=673
+fuel_per_km=841 # see New/ai/fuel/air-reaudit.md
 calibration_speed=515
 tractive_effort=11
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=19
-weight=3.9
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=60023567
 upgrade_cost=30011784
@@ -44,7 +47,7 @@ min_loading_time=1800
 max_loading_time=1800
 catering_level=0
 
-air_resistance=50
+air_resistance=17
 
 minimum_runway_length=870
 
@@ -71,6 +74,10 @@ EmptyImage[NE]=./images/fairchild-metroliner_NE.0.0
 
 obj=vehicle
 name=fairchild-metroliner-mail
+ground_fuel_km=20.6
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83744
@@ -78,14 +85,13 @@ waytype=air
 engine_type=turbine
 speed=515
 power=1491
-# Fuel: 673 mL per km at 515 km/h (M: Fairchild Metro, 2x TPE331). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=673
+fuel_per_km=841 # see New/ai/fuel/air-reaudit.md
 calibration_speed=515
 tractive_effort=11
 freight=Post
 payload[0]=0
 payload[1]=2268
-weight=3.9
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=69981403
 upgrade_cost=34990702
@@ -108,7 +114,7 @@ min_loading_time=1800
 max_loading_time=2000
 catering_level=0
 
-air_resistance=50
+air_resistance=17
 
 minimum_runway_length=870
 
@@ -132,20 +138,23 @@ EmptyImage[NE]=./images/fairchild-metroliner-cargo_NE.0.0
 
 obj=vehicle
 name=fairchild-metroliner-piece
+ground_fuel_km=20.6
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83744
 waytype=air
 engine_type=turbine
 speed=515
 power=1491
-# Fuel: 673 mL per km at 515 km/h (M: Fairchild Metro, 2x TPE331). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=673
+fuel_per_km=841 # see New/ai/fuel/air-reaudit.md
 calibration_speed=515
 tractive_effort=11
 freight=Bucher
 # 2,268kg payload
 payload=3
-weight=3.9
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=12113719
 upgrade_cost=6056859
@@ -168,7 +177,7 @@ min_loading_time=2000
 max_loading_time=2000
 catering_level=0
 
-air_resistance=50
+air_resistance=17
 
 minimum_runway_length=870
 
@@ -192,20 +201,23 @@ EmptyImage[NE]=./images/fairchild-metroliner-cargo_NE.0.0
 
 obj=vehicle
 name=fairchild-metroliner-cool
+ground_fuel_km=20.6
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/83744
 waytype=air
 engine_type=turbine
 speed=515
 power=1491
-# Fuel: 673 mL per km at 515 km/h (M: Fairchild Metro, 2x TPE331). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=673
+fuel_per_km=841 # see New/ai/fuel/air-reaudit.md
 calibration_speed=515
 tractive_effort=11
 freight=meat
 # 2,268kg payload
 payload=5
-weight=3.9
+weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=18863973
 upgrade_cost=9431986
@@ -228,7 +240,7 @@ min_loading_time=2000
 max_loading_time=2000
 catering_level=0
 
-air_resistance=50
+air_resistance=17
 
 minimum_runway_length=870
 

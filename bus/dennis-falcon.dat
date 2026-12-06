@@ -3,6 +3,13 @@
 # More or less a single deck version of the Dominator
 obj=vehicle
 name=dennis-falcon
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=2770
+air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 9.4 t, length 5 units, freight Passagiere, intro 1981, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=241 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -14,13 +21,12 @@ payload=48
 overcrowded_capacity=20
 speed=75
 power=160
-# Fuel: 330 mL per km at 75 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=330
+fuel_per_km=0 # fuel_per_km retired
 range=573 # range: Dennis Falcon; extrapolated; very low confidence; Measured-value route: Route: Dennis Falcon operator handbooks; Commercial Motor 1981 Falcon test. | Estimate rung 5; anchor: the modern low-floor bus tank band of 150-250 L Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=75
+calibration_speed=0 # calibration_speed retired
 tractive_effort=25
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 weight=9.4
 axles=2
 length=5

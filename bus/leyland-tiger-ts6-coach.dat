@@ -2,6 +2,13 @@
 # E36 7.6l 6 cylinder engine
 obj=vehicle
 name=leyland-tiger-ts6-coach
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1610
+air_resistance=309 # 0.6125 x 5.040 x 100 = 308.7, rounded to 309; tare 7.1 t, length 5 units, freight Passagiere, intro 1933, petrol. ESTIMATE: coach body before 1970, lower and more rounded than a bu
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -13,13 +20,12 @@ speed=82
 # Power: 96bhp (Phillips p. 36)
 power=72
 # Assumed geared for higher top speed
-# Fuel: 380 mL per km at 82 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=380
+fuel_per_km=0 # fuel_per_km retired
 range=396 # range: Leyland Tiger TS1/TS4/TS6 (petrol); extrapolated; very low confidence; Measured-value route: Route: PSV Circle Leyland Tiger data sheets; Townsin Leyland histories; Commercial Motor 1928-1933 Leyland Tiger descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=82
+calibration_speed=0 # calibration_speed retired
 tractive_effort=7
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 # Guessed
 weight=7.1
 axles=2

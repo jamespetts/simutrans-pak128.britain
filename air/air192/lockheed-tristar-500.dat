@@ -2,6 +2,11 @@
 # http://www.airliners.net/aircraft-data/lockheed-l-1011-tristar-500/272
 obj=vehicle
 name=tristar-500
+air_resistance=161
+ground_fuel_km=35.8
+cruise_altitude_meters=13106
+aux_fuel_per_hour=312009
+fuel_ref_weight=172 # see New/ai/fuel/air-reaudit.md
 copyright=Tristar
 # https://3dwarehouse.sketchup.com/model/c5a7d2c7458f3327ca8607f540cc62ba/Pan-Am-L-1011-385-3-TriStar-500-Clipper-War-Hawk-1985
 waytype=air
@@ -9,8 +14,7 @@ engine_type=turbine
 speed=894
 # Power data not available - inferred from tractive force
 power=118240
-# Fuel: 8989 mL per km at 894 km/h (M: RB.211-524, L/D 14.5). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=8989
+fuel_per_km=11010 # see New/ai/fuel/air-reaudit.md
 calibration_speed=894
 tractive_effort=641
 freight=Passagiere
@@ -20,7 +24,7 @@ payload[1]=189
 payload[2]=0
 payload[3]=40
 payload[4]=12
-weight=111.3
+weight=111.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1791623245
 upgrade_cost=895811623
@@ -80,6 +84,11 @@ EmptyImage[NE]=../images/tristar-500_NE.0.0,0,-32
 
 obj=vehicle
 name=tristar-500-high-density
+air_resistance=167
+ground_fuel_km=35.8
+cruise_altitude_meters=13106
+aux_fuel_per_hour=312009
+fuel_ref_weight=178 # see New/ai/fuel/air-reaudit.md
 copyright=Tristar
 # https://3dwarehouse.sketchup.com/model/c5a7d2c7458f3327ca8607f540cc62ba/Pan-Am-L-1011-385-3-TriStar-500-Clipper-War-Hawk-1985
 waytype=air
@@ -87,15 +96,14 @@ engine_type=turbine
 speed=894
 # Power data not available - inferred from tractive force
 power=118240
-# Fuel: 8989 mL per km at 894 km/h (M: RB.211-524, L/D 14.5). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=8989
+fuel_per_km=11394 # see New/ai/fuel/air-reaudit.md
 calibration_speed=894
 tractive_effort=641
 freight=Passagiere
 # http://frequentlyflying.boardingarea.com/wp-content/uploads/2011/11/DL-L-1011-500-Intl-515x1024.jpg
 payload[0]=0
 payload[1]=330
-weight=111.3
+weight=111.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=2352824928
 upgrade_cost=1176412464

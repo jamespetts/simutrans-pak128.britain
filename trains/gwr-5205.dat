@@ -1,15 +1,18 @@
 obj=vehicle
 name=gwr-5205
+aux_fuel_per_hour=39210
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1867 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=90
 # Extrapolated
 power=336
 # https://en.wikipedia.org/wiki/GWR_5205_Class
-# Fuel: 13940 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 5205 Class; coal range at full bunker about 294 km.
-fuel_per_km=13940
-calibration_speed=90
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=294
 replenishment_seconds=5400
 tractive_effort=148

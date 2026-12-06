@@ -2,6 +2,11 @@
 # http://www.aviacaocomercial.net/english/frotavarig.htm
 obj=vehicle
 name=dragon-rapide
+air_resistance=40
+ground_fuel_km=5.1
+cruise_altitude_meters=5090
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 # CC-BY-SA
 waytype=air
@@ -9,8 +14,7 @@ engine_type=petrol
 speed=214
 # https://en.wikipedia.org/wiki/De_Havilland_Dragon_Rapide#Specifications_(Dragon_Rapide)
 power=300
-# Fuel: 292 mL per km at 214 km/h (M: DH.89 Dragon Rapide, 2x200 hp Gipsy Six). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=292
+fuel_per_km=344 # see New/ai/fuel/air-reaudit.md
 calibration_speed=214
 tractive_effort=4
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=8
-weight=1.6
+weight=1.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=12426604
 upgrade_cost=6213302
@@ -74,21 +78,24 @@ EmptyImage[NE]=./images/dragon-rapide_NE.0.0
 
 obj=vehicle
 name=dragon-rapide-mail
+air_resistance=40
+ground_fuel_km=5.1
+cruise_altitude_meters=5090
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Emmanuel Baranger
 waytype=air
 speed=214
 engine_type=petrol
-speed=214
 power=268
-# Fuel: 292 mL per km at 214 km/h (M: DH.89 Dragon Rapide, 2x200 hp Gipsy Six). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=292
+fuel_per_km=344 # see New/ai/fuel/air-reaudit.md
 calibration_speed=214
 tractive_effort=3
 freight=Post
 # 860kg
 payload[0]=0
 payload[1]=2500
-weight=1.5
+weight=1.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=33371771
 upgrade_cost=16685886

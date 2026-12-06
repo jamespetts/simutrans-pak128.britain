@@ -1,5 +1,8 @@
 obj=vehicle
 name=DieselNarrowboatBulk
+aux_fuel_per_hour=500
+water_resistance=1
+fuel_ref_weight=35 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -185,6 +188,9 @@ FreightImage[0][NE][1]=./images/diesel-narrowboat-bulk-grain-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselNarrowboatLong
+aux_fuel_per_hour=500
+water_resistance=1
+fuel_ref_weight=35 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -332,6 +338,9 @@ FreightImage[0][NE][1]=./images/diesel-narrowboat-long-steel-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselNarrowboatPiece
+aux_fuel_per_hour=500
+water_resistance=1
+fuel_ref_weight=35 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -422,6 +431,9 @@ EmptyImage[NE][1]=./images/diesel-narrowboat-covered-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselNarrowboatCool
+aux_fuel_per_hour=500
+water_resistance=1
+fuel_ref_weight=35 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -512,6 +524,9 @@ EmptyImage[NE][1]=./images/diesel-narrowboat-covered-cool-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselNarrowboatOil
+aux_fuel_per_hour=500
+water_resistance=1
+fuel_ref_weight=35 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel
@@ -602,6 +617,9 @@ EmptyImage[NE][1]=./images/diesel-narrowboat-tanker-bw.1.3
 ----------------------------------------
 obj=vehicle
 name=DieselNarrowboatLivestock
+aux_fuel_per_hour=500
+water_resistance=1
+fuel_ref_weight=35 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Jamespetts
 waytype=water
 engine_type=diesel

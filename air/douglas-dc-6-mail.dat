@@ -1,12 +1,16 @@
 obj=vehicle
 name=douglas-dc-6a-mail
+air_resistance=152
+ground_fuel_km=12.2
+cruise_altitude_meters=6675
+aux_fuel_per_hour=0
+fuel_ref_weight=43 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
 speed=507
 power=6445
-# Fuel: 3275 mL per km at 507 km/h (M: DC-6A, 4x2,500 hp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3275
+fuel_per_km=4404 # see New/ai/fuel/air-reaudit.md
 calibration_speed=507
 tractive_effort=46
 freight=Post
@@ -14,7 +18,7 @@ freight=Post
 #extended
 payload[0]=0
 payload[1]=12800
-weight=28.6
+weight=20.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=193737206
 upgrade_cost=96868603 # family recomputation: douglas-dc-6a

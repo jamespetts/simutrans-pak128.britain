@@ -1,17 +1,22 @@
 obj=vehicle
 name=BR-Class52
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=18440
+air_resistance=630
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=273 # fuel recalibration 2026-12-03: D228-hydraulic; fuel 2026-12-04: output boundary x0.42 (333 -> 140); fuel 2026-12-04: reconverted for the literal gear
 engine_type=diesel
 smoke=Diesel-heavy
 speed=140
 # These had inefficient transmissions compared to diesel electric locomotives:
 # http://en.wikipedia.org/wiki/British_Rail_Class_52#Performance
-gear=42
+gear=82 # gear 2026-12-04: 0.4200 -> 0.8200 (diesel-hydraulic)
 power=2025
-# Fuel: 3358 mL per km at 140 km/h. Basis and sources: New/ai/fuel/rail.md
-fuel_per_km=3358
+fuel_per_km=0 # fuel_per_km retired
 range=1151 # range: br-cl52; measured; high confidence; Dwell 1500 s. Published capacity replaces the Type 4 band estimate.
 replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=140
+calibration_speed=0 # calibration_speed retired
 tractive_effort=297
 copyright=Kieron
 intro_year=1961

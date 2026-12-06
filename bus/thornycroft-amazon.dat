@@ -1,5 +1,12 @@
 obj=vehicle
 name=ThornycroftAmazonTractor
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1220
+air_resistance=300 # 0.6125 x 4.900 x 100 = 300.1, rounded to 300; tare 5 t, length 2 units, intro 1933, petrol. ESTIMATE: cab and chassis before 1950, boxy and narrow
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 # Note: a 61hp diesel was alao available:
@@ -7,13 +14,12 @@ waytype=road
 # Presumably, this would have lower running costs.
 engine_type=petrol
 power=74
-# Fuel: 380 mL per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=380
+fuel_per_km=0 # fuel_per_km retired
 range=416 # range: Thornycroft Amazon tractor (petrol); extrapolated; very low confidence; Measured-value route: Route: BCVM Thornycroft archive; Commercial Motor 1933-1938 Thornycroft Amazon descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=300 # replenishment: 300 s lorry fuel; DERIVED
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=18
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=50
 weight=5
 axles=3
@@ -58,6 +64,8 @@ Constraint[Next][6]=ThornycroftAmazonCars
 -------------------------------------
 obj=vehicle
 name=ThornycroftAmazonBulk
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Kohle, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
@@ -153,6 +161,8 @@ freightimage[0][NE]=./images/thornycroft-amazon-trailer-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=ThornycroftAmazonLong
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Bretter, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
@@ -219,6 +229,8 @@ freightimage[0][NE]=./images/thornycroft-amazon-trailer-long-steel_NE.0.0,0,24
 
 obj=vehicle
 name=ThornycroftAmazonPiece
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Bucher, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -264,6 +276,8 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftAmazonCool
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight meat, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
@@ -309,6 +323,8 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftAmazonLivestock
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight livestock, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
@@ -355,6 +371,8 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-livestock_NE.0.0,0,24
 
 obj=vehicle
 name=ThornycroftAmazonFluid
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Oel, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Oel
@@ -401,6 +419,8 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-tanker_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=ThornycroftAmazonCars
+rolling_resistance=55
+air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Autos, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Autos

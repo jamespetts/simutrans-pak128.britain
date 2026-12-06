@@ -1,9 +1,12 @@
 obj=vehicle
 name=SteamNarrowboatTug
+aux_fuel_per_hour=3422
+water_resistance=1
+fuel_ref_weight=50 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 engine_type=steam
 smoke=Steam
 speed=8
-power=60
+power=30 # PHYSICS: also changes acceleration; ihp converted at 0.7457 kW/ihp
 #gear=1200
 # Fuel: 5634 g per km at 8 km/h. Basis and sources: New/ai/fuel/water.md
 fuel_per_km=5634
@@ -21,7 +24,7 @@ length=6
 
 weight=10
 cost=1023439
-upgrade_cost=2422340 # family recomputation: steamnarrowboattug
+upgrade_cost=1023439 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 1023439; bound not a measurement; measured bill still outstanding
 runningcost=0 # family recomputation: steamnarrowboattug
 fixed_cost=0 # family recomputation: steamnarrowboattug
 initial_overhaul_cost=51172 # family recomputation: steamnarrowboattug

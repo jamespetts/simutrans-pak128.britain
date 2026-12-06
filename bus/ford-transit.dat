@@ -6,6 +6,13 @@
 # diesel version
 obj=vehicle
 name=FordTransitPiece
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1230
+air_resistance=116 # 0.6125 x 1.890 x 100 = 115.8, rounded to 116; tare 2 t, length 3 units, freight Bucher, intro 1986, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -13,13 +20,12 @@ payload=11
 engine_type=diesel
 smoke=Diesel-light
 power=50
-# Fuel: 110 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=110
+fuel_per_km=0 # fuel_per_km retired
 range=545 # range: Ford Transit (1986-); extrapolated; very low confidence; Measured-value route: Route: the Transit Center Mk3 technical page (transitcenter.ie/transit-mk3-data-specification.php, fetched 30 November 2026) carries dimensions and engines but no tank figure; Ford Transit owner's handbooks for the generation the pakset object represents (intro 1986 = Mk3 onward; the object is generic across later marks, so a class value needs a decision on which mark it measures). | Estimate rung 5; anchor: the modern light-van tank band of 50-80 L
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=96
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=96
 weight=2
 axles=2
@@ -61,6 +67,13 @@ EmptyImage[NE]=./images/ford-transit-mk2-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FordTransitCool
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1230
+air_resistance=116 # 0.6125 x 1.890 x 100 = 115.8, rounded to 116; tare 2 t, length 3 units, freight meat, intro 1986, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -68,13 +81,12 @@ payload=11
 engine_type=diesel
 smoke=Diesel-light
 power=50
-# Fuel: 110 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=110
+fuel_per_km=0 # fuel_per_km retired
 range=545 # range: Ford Transit (1986-); extrapolated; very low confidence; Measured-value route: Route: the Transit Center Mk3 technical page (transitcenter.ie/transit-mk3-data-specification.php, fetched 30 November 2026) carries dimensions and engines but no tank figure; Ford Transit owner's handbooks for the generation the pakset object represents (intro 1986 = Mk3 onward; the object is generic across later marks, so a class value needs a decision on which mark it measures). | Estimate rung 5; anchor: the modern light-van tank band of 50-80 L
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=96
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=96
 weight=2
 axles=2
@@ -115,6 +127,13 @@ EmptyImage[NE]=./images/ford-transit-mk2-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=FordTransitPost
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1230
+air_resistance=116 # 0.6125 x 1.890 x 100 = 115.8, rounded to 116; tare 2 t, length 3 units, freight Post, intro 1986, diesel
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood
 waytype=road
 freight=Post
@@ -122,13 +141,12 @@ payload=300
 engine_type=diesel
 smoke=Diesel-light
 power=50
-# Fuel: 110 mL per km at 96 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=110
+fuel_per_km=0 # fuel_per_km retired
 range=545 # range: Ford Transit (1986-); extrapolated; very low confidence; Measured-value route: Route: the Transit Center Mk3 technical page (transitcenter.ie/transit-mk3-data-specification.php, fetched 30 November 2026) carries dimensions and engines but no tank figure; Ford Transit owner's handbooks for the generation the pakset object represents (intro 1986 = Mk3 onward; the object is generic across later marks, so a class value needs a decision on which mark it measures). | Estimate rung 5; anchor: the modern light-van tank band of 50-80 L
 replenishment_seconds=90 # replenishment: 90 s van fuel; DERIVED
-calibration_speed=96
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=96
 weight=2
 axles=2

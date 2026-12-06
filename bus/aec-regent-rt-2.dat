@@ -1,6 +1,13 @@
 # Pre-war RTs: http://web.archive.org/web/20120819011852/http://www.countrybus.org/RT/RT2.htm
 obj=vehicle
 name=aec-regent-rt-2
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1920
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 6.9 t, length 4 units, freight Passagiere, intro 1939, diesel. ESTIMATE: double-deck body 1930-1979, about 2.44 m wide
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=266 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (352 -> 176); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -10,13 +17,12 @@ payload=56
 overcrowded_capacity=5
 speed=50
 power=80
-# Fuel: 290 mL per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=290
+fuel_per_km=0 # fuel_per_km retired
 range=662 # range: AEC Regent III RT (RT2/RT3); extrapolated; very low confidence; Measured-value route: Route: London Bus Museum 'RT Family' data sheet (cited as a reference in the Wikipedia RT article); Ian's Bus Stop RT pages (countrybus.org/RT); the Timebus RLH page gives the closely related Regent III 9612E/9613E chassis tanks as 35/45 gal but the RLH is a different class and that figure is NOT applied. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=11
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 # An example of this 'bus at the London 'Bus Museum gives its weight as 6t, 15cwt, 3qrs
 weight=6.9
 length=4

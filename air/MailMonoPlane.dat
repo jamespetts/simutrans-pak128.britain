@@ -1,12 +1,15 @@
 obj=vehicle
 name=MailMonoPlane
+air_resistance=142
+ground_fuel_km=1.9
+aux_fuel_per_hour=0
+fuel_ref_weight=1 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=petrol
 speed=80
 power=100
-# Fuel: 214 mL per km at 80 km/h (E: 1910 mail monoplane, 100 hp; low-aspect-ratio contemporar). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=214
+fuel_per_km=334 # see New/ai/fuel/air-reaudit.md
 calibration_speed=80
 tractive_effort=3
 freight=Post
@@ -16,7 +19,7 @@ payload[0]=0
 payload[1]=100
 #standard
 #payload=2
-weight=0.7
+weight=0.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=922508
 upgrade_cost=461254

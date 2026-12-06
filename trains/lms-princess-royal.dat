@@ -1,14 +1,17 @@
 obj=vehicle
 name=LMS-Princess-Royal
+aux_fuel_per_hour=99560
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=155
 # Extrapolated
 power=606
-# Fuel: 12760 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LMS 'Princess Royal'; coal range at full bunker about 717 km.
-fuel_per_km=12760
-calibration_speed=155
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=717
 replenishment_seconds=5400
 tractive_effort=179

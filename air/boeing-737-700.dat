@@ -3,6 +3,11 @@
 # http://www.airliners.net/aircraft-data/boeing-737-600700/95
 obj=vehicle
 name=boeing-737-700
+air_resistance=52
+ground_fuel_km=33.3
+cruise_altitude_meters=11887
+aux_fuel_per_hour=144050
+fuel_ref_weight=48 # see New/ai/fuel/air-reaudit.md
 copyright=kaichinshih
 # https://www.cgtrader.com/free-3d-models/aircraft/commercial/united-airlines-boeing-737-924-er-n75436-continental-airlines-75th-anniversary-retro-livery-2015-wi-fi-dome
 waytype=air
@@ -10,8 +15,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=833
 power=32040
-# Fuel: 3611 mL per km at 833 km/h (S: 737-700 at 930 km sector: 3.21 kg/km, x0.90, /0.80; CFM56). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3611
+fuel_per_km=2931 # see New/ai/fuel/air-reaudit.md
 calibration_speed=833
 tractive_effort=178
 freight=Passagiere
@@ -20,7 +24,7 @@ payload[1]=120
 payload[2]=0
 payload[3]=8
 payload[4]=0
-weight=38.1
+weight=37.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=758026903
 upgrade_cost=22740726
@@ -77,6 +81,11 @@ EmptyImage[NE]=./images/boeing-737-700_NE.0.0
 
 obj=vehicle
 name=boeing-737-700-high-density
+air_resistance=54
+ground_fuel_km=33.3
+cruise_altitude_meters=11887
+aux_fuel_per_hour=144050
+fuel_ref_weight=50 # see New/ai/fuel/air-reaudit.md
 copyright=kaichinshih
 # https://www.cgtrader.com/free-3d-models/aircraft/commercial/united-airlines-boeing-737-924-er-n75436-continental-airlines-75th-anniversary-retro-livery-2015-wi-fi-dome
 waytype=air
@@ -84,13 +93,12 @@ engine_type=turbine
 # LRC (TAS)
 speed=833
 power=32040
-# Fuel: 3611 mL per km at 833 km/h (S: 737-700 at 930 km sector: 3.21 kg/km, x0.90, /0.80; CFM56). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3611
+fuel_per_km=3053 # see New/ai/fuel/air-reaudit.md
 calibration_speed=833
 tractive_effort=178
 freight=Passagiere
 payload[0]=148
-weight=38.1
+weight=37.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=859708663
 upgrade_cost=25791260

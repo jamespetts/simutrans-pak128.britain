@@ -2,6 +2,11 @@
 # http://www.airliners.net/aircraft-data/lockheed-l-1011-tristar-150100150200250/271
 obj=vehicle
 name=tristar-200
+air_resistance=151
+ground_fuel_km=35.6
+cruise_altitude_meters=13106
+aux_fuel_per_hour=313984
+fuel_ref_weight=160 # see New/ai/fuel/air-reaudit.md
 copyright=Tristar
 # https://3dwarehouse.sketchup.com/model/u68d2bd29-8552-4e58-8b88-c05ef177e4aa/British-Airways-L-1011-385-1-Tristar-1-1986
 # https://3dwarehouse.sketchup.com/model/udcb77dd0-c677-412d-88a2-3d13f0a79ae8/British-Airways-L-1011-385-1-TriStar-1-The-Coronation-Gold-Rose-1982
@@ -10,8 +15,7 @@ engine_type=turbine
 speed=890
 # Power data not available - inferred from tractive force
 power=118240
-# Fuel: 9135 mL per km at 890 km/h (M: RB.211-22, L/D 14.5). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=9135
+fuel_per_km=10290 # see New/ai/fuel/air-reaudit.md
 calibration_speed=890
 tractive_effort=641
 freight=Passagiere
@@ -20,7 +24,7 @@ payload[1]=0
 payload[2]=214
 payload[3]=40
 payload[4]=18
-weight=112.6
+weight=112.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1924983157
 upgrade_cost=962491579
@@ -90,6 +94,11 @@ EmptyImage[NE][1]=../images/tristar-1-ba-landor_NE.0.0,0,-32
 
 obj=vehicle
 name=tristar-200-high-density
+air_resistance=160
+ground_fuel_km=35.6
+cruise_altitude_meters=13106
+aux_fuel_per_hour=313984
+fuel_ref_weight=169 # see New/ai/fuel/air-reaudit.md
 copyright=Tristar
 # https://3dwarehouse.sketchup.com/model/u68d2bd29-8552-4e58-8b88-c05ef177e4aa/British-Airways-L-1011-385-1-Tristar-1-1986
 # https://3dwarehouse.sketchup.com/model/udcb77dd0-c677-412d-88a2-3d13f0a79ae8/British-Airways-L-1011-385-1-TriStar-1-The-Coronation-Gold-Rose-1982
@@ -98,15 +107,14 @@ engine_type=turbine
 speed=890
 # Power data not available - inferred from tractive force
 power=118240
-# Fuel: 9135 mL per km at 890 km/h (M: RB.211-22, L/D 14.5). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=9135
+fuel_per_km=10869 # see New/ai/fuel/air-reaudit.md
 calibration_speed=890
 tractive_effort=641
 freight=Passagiere
 payload[0]=0
 payload[1]=0
 payload[2]=400
-weight=112.6
+weight=112.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=2689314200
 upgrade_cost=1344657100

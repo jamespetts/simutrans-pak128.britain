@@ -1,5 +1,10 @@
 obj=vehicle
 name=SingleFairlie
+aux_fuel_per_hour=9350
+air_resistance=372
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=5244 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=55
@@ -7,12 +12,11 @@ speed=55
 power=34
 # Calculated from values from http://www.festipedia.org.uk/wiki/Taliesin_III 
 # with the 135lb boiler pressure specified at http://www.festipedia.org.uk/wiki/Taliesin
-# Fuel: 6480 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for FR Single Fairlie.
-fuel_per_km=6480
+fuel_per_km=0 # fuel_per_km retired
 range=210 # range: ng-single-fairlie; extrapolated; very low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=1200 # replenishment: 1200 s narrow-gauge steam; ESTIMATE rung 4
-calibration_speed=55
+calibration_speed=0 # calibration_speed retired
 tractive_effort=17
 copyright=James/jamespetts
 # http://www.festipedia.org.uk/wiki/Taliesin

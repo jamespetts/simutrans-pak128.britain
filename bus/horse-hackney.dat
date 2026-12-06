@@ -1,6 +1,12 @@
 # https://en.wikipedia.org/wiki/Hackney_horse
 obj=vehicle
 name=road-horse-hackney-single
+air_resistance=64 # 0.6125 x 1.040 x 100 = 63.7, rounded to 64; tare 0.4 t, length 2 units, intro 1750, bio. ESTIMATE: one horse, the frontal body of a horse-drawn combination
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 speed=13
 gear=20
@@ -14,7 +20,7 @@ retire_month=3
 waytype=road
 length=2
 brake_force=1
-rolling_resistance=0
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
 
 weight=0.4
 axle_load=0
@@ -69,6 +75,12 @@ EmptyImage[NE]=./images/horse-hackney-single_NE.0.0,0,24
 
 obj=vehicle
 name=road-horse-hackney-double
+air_resistance=71 # 0.6125 x 1.160 x 100 = 71.0, rounded to 71; tare 0.8 t, length 2 units, intro 1750, bio. ESTIMATE: two horses abreast, the frontal body of a horse-drawn combination
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: BIO
 engine_type=bio
 speed=13
 gear=20
@@ -82,7 +94,7 @@ retire_month=3
 waytype=road
 length=2
 brake_force=2
-rolling_resistance=0
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
 
 weight=0.8
 axle_load=0

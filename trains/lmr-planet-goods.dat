@@ -1,5 +1,10 @@
 obj=vehicle
 name=LMR-Planet-Goods
+aux_fuel_per_hour=12530
+air_resistance=470
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=9981 # fuel recalibration 2026-12-03: STEAM-coke
 engine_type=steam
 smoke=Steam
 speed=42
@@ -7,12 +12,11 @@ speed=42
 power=10
 # Tractive effort value calculated from data from Ahrons (p. 20)
 # Loss factor set to 0.5, pressure assumed to be 50lb
-# Fuel: 8570 g of coke per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LMR Planet goods.
-fuel_per_km=8570
+fuel_per_km=0 # fuel_per_km retired
 range=117 # range: lmr-planet-goods; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=42
+calibration_speed=0 # calibration_speed retired
 tractive_effort=7
 copyright=Kieron/JamesPetts
 intro_year=1830

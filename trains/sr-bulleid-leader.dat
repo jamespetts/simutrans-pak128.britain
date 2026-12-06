@@ -1,16 +1,19 @@
 obj=vehicle
 name=SR-Bulleid-Leader
+aux_fuel_per_hour=50200
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2594 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=140
 # Extrapolated
 power=512
-# Fuel: 11480 g of bituminous per km at calibration speed (maximum output).
 # Derived: own 25.5 sq ft grate at the 1949 burn rate. No row in Steam-physics-calcs.ods.
-fuel_per_km=11480
+fuel_per_km=0 # fuel_per_km retired
 range=354 # range: sr-bulleid-leader; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=140
+calibration_speed=0 # calibration_speed retired
 tractive_effort=117
 copyright=Cake/Junna
 intro_year=1949
@@ -38,7 +41,7 @@ minimum_availability=63 # availability: 67/63 within-cycle pair; defect-ramp on 
 max_running_cost=22
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
-air_resistance=140
+air_resistance=511
 increase_maintenance_after_years=7
 years_before_maintenance_max_reached=9
 

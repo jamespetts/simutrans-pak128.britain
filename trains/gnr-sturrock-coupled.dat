@@ -1,16 +1,20 @@
 obj=vehicle
 name=gnr-sturrock-coupled
+aux_fuel_per_hour=27560
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3356 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 # Extrapolated
 power=151
-# Fuel: 10110 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for GNR 223 Class.
-fuel_per_km=10110
+fuel_per_km=0 # fuel_per_km retired
 range=321 # range: gnr-sturrock-coupled; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=100
+calibration_speed=0 # calibration_speed retired
 tractive_effort=42
 copyright=Kieron/JamesPetts
 intro_year=1855

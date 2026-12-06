@@ -2,14 +2,18 @@
 # http://www.airliners.net/aircraft-data/douglas-dc-7/191
 obj=vehicle
 name=douglas-dc7c
+air_resistance=186
+ground_fuel_km=13.3
+cruise_altitude_meters=6584
+aux_fuel_per_hour=0
+fuel_ref_weight=63 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/f4453381943f6039eba96cf317eae721/BOAC-DC-7C-Seven-Seas-G-AOIB
 waytype=air
 engine_type=petrol
 speed=555
 power=10144
-# Fuel: 3571 mL per km at 555 km/h (M: DC-7C, 4x3,400 hp, long-span wing). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3571
+fuel_per_km=6442 # see New/ai/fuel/air-reaudit.md
 calibration_speed=555
 tractive_effort=73
 freight=Passagiere
@@ -18,7 +22,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=70
-weight=33.0
+weight=35.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # £800,000 in 1956; £930,000 in 1958
 cost=390070858
@@ -75,14 +79,18 @@ EmptyImage[NE]=./images/douglas-dc-7c_NE.0.0
 
 obj=vehicle
 name=douglas-dc7c-high-density
+air_resistance=195
+ground_fuel_km=13.3
+cruise_altitude_meters=6584
+aux_fuel_per_hour=0
+fuel_ref_weight=66 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/f4453381943f6039eba96cf317eae721/BOAC-DC-7C-Seven-Seas-G-AOIB
 waytype=air
 engine_type=petrol
 speed=555
 power=10144
-# Fuel: 3571 mL per km at 555 km/h (M: DC-7C, 4x3,400 hp, long-span wing). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3571
+fuel_per_km=6749 # see New/ai/fuel/air-reaudit.md
 calibration_speed=555
 tractive_effort=73
 freight=Passagiere
@@ -91,7 +99,7 @@ payload[1]=0
 payload[2]=0
 payload[3]=105
 payload[4]=0
-weight=33.0
+weight=35.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # £800,000 in 1956; £930,000 in 1958
 cost=390070858

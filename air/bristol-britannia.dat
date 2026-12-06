@@ -2,14 +2,18 @@
 # https://www.flightglobal.com/FlightPDFArchive/1960/1960%20-%202674.PDF
 obj=vehicle
 name=bristol-britannia
+air_resistance=138
+ground_fuel_km=23.0
+cruise_altitude_meters=6706
+aux_fuel_per_hour=0
+fuel_ref_weight=61 # see New/ai/fuel/air-reaudit.md
 copyright=707
 # https://3dwarehouse.sketchup.com/model/b84b30bcaa2705c9bc0909d98a1ff2b4/BOAC-Bristol-Britannia-102
 waytype=air
 engine_type=turbine
 speed=575
 power=11952
-# Fuel: 5127 mL per km at 575 km/h (M: Bristol Britannia, 4x Proteus; long-range clean airframe). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=5127
+fuel_per_km=4904 # see New/ai/fuel/air-reaudit.md
 calibration_speed=575
 tractive_effort=56
 #gear=1
@@ -22,7 +26,7 @@ payload[2]=115
 payload[3]=0
 payload[4]=24
 
-weight=57.1
+weight=39.2 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # £700,000 - £1,400,000 (1957) (according to Wikipedia)
 # £1.07m new (according to Flight magazine, as above)

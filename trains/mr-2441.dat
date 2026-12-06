@@ -1,18 +1,22 @@
 # http://basilicafields.wordpress.com/2010/05/14/midland-locos-pt-4-johnsons-2441-class/
 obj=vehicle
 name=MR-2441
+aux_fuel_per_hour=29600
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2643 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=85
 # Extrapolated
 power=192
 # http://en.wikipedia.org/wiki/Midland_Railway_2441_Class
-# Fuel: 9960 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for MR 2441 Class.
-fuel_per_km=9960
+fuel_per_km=0 # fuel_per_km retired
 range=278 # range: mr-2441; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=85
+calibration_speed=0 # calibration_speed retired
 tractive_effort=93
 copyright=Kieron
 intro_year=1899

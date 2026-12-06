@@ -1,16 +1,20 @@
 obj=vehicle
 name=LBSCR-L
+aux_fuel_per_hour=53660
+air_resistance=752
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1915 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=130
 # Extrapolated
 power=430
-# Fuel: 12670 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR L Class.
-fuel_per_km=12670
+fuel_per_km=0 # fuel_per_km retired
 range=241 # range: lbscr-L; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=130
+calibration_speed=0 # calibration_speed retired
 tractive_effort=108
 copyright=James
 intro_year=1914

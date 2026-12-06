@@ -1,5 +1,9 @@
 obj=vehicle
 name=LNER-A4
+aux_fuel_per_hour=88660
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1895 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=160
@@ -14,10 +18,8 @@ speed=160
 # gradient. 577.84kW assuming on the level, + 108.87kW for gradient
 power=687
 # http://en.wikipedia.org/wiki/LNER_Class_A4
-# Fuel: 16270 g of bituminous per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for LNER A4 Class; coal range at full bunker about 498 km.
-fuel_per_km=16270
-calibration_speed=160
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=498
 replenishment_seconds=5400
 tractive_effort=158
@@ -48,7 +50,7 @@ minimum_availability=64 # availability: 69/64 within-cycle pair; defect-ramp on 
 max_running_cost=30
 overhaul_month_tenths=15
 sound=the-mart-ban-lner-a4.wav
-air_resistance=108
+air_resistance=511
 increase_maintenance_after_years=12
 years_before_maintenance_max_reached=12
 

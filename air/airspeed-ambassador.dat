@@ -1,14 +1,18 @@
 # https://en.wikipedia.org/wiki/Airspeed_Ambassador
 obj=vehicle
 name=airspeed-ambassador
+air_resistance=109
+ground_fuel_km=10.0
+cruise_altitude_meters=6096
+aux_fuel_per_hour=0
+fuel_ref_weight=21 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/u11b78343-fd51-43a1-ba86-c8e4886ec948/British-European-AirwaysBEA-Airspeed-Ambassador-1952
 waytype=air
 engine_type=petrol
 speed=418
 power=3916
-# Fuel: 1940 mL per km at 418 km/h (M: Airspeed Ambassador, 2x Centaurus). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=1940
+fuel_per_km=2471 # see New/ai/fuel/air-reaudit.md
 calibration_speed=418
 tractive_effort=15
 #gear=1
@@ -18,10 +22,10 @@ payload[0]=0
 payload[1]=0
 payload[2]=0
 payload[3]=60
-weight=16.0
+weight=16.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=31740692
-upgrade_cost=43002591
+upgrade_cost=31740692 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 31740692; bound not a measurement; measured bill still outstanding
 runningcost=0
 fixed_cost=639939
 initial_overhaul_cost=2150231

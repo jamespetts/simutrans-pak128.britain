@@ -2,6 +2,11 @@
 # http://www.b737.org.uk/techspecsdetailed.htm
 obj=vehicle
 name=boeing-737-300
+air_resistance=51
+ground_fuel_km=31.8
+cruise_altitude_meters=7925
+aux_fuel_per_hour=130064
+fuel_ref_weight=43 # see New/ai/fuel/air-reaudit.md
 copyright=2001kraft-old
 # https://www.cgtrader.com/free-3d-models/aircraft/commercial/old-shenzhen-airlines-boeing-737-300
 waytype=air
@@ -9,8 +14,7 @@ engine_type=turbine
 # LRC (TAS)
 speed=794
 power=32040
-# Fuel: 3926 mL per km at 794 km/h (S: 737-300 at 939 km sector: 3.49 kg/km, x0.90, /0.80; CFM56). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3926
+fuel_per_km=3454 # see New/ai/fuel/air-reaudit.md
 calibration_speed=794
 tractive_effort=178
 freight=Passagiere
@@ -19,7 +23,7 @@ payload[1]=118
 payload[2]=0
 payload[3]=8
 payload[4]=0
-weight=32.9
+weight=32.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=647786208
 upgrade_cost=19433627
@@ -77,6 +81,11 @@ EmptyImage[NE]=./images/boeing-737-300_NE.0.0
 ---
 obj=vehicle
 name=boeing-737-300-high-density
+air_resistance=53
+ground_fuel_km=31.8
+cruise_altitude_meters=7925
+aux_fuel_per_hour=130064
+fuel_ref_weight=45 # see New/ai/fuel/air-reaudit.md
 copyright=2001kraft-old
 # https://www.cgtrader.com/free-3d-models/aircraft/commercial/old-shenzhen-airlines-boeing-737-300
 waytype=air
@@ -84,14 +93,13 @@ engine_type=turbine
 # LRC (TAS)
 speed=794
 power=32040
-# Fuel: 3926 mL per km at 794 km/h (S: 737-300 at 939 km sector: 3.49 kg/km, x0.90, /0.80; CFM56). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3926
+fuel_per_km=3614 # see New/ai/fuel/air-reaudit.md
 calibration_speed=794
 tractive_effort=178
 freight=Passagiere
 payload[0]=0
 payload[1]=149
-weight=32.9
+weight=32.8 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=749140952
 upgrade_cost=22474269

@@ -2,16 +2,19 @@
 # Very little data, so much guessed. Assumed to be 6'6 four coupled versions of the Sharp class
 obj=vehicle
 name=gwr-chancellor
+aux_fuel_per_hour=26750
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2846 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=110
 # Extrapolated
 power=171
 # Calculated from data at Ahrons p. 145 with a loss factor of 0.75
-# Fuel: 8690 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 149 'Chancellor' Class; coal range at full bunker about 380 km.
-fuel_per_km=8690
-calibration_speed=110
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=380
 replenishment_seconds=5400
 tractive_effort=35

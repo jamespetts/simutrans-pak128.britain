@@ -1,12 +1,16 @@
 obj=vehicle
 name=airbus-a320-post
+air_resistance=69
+ground_fuel_km=33.1
+cruise_altitude_meters=11918
+aux_fuel_per_hour=157485
+fuel_ref_weight=63 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=828
 power=43200
-# Fuel: 3639 mL per km at 828 km/h (S: A320 at 1,900 km sector: 3.13 kg/km, x0.93, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3639
+fuel_per_km=3741 # see New/ai/fuel/air-reaudit.md
 calibration_speed=828
 tractive_effort=240
 #gear=1
@@ -14,7 +18,7 @@ freight=Post
 #payload 17.8t
 payload[0]=0
 payload[1]=17800
-weight=51
+weight=42.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1190584162
 upgrade_cost=595292081
@@ -61,20 +65,24 @@ EmptyImage[NE]=./images/A320_AerLingus_Cargo.0.3
 -------------
 obj=vehicle
 name=airbus-a320-piece
+air_resistance=73
+ground_fuel_km=33.1
+cruise_altitude_meters=11918
+aux_fuel_per_hour=157485
+fuel_ref_weight=67 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=828
 power=43200
-# Fuel: 3639 mL per km at 828 km/h (S: A320 at 1,900 km sector: 3.13 kg/km, x0.93, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3639
+fuel_per_km=3979 # see New/ai/fuel/air-reaudit.md
 calibration_speed=828
 tractive_effort=240
 #gear=1
 freight=Bucher
 #payload 17.8t
 payload=210
-weight=51
+weight=42.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1374072383
 upgrade_cost=687036191 # family recomputation: airbus-a320-2
@@ -121,20 +129,24 @@ EmptyImage[NE]=./images/A320_AerLingus_Cargo.0.3
 -------------
 obj=vehicle
 name=airbus-a320-cool
+air_resistance=73
+ground_fuel_km=33.1
+cruise_altitude_meters=11918
+aux_fuel_per_hour=157485
+fuel_ref_weight=67 # see New/ai/fuel/air-reaudit.md
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=828
 power=43200
-# Fuel: 3639 mL per km at 828 km/h (S: A320 at 1,900 km sector: 3.13 kg/km, x0.93, /0.80). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=3639
+fuel_per_km=3979 # see New/ai/fuel/air-reaudit.md
 calibration_speed=828
 tractive_effort=240
 #gear=1
 freight=fish
 #payload 17.8t
 payload=210
-weight=51
+weight=42.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=1374072383
 upgrade_cost=687036191 # family recomputation: airbus-a320-2

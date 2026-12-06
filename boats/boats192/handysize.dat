@@ -1,5 +1,8 @@
 obj=vehicle
 name=HandysizePiece
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel
@@ -65,6 +68,9 @@ FreightImage[0][NE]=../images/handysize.9.7,-31,-46
 ----------
 obj=vehicle
 name=HandysizeCars
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel
@@ -127,6 +133,9 @@ FreightImage[0][NE]=../images/handysize-car-full.1.7,-31,-46
 ----------
 obj=vehicle
 name=HandysizeCool
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel
@@ -190,6 +199,9 @@ FreightImage[0][NE]=../images/handysize.10.7,-31,-46
 ----------
 obj=vehicle
 name=HandysizeOil
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel
@@ -243,6 +255,9 @@ EmptyImage[NE]=../images/handysize.0.7,-31,-46
 ----------
 obj=vehicle
 name=HandysizeLivestock
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel
@@ -296,6 +311,9 @@ EmptyImage[NE]=../images/handysize-livestock.1.7,-31,-46
 ----------
 obj=vehicle
 name=HandysizeBulk
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel
@@ -400,6 +418,9 @@ FreightImage[0][NE]=../images/handysize.5.7,-31,-46
 ----------
 obj=vehicle
 name=HandysizeLong
+aux_fuel_per_hour=78065
+water_resistance=1
+fuel_ref_weight=25500 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=Druid/James
 waytype=water
 engine_type=diesel

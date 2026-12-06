@@ -1,14 +1,17 @@
 obj=vehicle
 name=gwr-grange
+aux_fuel_per_hour=53830
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=1826 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=126
 # Extrapolated
 power=411
-# Fuel: 11920 g of Welsh steam coal per km at calibration speed (maximum output).
-# Steam-physics-calcs.ods "Extrapolation", row for GWR 6800 Grange class; coal range at full bunker about 595 km.
-fuel_per_km=11920
-calibration_speed=126
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
 range=595
 replenishment_seconds=5400
 tractive_effort=128
@@ -94,6 +97,7 @@ EmptyImage[NE][3]=./locomotives/gwr-grange-br-revised_NE.0.0
 
 obj=vehicle
 name=gwr-grange-tender
+air_resistance=595
 speed=137
 power=0
 copyright=James

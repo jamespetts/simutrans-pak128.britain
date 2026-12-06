@@ -4,14 +4,18 @@
 # http://www.boeing.com/assets/pdf/commercial/airports/acaps/747_8.pdf
 obj=vehicle
 name=boeing-747-8i
+air_resistance=272
+ground_fuel_km=36.6
+cruise_altitude_meters=13137
+aux_fuel_per_hour=504867
+fuel_ref_weight=304 # see New/ai/fuel/air-reaudit.md
 copyright=SketchVC10
 # https://3dwarehouse.sketchup.com/model/6abf0b20-056b-473a-a9fd-b360b6ad09ec/British-Airways-Boeing-747-836i-G-NLAA-2016-F
 waytype=air
 engine_type=turbine
 speed=914
 power=213120
-# Fuel: 12780 mL per km at 914 km/h (S: 747-8 at 11,000 km sector: 10.54 kg/km, x0.97, /0.80; GEn). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=12780
+fuel_per_km=12771 # see New/ai/fuel/air-reaudit.md
 calibration_speed=914
 tractive_effort=1184
 freight=Passagiere
@@ -20,7 +24,7 @@ payload[1]=244
 payload[2]=32
 payload[3]=80
 payload[4]=8
-weight=220.1
+weight=220.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=4599085062
 upgrade_cost=2299542531

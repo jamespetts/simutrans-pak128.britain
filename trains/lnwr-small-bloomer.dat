@@ -1,17 +1,21 @@
 obj=vehicle
 name=LNWR-small-bloomer
+aux_fuel_per_hour=23560
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=4321 # fuel recalibration 2026-12-03: STEAM-bituminous
 engine_type=steam
 smoke=Steam
 speed=100
 tractive_effort=28
 # Extrapolated
 power=127
-# Fuel: 10990 g of bituminous per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LNWR Small Bloomer.
-fuel_per_km=10990
+fuel_per_km=0 # fuel_per_km retired
 range=185 # range: lnwr-small-bloomer; measured; high confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=100
+calibration_speed=0 # calibration_speed retired
 copyright=James/JamesPetts
 intro_year=1853
 intro_month=4

@@ -1,6 +1,13 @@
 # http://web.archive.org/web/20190220135628/http://countrybus.org/FS/FS.htm
 obj=vehicle
 name=ford-transit-mk1-minibus
+power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1640
+air_resistance=147 # 0.6125 x 2.400 x 100 = 147.0, rounded to 147; tare 2.3 t, length 3 units, freight Passagiere, intro 1971, diesel. ESTIMATE: van-based or small purpose-built body of 16 to 20 seats
+rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=241 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesHood&JamesPetts
 waytype=road
 freight=Passagiere
@@ -10,13 +17,12 @@ engine_type=diesel
 smoke=Diesel-light
 # Power/weight values guessed
 power=56
-# Fuel: 110 mL per km at 86 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=110
+fuel_per_km=0 # fuel_per_km retired
 range=491 # range: Ford Transit Mk1 minibus; extrapolated; very low confidence; Measured-value route: Route: the wheelbase of the source vehicle decides between the SWB 35 L and LWB 68 L tanks documented at transitcenter.ie/transit-mk1-data-specification.php; check the vehicle the pakset minibus body was modelled on (Ford Transit Mk1 minibus brochure or owner's club data), then apply the matching figure. Do not guess: the two documented tanks differ by a factor of two. | Estimate rung 4; anchor: Transit Center, "Ford Transit Mk1 - Specifications": 35 L SWB and 68 L LWB (LWB) Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=86
+calibration_speed=0 # calibration_speed retired
 tractive_effort=9
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
 speed=86
 weight=2.3
 axles=2

@@ -5,6 +5,12 @@
 # maintenance and weight.
 obj=vehicle
 name=sentinel-dg4-pneumatic-bulk
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.6 t, length 4 units, freight Kohle, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -13,11 +19,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=6
 power=72
-# Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2400
+fuel_per_km=0 # fuel_per_km retired
 range=200 # range: Sentinel DG4 steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: first DG4 sold April 1928 (Sentinel Drivers Club, 'History of Sentinel 1928-33'), so the Commercial Motor description of the DG4 should exist in 1927-1928; the Sentinel Drivers Club archive holds maker catalogues. The DG6's 10 cwt is a different chassis and is NOT applied (no analogues). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
 weight=6.6
@@ -111,6 +116,12 @@ FreightImage[0][NE]=./images/sentinel-dg4-pneumatic-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=sentinel-dg4-pneumatic-long
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6.6 t, length 4 units, freight Bretter, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -118,11 +129,10 @@ waytype=road
 freight=Bretter
 payload=6
 power=72
-# Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2400
+fuel_per_km=0 # fuel_per_km retired
 range=200 # range: Sentinel DG4 steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: first DG4 sold April 1928 (Sentinel Drivers Club, 'History of Sentinel 1928-33'), so the Commercial Motor description of the DG4 should exist in 1927-1928; the Sentinel Drivers Club archive holds maker catalogues. The DG6's 10 cwt is a different chassis and is NOT applied (no analogues). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
 weight=6.6
@@ -186,6 +196,12 @@ FreightImage[0][NE]=./images/sentinel-dg4-pneumatic-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-dg4-pneumatic-piece
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6 t, length 4 units, freight Bucher, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -193,11 +209,10 @@ waytype=road
 freight=Bucher
 payload=8
 power=72
-# Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2400
+fuel_per_km=0 # fuel_per_km retired
 range=200 # range: Sentinel DG4 steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: first DG4 sold April 1928 (Sentinel Drivers Club, 'History of Sentinel 1928-33'), so the Commercial Motor description of the DG4 should exist in 1927-1928; the Sentinel Drivers Club archive holds maker catalogues. The DG6's 10 cwt is a different chassis and is NOT applied (no analogues). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
 weight=6
@@ -241,6 +256,12 @@ EmptyImage[NE]=./images/sentinel-dg4-pneumatic-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-dg4-pneumatic-cool
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6 t, length 4 units, freight meat, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -248,11 +269,10 @@ waytype=road
 freight=meat
 payload=15
 power=72
-# Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2400
+fuel_per_km=0 # fuel_per_km retired
 range=200 # range: Sentinel DG4 steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: first DG4 sold April 1928 (Sentinel Drivers Club, 'History of Sentinel 1928-33'), so the Commercial Motor description of the DG4 should exist in 1927-1928; the Sentinel Drivers Club archive holds maker catalogues. The DG6's 10 cwt is a different chassis and is NOT applied (no analogues). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
 weight=6
@@ -296,6 +316,12 @@ EmptyImage[NE]=./images/sentinel-dg4-pneumatic-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-dg4-pneumatic-livestock
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6 t, length 4 units, freight livestock, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -303,11 +329,10 @@ waytype=road
 freight=livestock
 payload=12
 power=72
-# Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2400
+fuel_per_km=0 # fuel_per_km retired
 range=200 # range: Sentinel DG4 steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: first DG4 sold April 1928 (Sentinel Drivers Club, 'History of Sentinel 1928-33'), so the Commercial Motor description of the DG4 should exist in 1927-1928; the Sentinel Drivers Club archive holds maker catalogues. The DG6's 10 cwt is a different chassis and is NOT applied (no analogues). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
 weight=6
@@ -351,6 +376,12 @@ EmptyImage[NE]=./images/sentinel-dg4-pneumatic-livestock_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=sentinel-dg4-pneumatic-tanker
+aux_fuel_per_hour=5410
+air_resistance=323 # 0.6125 x 5.270 x 100 = 322.8, rounded to 323; tare 6 t, length 4 units, freight Oel, intro 1931, steam. ESTIMATE: steam wagon of 1919-1939, larger boiler and cab
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -359,11 +390,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=6
 power=72
-# Fuel: 2400 g per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2400
+fuel_per_km=0 # fuel_per_km retired
 range=200 # range: Sentinel DG4 steam wagon (solid and pneumatic tyres); extrapolated; very low confidence; Measured-value route: Route: first DG4 sold April 1928 (Sentinel Drivers Club, 'History of Sentinel 1928-33'), so the Commercial Motor description of the DG4 should exist in 1927-1928; the Sentinel Drivers Club archive holds maker catalogues. The DG6's 10 cwt is a different chassis and is NOT applied (no analogues). | Estimate rung 4; anchor: The Commercial Motor, "The C.M. tests a new six-wheeled steam wagon" (Sentinel DG6), 20 December 1927, pp.50-53: a 10 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
 weight=6

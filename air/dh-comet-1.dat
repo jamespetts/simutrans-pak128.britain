@@ -2,14 +2,18 @@
 # http://www.baesystems.com/en/heritage/de-havilland-comet-1---2
 obj=vehicle
 name=dh-comet-1
+air_resistance=54
+ground_fuel_km=29.0
+cruise_altitude_meters=12802
+aux_fuel_per_hour=127191
+fuel_ref_weight=38 # see New/ai/fuel/air-reaudit.md
 copyright=707
 # https://3dwarehouse.sketchup.com/model/u4b75c3f7-724b-4dab-a12e-8faeeba6bdea/BOAC-1954-de-Havilland-Comet-1
 waytype=air
 engine_type=turbine
 speed=724
 power=15856
-# Fuel: 4758 mL per km at 724 km/h (M: Avon RA.7 turbojet). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=4758
+fuel_per_km=4890 # see New/ai/fuel/air-reaudit.md
 calibration_speed=724
 tractive_effort=88
 #gear=1
@@ -22,7 +26,7 @@ payload[2]=0
 payload[3]=28
 payload[4]=8
 # Guessed, as no data available
-weight=30
+weight=31.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # £275,000 (1952) (according to Wikipedia)
 cost=271219320

@@ -2,14 +2,17 @@
 # https://airandspace.si.edu/collection-objects/lockheed-orion-5b-amelia-earhart
 obj=vehicle
 name=lockheed-orion
+ground_fuel_km=6.8
+cruise_altitude_meters=6706
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Cadnav
 # http://www.cadnav.com/3d-models/model-1925.html
 waytype=air
 engine_type=petrol
 speed=282
 power=386
-# Fuel: 347 mL per km at 282 km/h (M: Lockheed Orion, 1x550 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=347
+fuel_per_km=307 # see New/ai/fuel/air-reaudit.md
 calibration_speed=282
 tractive_effort=4
 freight=Passagiere
@@ -18,8 +21,8 @@ payload[1]=0
 payload[2]=0
 payload[3]=0
 payload[4]=6
-weight=1.9
-air_resistance=50
+weight=1.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+air_resistance=23
 #length=8
 cost=5500730
 upgrade_cost=2750365
@@ -50,8 +53,6 @@ catering_level=1
 # Guessed
 minimum_runway_length=345
 
-air_resistance=67
-
 range=1159
 replenishment_seconds=900
 
@@ -75,22 +76,25 @@ EmptyImage[NE]=./images/lockheed-orion_NE.0.0
 
 obj=vehicle
 name=lockheed-orion-mail
+ground_fuel_km=6.8
+cruise_altitude_meters=6706
+aux_fuel_per_hour=0
+fuel_ref_weight=2 # see New/ai/fuel/air-reaudit.md
 copyright=Cadnav
 # http://www.cadnav.com/3d-models/model-1925.html
 waytype=air
 engine_type=petrol
 speed=282
 power=386
-# Fuel: 347 mL per km at 282 km/h (M: Lockheed Orion, 1x550 hp Wasp). Basis and sources: New/ai/fuel/air.md
-fuel_per_km=347
+fuel_per_km=307 # see New/ai/fuel/air-reaudit.md
 calibration_speed=282
 tractive_effort=4
 freight=Post
 # 500kg
 payload[0]=0
 payload[1]=1500
-weight=1.9
-air_resistance=50
+weight=1.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+air_resistance=23
 #length=8
 cost=12174277
 upgrade_cost=6087139
@@ -114,8 +118,6 @@ max_loading_time=1600
 
 # Guessed
 minimum_runway_length=345
-
-air_resistance=67
 
 range=1159
 replenishment_seconds=900

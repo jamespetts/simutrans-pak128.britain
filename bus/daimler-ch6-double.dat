@@ -2,6 +2,13 @@
 # CV35 sleeve valve engine with epicyclic gearbox
 obj=vehicle
 name=daimler-ch6-double
+power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=1140
+air_resistance=454 # 0.6125 x 7.420 x 100 = 454.5, rounded to 454; is_tall=1, tare 5.9 t, length 5 units, freight Passagiere, intro 1930, petrol. ESTIMATE: double-deck body 1930-1979, about 2.44 m wide
+rolling_resistance=55 # rolling resistance: cross-ply, 0.0095
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (526 -> 263); fuel 2026-12-04: reconverted for the literal gear
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=petrol
@@ -11,13 +18,12 @@ overcrowded_capacity=3
 speed=50
 power=36
 # Better TE owing to epicyclic gearbox (assuming that drivers can change gear faster)
-# Fuel: 335 mL per km at 50 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=335
+fuel_per_km=0 # fuel_per_km retired
 range=330 # range: Daimler CF6/CH6/CP6 (petrol); extrapolated; very low confidence; Measured-value route: Route: Townsin 'The Daimler'; Commercial Motor 1928-1931 Daimler descriptions (the .dat files record body/weight notes from Townsin p.63/p.88, so the same literature is the route for tank data). Eight objects across three chassis share this row pending evidence. | Estimate rung 4; anchor: The Commercial Motor, "A new Guy oiler", 23 June 1933, p.46: a 35 UK gallon tank on the Guy Arab double-deck chassis Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
-calibration_speed=50
+calibration_speed=0 # calibration_speed retired
 tractive_effort=6
-gear=50
+gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 # Guessed to be slightly lighter than the COG-5
 weight=5.9
 length=5

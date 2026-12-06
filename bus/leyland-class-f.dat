@@ -2,6 +2,12 @@
 # Note: These were superheated.
 obj=vehicle
 name=leyland-class-f-bulk
+aux_fuel_per_hour=4200
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.1 t, length 3 units, freight Kohle, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -10,11 +16,10 @@ freight=Kohle
 mixed_load_prohibition=1
 payload=6
 power=41
-# Fuel: 2800 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2800
+fuel_per_km=0 # fuel_per_km retired
 range=86 # range: Leyland class F steam wagon; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum Leyland archive (Type F catalogue); the Flickr exhibit description found in search gives payload and power but no bunker; Commercial Motor 1911-1914 Leyland descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.1
@@ -107,6 +112,12 @@ FreightImage[0][NE]=./images/leyland-class-f-tipper-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=leyland-class-f-long
+aux_fuel_per_hour=4200
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.1 t, length 3 units, freight Bretter, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -114,11 +125,10 @@ waytype=road
 freight=Bretter
 payload=6
 power=41
-# Fuel: 2800 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2800
+fuel_per_km=0 # fuel_per_km retired
 range=86 # range: Leyland class F steam wagon; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum Leyland archive (Type F catalogue); the Flickr exhibit description found in search gives payload and power but no bunker; Commercial Motor 1911-1914 Leyland descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.1
@@ -181,6 +191,12 @@ FreightImage[0][NE]=./images/leyland-class-f-flat-loaded-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=leyland-class-f-piece
+aux_fuel_per_hour=4200
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.1 t, length 3 units, freight Bucher, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -188,11 +204,10 @@ waytype=road
 freight=Bucher
 payload=8
 power=41
-# Fuel: 2800 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2800
+fuel_per_km=0 # fuel_per_km retired
 range=86 # range: Leyland class F steam wagon; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum Leyland archive (Type F catalogue); the Flickr exhibit description found in search gives payload and power but no bunker; Commercial Motor 1911-1914 Leyland descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.1
@@ -245,6 +260,12 @@ FreightImage[NE]=./images/leyland-class-f-flat-loaded-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=leyland-class-f-cool
+aux_fuel_per_hour=4200
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.1 t, length 3 units, freight meat, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -252,11 +273,10 @@ waytype=road
 freight=meat
 payload=14
 power=41
-# Fuel: 2800 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2800
+fuel_per_km=0 # fuel_per_km retired
 range=86 # range: Leyland class F steam wagon; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum Leyland archive (Type F catalogue); the Flickr exhibit description found in search gives payload and power but no bunker; Commercial Motor 1911-1914 Leyland descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.1
@@ -308,6 +328,12 @@ FreightImage[NE]=./images/leyland-class-f-flat-loaded-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=leyland-class-f-livestock
+aux_fuel_per_hour=4200
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.1 t, length 3 units, freight livestock, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -315,11 +341,10 @@ waytype=road
 freight=livestock
 payload=12
 power=41
-# Fuel: 2800 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2800
+fuel_per_km=0 # fuel_per_km retired
 range=86 # range: Leyland class F steam wagon; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum Leyland archive (Type F catalogue); the Flickr exhibit description found in search gives payload and power but no bunker; Commercial Motor 1911-1914 Leyland descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.1
@@ -372,6 +397,12 @@ FreightImage[NE]=./images/leyland-class-f-livestock-loaded_NE.0.0,0,24
 
 obj=vehicle
 name=leyland-class-f-tanker
+aux_fuel_per_hour=4200
+air_resistance=276 # 0.6125 x 4.500 x 100 = 275.6, rounded to 276; tare 5.1 t, length 3 units, freight Oel, intro 1911, steam. ESTIMATE: steam wagon before 1919, boiler and flat-plate cab
+rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=3081 # fuel recalibration 2026-12-03: STEAM-ROAD
 copyright=JamesPetts&JamesHood
 engine_type=steam
 smoke=Steam
@@ -380,11 +411,10 @@ freight=Oel
 mixed_load_prohibition=1
 payload=6
 power=41
-# Fuel: 2800 g per km at 18 km/h. Basis and sources: New/ai/fuel/road.md
-fuel_per_km=2800
+fuel_per_km=0 # fuel_per_km retired
 range=86 # range: Leyland class F steam wagon; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum Leyland archive (Type F catalogue); the Flickr exhibit description found in search gives payload and power but no bunker; Commercial Motor 1911-1914 Leyland descriptions. | Estimate rung 4; anchor: The Commercial Motor, "A modern steamer" (Sentinel S6), 16 February 1934, pp.42-44: a 7 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
 replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; ESTIMATE rung 4
-calibration_speed=18
+calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.1

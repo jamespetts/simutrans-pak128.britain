@@ -1,5 +1,10 @@
 obj=vehicle
 name=LBSCR-D2
+aux_fuel_per_hour=31660
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2532 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
 engine_type=steam
 smoke=Steam
 speed=110
@@ -7,12 +12,11 @@ speed=110
 power=208
 # Tractive effort taken from:
 # http://en.wikipedia.org/wiki/LB%26SCR_D2_class
-# Fuel: 9580 g of Welsh steam coal per km at calibration speed (maximum output).
 # Steam-physics-calcs.ods "Extrapolation", row for LBSCR D2 Class.
-fuel_per_km=9580
+fuel_per_km=0 # fuel_per_km retired
 range=371 # range: lbscr-d2; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
 replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
-calibration_speed=110
+calibration_speed=0 # calibration_speed retired
 tractive_effort=56
 copyright=Kieron/JamesPetts
 intro_year=1876
