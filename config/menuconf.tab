@@ -286,8 +286,9 @@ dialog_tool[32]=27,^D
 dialog_tool[33]=29,^V
 dialog_tool[128]=28,^S
 dialog_tool[129]=30,^r
-# DIALOG_FLEET_MANAGEMENT=131; R is free on this pakset
-dialog_tool[131]=31,R
+# DIALOG_FLEET_MANAGEMENT=131. The icon carries the shortcut in its top right
+# corner, so the binding and menu_buttons.3.5 must be changed together.
+dialog_tool[131]=31,^N
 
 # FINAL SECTION: compose all tool bars
 # now the defintion of all tool bars
@@ -359,37 +360,37 @@ toolbar[0][13]=toolbar[11],7,9,SPECIALTOOLS,special.txt
 toolbar[0][14]=general_tool[1]
 toolbar[0][15]=-
 toolbar[0][16]=dialog_tool[3]
-toolbar[0][17]=toolbar[12],24,,EDITTOOLS,edittools.txt
-toolbar[0][18]=toolbar[13],8,,LISTTOOLS,list.txt
-toolbar[0][19]=dialog_tool[4]
-toolbar[0][20]=dialog_tool[5]
-toolbar[0][21]=dialog_tool[129]
-toolbar[0][22]=-
+# fleet management sits immediately to the right of line management
+toolbar[0][17]=dialog_tool[131]
+toolbar[0][18]=toolbar[12],24,,EDITTOOLS,edittools.txt
+toolbar[0][19]=toolbar[13],8,,LISTTOOLS,list.txt
+toolbar[0][20]=dialog_tool[4]
+toolbar[0][21]=dialog_tool[5]
+toolbar[0][22]=dialog_tool[129]
+toolbar[0][23]=-
 # sliced underground
-toolbar[0][23]=simple_tool[15],9,^U,K
-toolbar[0][24]=simple_tool[15],,{,I
-toolbar[0][25]=simple_tool[15],,},D
+toolbar[0][24]=simple_tool[15],9,^U,K
+toolbar[0][25]=simple_tool[15],,{,I
+toolbar[0][26]=simple_tool[15],,},D
 #
-toolbar[0][26]=simple_tool[2]
-toolbar[0][27]=simple_tool[0]
-toolbar[0][28]=simple_tool[1]
-toolbar[0][29]=dialog_tool[0]
+toolbar[0][27]=simple_tool[2]
+toolbar[0][28]=simple_tool[0]
+toolbar[0][29]=simple_tool[1]
+toolbar[0][30]=dialog_tool[0]
 # invisible tools (here because they need a parameter or are added twice)
-toolbar[0][30]=-
-toolbar[0][31]=simple_tool[16]
-toolbar[0][32]=simple_tool[7],,.,+1
-toolbar[0][33]=simple_tool[7],,#44,-1
+toolbar[0][31]=-
+toolbar[0][32]=simple_tool[16]
+toolbar[0][33]=simple_tool[7],,.,+1
+toolbar[0][34]=simple_tool[7],,#44,-1
 # since ST r2031: allow manual change of daylight
-toolbar[0][34]=simple_tool[19],,*,4
-toolbar[0][35]=simple_tool[12]
-toolbar[0][36]=simple_tool[8]
-toolbar[0][37]=simple_tool[9]
+toolbar[0][35]=simple_tool[19],,*,4
+toolbar[0][36]=simple_tool[12]
+toolbar[0][37]=simple_tool[8]
+toolbar[0][38]=simple_tool[9]
 # network mode button
-toolbar[0][38]=-
-toolbar[0][39]=dialog_tool[28]
+toolbar[0][39]=-
+toolbar[0][40]=dialog_tool[28]
 
-# Deprecated: day/night cycle not used in this pakset.
-toolbar[0][40]=dialog_tool[131]
 #toolbar[0][41]=simple_tool[19],,-,-
 
 # slope tools
