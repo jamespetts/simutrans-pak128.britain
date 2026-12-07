@@ -23,7 +23,6 @@ speed=50
 weight=2
 length=2
 cost=797354
-upgrade_cost=398677
 runningcost=6
 fixed_cost=326
 initial_overhaul_cost=39767
@@ -81,7 +80,6 @@ speed=32
 weight=2
 length=2
 cost=597511
-upgrade_cost=298755
 # 10-20 mpg
 runningcost=8
 fixed_cost=509
@@ -140,7 +138,6 @@ speed=80
 weight=2
 length=2
 cost=1364585
-upgrade_cost=682292
 runningcost=8
 fixed_cost=509
 initial_overhaul_cost=52484
@@ -190,7 +187,6 @@ axle_load=5
 way_wear_factor=1526 
 length=5
 cost=488505
-upgrade_cost=244253 # family recomputation: scammellmechhorsetrailer
 runningcost=9 # family recomputation: scammellmechhorsetrailer
 fixed_cost=537 # family recomputation: scammellmechhorsetrailer
 initial_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer
@@ -257,7 +253,6 @@ axle_load=4
 way_wear_factor=625
 length=5
 cost=488505
-upgrade_cost=244253 # family recomputation: scammellmechhorsetrailer
 runningcost=9 # family recomputation: scammellmechhorsetrailer
 fixed_cost=537 # family recomputation: scammellmechhorsetrailer
 initial_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer
@@ -266,7 +261,7 @@ overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=9 # max_running_cost 2026-12-05: family M unresolved (10/9 = 1.11 against class 1.19); ceiling set to the base 9 (flat); the previous 2 was below the base
+max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to ScammellMechHorseTrailerLong
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer
 intro_year=1934
 intro_month=2
@@ -304,12 +299,11 @@ weight=2
 axle_load=4
 way_wear_factor=625
 length=4
-cost=488505
-upgrade_cost=244253 # family recomputation: scammellmechhorsetrailer-2
+cost=610631 # special road bodies 2026-12-07: R1 cost = 488505 x 1.25 = 610631
 runningcost=9 # family recomputation: scammellmechhorsetrailer-2
-fixed_cost=537 # family recomputation: scammellmechhorsetrailer-2
-initial_overhaul_cost=161287 # family recomputation: scammellmechhorsetrailer-2
-max_overhaul_cost=161287 # family recomputation: scammellmechhorsetrailer-2
+fixed_cost=580 # special road bodies 2026-12-07: R1 fixed_cost = 580 (add-on 43 raw, not a proportion of purchase price)
+initial_overhaul_cost=201609 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 161287 x 1.25 = 201609
+max_overhaul_cost=201609 # special road bodies 2026-12-07: R1 max_overhaul_cost = 161287 x 1.25 = 201609
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer-2
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -352,17 +346,16 @@ weight=2
 axle_load=4
 way_wear_factor=625
 length=4
-cost=488505
-upgrade_cost=244253 # family recomputation: scammellmechhorsetrailer-3
-runningcost=9 # family recomputation: scammellmechhorsetrailer-3
-fixed_cost=537 # family recomputation: scammellmechhorsetrailer-3
-initial_overhaul_cost=161287 # family recomputation: scammellmechhorsetrailer-3
-max_overhaul_cost=161287 # family recomputation: scammellmechhorsetrailer-3
+cost=576436 # special road bodies 2026-12-07: L1 cost = 488505 x 1.18 = 576436
+runningcost=9 # special road bodies 2026-12-07: L1 runningcost = 9 (M=1.19 wear ramp)
+fixed_cost=638 # special road bodies 2026-12-07: L1 fixed_cost = 638 (add-on 101 raw, not a proportion of purchase price)
+initial_overhaul_cost=190319 # special road bodies 2026-12-07: L1 initial_overhaul_cost = 161287 x 1.18 = 190319
+max_overhaul_cost=190319 # special road bodies 2026-12-07: L1 max_overhaul_cost = 161287 x 1.18 = 190319
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer-3
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10
+max_running_cost=11 # special road bodies 2026-12-07: L1 max_running_cost = 11 (M=1.19 wear ramp)
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer-3
 intro_year=1934
 intro_month=2
@@ -401,7 +394,6 @@ axle_load=3
 way_wear_factor=198
 length=4
 cost=488505
-upgrade_cost=244253 # family recomputation: scammellmechhorsetrailer-4
 runningcost=9 # family recomputation: scammellmechhorsetrailer-4
 fixed_cost=537 # family recomputation: scammellmechhorsetrailer-4
 initial_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer-4

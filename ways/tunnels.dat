@@ -3,7 +3,7 @@ Name=RailTunnelStone
 copyright=James
 waytype=track
 cost=15013714
-maintenance=6256
+maintenance=1682 # whole-life dry tunnel bore upkeep (160 GBP1900/km-yr)
 topspeed=80
 max_weight=22
 intro_year=1829
@@ -62,7 +62,7 @@ copyright=James
 waytype=track
 Obj=tunnel
 cost=15013714
-maintenance=6256
+maintenance=2313 # whole-life dry tunnel bore upkeep (220 GBP1900/km-yr)
 topspeed=110
 max_weight=22
 intro_year=1848
@@ -169,7 +169,7 @@ Name=severn-tunnel
 copyright=Jonny
 waytype=track
 cost=100000000
-maintenance=41667
+maintenance=2313 # whole-life dry tunnel bore upkeep (220 GBP1900/km-yr)
 topspeed=120
 max_weight=22
 intro_year=1873
@@ -178,6 +178,7 @@ retire_year=1954
 retire_month=7
 
 allow_subsea=1
+subsea_maintenance=4731 # subsea pumping, ventilation & electrical plant (450 GBP1900/km-yr)
 length_limit=2500
 
 # Portal images (single)
@@ -279,7 +280,7 @@ Name=RailTunnelConcrete
 copyright=James
 waytype=track
 cost=15013714
-maintenance=6256
+maintenance=1998 # whole-life dry tunnel bore upkeep (190 GBP1900/km-yr)
 topspeed=150
 max_weight=26
 intro_year=1954
@@ -288,6 +289,7 @@ retire_year=1997
 retire_month=5
 
 allow_subsea=1
+subsea_maintenance=3680 # subsea pumping, ventilation & electrical plant (350 GBP1900/km-yr)
 length_limit=5000
 
 # Portal images (single)
@@ -340,7 +342,7 @@ Name=LightRailTunnelConcrete
 copyright=James, Freahk, PJMack
 waytype=track
 cost=15013714
-maintenance=6256
+maintenance=1787 # whole-life dry tunnel bore upkeep (170 GBP1900/km-yr)
 topspeed=100
 max_weight=22
 intro_year=1980
@@ -353,6 +355,7 @@ depth_cost=250000
 sub_way_cost=15000
 subbuilding_cost=50000
 subwaterline_cost=1000
+subwaterline_maintenance=631 # sub-waterline dewatering & waterproofing (60 GBP1900/km-yr)
 half_height=1
 
 # Portal images (single)
@@ -405,7 +408,7 @@ Name=SubSurfaceRailTunnelBrick
 copyright=James, Freahk, PJMack
 waytype=track
 cost=36600000
-maintenance=15250
+maintenance=2313 # whole-life dry tunnel bore upkeep (220 GBP1900/km-yr)
 topspeed=120
 max_weight=22
 intro_year=1863
@@ -418,6 +421,7 @@ depth_cost=250000
 sub_way_cost=15000
 forbid_subbuilding=1
 subwaterline_cost=3000
+subwaterline_maintenance=841 # sub-waterline dewatering & waterproofing (80 GBP1900/km-yr)
 half_height=1
 
 # Portal images (single)
@@ -470,7 +474,7 @@ Name=SubSurfaceRailTunnelConcrete
 copyright=James, Freahk, PJMack
 waytype=track
 cost=36600000
-maintenance=15250
+maintenance=1998 # whole-life dry tunnel bore upkeep (190 GBP1900/km-yr)
 topspeed=160
 max_weight=22
 intro_year=1946
@@ -481,6 +485,7 @@ depth_cost=250000
 sub_way_cost=15000
 subbuilding_cost=100000
 subwaterline_cost=3000
+subwaterline_maintenance=736 # sub-waterline dewatering & waterproofing (70 GBP1900/km-yr)
 half_height=1
 
 # Portal images (single)
@@ -534,7 +539,7 @@ copyright=Jonny
 waytype=track
 
 cost=242700000
-maintenance=101125
+maintenance=2523 # whole-life dry tunnel bore upkeep (240 GBP1900/km-yr)
 # Based on the concrete rail tunnel by James
 topspeed=160
 max_weight=26
@@ -545,6 +550,7 @@ intro_month=6
 # https://en.wikipedia.org/wiki/Channel_Tunnel
 
 allow_subsea=1
+subsea_maintenance=5257 # subsea pumping, ventilation & electrical plant (500 GBP1900/km-yr)
 length_limit=30000
 
 # Portal images (single)
@@ -653,7 +659,7 @@ Name=RailTunnelHighSpeed
 copyright=James
 waytype=track
 cost=15013714
-maintenance=6256
+maintenance=2313 # whole-life dry tunnel bore upkeep (220 GBP1900/km-yr)
 # https://de.wikipedia.org/wiki/Schulwaldtunnel
 topspeed=300
 max_weight=23
@@ -661,6 +667,7 @@ intro_year=2001
 intro_month=9
 
 allow_subsea=1
+subsea_maintenance=3995 # subsea pumping, ventilation & electrical plant (380 GBP1900/km-yr)
 length_limit=10000
 
 # TODO: Add unique graphics for this
@@ -771,7 +778,7 @@ Name=NarrowTunnelBrick
 copyright=James
 waytype=narrowgauge_track
 cost=7361390
-maintenance=3067
+maintenance=1419 # whole-life dry tunnel bore upkeep (135 GBP1900/km-yr)
 topspeed=40
 max_weight=12
 intro_year=1871
@@ -833,7 +840,7 @@ Name=NarrowTunnelStone
 copyright=James
 waytype=narrowgauge_track
 cost=7361390
-maintenance=3067
+maintenance=1051 # whole-life dry tunnel bore upkeep (100 GBP1900/km-yr)
 topspeed=20
 max_weight=8
 intro_year=1832
@@ -894,7 +901,7 @@ Name=CanalTunnel
 copyright=James
 waytype=water
 cost=14644812
-maintenance=6102
+maintenance=1787 # whole-life dry tunnel bore upkeep (170 GBP1900/km-yr)
 topspeed=50
 max_weight=100
 max_altitude=8
@@ -959,7 +966,7 @@ Name=CanalTunnelNarrow
 copyright=James
 waytype=water
 cost=14644812
-maintenance=6102
+maintenance=1314 # whole-life dry tunnel bore upkeep (125 GBP1900/km-yr)
 topspeed=30
 max_altitude=12
 max_vehicles_on_tile=1
@@ -1023,7 +1030,7 @@ Name=RoadTunnelStone
 copyright=James
 waytype=road
 cost=36612156
-maintenance=15255
+maintenance=1892 # whole-life dry tunnel bore upkeep (180 GBP1900/km-yr)
 topspeed=35
 max_weight=12
 intro_year=1750
@@ -1082,14 +1089,14 @@ Name=RoadTunnelBrick
 copyright=James
 waytype=road
 cost=36612156
-maintenance=15255
+maintenance=2944 # whole-life dry tunnel bore upkeep (280 GBP1900/km-yr)
 topspeed=50
 max_weight=12
 intro_year=1900
 intro_month=1
 
 subsea_cost=800000
-subsea_maintenance=1600
+subsea_maintenance=6834 # subsea pumping, ventilation & electrical plant (650 GBP1900/km-yr)
 length_limit=1000
 
 # Portal images (single)
@@ -1141,13 +1148,14 @@ Name=RoadTunnelConcrete
 copyright=James
 waytype=road
 cost=36612156
-maintenance=15255
+maintenance=2734 # whole-life dry tunnel bore upkeep (260 GBP1900/km-yr)
 topspeed=110
 max_weight=16
 intro_year=1960
 intro_month=1
 
 allow_subsea=1
+subsea_maintenance=6834 # subsea pumping, ventilation & electrical plant (650 GBP1900/km-yr)
 length_limit=2000
 
 # Portal images (single)
@@ -1200,13 +1208,14 @@ Name=MaglevTunnelConcrete
 copyright=James
 waytype=maglev_track
 cost=15013714
-maintenance=6256
+maintenance=2523 # whole-life dry tunnel bore upkeep (240 GBP1900/km-yr)
 topspeed=225
 max_weight=50
 intro_year=2004
 intro_month=1
 
 allow_subsea=1
+subsea_maintenance=4205 # subsea pumping, ventilation & electrical plant (400 GBP1900/km-yr)
 length_limit=20000
 
 # Portal images (single)
@@ -1259,13 +1268,14 @@ Name=MaglevTunnelEco
 copyright=James
 waytype=maglev_track
 cost=15013714
-maintenance=6256
+maintenance=2366 # whole-life dry tunnel bore upkeep (225 GBP1900/km-yr)
 topspeed=200
 max_weight=50
 intro_year=2004
 intro_month=1
 
 allow_subsea=1
+subsea_maintenance=3995 # subsea pumping, ventilation & electrical plant (380 GBP1900/km-yr)
 length_limit=10000
 
 # Portal images (single)

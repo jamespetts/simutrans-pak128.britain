@@ -5,8 +5,9 @@
 
 Obj=building
 Name=AirHangarModern
-cost=6731077 # buildings-series and class-rate correction
-maintenance=4207 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=3 # simultaneous active maintenance positions
+cost=20791752 # cost per depot; 7000m2 (82400 GBP1900)
+maintenance=8544 # maintenance per depot-yr; 7000m2 BMI/BCIS (812.7 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=air

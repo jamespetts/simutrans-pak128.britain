@@ -5,8 +5,9 @@
 
 Obj=building
 Name=ModernTrainDepot
-cost=830661 # buildings-series deflation
-maintenance=519 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=10 # simultaneous active maintenance positions
+cost=8579121 # cost per depot; 3000m2 (34000 GBP1900)
+maintenance=3662 # maintenance per depot-yr; 3000m2 BMI/BCIS (348.3 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=track
@@ -61,8 +62,9 @@ cursor=modern-train-depot.1.2
 ----
 Obj=building
 Name=ModernTrainDepotElectric
-cost=830661 # buildings-series deflation
-maintenance=519 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=8 # simultaneous active maintenance positions
+cost=7317486 # cost per depot; 2600m2 (29000 GBP1900)
+maintenance=3174 # maintenance per depot-yr; 2600m2 BMI/BCIS (301.9 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=track

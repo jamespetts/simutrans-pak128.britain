@@ -5,8 +5,9 @@
 
 Obj=building
 Name=CoachStable
-cost=1107211 # buildings-series deflation
-maintenance=692 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=4 # simultaneous active maintenance positions
+cost=630818 # cost per depot; 400m2 (2500 GBP1900)
+maintenance=267 # maintenance per depot-yr; 400m2 BMI/BCIS (25.4 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=road
@@ -15,12 +16,12 @@ noconstruction=1
 #NoInfo=1
 level=1
 population_and_visitor_demand_capacity=6
-employment_capacity=24
-staff[4]=14
-staff[12]=6
-staff[14]=2
-staff[17]=1
-staff[18]=1
+employment_capacity=5 # on-duty depot headcount (5)
+staff[4]=2 # grade 4 on-duty staff
+staff[12]=2 # grade 12 on-duty staff
+staff[14]=0 # grade 14 on-duty staff
+staff[17]=1 # grade 17 on-duty staff
+staff[18]=0 # grade 18 on-duty staff
 mail_demand=7
 class_proportion[0]=0
 class_proportion[1]=4

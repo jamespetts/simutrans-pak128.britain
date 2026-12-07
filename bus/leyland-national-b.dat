@@ -38,7 +38,6 @@ axles=2
 # "A lot" cheaper than the basic version:
 # http://web.archive.org/web/20160509175310/http://www.countrybus.org/National/SN.htm
 cost=2353707
-upgrade_cost=1176854
 runningcost=13
 fixed_cost=1035
 initial_overhaul_cost=201862
@@ -121,12 +120,11 @@ overcrowded_capacity=14
 length=6
 
 weight=8.5
-cost=2317372
-upgrade_cost=1158686
+cost=2353707 # A47 road asset-family unification 2026-12-07: aligned to leyland-national-b-1-door
 runningcost=13
-fixed_cost=1030
-initial_overhaul_cost=200852
-max_overhaul_cost=321364
+fixed_cost=1035 # A47 road asset-family unification 2026-12-07: aligned to leyland-national-b-1-door
+initial_overhaul_cost=201862 # A47 road asset-family unification 2026-12-07: aligned to leyland-national-b-1-door
+max_overhaul_cost=322979 # A47 road asset-family unification 2026-12-07: aligned to leyland-national-b-1-door
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2891
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)

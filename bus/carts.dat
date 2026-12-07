@@ -15,9 +15,8 @@ way_wear_factor=4
 brake_force=1
 length=3
 cost=70652
-upgrade_cost=35326
 runningcost=0
-fixed_cost=151
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr (MEASURED band 6.43-13.43) / 0.01188936 = 673
 initial_overhaul_cost=10497
 max_overhaul_cost=21195
 overhauls_before_max_cost=2
@@ -133,9 +132,8 @@ way_wear_factor=4
 brake_force=1
 length=3
 cost=70652
-upgrade_cost=35326
 runningcost=0
-fixed_cost=151
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr (MEASURED band 6.43-13.43) / 0.01188936 = 673
 initial_overhaul_cost=10497
 max_overhaul_cost=21195
 overhauls_before_max_cost=2
@@ -229,9 +227,8 @@ way_wear_factor=4
 brake_force=1
 length=3
 cost=70652
-upgrade_cost=35326
 runningcost=0
-fixed_cost=151
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr (MEASURED band 6.43-13.43) / 0.01188936 = 673
 initial_overhaul_cost=10497
 max_overhaul_cost=21195
 overhauls_before_max_cost=2
@@ -303,12 +300,11 @@ axle_load=1
 way_wear_factor=4
 brake_force=1
 length=3
-cost=100931
-upgrade_cost=50465
+cost=81250 # special road bodies 2026-12-07: R0 cost = 70652 x 1.15 = 81250
 runningcost=0
-fixed_cost=210
-initial_overhaul_cost=15140
-max_overhaul_cost=30279
+fixed_cost=715 # special road bodies 2026-12-07: R0 fixed_cost = 715 (add-on 42 raw, not a proportion of purchase price)
+initial_overhaul_cost=12072 # special road bodies 2026-12-07: R0 initial_overhaul_cost = 10497 x 1.15 = 12072
+max_overhaul_cost=24374 # special road bodies 2026-12-07: R0 max_overhaul_cost = 21195 x 1.15 = 24374
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
@@ -377,12 +373,11 @@ axle_load=1
 way_wear_factor=4
 brake_force=1
 length=3
-cost=504654
-upgrade_cost=252327
+cost=70652 # capital correction 2026-12-07: 35 GBP1900 x 2018.617 = 70652, matched to CartBulk/Long/Piece
 runningcost=0
-fixed_cost=1051
-initial_overhaul_cost=75698
-max_overhaul_cost=151396
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr inherited from the physically identical one-horse cart class => 673 (ESTIMATE)
+initial_overhaul_cost=10497 # overhaul correction 2026-12-07: heavy-works event matched to CartBulk/Long/Piece at the same 35 GBP1900 capital
+max_overhaul_cost=21195 # overhaul correction 2026-12-07: heavy-works event matched to CartBulk/Long/Piece at the same 35 GBP1900 capital
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
@@ -453,15 +448,13 @@ axle_load=1
 way_wear_factor=4
 brake_force=1
 length=3
-cost=696423
-upgrade_cost=20792
+cost=100931 # capital correction 2026-12-07: 50 GBP1900 x 2018.617 = 100931 (1825 enclosed Royal Mail van inside the 45-75 GBP four-wheel van band)
 # Just for fun, slightly cheaper to upgrade
 # (just improve the axles for higher speed)
-upgrade_price=20792
 runningcost=0
-fixed_cost=1447
-initial_overhaul_cost=104564
-max_overhaul_cost=208927
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr inherited from the physically identical one-horse cart class => 673 (ESTIMATE)
+initial_overhaul_cost=15140 # overhaul correction 2026-12-07: heavy-works event at 15% of 50 GBP1900 capital
+max_overhaul_cost=30279 # overhaul correction 2026-12-07: heavy-works event at 30% of 50 GBP1900 capital
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0

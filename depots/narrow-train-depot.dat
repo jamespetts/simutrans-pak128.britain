@@ -5,8 +5,9 @@
 
 Obj=building
 Name=OldTrainDepotNarrowHorse
-cost=586913 # buildings-series deflation
-maintenance=367 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=3 # simultaneous active maintenance positions
+cost=504654 # cost per depot; 320m2 (2000 GBP1900)
+maintenance=213 # maintenance per depot-yr; 320m2 BMI/BCIS (20.3 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=narrowgauge_track
@@ -15,12 +16,12 @@ noconstruction=1
 #NoInfo=1
 level=1
 population_and_visitor_demand_capacity=6
-employment_capacity=24
-staff[4]=14
-staff[12]=6
-staff[14]=2
-staff[17]=1
-staff[18]=1
+employment_capacity=4 # on-duty depot headcount (4)
+staff[4]=2 # grade 4 on-duty staff
+staff[12]=1 # grade 12 on-duty staff
+staff[14]=0 # grade 14 on-duty staff
+staff[17]=1 # grade 17 on-duty staff
+staff[18]=0 # grade 18 on-duty staff
 mail_demand=7
 class_proportion[0]=0
 class_proportion[1]=4
@@ -60,8 +61,9 @@ cursor=narrowgauge-stable.1.2
 
 Obj=building
 Name=OldTrainDepotNarrow
-cost=760009 # buildings-series deflation
-maintenance=475 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=6 # simultaneous active maintenance positions
+cost=1135472 # cost per depot; 1000m2 (4500 GBP1900)
+maintenance=1000 # maintenance per depot-yr; 1000m2 BMI/BCIS (95.1 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=narrowgauge_track
@@ -111,8 +113,9 @@ cursor=old-train-depot.1.2
 
 Obj=building
 Name=ModernTrainDepotNarrow
-cost=830661 # buildings-series deflation
-maintenance=519 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=5 # simultaneous active maintenance positions
+cost=2775598 # cost per depot; 1000m2 (11000 GBP1900)
+maintenance=1221 # maintenance per depot-yr; 1000m2 BMI/BCIS (116.1 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=narrowgauge_track

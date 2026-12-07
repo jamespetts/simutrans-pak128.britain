@@ -24,20 +24,19 @@ payload[3]=0
 payload[4]=12
 weight=60.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
-cost=651540835
-upgrade_cost=325770418
+cost=651540835 # convair-cv990; unified capital; user direction 2026-12-07
 # Turbofans
-runningcost=0
-fixed_cost=4847861
-initial_overhaul_cost=16288622
-max_overhaul_cost=32577042
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+runningcost=324 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=425481 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=7041258 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=35206291 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=4 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=399 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
 max_takeoffs=3500
-overhaul_month_tenths=8
+overhaul_month_tenths=8 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
 intro_year=1961
 intro_month=9
 # Should be 1963, but this makes the production run too short
@@ -101,20 +100,19 @@ payload[1]=0
 payload[2]=121
 weight=60.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
-cost=826252110
-upgrade_cost=413126055
+cost=651540835 # convair-cv990; unified capital; user direction 2026-12-07
 # Turbofans
-runningcost=0
-fixed_cost=6147823
-initial_overhaul_cost=20656303
-max_overhaul_cost=41312606
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+runningcost=324 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=425481 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=7041258 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=35206291 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=4 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=399 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
 max_takeoffs=3500
-overhaul_month_tenths=8
+overhaul_month_tenths=8 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
 intro_year=1961
 intro_month=9
 # Should be 1963, but this makes the production run too short

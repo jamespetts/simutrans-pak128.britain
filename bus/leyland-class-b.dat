@@ -27,7 +27,6 @@ axle_load=4
 way_wear_factor=2758
 length=2
 cost=1152630
-upgrade_cost=576315
 runningcost=9
 fixed_cost=602
 initial_overhaul_cost=57732
@@ -137,7 +136,6 @@ axle_load=4
 way_wear_factor=2758
 length=2
 cost=1152630
-upgrade_cost=576315
 runningcost=9
 fixed_cost=602
 initial_overhaul_cost=57732
@@ -216,17 +214,16 @@ weight=4.2
 axle_load=4
 way_wear_factor=2758
 length=2
-cost=438040
-upgrade_cost=219020
-runningcost=4
-fixed_cost=151
-initial_overhaul_cost=21801
-max_overhaul_cost=65605
+cost=1152630 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
+runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
+fixed_cost=602 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
+initial_overhaul_cost=57732 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
+max_overhaul_cost=172995 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=4
+max_running_cost=11 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
 overhaul_month_tenths=5
 intro_year=1901
 intro_month=4
@@ -286,17 +283,16 @@ weight=4.2
 axle_load=4
 way_wear_factor=2758
 length=2
-cost=1762252
-upgrade_cost=881126
-runningcost=15
-fixed_cost=908
-initial_overhaul_cost=87204
-max_overhaul_cost=261613
+cost=1440788 # special road bodies 2026-12-07: R1 cost = 1152630 x 1.25 = 1440788
+runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
+fixed_cost=650 # special road bodies 2026-12-07: R1 fixed_cost = 650 (add-on 48 raw, not a proportion of purchase price)
+initial_overhaul_cost=58909 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 57732 x 1.020389 = 58909
+max_overhaul_cost=176522 # special road bodies 2026-12-07: R1 max_overhaul_cost = 172995 x 1.020389 = 176522
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=17
+max_running_cost=11 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
 overhaul_month_tenths=5
 intro_year=1901
 intro_month=4
@@ -355,17 +351,16 @@ weight=4.2
 axle_load=4
 way_wear_factor=2758
 length=2
-cost=1493776
-upgrade_cost=746888
-runningcost=12
-fixed_cost=774
-initial_overhaul_cost=74285
-max_overhaul_cost=222855
+cost=1452314 # special road bodies 2026-12-07: L2 cost = 1152630 x 1.26 = 1452314
+runningcost=11 # special road bodies 2026-12-07: L2 runningcost = 11 (M=1.15 wear ramp)
+fixed_cost=871 # special road bodies 2026-12-07: L2 fixed_cost = 871 (add-on 269 raw, not a proportion of purchase price)
+initial_overhaul_cost=74233 # special road bodies 2026-12-07: L2 initial_overhaul_cost = 57732 x 1.285823 = 74233
+max_overhaul_cost=222441 # special road bodies 2026-12-07: L2 max_overhaul_cost = 172995 x 1.285823 = 222441
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=14
+max_running_cost=13 # special road bodies 2026-12-07: L2 max_running_cost = 13 (M=1.15 wear ramp)
 overhaul_month_tenths=5
 intro_year=1901
 intro_month=4
@@ -426,12 +421,11 @@ weight=4.2
 axle_load=4
 way_wear_factor=2758
 length=2
-cost=1152630
-upgrade_cost=576315
+cost=1440788 # special road bodies 2026-12-07: T1 cost = 1152630 x 1.25 = 1440788
 runningcost=9
-fixed_cost=602
-initial_overhaul_cost=57732
-max_overhaul_cost=172995
+fixed_cost=770 # special road bodies 2026-12-07: T1 fixed_cost = 770 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=61857 # special road bodies 2026-12-07: T1 initial_overhaul_cost = 57732 x 1.071456 = 61857
+max_overhaul_cost=185356 # special road bodies 2026-12-07: T1 max_overhaul_cost = 172995 x 1.071456 = 185356
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.leyland-class-b-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)

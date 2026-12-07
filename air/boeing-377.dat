@@ -27,18 +27,17 @@ payload[4]=84
 weight=37.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # US$1,225,000 (1945) (according to Wikipedia)
-cost=272710830
-upgrade_cost=95894386
-runningcost=0
-fixed_cost=1427038
-initial_overhaul_cost=4794618
-max_overhaul_cost=9589439
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+cost=272710830 # boeing-377; unified capital; user direction 2026-12-07
+runningcost=293 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=139698 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=3369529 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=6688766 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=4 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=88 # availability: 88 rounded to 88; defect-ramp on the class time budget; integer field
 minimum_availability=87 # availability: 87 rounded to 87; defect-ramp on the class time budget; integer field
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8
+max_running_cost=342 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+overhaul_month_tenths=8 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
 intro_year=1949
 intro_month=4
 # Guessed

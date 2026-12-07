@@ -12,7 +12,6 @@ axle_load=3
 way_wear_factor=740
 length=3
 cost=391612
-upgrade_cost=195806 # family recomputation: lorry-trailer-5t
 runningcost=10 # family recomputation: lorry-trailer-5t
 fixed_cost=567 # family recomputation: lorry-trailer-5t
 initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
@@ -209,7 +208,6 @@ axle_load=3
 way_wear_factor=740
 length=3
 cost=391612
-upgrade_cost=195806 # family recomputation: lorry-trailer-5t
 runningcost=10 # family recomputation: lorry-trailer-5t
 fixed_cost=567 # family recomputation: lorry-trailer-5t
 initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
@@ -376,7 +374,6 @@ axle_load=3
 way_wear_factor=740
 length=3
 cost=391612
-upgrade_cost=195806 # family recomputation: lorry-trailer-5t
 runningcost=10 # family recomputation: lorry-trailer-5t
 fixed_cost=567 # family recomputation: lorry-trailer-5t
 initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
@@ -531,12 +528,11 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=3
-cost=391612
-upgrade_cost=195806 # family recomputation: lorry-trailer-5t-2
+cost=489515 # special road bodies 2026-12-07: R1 cost = 391612 x 1.25 = 489515
 runningcost=10 # family recomputation: lorry-trailer-5t-2
-fixed_cost=567 # family recomputation: lorry-trailer-5t-2
-initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t-2
-max_overhaul_cost=129232 # family recomputation: lorry-trailer-5t-2
+fixed_cost=612 # special road bodies 2026-12-07: R1 fixed_cost = 612 (add-on 45 raw, not a proportion of purchase price)
+initial_overhaul_cost=161540 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 129232 x 1.25 = 161540
+max_overhaul_cost=161540 # special road bodies 2026-12-07: R1 max_overhaul_cost = 129232 x 1.25 = 161540
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t-2
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -686,17 +682,16 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=4
-cost=391612
-upgrade_cost=195806 # family recomputation: lorry-trailer-5t-3
-runningcost=10 # family recomputation: lorry-trailer-5t-3
-fixed_cost=567 # family recomputation: lorry-trailer-5t-3
-initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t-3
-max_overhaul_cost=129232 # family recomputation: lorry-trailer-5t-3
+cost=462102 # special road bodies 2026-12-07: L1 cost = 391612 x 1.18 = 462102
+runningcost=10 # special road bodies 2026-12-07: L1 runningcost = 10 (M=1.19 wear ramp)
+fixed_cost=668 # special road bodies 2026-12-07: L1 fixed_cost = 668 (add-on 101 raw, not a proportion of purchase price)
+initial_overhaul_cost=152494 # special road bodies 2026-12-07: L1 initial_overhaul_cost = 129232 x 1.18 = 152494
+max_overhaul_cost=152494 # special road bodies 2026-12-07: L1 max_overhaul_cost = 129232 x 1.18 = 152494
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t-3
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11
+max_running_cost=12 # special road bodies 2026-12-07: L1 max_running_cost = 12 (M=1.19 wear ramp)
 overhaul_month_tenths=5 # family recomputation: lorry-trailer-5t-3
 intro_year=1907
 intro_month=2

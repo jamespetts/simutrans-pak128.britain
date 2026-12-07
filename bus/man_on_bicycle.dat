@@ -23,16 +23,17 @@ weight=0.1
 way_wear_factor=0
 axle_load=0
 length=1
-cost=318941
-upgrade_cost=159471
-runningcost=3
-fixed_cost=97
-initial_overhaul_cost=14938
-max_overhaul_cost=44611
-overhauls_before_max_cost=2
-max_distance_between_overhauls=1051
+cost=25778 # cost: 1885 B.S.A. safety bicycle 9.45 GBP nominal / 74 x 100 = 12.77 GBP1900; 12.77 / 0.00049539 = 25778 raw; MEASURED; band 5.77-16.15 GBP1900; research-human-powered-road-2026-12-07.md
+runningcost=0 # runningcost: no measured per-kilometre cost for a bicycle; all measured upkeep is annual and charged in fixed_cost; 0 GBP1900/km = 0 raw; research-human-powered-road-2026-12-07.md section 8.1
+fixed_cost=177 # fixed_cost: GPO annual cycle upkeep ceiling 4.25 GBP nominal 1926 / 201 x 100 = 2.11 GBP1900/yr; 2.11 / 0.01188936 = 177 raw; STATED upper bound; crew wages paid by driver[5]=1; research-human-powered-road-2026-12-07.md
+initial_overhaul_cost=25778 # initial_overhaul_cost: full bicycle replacement at end of 4-year postal life; 12.77 GBP1900 = 25778 raw; research-human-powered-road-2026-12-07.md section 8
+max_overhaul_cost=25778 # max_overhaul_cost: same measured replacement price as initial_overhaul_cost; 25778 raw; research-human-powered-road-2026-12-07.md section 8
+overhauls_before_max_cost=1 # overhauls_before_max_cost: one replacement event; initial and maximum overhaul costs are equal; research-human-powered-road-2026-12-07.md section 8.1
+max_distance_between_overhauls=0 # max_distance_between_overhauls: 0 disables distance trigger; withdrawn 1051 was 80000 km motor engine life / 76.0917; research-human-powered-road-2026-12-07.md section 3.2
+max_months_between_overhauls=48 # max_months_between_overhauls: 4-year GPO cycle life x 12 = 48 months; ESTIMATE for 1885-1914 because requirement recorded for 1929 design; research-human-powered-road-2026-12-07.md section 8.1
 starting_availability=97 # availability: 97/93 within-life pair; defect-ramp on the 95 per cent class level; the overhaul is the replacement of the animal; ESTIMATE, very low confidence; decay start 0
 minimum_availability=93 # availability: 97/93 within-life pair; defect-ramp on the 95 per cent class level; the overhaul is the replacement of the animal; ESTIMATE, very low confidence; decay start 0
+max_running_cost=0 # max_running_cost: cap equal to runningcost 0; engine default 65535 raw/km removed; research-human-powered-road-2026-12-07.md section 8.1
 overhaul_month_tenths=5
 intro_year=1885
 intro_month=9

@@ -19,8 +19,8 @@ intro_year=1836
 intro_month=6
 level=1
 allow_underground=0
-maintenance=167
-cost=349221
+maintenance=168 # station upkeep (2.0 GBP1900/yr)
+cost=222048 # station capital (110.0 GBP1900)
 capacity=0
 pier_sub_1_mask=0x1F
 pier_sub_2_mask=0xFFFFFFFF
@@ -33,8 +33,8 @@ cursor=goods-siding.0.2
 ------------------------------------------------
 Obj=building
 Name=GoodsSidingCraneNarrow
-cost=349221
-maintenance=167
+cost=484468 # station capital (240.0 GBP1900)
+maintenance=589 # station upkeep (7.0 GBP1900/yr)
 # must be 1*1
 type=stop
 waytype=narrowgauge_track
@@ -62,8 +62,8 @@ cursor=goods-sidings-crane.0.4
 ---------------------------------------------------
 Obj=building
 Name=GoodsShedOldNarrow
-cost=349221
-maintenance=167
+cost=807447 # station capital (400.0 GBP1900)
+maintenance=1009 # station upkeep (12.0 GBP1900/yr)
 # must be 1*1
 type=stop
 waytype=narrowgauge_track
@@ -94,8 +94,8 @@ cursor=goods-shed-old.0.4
 ---------------------------------------------------
 Obj=building
 Name=GoodsShedModernNarrow
-cost=349221
-maintenance=167
+cost=1110239 # station capital (550.0 GBP1900)
+maintenance=1220 # station upkeep (14.5 GBP1900/yr)
 # must be 1*1
 type=stop
 waytype=narrowgauge_track
@@ -124,8 +124,8 @@ cursor=goods-shed-modern.0.4
 ---------------------------------------------------
 Obj=building
 Name=BulkLoadingOldNarrow
-cost=349221
-maintenance=167
+cost=484468 # station capital (240.0 GBP1900)
+maintenance=589 # station upkeep (7.0 GBP1900/yr)
 # must be 1*1
 type=stop
 waytype=narrowgauge_track
@@ -203,8 +203,8 @@ cursor=bulk-loading-old.0.2
 ---------------------------------------------------
 Obj=building
 Name=BulkLoadingModernNarrow
-cost=349221
-maintenance=167
+cost=726702 # station capital (360.0 GBP1900)
+maintenance=799 # station upkeep (9.5 GBP1900/yr)
 # must be 1*1
 type=stop
 waytype=narrowgauge_track

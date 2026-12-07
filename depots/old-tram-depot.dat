@@ -5,8 +5,9 @@
 
 Obj=building
 Name=OldTramDepotHorse
-cost=2083717 # buildings-series deflation
-maintenance=1302 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=4 # simultaneous active maintenance positions
+cost=706516 # cost per depot; 450m2 (2800 GBP1900)
+maintenance=300 # maintenance per depot-yr; 450m2 BMI/BCIS (28.5 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=tram_track
@@ -15,12 +16,12 @@ noconstruction=1
 #NoInfo=1
 level=1
 population_and_visitor_demand_capacity=3
-employment_capacity=13
-staff[4]=6
-staff[12]=4
-staff[14]=1
-staff[17]=1
-staff[18]=1
+employment_capacity=6 # on-duty depot headcount (6)
+staff[4]=3 # grade 4 on-duty staff
+staff[12]=2 # grade 12 on-duty staff
+staff[14]=0 # grade 14 on-duty staff
+staff[17]=1 # grade 17 on-duty staff
+staff[18]=0 # grade 18 on-duty staff
 mail_demand=4
 class_proportion[0]=0
 class_proportion[1]=4
@@ -59,8 +60,9 @@ cursor=rail-stable.1.2
 ----
 Obj=building
 Name=OldTramDepotSteam
-cost=2083717 # buildings-series deflation
-maintenance=1302 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=8 # simultaneous active maintenance positions
+cost=1463497 # cost per depot; 1400m2 (5800 GBP1900)
+maintenance=1400 # maintenance per depot-yr; 1400m2 BMI/BCIS (133.2 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=tram_track
@@ -109,8 +111,9 @@ cursor=old-tram-depot-steam.1.2
 ----
 Obj=building
 Name=OldTramDepot
-cost=2083717 # buildings-series deflation
-maintenance=1302 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=6 # simultaneous active maintenance positions
+cost=1312101 # cost per depot; 1400m2 (5200 GBP1900)
+maintenance=1400 # maintenance per depot-yr; 1400m2 BMI/BCIS (133.2 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=tram_track

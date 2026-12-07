@@ -5,8 +5,9 @@
 
 Obj=building
 Name=ModernTramDepot
-cost=2083717 # buildings-series deflation
-maintenance=1302 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=10 # simultaneous active maintenance positions
+cost=6308177 # cost per depot; 2000m2 (25000 GBP1900)
+maintenance=2441 # maintenance per depot-yr; 2000m2 BMI/BCIS (232.2 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=tram_track

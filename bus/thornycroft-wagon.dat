@@ -30,7 +30,6 @@ axle_load=3
 way_wear_factor=962
 length=2
 cost=1007290
-upgrade_cost=503645
 runningcost=8
 fixed_cost=535
 initial_overhaul_cost=50264
@@ -139,7 +138,6 @@ axle_load=3
 way_wear_factor=962
 length=2
 cost=1007290
-upgrade_cost=503645
 runningcost=8
 fixed_cost=535
 initial_overhaul_cost=50264
@@ -217,17 +215,16 @@ weight=3.3
 axle_load=3
 way_wear_factor=962
 length=2
-cost=438040
-upgrade_cost=219020
-runningcost=4
-fixed_cost=135
-initial_overhaul_cost=20590
-max_overhaul_cost=61972
+cost=1007290 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
+runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
+fixed_cost=535 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
+initial_overhaul_cost=50264 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
+max_overhaul_cost=150993 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-wagon-3-ton-overtype budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-wagon-3-ton-overtype budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=4
+max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
 overhaul_month_tenths=5
 intro_year=1900
 intro_month=7
@@ -276,17 +273,16 @@ weight=3.3
 axle_load=3
 way_wear_factor=962
 length=2
-cost=1493776
-upgrade_cost=746888
-runningcost=12
-fixed_cost=774
-initial_overhaul_cost=74285
-max_overhaul_cost=222855
+cost=1259113 # special road bodies 2026-12-07: R1 cost = 1007290 x 1.25 = 1259113
+runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
+fixed_cost=578 # special road bodies 2026-12-07: R1 fixed_cost = 578 (add-on 43 raw, not a proportion of purchase price)
+initial_overhaul_cost=51287 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 50264 x 1.020360 = 51287
+max_overhaul_cost=154067 # special road bodies 2026-12-07: R1 max_overhaul_cost = 150993 x 1.020360 = 154067
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-wagon-3-ton-overtype budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-wagon-3-ton-overtype budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=14
+max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
 overhaul_month_tenths=5
 intro_year=1900
 intro_month=7
@@ -334,17 +330,16 @@ weight=3.3
 axle_load=4
 way_wear_factor=2500
 length=2
-cost=1277784
-upgrade_cost=638892
-runningcost=10
-fixed_cost=664
-initial_overhaul_cost=63788
-max_overhaul_cost=191365
+cost=1269185 # special road bodies 2026-12-07: L2 cost = 1007290 x 1.26 = 1269185
+runningcost=11 # special road bodies 2026-12-07: L2 runningcost = 11 (M=1.15 wear ramp)
+fixed_cost=804 # special road bodies 2026-12-07: L2 fixed_cost = 804 (add-on 269 raw, not a proportion of purchase price)
+initial_overhaul_cost=66278 # special road bodies 2026-12-07: L2 initial_overhaul_cost = 50264 x 1.318603 = 66278
+max_overhaul_cost=199100 # special road bodies 2026-12-07: L2 max_overhaul_cost = 150993 x 1.318603 = 199100
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-wagon-3-ton-overtype budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-wagon-3-ton-overtype budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=12
+max_running_cost=12 # special road bodies 2026-12-07: L2 max_running_cost = 12 (M=1.15 wear ramp)
 overhaul_month_tenths=5
 intro_year=1900
 intro_month=7

@@ -13,9 +13,8 @@ brake_force=1
 way_wear_factor=8
 length=3
 cost=123136
-upgrade_cost=61568
 runningcost=0
-fixed_cost=261
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr (MEASURED band 6.43-13.43) / 0.01188936 = 673
 initial_overhaul_cost=18571
 max_overhaul_cost=36941
 overhauls_before_max_cost=2
@@ -127,9 +126,8 @@ brake_force=1
 way_wear_factor=8
 length=3
 cost=123136
-upgrade_cost=61568
 runningcost=0
-fixed_cost=261
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr (MEASURED band 6.43-13.43) / 0.01188936 = 673
 initial_overhaul_cost=18571
 max_overhaul_cost=36941
 overhauls_before_max_cost=2
@@ -219,12 +217,11 @@ axle_load=1
 brake_force=1
 way_wear_factor=8
 length=3
-cost=143322
-upgrade_cost=71661
+cost=123136 # A47 road asset-family unification 2026-12-07: aligned to WagonBulk
 runningcost=0
-fixed_cost=294
-initial_overhaul_cost=21599
-max_overhaul_cost=42997
+fixed_cost=673 # horse upkeep 2026-12-07: 8.00 GBP1900/veh-yr (MEASURED band 6.43-13.43) / 0.01188936 = 673
+initial_overhaul_cost=18571 # A47 road asset-family unification 2026-12-07: aligned to WagonBulk
+max_overhaul_cost=36941 # A47 road asset-family unification 2026-12-07: aligned to WagonBulk
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
@@ -291,12 +288,11 @@ axle_load=1
 brake_force=1
 way_wear_factor=8
 length=3
-cost=189750
-upgrade_cost=94875
+cost=141606 # special road bodies 2026-12-07: R0 cost = 123136 x 1.15 = 141606
 runningcost=0
-fixed_cost=395
-initial_overhaul_cost=28462
-max_overhaul_cost=56925
+fixed_cost=715 # special road bodies 2026-12-07: R0 fixed_cost = 715 (add-on 42 raw, not a proportion of purchase price)
+initial_overhaul_cost=21357 # special road bodies 2026-12-07: R0 initial_overhaul_cost = 18571 x 1.15 = 21357
+max_overhaul_cost=42482 # special road bodies 2026-12-07: R0 max_overhaul_cost = 36941 x 1.15 = 42482
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0

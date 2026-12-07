@@ -28,19 +28,18 @@ payload[4]=8
 weight=135.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 # US$306m (2015 - Wikipedia)
-cost=4026362207
-upgrade_cost=1026717906
-runningcost=0
-fixed_cost=15278837
-initial_overhaul_cost=51335845
-max_overhaul_cost=102671892
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+cost=4026362207 # boeing-787-10; unified capital; user direction 2026-12-07
+runningcost=127 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=273269 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=4844681 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=28260638 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=6 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=173 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
 max_takeoffs=3500
-overhaul_month_tenths=8
+overhaul_month_tenths=8 # 7b. Modern Twin Widebody (787); absolute DMC, not a share of capital; user direction 2026-12-07
 # This is a first flight date: the real introduction date is currently in the future
 # (as of June 2017), so should be added when known.
 intro_year=2017

@@ -25,7 +25,6 @@ weight=5
 axles=3
 length=2
 cost=478412
-upgrade_cost=239206
 runningcost=8
 fixed_cost=509
 initial_overhaul_cost=38354
@@ -77,16 +76,15 @@ axle_load=6
 way_wear_factor=6328
 length=5
 cost=266457
-upgrade_cost=133229
-runningcost=1
-fixed_cost=56
+runningcost=8 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2/(1+M)) = 8
+fixed_cost=514 # artic upkeep 2026-12-07: FTA A=28.40 at 40000 km, provision 3.9636/yr, head 24.4364; 0.25 x head / 0.01188936 = 514
 initial_overhaul_cost=88012
 max_overhaul_cost=88012
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1
+max_running_cost=10 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2M/(1+M)) = 10
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
@@ -173,16 +171,15 @@ axle_load=6
 way_wear_factor=6328
 length=5
 cost=266457
-upgrade_cost=133229
-runningcost=1
-fixed_cost=56
+runningcost=8 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2/(1+M)) = 8
+fixed_cost=514 # artic upkeep 2026-12-07: FTA A=28.40 at 40000 km, provision 3.9636/yr, head 24.4364; 0.25 x head / 0.01188936 = 514
 initial_overhaul_cost=88012
 max_overhaul_cost=88012
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1
+max_running_cost=10 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2M/(1+M)) = 10
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
@@ -240,17 +237,16 @@ weight=4
 axle_load=6
 way_wear_factor=6328
 length=5
-cost=318941
-upgrade_cost=159471
-runningcost=1
-fixed_cost=66
-initial_overhaul_cost=105170
-max_overhaul_cost=105170
+cost=266457 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftAmazonBulk
+runningcost=8 # artic wear rebase 2026-12-07: T=8.5195 raw, M=1.19, round(T x 2/(1+M)) = 8
+fixed_cost=514 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftAmazonBulk
+initial_overhaul_cost=88012 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftAmazonBulk
+max_overhaul_cost=88012 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftAmazonBulk
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1
+max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftAmazonBulk
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
@@ -287,17 +283,16 @@ weight=4
 axle_load=6
 way_wear_factor=6328
 length=5
-cost=318941
-upgrade_cost=159471
-runningcost=1
-fixed_cost=66
-initial_overhaul_cost=105170
-max_overhaul_cost=105170
+cost=333071 # special road bodies 2026-12-07: R1 cost = 266457 x 1.25 = 333071
+runningcost=8 # artic wear rebase 2026-12-07: T=8.5195 raw, M=1.19, round(T x 2/(1+M)) = 8
+fixed_cost=555 # special road bodies 2026-12-07: R1 fixed_cost = 555 (add-on 41 raw, not a proportion of purchase price)
+initial_overhaul_cost=110015 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 88012 x 1.25 = 110015
+max_overhaul_cost=110015 # special road bodies 2026-12-07: R1 max_overhaul_cost = 88012 x 1.25 = 110015
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1
+max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftAmazonBulk
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
@@ -334,17 +329,16 @@ weight=4
 axle_load=6
 way_wear_factor=6328
 length=5
-cost=318941
-upgrade_cost=159471
-runningcost=1
-fixed_cost=66
-initial_overhaul_cost=105170
-max_overhaul_cost=105170
+cost=314419 # special road bodies 2026-12-07: L1 cost = 266457 x 1.18 = 314419
+runningcost=9 # special road bodies 2026-12-07: L1 runningcost = 9 (M=1.19 wear ramp)
+fixed_cost=615 # special road bodies 2026-12-07: L1 fixed_cost = 615 (add-on 101 raw, not a proportion of purchase price)
+initial_overhaul_cost=103854 # special road bodies 2026-12-07: L1 initial_overhaul_cost = 88012 x 1.18 = 103854
+max_overhaul_cost=103854 # special road bodies 2026-12-07: L1 max_overhaul_cost = 88012 x 1.18 = 103854
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1
+max_running_cost=11 # special road bodies 2026-12-07: L1 max_running_cost = 11 (M=1.19 wear ramp)
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
@@ -383,17 +377,16 @@ weight=4
 axle_load=6
 way_wear_factor=6328
 length=5
-cost=266457
-upgrade_cost=133229
-runningcost=1
-fixed_cost=56
-initial_overhaul_cost=88012
-max_overhaul_cost=88012
+cost=399686 # special road bodies 2026-12-07: T2 cost = 266457 x 1.50 = 399686
+runningcost=8 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2/(1+M)) = 8
+fixed_cost=724 # special road bodies 2026-12-07: T2 fixed_cost = 724 (add-on 210 raw, not a proportion of purchase price)
+initial_overhaul_cost=132018 # special road bodies 2026-12-07: T2 initial_overhaul_cost = 88012 x 1.50 = 132018
+max_overhaul_cost=132018 # special road bodies 2026-12-07: T2 max_overhaul_cost = 88012 x 1.50 = 132018
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1
+max_running_cost=10 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2M/(1+M)) = 10
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
@@ -430,17 +423,16 @@ weight=4
 axle_load=5
 way_wear_factor=3052
 length=5
-cost=100931
-upgrade_cost=50465
-runningcost=0
-fixed_cost=21
-initial_overhaul_cost=33307
-max_overhaul_cost=33307
+cost=285109 # special road bodies 2026-12-07: C1 cost = 266457 x 1.07 = 285109
+runningcost=8 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2/(1+M)) = 8
+fixed_cost=682 # special road bodies 2026-12-07: C1 fixed_cost = 682 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=94173 # special road bodies 2026-12-07: C1 initial_overhaul_cost = 88012 x 1.07 = 94173
+max_overhaul_cost=94173 # special road bodies 2026-12-07: C1 max_overhaul_cost = 88012 x 1.07 = 94173
 overhauls_before_max_cost=1
 max_distance_between_overhauls=5782
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=10 # artic wear rebase 2026-12-07: T=8.7976 raw, M=1.19, round(T x 2M/(1+M)) = 10
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2

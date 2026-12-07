@@ -29,7 +29,6 @@ length=3
 way_wear_factor=64
 # £550 (chassis only) in 1922 - https://www.gracesguide.co.uk/images/0/04/Im19220306MTR-Dennis.jpg
 cost=411798
-upgrade_cost=205899
 runningcost=4
 fixed_cost=161
 initial_overhaul_cost=20590
@@ -93,17 +92,16 @@ weight=2.3
 axle_load=2
 length=3
 way_wear_factor=64
-cost=821577
-upgrade_cost=410788
-runningcost=14
-fixed_cost=864
-initial_overhaul_cost=44611
-max_overhaul_cost=134036
+cost=514748 # special road bodies 2026-12-07: R1 cost = 411798 x 1.25 = 514748
+runningcost=4 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
+fixed_cost=174 # special road bodies 2026-12-07: R1 fixed_cost = 174 (add-on 13 raw, not a proportion of purchase price)
+initial_overhaul_cost=20901 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 20590 x 1.015084 = 20901
+max_overhaul_cost=62702 # special road bodies 2026-12-07: R1 max_overhaul_cost = 61770 x 1.015084 = 62702
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=4 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
 overhaul_month_tenths=5
 intro_year=1912
 intro_month=12
@@ -158,17 +156,16 @@ weight=2.3
 axle_load=2
 length=3
 way_wear_factor=64
-cost=645957
-upgrade_cost=322979
-runningcost=10
-fixed_cost=597
-initial_overhaul_cost=32298
-max_overhaul_cost=96894
+cost=411798 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
+runningcost=4 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
+fixed_cost=161 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
+initial_overhaul_cost=20590 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
+max_overhaul_cost=61770 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the interp:Early petrol single-deck bus budget (W 320; D_c 38.18; D_w 5.45); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the interp:Early petrol single-deck bus budget (W 320; D_c 38.18; D_w 5.45); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10
+max_running_cost=4 # A47 road asset-family unification 2026-12-07: aligned to dennis-30cwt-van-piece
 overhaul_month_tenths=5
 intro_year=1912
 intro_month=12

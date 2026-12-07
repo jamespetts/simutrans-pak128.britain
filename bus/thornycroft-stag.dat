@@ -29,7 +29,6 @@ axle_load=6
 length=5
 way_wear_factor=9492
 cost=1079960
-upgrade_cost=539980
 runningcost=18
 fixed_cost=1107
 initial_overhaul_cost=83571
@@ -140,7 +139,6 @@ axle_load=6
 length=5
 way_wear_factor=9492
 cost=1079960
-upgrade_cost=539980
 runningcost=18
 fixed_cost=1107
 initial_overhaul_cost=83571
@@ -221,17 +219,16 @@ weight=7
 axle_load=5
 length=5
 way_wear_factor=4578
-cost=444096
-upgrade_cost=222048
-runningcost=7
-fixed_cost=264
-initial_overhaul_cost=31894
-max_overhaul_cost=95481
+cost=1079960 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+runningcost=18 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+fixed_cost=1107 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+initial_overhaul_cost=83571 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+max_overhaul_cost=250510 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=97 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
 minimum_availability=92 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
-max_running_cost=7
+max_running_cost=20 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
 overhaul_month_tenths=5
 intro_year=1934
 intro_month=4
@@ -284,17 +281,16 @@ weight=7
 axle_load=5
 length=5
 way_wear_factor=4578
-cost=1211170
-upgrade_cost=605585
-runningcost=19
-fixed_cost=1187
-initial_overhaul_cost=89627
-max_overhaul_cost=268678
+cost=1349950 # special road bodies 2026-12-07: R1 cost = 1079960 x 1.25 = 1349950
+runningcost=18 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+fixed_cost=1196 # special road bodies 2026-12-07: R1 fixed_cost = 1196 (add-on 89 raw, not a proportion of purchase price)
+initial_overhaul_cost=85248 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 83571 x 1.020063 = 85248
+max_overhaul_cost=255536 # special road bodies 2026-12-07: R1 max_overhaul_cost = 250510 x 1.020063 = 255536
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=97 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
 minimum_availability=92 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
-max_running_cost=21
+max_running_cost=20 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
 overhaul_month_tenths=5
 intro_year=1934
 intro_month=4
@@ -346,17 +342,16 @@ weight=7
 axle_load=4
 length=5
 way_wear_factor=1875
-cost=1211170
-upgrade_cost=605585
-runningcost=19
-fixed_cost=1187
-initial_overhaul_cost=89627
-max_overhaul_cost=268678
+cost=1360750 # special road bodies 2026-12-07: L2 cost = 1079960 x 1.26 = 1360750
+runningcost=20 # special road bodies 2026-12-07: L2 runningcost = 20 (M=1.15 wear ramp)
+fixed_cost=1376 # special road bodies 2026-12-07: L2 fixed_cost = 1376 (add-on 269 raw, not a proportion of purchase price)
+initial_overhaul_cost=96247 # special road bodies 2026-12-07: L2 initial_overhaul_cost = 83571 x 1.151681 = 96247
+max_overhaul_cost=288508 # special road bodies 2026-12-07: L2 max_overhaul_cost = 250510 x 1.151681 = 288508
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=97 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
 minimum_availability=92 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
-max_running_cost=21
+max_running_cost=23 # special road bodies 2026-12-07: L2 max_running_cost = 23 (M=1.15 wear ramp)
 overhaul_month_tenths=5
 intro_year=1934
 intro_month=4
@@ -409,17 +404,16 @@ weight=7
 axle_load=6
 length=5
 way_wear_factor=9492
-cost=1211170
-upgrade_cost=605585
-runningcost=19
-fixed_cost=1187
-initial_overhaul_cost=89627
-max_overhaul_cost=268678
+cost=1349950 # special road bodies 2026-12-07: T1 cost = 1079960 x 1.25 = 1349950
+runningcost=18 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+fixed_cost=1275 # special road bodies 2026-12-07: T1 fixed_cost = 1275 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=86740 # special road bodies 2026-12-07: T1 initial_overhaul_cost = 83571 x 1.037920 = 86740
+max_overhaul_cost=260009 # special road bodies 2026-12-07: T1 max_overhaul_cost = 250510 x 1.037920 = 260009
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=97 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
 minimum_availability=92 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
-max_running_cost=21
+max_running_cost=20 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
 overhaul_month_tenths=5
 intro_year=1934
 intro_month=4
@@ -471,17 +465,16 @@ weight=7
 axle_load=5
 length=5
 way_wear_factor=4578
-cost=248290
-upgrade_cost=124145
-runningcost=3
-fixed_cost=109
-initial_overhaul_cost=13121
-max_overhaul_cost=39161
+cost=1155557 # special road bodies 2026-12-07: C1 cost = 1079960 x 1.07 = 1155557
+runningcost=18 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
+fixed_cost=1275 # special road bodies 2026-12-07: C1 fixed_cost = 1275 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=86740 # special road bodies 2026-12-07: C1 initial_overhaul_cost = 83571 x 1.037920 = 86740
+max_overhaul_cost=260009 # special road bodies 2026-12-07: C1 max_overhaul_cost = 250510 x 1.037920 = 260009
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=97 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
 minimum_availability=92 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
-max_running_cost=3
+max_running_cost=20 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftStagBulk
 overhaul_month_tenths=5
 intro_year=1934
 intro_month=4

@@ -5,8 +5,9 @@
 
 Obj=building
 Name=ModernBoatyard
-cost=332315 # buildings-series deflation
-maintenance=208 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=4 # simultaneous active maintenance positions
+cost=6964228 # cost per depot; 2200m2 (27600 GBP1900)
+maintenance=2685 # maintenance per depot-yr; 2200m2 BMI/BCIS (255.4 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=water

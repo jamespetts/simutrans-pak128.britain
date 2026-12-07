@@ -5,8 +5,9 @@
 
 Obj=building
 Name=OldBoatyard
-cost=332315 # buildings-series deflation
-maintenance=208 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=2 # simultaneous active maintenance positions
+cost=1640126 # cost per depot; 1200m2 (6500 GBP1900)
+maintenance=1200 # maintenance per depot-yr; 1200m2 BMI/BCIS (114.2 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=water
@@ -16,12 +17,12 @@ noconstruction=1
 level=1
 # Guessed values for employment.
 population_and_visitor_demand_capacity=18
-employment_capacity=101
-staff[4]=24
-staff[12]=65
-staff[14]=9
-staff[17]=2
-staff[18]=1
+employment_capacity=36 # on-duty depot headcount (36)
+staff[4]=8 # grade 4 on-duty staff
+staff[12]=24 # grade 12 on-duty staff
+staff[14]=2 # grade 14 on-duty staff
+staff[17]=2 # grade 17 on-duty staff
+staff[18]=0 # grade 18 on-duty staff
 mail_demand=21
 class_proportion[0]=0
 class_proportion[1]=4
@@ -57,8 +58,9 @@ cursor=boatyard-old.1.2
 ----
 Obj=building
 Name=OldBoatyardSteam
-cost=332315 # buildings-series deflation
-maintenance=208 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=3 # simultaneous active maintenance positions
+cost=4163397 # cost per depot; 2000m2 (16500 GBP1900)
+maintenance=2000 # maintenance per depot-yr; 2000m2 BMI/BCIS (190.2 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=water
@@ -68,12 +70,12 @@ noconstruction=1
 level=2
 # Guessed values for employment.
 population_and_visitor_demand_capacity=30
-employment_capacity=158
-staff[4]=32
-staff[12]=110
-staff[14]=12
-staff[17]=3
-staff[18]=1
+employment_capacity=100 # on-duty depot headcount (100)
+staff[4]=18 # grade 4 on-duty staff
+staff[12]=72 # grade 12 on-duty staff
+staff[14]=6 # grade 14 on-duty staff
+staff[17]=3 # grade 17 on-duty staff
+staff[18]=1 # grade 18 on-duty staff
 mail_demand=30
 class_proportion[0]=0
 class_proportion[1]=4

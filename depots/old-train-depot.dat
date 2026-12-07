@@ -5,8 +5,9 @@
 
 Obj=building
 Name=OldTrainDepotHorse
-cost=586913 # buildings-series deflation
-maintenance=367 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=4 # simultaneous active maintenance positions
+cost=630818 # cost per depot; 400m2 (2500 GBP1900)
+maintenance=267 # maintenance per depot-yr; 400m2 BMI/BCIS (25.4 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=track
@@ -15,12 +16,12 @@ noconstruction=1
 #NoInfo=1
 level=1
 population_and_visitor_demand_capacity=6
-employment_capacity=24
-staff[4]=14
-staff[12]=6
-staff[14]=2
-staff[17]=1
-staff[18]=1
+employment_capacity=5 # on-duty depot headcount (5)
+staff[4]=2 # grade 4 on-duty staff
+staff[12]=2 # grade 12 on-duty staff
+staff[14]=0 # grade 14 on-duty staff
+staff[17]=1 # grade 17 on-duty staff
+staff[18]=0 # grade 18 on-duty staff
 mail_demand=7
 class_proportion[0]=0
 class_proportion[1]=4
@@ -59,8 +60,8 @@ cursor=rail-stable.1.2
 ----
 Obj=building
 Name=OldTrainDepot
-cost=760009 # buildings-series deflation
-maintenance=475 # maintenance follows the corrected capital
+cost=2800831 # cost per depot; 2500m2 (11100 GBP1900)
+maintenance=2500 # maintenance per depot-yr; 2500m2 BMI/BCIS (237.8 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=track
@@ -95,7 +96,7 @@ class_proportion_jobs[2]=17
 class_proportion_jobs[3]=3
 class_proportion_jobs[4]=0
 traction_type[0]=steam
-max_vehicles_under_maintenance=5
+max_vehicles_under_maintenance=10 # simultaneous active maintenance positions
 intro_year=1813
 intro_month=10
 retire_year=1968
@@ -118,8 +119,9 @@ cursor=old-train-depot.1.2
 ----
 Obj=building
 Name=OldTrainDepotElectric
-cost=830661 # buildings-series deflation
-maintenance=519 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=8 # simultaneous active maintenance positions
+cost=3658743 # cost per depot; 2200m2 (14500 GBP1900)
+maintenance=2200 # maintenance per depot-yr; 2200m2 BMI/BCIS (209.3 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=track
@@ -168,8 +170,9 @@ cursor=old-train-depot-electric.1.2
 ----
 Obj=building
 Name=OldTrainDepotDiesel
-cost=830661 # buildings-series deflation
-maintenance=519 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=8 # simultaneous active maintenance positions
+cost=4037233 # cost per depot; 2400m2 (16000 GBP1900)
+maintenance=2400 # maintenance per depot-yr; 2400m2 BMI/BCIS (228.3 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=track

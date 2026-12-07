@@ -5,8 +5,9 @@
 
 Obj=building
 Name=OldRoadDepotSteam
-cost=760009 # buildings-series deflation
-maintenance=475 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=4 # simultaneous active maintenance positions
+cost=1211170 # cost per depot; 1100m2 (4800 GBP1900)
+maintenance=1100 # maintenance per depot-yr; 1100m2 BMI/BCIS (104.6 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=road
@@ -15,12 +16,12 @@ noconstruction=1
 #NoInfo=1
 level=10
 population_and_visitor_demand_capacity=6
-employment_capacity=45
-staff[4]=9
-staff[12]=30
-staff[14]=4
-staff[17]=1
-staff[18]=1
+employment_capacity=23 # on-duty depot headcount (23)
+staff[4]=4 # grade 4 on-duty staff
+staff[12]=16 # grade 12 on-duty staff
+staff[14]=2 # grade 14 on-duty staff
+staff[17]=1 # grade 17 on-duty staff
+staff[18]=0 # grade 18 on-duty staff
 mail_demand=3
 class_proportion[0]=0
 class_proportion[1]=4
@@ -54,8 +55,9 @@ cursor=old-bus-depot-steam.1.2
 ----
 Obj=building
 Name=OldRoadDepot
-cost=1107211 # buildings-series deflation
-maintenance=692 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=5 # simultaneous active maintenance positions
+cost=1085006 # cost per depot; 1000m2 (4300 GBP1900)
+maintenance=1000 # maintenance per depot-yr; 1000m2 BMI/BCIS (95.1 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=road
@@ -107,8 +109,9 @@ cursor=old-bus-depot.1.2
 ----
 Obj=building
 Name=OldRoadDepot2
-cost=1107211 # buildings-series deflation
-maintenance=692 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=6 # simultaneous active maintenance positions
+cost=1261635 # cost per depot; 1100m2 (5000 GBP1900)
+maintenance=1100 # maintenance per depot-yr; 1100m2 BMI/BCIS (104.6 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=road
@@ -159,8 +162,9 @@ cursor=old-bus-depot.1.2
 ----
 Obj=building
 Name=OldRoadDepotElectric
-cost=1107211 # buildings-series deflation
-maintenance=692 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=6 # simultaneous active maintenance positions
+cost=1387799 # cost per depot; 1100m2 (5500 GBP1900)
+maintenance=1100 # maintenance per depot-yr; 1100m2 BMI/BCIS (104.6 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=road

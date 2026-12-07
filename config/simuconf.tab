@@ -730,8 +730,12 @@ allow_underground_transformers = 1
 electric_promille = 1200
 
 # powerlines
-cost_transformer = 6308177
-cost_maintain_transformer = 2628
+# 2026-12-07 unit fix: both keys are whole Simucredits, indexed on the buildings
+# series in config/prices.tab. The capital was 100x the researched anchor and the
+# maintenance was one per cent of that capital in 1900 pounds; source and conversion:
+# New/ai/cost-balancing/research-grid-substation-2026-12-07.md.
+cost_transformer = 63082
+cost_maintain_transformer = 17
 
 # Minimum distance between factories (in tiles)
 # Note that this applies as between *any* pair of factories, not just factories
@@ -873,7 +877,9 @@ cost_multiply_remove_field=40000
 # The following aren't adjusted by meters_per_tile:
 cost_found_city=5000000
 cost_multiply_found_industry=500000
-# Multiplied by headquarters "level"
+# Multiplied by headquarters "level": the .dat level field, not hq_level.
+# 2026-12-07: HQ1, HQ2, HQ3 and HQ4 use level 1, 2, 4 and 8 respectively; see
+# New/ai/cost-balancing/research-headquarters-2026-12-07.md.
 cost_multiply_headquarter=10000
 
 # Forge cost settings
@@ -893,13 +899,17 @@ cost_multiply_headquarter=10000
 # pounds per route kilometre (setting = GBP/km x 252.3).
 
 forge_cost_road = 20000
-forge_cost_track = 88000
+forge_cost_track = 76400
 forge_cost_water = 0
-forge_cost_monorail = 108000
-forge_cost_maglev = 108000
+# 2026-12-07: the maglev and monorail forge is scoped to bed preparation,
+# drainage and security fencing, about 2,500 pounds per route kilometre at
+# 1900 infrastructure prices, within the 0-1000000 range that
+# gui/settings_stats.cc sets for both fields.
+forge_cost_monorail = 630800
+forge_cost_maglev = 630800
 forge_cost_tram = 89000
-forge_cost_narrowgauge = 95000
-forge_cost_air = 110000
+forge_cost_narrowgauge = 54300
+forge_cost_air = 124600
 
 # The parallel ways forge cost percentage is the percentage of the
 # forge cost that is charged when building one way of each type
@@ -909,7 +919,7 @@ forge_cost_air = 110000
 # of the full value.
 
 parallel_ways_forge_cost_percentage_road = 50
-parallel_ways_forge_cost_percentage_track = 35
+parallel_ways_forge_cost_percentage_track = 67
 parallel_ways_forge_cost_percentage_water = 75
 parallel_ways_forge_cost_percentage_monorail = 40
 parallel_ways_forge_cost_percentage_maglev = 40

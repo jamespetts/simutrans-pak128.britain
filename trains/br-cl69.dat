@@ -40,8 +40,6 @@ rolling_resistance=13
 weight=128 # GBRf fleet page; ORR "Maximum load 125 Tonnes" conflict recorded
 axles=6
 cost=36528241 # cost: GBP 2.1m each (2021, Tiller) deflated at the vehicle-purchase index; STATED price, derived conversion
-upgrade_price=33035396 # upgrade_price: GBP 2.1m each (2021, Tiller) deflated at the general index; the raw value differs from the cost row only because the two fields sit on different price series
-upgrade_cost=33035396 # alias of upgrade_price, same value (the applied example's pattern)
 runningcost=24 # runningcost 2026-12-05: target 27.40 rebased by M 1.31 -> 24; the 2026-12-02 row had set the target as the base
 fixed_cost=16008 # fixed_cost: ladder 520 at 2020 flat; 0.6 x 0.61 x A x 84.109 = 16,008; rung 5 ESTIMATE
 initial_overhaul_cost=7368770 # initial_overhaul_cost: event = 0.39 x 520 x 18 = 3,650.40 GBP x 2,018.62 = 7,368,770; rung 5 ESTIMATE

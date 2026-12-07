@@ -30,7 +30,6 @@ axle_load=10
 length=4
 way_wear_factor=48828
 cost=999215
-upgrade_cost=499608
 runningcost=13
 fixed_cost=810
 initial_overhaul_cost=61164
@@ -143,7 +142,6 @@ axle_load=8
 length=4
 way_wear_factor=20000
 cost=999215
-upgrade_cost=499608
 runningcost=13
 fixed_cost=810
 initial_overhaul_cost=61164
@@ -226,17 +224,16 @@ weight=8.9
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=411798
-upgrade_cost=205899
-runningcost=5
-fixed_cost=193
-initial_overhaul_cost=23214
-max_overhaul_cost=69844
+cost=999215 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+fixed_cost=810 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+initial_overhaul_cost=61164 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+max_overhaul_cost=183290 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
 minimum_availability=84 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
-max_running_cost=5
+max_running_cost=15 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 overhaul_month_tenths=5
 intro_year=1947
 intro_month=4
@@ -291,17 +288,16 @@ weight=8.9
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=1122351
-upgrade_cost=561175
-runningcost=14
-fixed_cost=866
-initial_overhaul_cost=65403
-max_overhaul_cost=196210
+cost=1249019 # special road bodies 2026-12-07: R1 cost = 999215 x 1.25 = 1249019
+runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+fixed_cost=875 # special road bodies 2026-12-07: R1 fixed_cost = 875 (add-on 65 raw, not a proportion of purchase price)
+initial_overhaul_cost=62382 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 61164 x 1.019920 = 62382
+max_overhaul_cost=186941 # special road bodies 2026-12-07: R1 max_overhaul_cost = 183290 x 1.019920 = 186941
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
 minimum_availability=84 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
-max_running_cost=16
+max_running_cost=15 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 overhaul_month_tenths=5
 intro_year=1947
 intro_month=4
@@ -355,17 +351,16 @@ weight=8.9
 axle_load=5
 length=4
 way_wear_factor=3052
-cost=1122351
-upgrade_cost=561175
-runningcost=14
-fixed_cost=866
-initial_overhaul_cost=65403
-max_overhaul_cost=196210
+cost=1259011 # special road bodies 2026-12-07: L2 cost = 999215 x 1.26 = 1259011
+runningcost=15 # special road bodies 2026-12-07: L2 runningcost = 15 (M=1.15 wear ramp)
+fixed_cost=1079 # special road bodies 2026-12-07: L2 fixed_cost = 1079 (add-on 269 raw, not a proportion of purchase price)
+initial_overhaul_cost=73777 # special road bodies 2026-12-07: L2 initial_overhaul_cost = 61164 x 1.206211 = 73777
+max_overhaul_cost=221086 # special road bodies 2026-12-07: L2 max_overhaul_cost = 183290 x 1.206211 = 221086
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
 minimum_availability=84 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
-max_running_cost=16
+max_running_cost=17 # special road bodies 2026-12-07: L2 max_running_cost = 17 (M=1.15 wear ramp)
 overhaul_month_tenths=5
 intro_year=1947
 intro_month=4
@@ -421,17 +416,16 @@ weight=8.9
 axle_load=10
 length=4
 way_wear_factor=48828
-cost=1122351
-upgrade_cost=561175
-runningcost=14
-fixed_cost=866
-initial_overhaul_cost=65403
-max_overhaul_cost=196210
+cost=1249019 # special road bodies 2026-12-07: T1 cost = 999215 x 1.25 = 1249019
+runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+fixed_cost=978 # special road bodies 2026-12-07: T1 fixed_cost = 978 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=64317 # special road bodies 2026-12-07: T1 initial_overhaul_cost = 61164 x 1.051553 = 64317
+max_overhaul_cost=192739 # special road bodies 2026-12-07: T1 max_overhaul_cost = 183290 x 1.051553 = 192739
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
 minimum_availability=84 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
-max_running_cost=16
+max_running_cost=15 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 overhaul_month_tenths=5
 intro_year=1947
 intro_month=4
@@ -485,17 +479,16 @@ weight=8.9
 axle_load=5
 length=4
 way_wear_factor=3052
-cost=230122
-upgrade_cost=115061
-runningcost=2
-fixed_cost=68
-initial_overhaul_cost=11506
-max_overhaul_cost=34518
+cost=1069160 # special road bodies 2026-12-07: C1 cost = 999215 x 1.07 = 1069160
+runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
+fixed_cost=978 # special road bodies 2026-12-07: C1 fixed_cost = 978 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=64317 # special road bodies 2026-12-07: C1 initial_overhaul_cost = 61164 x 1.051553 = 64317
+max_overhaul_cost=192739 # special road bodies 2026-12-07: C1 max_overhaul_cost = 183290 x 1.051553 = 192739
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
 minimum_availability=84 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
-max_running_cost=2
+max_running_cost=15 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 overhaul_month_tenths=5
 intro_year=1947
 intro_month=4

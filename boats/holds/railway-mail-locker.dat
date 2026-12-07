@@ -2,8 +2,7 @@
 # This has to be with the boat holds because of the image sizes (32x32 rather than 128x128)
 obj=vehicle
 name=railway-mail-locker
-cost=355277
-upgrade_cost=124347
+cost=0
 copyright=James
 waytype=track
 speed=125
@@ -47,7 +46,7 @@ FreightImage[NE]=../images/holds.1.1,64,48
 
 runningcost=0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-fixed_cost=148
+fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=0
@@ -58,7 +57,6 @@ overhaul_month_tenths=0
 obj=vehicle
 name=railway-mail-locker-rear
 cost=0
-upgrade_cost=0
 copyright=James
 waytype=track
 speed=125

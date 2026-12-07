@@ -28,18 +28,17 @@ payload[1]=12000
 # and is arguably not the correct figure to use anyway.
 #weight=68
 weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
-cost=245966425
-upgrade_cost=122983213
-runningcost=0
-fixed_cost=1830143
-initial_overhaul_cost=6149110
-max_overhaul_cost=12298422
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+cost=52025808 # zeppelin-lz127; unified capital; user direction 2026-12-07
+runningcost=405 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=110038 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=1061651 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=2107455 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=4 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=60 # availability: 60/56; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=56 # availability: 60/56; reconstructed budget for a no-curve class; very low confidence
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8
+max_running_cost=454 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+overhaul_month_tenths=8 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
 intro_year=1928
 intro_month=9
 retire_year=1937

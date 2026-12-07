@@ -24,16 +24,15 @@ length=6
 
 weight=10
 cost=1023439
-upgrade_cost=1023439 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 1023439; bound not a measurement; measured bill still outstanding
-runningcost=0 # family recomputation: steamnarrowboattug
-fixed_cost=0 # family recomputation: steamnarrowboattug
+runningcost=7 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
+fixed_cost=722 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
 initial_overhaul_cost=51172 # family recomputation: steamnarrowboattug
 max_overhaul_cost=153516 # family recomputation: steamnarrowboattug
 overhauls_before_max_cost=6 # family recomputation: steamnarrowboattug
 max_distance_between_overhauls=7557 # family recomputation: steamnarrowboattug
 starting_availability=94 # availability: 94/93 within-cycle pair; defect-ramp on the Narrowboat, steam budget (H 300; D_c 15; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 94/93 within-cycle pair; defect-ramp on the Narrowboat, steam budget (H 300; D_c 15; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=8 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
 overhaul_month_tenths=4 # family recomputation: steamnarrowboattug
 
 

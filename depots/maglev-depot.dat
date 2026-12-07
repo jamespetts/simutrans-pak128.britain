@@ -5,8 +5,9 @@
 
 Obj=building
 Name=MaglevDepot
-cost=830661 # buildings-series deflation
-maintenance=519 # maintenance follows the corrected capital
+max_vehicles_under_maintenance=8 # simultaneous active maintenance positions
+cost=13121009 # cost per depot; 3500m2 (52000 GBP1900)
+maintenance=4272 # maintenance per depot-yr; 3500m2 BMI/BCIS (406.4 GBP1900/yr)
 # must be 1*1
 type=depot
 waytype=maglev_track

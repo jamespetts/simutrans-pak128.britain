@@ -21,16 +21,15 @@ length=2
 
 weight=10
 cost=1023439
-upgrade_cost=1023439 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 1023439; bound not a measurement; measured bill still outstanding
-runningcost=0 # family recomputation: bantampusher
-fixed_cost=292 # family recomputation: bantampusher
+runningcost=39 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
+fixed_cost=6603 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
 initial_overhaul_cost=204688 # family recomputation: bantampusher
 max_overhaul_cost=266094 # family recomputation: bantampusher
 overhauls_before_max_cost=6 # family recomputation: bantampusher
 max_distance_between_overhauls=26450 # family recomputation: bantampusher
 starting_availability=95 # availability: 95/92 within-cycle pair; defect-ramp on the Tug budget (H 340; D_c 15.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 95/92 within-cycle pair; defect-ramp on the Tug budget (H 340; D_c 15.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=42 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
 overhaul_month_tenths=4 # family recomputation: bantampusher
 
 way_constraint_permissive[4]=4  # Waterway

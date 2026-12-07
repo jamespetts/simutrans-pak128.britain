@@ -24,18 +24,17 @@ payload[2]=0
 payload[3]=60
 weight=16.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
-cost=31740692
-upgrade_cost=31740692 # upgrade_cost 2026-12-05 APPLIED: U = C cap at cost 31740692; bound not a measurement; measured bill still outstanding
-runningcost=0
-fixed_cost=639939
-initial_overhaul_cost=2150231
-max_overhaul_cost=4300259
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+cost=31740692 # airspeed-ambassador; unified capital; user direction 2026-12-07
+runningcost=195 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=80723 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=1947043 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=3865026 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=4 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=92 # availability: 92 rounded to 92; defect-ramp on the class time budget; integer field
 minimum_availability=90 # availability: 90 rounded to 90; defect-ramp on the class time budget; integer field
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8
+max_running_cost=229 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
+overhaul_month_tenths=8 # 3. Post-war Large Piston (1942-1957); absolute DMC, not a share of capital; user direction 2026-12-07
 intro_year=1951
 intro_month=2
 retire_year=1961

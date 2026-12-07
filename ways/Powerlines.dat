@@ -40,8 +40,7 @@ Name=Powerline
 copyright=MHz
 waytype=power
 cost=742406
-way_only_cost=742406
-maintenance=70
+maintenance=107 # power line 10.14 GBP a km-year; measured 1959 and 2015 series; constant per km-year, not a share of capital
 intro_year=1882
 intro_month=4
 # No replacements yet - no retirement year.
@@ -86,8 +85,8 @@ Obj=bridge
 name=PowerBridge
 copyright=MHz and Vladimir Slavik
 waytype=power
-cost=70651584
-maintenance=3154
+cost=1484693 # bridge capital (5.884 GBP1900/m)
+maintenance=88 # bridge structure upkeep (0.0084 GBP1900/m-yr)
 max_length=5
 intro_year=1882
 intro_month=4
@@ -140,12 +139,13 @@ Obj=tunnel
 Name=PowerTunnel
 waytype=power
 cost=3661266
-maintenance=1526
+maintenance=683 # whole-life dry tunnel bore upkeep (65 GBP1900/km-yr)
 intro_year=1950
 menupos=-10
 cursor=way-power_lines-128.0.1
 icon=> way-power_lines-128.0.5
 allow_subsea=1
+subsea_maintenance=1156 # subsea pumping, ventilation & electrical plant (110 GBP1900/km-yr)
 
 
 # Portal images

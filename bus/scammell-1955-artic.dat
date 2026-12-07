@@ -22,7 +22,6 @@ speed=68
 weight=8
 length=2
 cost=797354
-upgrade_cost=398677
 runningcost=4
 fixed_cost=256
 initial_overhaul_cost=31289
@@ -83,7 +82,6 @@ speed=79
 weight=8
 length=2
 cost=797354
-upgrade_cost=398677
 runningcost=4
 fixed_cost=256
 initial_overhaul_cost=31289
@@ -135,7 +133,6 @@ axle_load=10
 way_wear_factor=48828
 length=5
 cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer
 runningcost=6 # family recomputation: scammell1955trailer
 fixed_cost=352 # family recomputation: scammell1955trailer
 initial_overhaul_cost=214498 # family recomputation: scammell1955trailer
@@ -230,7 +227,6 @@ axle_load=10
 way_wear_factor=48828
 length=5
 cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer
 runningcost=6 # family recomputation: scammell1955trailer
 fixed_cost=352 # family recomputation: scammell1955trailer
 initial_overhaul_cost=214498 # family recomputation: scammell1955trailer
@@ -296,7 +292,6 @@ axle_load=7
 way_wear_factor=11724
 length=5
 cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer
 runningcost=6 # family recomputation: scammell1955trailer
 fixed_cost=352 # family recomputation: scammell1955trailer
 initial_overhaul_cost=214498 # family recomputation: scammell1955trailer
@@ -342,12 +337,11 @@ weight=5
 axle_load=7
 way_wear_factor=11724
 length=5
-cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer-2
+cost=1299990 # special road bodies 2026-12-07: R4 cost = 649995 x 2.00 = 1299990
 runningcost=6 # family recomputation: scammell1955trailer-2
-fixed_cost=352 # family recomputation: scammell1955trailer-2
-initial_overhaul_cost=214579 # family recomputation: scammell1955trailer-2
-max_overhaul_cost=214579 # family recomputation: scammell1955trailer-2
+fixed_cost=897 # special road bodies 2026-12-07: R4 fixed_cost = 897 (add-on 545 raw, not a proportion of purchase price)
+initial_overhaul_cost=429158 # special road bodies 2026-12-07: R4 initial_overhaul_cost = 214579 x 2.00 = 429158
+max_overhaul_cost=429158 # special road bodies 2026-12-07: R4 max_overhaul_cost = 214579 x 2.00 = 429158
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-2
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -388,17 +382,16 @@ weight=5
 axle_load=7
 way_wear_factor=11724
 length=5
-cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer-3
-runningcost=6 # family recomputation: scammell1955trailer-3
-fixed_cost=352 # family recomputation: scammell1955trailer-3
-initial_overhaul_cost=214579 # family recomputation: scammell1955trailer-3
-max_overhaul_cost=214579 # family recomputation: scammell1955trailer-3
+cost=1039992 # special road bodies 2026-12-07: L4 cost = 649995 x 1.60 = 1039992
+runningcost=13 # special road bodies 2026-12-07: L4 runningcost = 13 (M=1.19 wear ramp)
+fixed_cost=1193 # special road bodies 2026-12-07: L4 fixed_cost = 1193 (add-on 841 raw, not a proportion of purchase price)
+initial_overhaul_cost=343326 # special road bodies 2026-12-07: L4 initial_overhaul_cost = 214579 x 1.60 = 343326
+max_overhaul_cost=343326 # special road bodies 2026-12-07: L4 max_overhaul_cost = 214579 x 1.60 = 343326
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-3
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=15 # special road bodies 2026-12-07: L4 max_running_cost = 15 (M=1.19 wear ramp)
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer-3
 intro_year=1955
 intro_month=2
@@ -437,12 +430,11 @@ weight=5
 axle_load=10
 way_wear_factor=48828
 length=5
-cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer-4
+cost=1299990 # special road bodies 2026-12-07: T4 cost = 649995 x 2.00 = 1299990
 runningcost=6 # family recomputation: scammell1955trailer-4
-fixed_cost=352 # family recomputation: scammell1955trailer-4
-initial_overhaul_cost=214579 # family recomputation: scammell1955trailer-4
-max_overhaul_cost=214579 # family recomputation: scammell1955trailer-4
+fixed_cost=765 # special road bodies 2026-12-07: T4 fixed_cost = 765 (add-on 413 raw, not a proportion of purchase price)
+initial_overhaul_cost=429158 # special road bodies 2026-12-07: T4 initial_overhaul_cost = 214579 x 2.00 = 429158
+max_overhaul_cost=429158 # special road bodies 2026-12-07: T4 max_overhaul_cost = 214579 x 2.00 = 429158
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-4
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-4
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -483,17 +475,16 @@ weight=5
 axle_load=6
 way_wear_factor=6328
 length=5
-cost=649995
-upgrade_cost=324997 # family recomputation: scammell1955trailer-5
-runningcost=6 # family recomputation: scammell1955trailer-5
-fixed_cost=352 # family recomputation: scammell1955trailer-5
-initial_overhaul_cost=214579 # family recomputation: scammell1955trailer-5
-max_overhaul_cost=214579 # family recomputation: scammell1955trailer-5
+cost=1202491 # special road bodies 2026-12-07: C2 cost = 649995 x 1.85 = 1202491
+runningcost=8 # special road bodies 2026-12-07: C2 runningcost = 8 (M=1.19 wear ramp)
+fixed_cost=1059 # special road bodies 2026-12-07: C2 fixed_cost = 1059 (add-on 707 raw, not a proportion of purchase price)
+initial_overhaul_cost=396971 # special road bodies 2026-12-07: C2 initial_overhaul_cost = 214579 x 1.85 = 396971
+max_overhaul_cost=396971 # special road bodies 2026-12-07: C2 max_overhaul_cost = 214579 x 1.85 = 396971
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-5
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-5
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=10 # special road bodies 2026-12-07: C2 max_running_cost = 10 (M=1.19 wear ramp)
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer-5
 intro_year=1955
 intro_month=2

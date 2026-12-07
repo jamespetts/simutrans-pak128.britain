@@ -28,7 +28,6 @@ axle_load=6
 way_wear_factor=7215
 length=4
 cost=1390827
-upgrade_cost=695413
 runningcost=11
 fixed_cost=722
 initial_overhaul_cost=69642
@@ -137,7 +136,6 @@ axle_load=6
 way_wear_factor=7215
 length=4
 cost=1390827
-upgrade_cost=695413
 runningcost=11
 fixed_cost=722
 initial_overhaul_cost=69642
@@ -216,17 +214,16 @@ weight=6.4
 axle_load=6
 way_wear_factor=7215
 length=4
-cost=545027
-upgrade_cost=272513
-runningcost=5
-fixed_cost=184
-initial_overhaul_cost=27251
-max_overhaul_cost=81754
+cost=1390827 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
+runningcost=11 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
+fixed_cost=722 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
+initial_overhaul_cost=69642 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
+max_overhaul_cost=208725 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=5
+max_running_cost=13 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=4
@@ -276,17 +273,16 @@ weight=6.4
 axle_load=6
 way_wear_factor=7215
 length=4
-cost=2061008
-upgrade_cost=1030504
-runningcost=17
-fixed_cost=1046
-initial_overhaul_cost=102949
-max_overhaul_cost=309050
+cost=1738534 # special road bodies 2026-12-07: R1 cost = 1390827 x 1.25 = 1738534
+runningcost=11 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
+fixed_cost=780 # special road bodies 2026-12-07: R1 fixed_cost = 780 (add-on 58 raw, not a proportion of purchase price)
+initial_overhaul_cost=71072 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 69642 x 1.020534 = 71072
+max_overhaul_cost=213011 # special road bodies 2026-12-07: R1 max_overhaul_cost = 208725 x 1.020534 = 213011
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=13 # A47 road asset-family unification 2026-12-07: aligned to SentinelSBulk
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=4
@@ -335,17 +331,16 @@ weight=6.4
 axle_load=6
 way_wear_factor=7215
 length=4
-cost=1917686
-upgrade_cost=958843
-runningcost=16
-fixed_cost=977
-initial_overhaul_cost=95884
-max_overhaul_cost=287653
+cost=1752442 # special road bodies 2026-12-07: L2 cost = 1390827 x 1.26 = 1752442
+runningcost=13 # special road bodies 2026-12-07: L2 runningcost = 13 (M=1.15 wear ramp)
+fixed_cost=991 # special road bodies 2026-12-07: L2 fixed_cost = 991 (add-on 269 raw, not a proportion of purchase price)
+initial_overhaul_cost=86232 # special road bodies 2026-12-07: L2 initial_overhaul_cost = 69642 x 1.238219 = 86232
+max_overhaul_cost=258447 # special road bodies 2026-12-07: L2 max_overhaul_cost = 208725 x 1.238219 = 258447
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=18
+max_running_cost=15 # special road bodies 2026-12-07: L2 max_running_cost = 15 (M=1.15 wear ramp)
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=4
@@ -397,12 +392,11 @@ weight=6.4
 axle_load=6
 way_wear_factor=7215
 length=4
-cost=1390827
-upgrade_cost=695413
+cost=1738534 # special road bodies 2026-12-07: T1 cost = 1390827 x 1.25 = 1738534
 runningcost=11
-fixed_cost=722
-initial_overhaul_cost=69642
-max_overhaul_cost=208725
+fixed_cost=890 # special road bodies 2026-12-07: T1 fixed_cost = 890 (add-on 168 raw, not a proportion of purchase price)
+initial_overhaul_cost=73790 # special road bodies 2026-12-07: T1 initial_overhaul_cost = 69642 x 1.059555 = 73790
+max_overhaul_cost=221156 # special road bodies 2026-12-07: T1 max_overhaul_cost = 208725 x 1.059555 = 221156
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.sentinel-s4-steam-wagon budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)

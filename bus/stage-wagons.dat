@@ -11,9 +11,8 @@ weight=1
 axle_load=1
 length=4
 cost=175620
-upgrade_cost=87810
 runningcost=0
-fixed_cost=362
+fixed_cost=1009 # horse upkeep 2026-12-07: 12.00 GBP1900/veh-yr = 1.50 x measured 8.00 (ESTIMATE, 4-8 horse stage wagon) / 0.01188936 = 1009
 initial_overhaul_cost=26242
 max_overhaul_cost=52686
 overhauls_before_max_cost=2
@@ -73,12 +72,11 @@ weight=1
 # Necessary to prohibit this vehicle from bridleways
 axle_load=1
 length=4
-cost=175620
-upgrade_cost=87810
+cost=201963 # special road bodies 2026-12-07: R0 cost = 175620 x 1.15 = 201963
 runningcost=0
-fixed_cost=362
-initial_overhaul_cost=26242
-max_overhaul_cost=52686
+fixed_cost=1051 # special road bodies 2026-12-07: R0 fixed_cost = 1051 (add-on 42 raw, not a proportion of purchase price)
+initial_overhaul_cost=30178 # special road bodies 2026-12-07: R0 initial_overhaul_cost = 26242 x 1.15 = 30178
+max_overhaul_cost=60589 # special road bodies 2026-12-07: R0 max_overhaul_cost = 52686 x 1.15 = 60589
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
@@ -135,12 +133,11 @@ weight=1
 # Necessary to prohibit this vehicle from bridleways
 axle_load=1
 length=4
-cost=637883
-upgrade_cost=318941
+cost=175620 # capital correction 2026-12-07: 87 GBP1900 x 2018.617 = 175620, matched to StageWagonPiece/Cool
 runningcost=0
-fixed_cost=1329
-initial_overhaul_cost=95682
-max_overhaul_cost=191365
+fixed_cost=1009 # horse upkeep 2026-12-07: 12.00 GBP1900/veh-yr inherited from the physically identical stage-wagon siblings => 1009 (ESTIMATE)
+initial_overhaul_cost=26242 # overhaul correction 2026-12-07: heavy-works event matched to StageWagonPiece/Cool at the same 87 GBP1900 capital
+max_overhaul_cost=52686 # overhaul correction 2026-12-07: heavy-works event matched to StageWagonPiece/Cool at the same 87 GBP1900 capital
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0

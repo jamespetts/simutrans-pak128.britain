@@ -30,20 +30,19 @@ weight=39.2 # weight: published OEW; fuel_ref_weight stays the separate fuel ref
 #length=8
 # £700,000 - £1,400,000 (1957) (according to Wikipedia)
 # £1.07m new (according to Flight magazine, as above)
-cost=492918030
-upgrade_cost=243154492
+cost=492918030 # bristol-britannia; unified capital; user direction 2026-12-07
 # Specific fuel consumption: 0.585lb/bhp/hr
-runningcost=0
-fixed_cost=4023714
-initial_overhaul_cost=12157725
-max_overhaul_cost=24315449
-overhauls_before_max_cost=4
-max_distance_between_overhauls=55197
+runningcost=205 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
+fixed_cost=124169 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
+initial_overhaul_cost=1952717 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
+max_overhaul_cost=3876289 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
+overhauls_before_max_cost=4 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
+max_distance_between_overhauls=55197 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+max_running_cost=244 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
 max_takeoffs=25000
-overhaul_month_tenths=8
+overhaul_month_tenths=8 # 4b. 1950s-60s Turboprop Airliner; absolute DMC, not a share of capital; user direction 2026-12-07
 intro_year=1957
 intro_month=2
 retire_year=1960
