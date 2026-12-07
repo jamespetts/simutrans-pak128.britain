@@ -1,7 +1,12 @@
-# Building staff, added 2026-11-29. staff[N] is the headcount for the whole
-# building, not per tile; wages come from config/staff.tab. Type 4 general
-# labourer; 12 workshop and maintenance; 13 signalling; 14 station and office.
-# Evidence and the per-type table: New/ai/staff-wages/building-staff.md.
+# Building staff, added 2026-11-29 and recalibrated 2026-12-07 for the depot/HQ
+# linkage (depots_allowed_with_hq_level = 1, 4, 10, 25, unlimited). staff[N] is
+# the simultaneous on-duty headcount for the whole building, not per tile; wages
+# come from config/staff.tab. Type 4 general labourer (cleaners/messengers);
+# 14 station and office (clerks); 17 foreman and supervisor (section heads and
+# working office manager); 18 manager and senior officer (company officers).
+# Evidence and derivations: New/ai/staff-wages/building-staff.md,
+# New/ai/cost-balancing/research-headquarters-2026-12-07.md and
+# New/ai/cost-balancing/hq-depot-linkage-targets-2026-12-07.csv.
 
 #-------------------------------------------------------------------------------
 #
@@ -11,18 +16,18 @@
 
 obj=building
 Name=HQ1-1750
-maintenance=328 # HQ upkeep 31.23 GBP1900/yr; research-headquarters-2026-12-07.md
-level=1 # HQ capital 9926 SC target; level=1; research-headquarters-2026-12-07.md
+maintenance=90 # HQ upkeep 8.52 GBP1900/yr (72 m2 GIA); research-headquarters-2026-12-07.md
+level=1 # HQ capital 2707 SC target; level=1 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=WLindley
 type=hq
 hq_level=0
-population_and_visitor_demand_capacity=4
-employment_capacity=22
-staff[4]=2
-staff[14]=16
-staff[17]=3
-staff[18]=1
-mail_demand=3
+population_and_visitor_demand_capacity=1
+employment_capacity=6 # HQ1-1750 6 on-duty heads for 2-4 depot tier
+staff[4]=1 # HQ1-1750 grade 4 support staff
+staff[14]=4 # HQ1-1750 grade 14 office clerks
+staff[17]=1 # HQ1-1750 grade 17 working manager
+staff[18]=0 # HQ1-1750 grade 18 senior officers (none)
+mail_demand=1
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40
@@ -54,18 +59,18 @@ BackImage[3][0][0][0][0][1]=headquarters-snow.0.7
 
 obj=building
 Name=HQ1-1840
-maintenance=328 # HQ upkeep 31.23 GBP1900/yr; research-headquarters-2026-12-07.md
-level=1 # HQ capital 9926 SC target; level=1; research-headquarters-2026-12-07.md
+maintenance=179 # HQ upkeep 17.03 GBP1900/yr (144 m2 GIA); research-headquarters-2026-12-07.md
+level=2 # HQ capital 5414 SC target; level=2 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=WLindley
 type=hq
 hq_level=0
-population_and_visitor_demand_capacity=4
-employment_capacity=22
-staff[4]=2
-staff[14]=16
-staff[17]=3
-staff[18]=1
-mail_demand=3
+population_and_visitor_demand_capacity=2
+employment_capacity=12 # HQ1-1840 12 on-duty heads for 2-4 depot tier
+staff[4]=1 # HQ1-1840 grade 4 support staff
+staff[14]=9 # HQ1-1840 grade 14 office clerks
+staff[17]=1 # HQ1-1840 grade 17 section head
+staff[18]=1 # HQ1-1840 grade 18 senior officer
+mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40
@@ -97,18 +102,18 @@ BackImage[3][0][0][0][0][1]=headquarters-snow.1.7
 
 obj=building
 Name=HQ1-1920
-maintenance=328 # HQ upkeep 31.23 GBP1900/yr; research-headquarters-2026-12-07.md
-level=1 # HQ capital 9926 SC target; level=1; research-headquarters-2026-12-07.md
+maintenance=179 # HQ upkeep 17.03 GBP1900/yr (144 m2 GIA); research-headquarters-2026-12-07.md
+level=2 # HQ capital 5414 SC target; level=2 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=WLindley
 type=hq
 hq_level=0
-population_and_visitor_demand_capacity=4
-employment_capacity=22
-staff[4]=2
-staff[14]=16
-staff[17]=3
-staff[18]=1
-mail_demand=3
+population_and_visitor_demand_capacity=2
+employment_capacity=12 # HQ1-1920 12 on-duty heads for 2-4 depot tier
+staff[4]=1 # HQ1-1920 grade 4 support staff
+staff[14]=9 # HQ1-1920 grade 14 office clerks
+staff[17]=1 # HQ1-1920 grade 17 section head
+staff[18]=1 # HQ1-1920 grade 18 senior officer
+mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40
@@ -136,18 +141,18 @@ BackImage[1][0][0][0][0][1]=headquarters-snow.2.5
 
 obj=building
 Name=HQ1-1955
-maintenance=298 # HQ upkeep 28.39 GBP1900/yr; research-headquarters-2026-12-07.md
-level=1 # HQ capital 9023 SC target; level=1; research-headquarters-2026-12-07.md
+maintenance=149 # HQ upkeep 14.19 GBP1900/yr (120 m2 GIA); research-headquarters-2026-12-07.md
+level=2 # HQ capital 4512 SC target; level=2 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=WLindley
 type=hq
 hq_level=0
-population_and_visitor_demand_capacity=4
-employment_capacity=20
-staff[4]=2
-staff[14]=14
-staff[17]=3
-staff[18]=1
-mail_demand=3
+population_and_visitor_demand_capacity=2
+employment_capacity=10 # HQ1-1955 10 on-duty heads for 2-4 depot tier
+staff[4]=1 # HQ1-1955 grade 4 support staff
+staff[14]=7 # HQ1-1955 grade 14 office clerks
+staff[17]=1 # HQ1-1955 grade 17 section head
+staff[18]=1 # HQ1-1955 grade 18 senior officer
+mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40
@@ -175,18 +180,18 @@ BackImage[1][0][0][0][0][1]=headquarters-snow.2.7
 
 obj=building
 Name=HQ2
-maintenance=1004 # HQ upkeep 95.51 GBP1900/yr; research-headquarters-2026-12-07.md
-level=2 # HQ capital 21656 SC target; level=2; research-headquarters-2026-12-07.md
+maintenance=753 # HQ upkeep 71.63 GBP1900/yr (432 m2 GIA); research-headquarters-2026-12-07.md
+level=6 # HQ capital 16242 SC target; level=6 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=James
 type=hq
 hq_level=1
-population_and_visitor_demand_capacity=8
-employment_capacity=48
-staff[4]=5
-staff[14]=36
-staff[17]=6
-staff[18]=1
-mail_demand=8
+population_and_visitor_demand_capacity=6
+employment_capacity=36 # HQ2 36 on-duty heads for 5-10 depot tier
+staff[4]=4 # HQ2 grade 4 support staff
+staff[14]=26 # HQ2 grade 14 office clerks
+staff[17]=5 # HQ2 grade 17 section heads
+staff[18]=1 # HQ2 grade 18 senior officer
+mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40
@@ -216,18 +221,18 @@ BackImage[3][0][0][0][0][1]=headquarters-snow.0.3
 
 obj=building
 Name=HQ3
-maintenance=2092 # HQ upkeep 198.97 GBP1900/yr; research-headquarters-2026-12-07.md
-level=4 # HQ capital 45116 SC target; level=4; research-headquarters-2026-12-07.md
+maintenance=1883 # HQ upkeep 179.07 GBP1900/yr (1080 m2 GIA); research-headquarters-2026-12-07.md
+level=16 # HQ capital 40604 SC target; level=16 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=Kieron
 type=hq
 hq_level=2
-population_and_visitor_demand_capacity=16
-employment_capacity=100
-staff[4]=10
-staff[14]=75
-staff[17]=14
-staff[18]=1
-mail_demand=18
+population_and_visitor_demand_capacity=15
+employment_capacity=90 # HQ3 90 on-duty heads for 11-25 depot tier
+staff[4]=9 # HQ3 grade 4 support staff
+staff[14]=66 # HQ3 grade 14 office clerks
+staff[17]=13 # HQ3 grade 17 section heads
+staff[18]=2 # HQ3 grade 18 senior officers
+mail_demand=16
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40
@@ -257,18 +262,18 @@ BackImage[3][0][0][0][0][1]=headquarters-snow.1.3
 
 obj=building
 Name=HQ4
-maintenance=3765 # HQ upkeep 358.15 GBP1900/yr; research-headquarters-2026-12-07.md
-level=8 # HQ capital 81209 SC target; level=8; research-headquarters-2026-12-07.md
+maintenance=4184 # HQ upkeep 397.94 GBP1900/yr (2400 m2 GIA); research-headquarters-2026-12-07.md
+level=36 # HQ capital 90232 SC target; level=36 at 2500 SC/level; research-headquarters-2026-12-07.md
 copyright=Kieron
 type=hq
 hq_level=3
-population_and_visitor_demand_capacity=32
-employment_capacity=180
-staff[4]=18
-staff[14]=136
-staff[17]=24
-staff[18]=2
-mail_demand=32
+population_and_visitor_demand_capacity=35
+employment_capacity=200 # HQ4 200 on-duty heads for 26+ unlimited depot tier
+staff[4]=20 # HQ4 grade 4 support staff
+staff[14]=148 # HQ4 grade 14 office clerks
+staff[17]=28 # HQ4 grade 17 section heads
+staff[18]=4 # HQ4 grade 18 senior officers
+mail_demand=36
 class_proportion[0]=0
 class_proportion[1]=10
 class_proportion[2]=40

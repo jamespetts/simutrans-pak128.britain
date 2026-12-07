@@ -878,9 +878,30 @@ cost_multiply_remove_field=40000
 cost_found_city=5000000
 cost_multiply_found_industry=500000
 # Multiplied by headquarters "level": the .dat level field, not hq_level.
-# 2026-12-07: HQ1, HQ2, HQ3 and HQ4 use level 1, 2, 4 and 8 respectively; see
-# New/ai/cost-balancing/research-headquarters-2026-12-07.md.
-cost_multiply_headquarter=10000
+# 2026-12-07: reduced from 10000 to 2500 so integer level values (1, 2, 2, 2, 6,
+# 16, 36 across HQ1-1750..HQ4) match the 12.0 m2 GIA/head x GBP1900 14.90/m2
+# office capital rate after resizing HQ headcounts for the depot/HQ linkage; see
+# New/ai/cost-balancing/research-headquarters-2026-12-07.md and
+# New/ai/cost-balancing/hq-depot-linkage-targets-2026-12-07.csv.
+cost_multiply_headquarter=2500
+
+# Maximum number of depots a company may own at each headquarters level.
+# Level 0 is no headquarters; level 1 is HQ1 (hq_level=0 in CompanyHeadquarters.dat),
+# level 2 is HQ2, level 3 is HQ3 and level 4 is HQ4. Reading stops at the first
+# "unlimited" value. Calibrated with the HQ staff complements (6-12, 36, 90, 200
+# on-duty heads) so that central headquarters wages replicate British transport
+# administrative overhead (General Charges, ~5-9% of working expenses) across
+# company sizes:
+#   Level 0 (no HQ): 1 depot  (administration handled in the depot office)
+#   Level 1 (HQ1):   4 depots (2-4 depots; small multi-site / local company)
+#   Level 2 (HQ2):   10 depots (5-10 depots; medium regional operator)
+#   Level 3 (HQ3):   25 depots (11-25 depots; large regional operator)
+#   Level 4 (HQ4):   unlimited (26+ depots; national / multi-regional operator)
+depots_allowed_with_hq_level[0]=1
+depots_allowed_with_hq_level[1]=4
+depots_allowed_with_hq_level[2]=10
+depots_allowed_with_hq_level[3]=25
+depots_allowed_with_hq_level[4]=unlimited
 
 # Forge cost settings
 # 
