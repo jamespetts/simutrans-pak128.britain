@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: New ex-15 working tree @ bf648f05b plus the 2026-12-06 building-class pass and the
-  signalbox fixed-variable pass, 2026-12-06
+verified: New ex-15 working tree @ bf648f05b plus the 2026-12-06 building-class pass, the
+  signalbox fixed-variable pass and the 2026-12-07 roadsign capital unit pass, 2026-12-07
 ---
 # Building-class cost pass: signalling, stations and depots (2026-12-06)
 
@@ -33,14 +33,20 @@ are in [../evidence-standards.md](../evidence-standards.md) and [../claim-tags.m
   At `meters_per_tile = 125` the factor is 0.125. Signals, signalboxes and station buildings are
   scaled. Depots are unscaled.
 - **`.dat` conversion**: scaled object `cost = GBP 1900 x 2018.6167`; unscaled object
-  `cost = GBP 1900 x 252.3`. The exact scaled factor is `1 / (0.396311 x 0.00125)`.
+  `cost = GBP 1900 x 252.3`. The exact scaled factor is `1 / (0.396311 x 0.00125)`. An
+  `Obj=roadsign` `cost` is in whole Simucredits, because `roadsign_writer_t::write_obj` stores it
+  multiplied by 100, so a roadsign takes `GBP 1900 x 20.186`; see
+  [roadsign-capital-unit-error-2026-12-06](roadsign-capital-unit-error-2026-12-06.md).
 
 ## The root causes
 
-**Signals (issue 177) are correct.** A colour-light signal with `cost=191769` is
-`191769 x 0.125 = 23971` Simucents, displayed as 239.71 SC at 1900 and GBP 95.00 real. The
-`1,917.69` in the issue is `.dat / 100`, which omits both the 0.125 descriptor scale and the
-0.396311 capital rate; the two omissions are the 20.19 ratio. The signal values are unchanged.
+**Signals (issue 177) carried a unit error.** `roadsign_writer_t::write_obj` stores `cost` and
+`signal_upgrade_cost` multiplied by 100, so a roadsign `.dat` price is in whole Simucredits. The
+conversion used 2018.6167 `.dat` per GBP, the factor for a writer that stores the value unchanged,
+so every lineside capital value was 100 times its target. The correction is the record in
+[roadsign-capital-unit-error-2026-12-06](roadsign-capital-unit-error-2026-12-06.md); the `.dat`
+and engine-price columns in the cross-check table below carry the corrected values. The GBP and
+maintenance columns are unchanged.
 
 **Signalboxes (issue 178) had two defects.** First, `measured_infra.signalbox_rate` treated the
 whole GBP 2,000,000 Euston power box, 488 routes at 1965, as the price of every modern signalling
@@ -62,11 +68,11 @@ and mail extensions used a passenger-place rate for a goods or mail capacity. Th
 rates were already 1900 values but three of them used the wrong index year: 1950 for 1954 and 1955,
 and 1914 for 1915.
 
-**Lineside maintenance had drifted from the applied capital.** A marker board with `cost=4037`
-carried `maintenance=421`, a beacon with `cost=40372` carried `maintenance=1262`, and a sign with
-`cost=4,037` carried `maintenance=3`. The board and beacon used the colour-light or semaphore
-apparatus rate; the sign used 0.03 GBP a year against a stated GBP 3. The maintenance now follows
-the applied class capital.
+**Lineside maintenance had drifted from the applied capital.** A marker board of GBP 2 and a
+beacon of GBP 20 carried the colour-light or semaphore apparatus maintenance, and a sign carried
+GBP 0.03 a year against a stated GBP 3. The maintenance now follows the applied class capital:
+GBP 5 a year for a semaphore, GBP 15 for an incandescent colour light, GBP 1.10 for an LED or a
+passive balise, and 1.5 per cent of capital for an unpowered board or sign.
 
 ## The applied values
 
@@ -130,10 +136,10 @@ The check reads the applied `.dat` values and converts them at 1900. The arithme
 
 | Object | `.dat` | in-game SC at 1900 | real GBP 1900 | GBP a unit | maintenance a year |
 |---|---:|---:|---:|---:|---:|
-| Semaphore signal | 46,428 | 58.03 | 23.00 | 23.00 | 5.01 |
-| Automatic semaphore | 191,769 | 239.71 | 95.00 | 95.00 | 5.01 |
-| Colour-light signal | 191,769 | 239.71 | 95.00 | 95.00 | 15.00 |
-| ETCS beacon | 40,372 | 50.47 | 20.00 | 20.00 | 1.11 |
+| Semaphore signal | 464 | 58.00 | 23.00 | 23.00 | 5.01 |
+| Automatic semaphore | 1,918 | 239.75 | 95.00 | 95.00 | 5.01 |
+| Colour-light signal | 1,918 | 239.75 | 95.00 | 95.00 | 15.00 |
+| ETCS beacon | 404 | 50.50 | 20.00 | 20.00 | 1.11 |
 | Mechanical signalbox, 6 levers | 407,761 | 509.70 | 202.00 | 33.67 a post | 6.43 |
 | Mechanical signalbox, 20 levers | 1,360,548 | 1,700.68 | 674.00 | 33.70 a post | 6.43 |
 | Power signalbox, 56 routes | 68,025,364 | 85,031.71 | 33,699.00 | 601.77 a post | 1,089.91 |

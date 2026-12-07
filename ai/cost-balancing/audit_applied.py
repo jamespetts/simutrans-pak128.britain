@@ -11,6 +11,8 @@ SCALED = 2018.6167
 UNSCALED = 252.3
 SCALED_MAINT = 0.01188936
 UNSCALED_MAINT = 0.00792622
+# Roadsign capital is in whole Simucredits: the writer multiplies the `.dat` value by 100.
+ROADSIGN_FACTOR = SCALED / 100.0
 
 
 def sections(folder):
@@ -45,15 +47,25 @@ def main() -> int:
         if name not in index:
             continue
         cost, maint, fn = index[name]
-        scaled = r['obj_type'] in ('signal', 'signalbox', 'station', 'other', 'way-object',
-                                   'bridge', 'tunnel', 'way', 'pier')
-        # Piers and ways have their own unit handling; skip the capital check there.
+        # Capital is compared `.dat` to `.dat`: capital_dat is the target in the object's own
+        # `.dat` unit and the pass writes it unchanged. Piers and ways have their own unit
+        # handling; skip the capital check there.
         if r['capital_dat'] and cost is not None and r['obj_type'] in (
                 'signal', 'signalbox', 'station', 'other', 'depot'):
-            factor = SCALED if r['obj_type'] != 'depot' else UNSCALED
             expected = float(r['capital_dat'])
             if expected and abs(cost - expected) / expected > 0.02:
                 bad_cost.append((name, r['obj_type'], cost, expected, fn))
+            # Independent unit check for roadsigns: the writer multiplies the `.dat` price by
+            # 100, so the `.dat` value must be GBP 1900 x 20.186, not x 2,018.6. This catches
+            # both a `.dat` and a CSV written with the scaled factor, which would agree with
+            # each other. See roadsign-capital-unit-error-2026-12-06.md.
+            gbp = float(r['capital_gbp']) if r['capital_gbp'] else 0.0
+            roadsign = r['obj_type'] == 'signal' or (
+                r['obj_type'] == 'other' and r['class_'] == 'roadsigns')
+            if roadsign and gbp:
+                roadsign_expected = gbp * ROADSIGN_FACTOR
+                if abs(cost - roadsign_expected) / roadsign_expected > 0.02:
+                    bad_cost.append((name, 'roadsign-unit', cost, roadsign_expected, fn))
         if r['maint_gbp_yr'] and maint is not None and r['obj_type'] in (
                 'signal', 'signalbox', 'station', 'other', 'depot'):
             factor = SCALED_MAINT if r['obj_type'] != 'depot' else UNSCALED_MAINT * 12

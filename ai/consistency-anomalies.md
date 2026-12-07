@@ -3,7 +3,9 @@ status: draft
 verified: New working tree @ 2e423538d plus the 2026-12-05 traction cost sweep, the fuel-duty
   series correction, the multiple-unit traction premium, the electric locomotive maintenance
   rebase and the Class 88 bi-mode conversion, 2026-12-05; the signalbox, station, depot and
-  lineside-maintenance pass, 2026-12-06; the signalbox fixed-variable pass, 2026-12-06
+  lineside-maintenance pass, 2026-12-06; the signalbox fixed-variable pass, 2026-12-06;
+  the roadsign capital unit pass,
+  2026-12-07
 ---
 # Open consistency anomalies
 
@@ -61,7 +63,7 @@ value wrong is a new anomaly, not a fix.
 | A32 | The rebated gas-oil series held 18 units (1d per gallon) from 1933 through 1968. Gas oil was duty-free in 1947-1960 and paid 2d in 1961-1966 and 2.2d in 1967-1968 | four series (rail, narrow gauge, marine, diesel air); every diesel vehicle that operates in 1947-1968 | local, statutory series error; the hold was labelled but not sourced | closed 2026-12-05: the steps from HC Deb 22 April 1947, HC Deb 17 April 1961 and Finance Act 1967 s.1(3)(b) applied; the validator tests 1933, 1947, 1961, 1967 and 1969 |
 | A33 | `BR-Class88` was electric-only although the class is a dual-mode electric/diesel locomotive; the diesel mode, its auxiliary, range and per-mode catenary constraint were absent | one locomotive | local, missing traction mode | closed 2026-12-05 `[USER-DIRECTION:2026-12-05]` under the amended vehicle-addition path: field semantics, build/load and functional check; the range is the operator's 805 km; the range/tank gap is the accepted engine residual, of which the Class 99 is the reference case |
 | A34 | The seven modern signalboxes carried the whole GBP 2m 488-route Euston box price as the price of one object, although each controls 25-175 signals; every signalbox row also used the `infrastructure` deflator instead of `buildings` | 21 signalbox objects | local, class-value scope and deflator series | closed 2026-12-06: `cost = capacity x` the buildings-deflated rate (GBP 33.708 a lever at 1909, GBP 601.762 a route at 1965) applied to 18 files; power and modern maintenance already `capacity x GBP 28`, mechanical keep GBP 6; evidence 0 errors, field semantics 0 live errors, build and `MAP-GEN: PASS` |
-| A35 | A lineside colour-light signal was reported at 1,917.69 against a class value of 95 | one reading of `ways/signals.dat` | not an anomaly: `.dat`/100 is not an engine price | closed 2026-12-06 as not an anomaly; the in-game 1900 price is 239.71 SC, GBP 95.00 real; worked example in [cost-balancing/research-signal-lineside-prices](cost-balancing/research-signal-lineside-prices.md) |
+| A35 | Lineside roadsign capital was 100 times the GBP target: `roadsign_writer_t::write_obj` stores `cost` and `signal_upgrade_cost` multiplied by 100, so a roadsign `.dat` price is in whole Simucredits, while the conversion used the 2018.6 `.dat`-per-GBP factor of an object whose writer stores the value unchanged | 210 signal, sign, beacon and gate objects in 7 files | local, unit conversion; the engine applies the data as written | closed 2026-12-07: 420 values re-encoded at 20.186 `.dat` per GBP, GBP targets and maintenance unchanged; evidence 0 errors, field semantics 0 live errors, `ways.pak` stores 191,800 Simucents for the colour-light class, `MAP-GEN: PASS`; record in [cost-balancing/roadsign-capital-unit-error-2026-12-06](cost-balancing/roadsign-capital-unit-error-2026-12-06.md) |
 | A36 | The Westinghouse early signalboxes and the 1905 TCB cabin are power boxes, but the `signalbox_rate` name test sends them to the mechanical lever rate and the basis string says "1909 mechanical installation" | 4 objects: `westinghouse-early-signalbox-large`, `westinghouse-early-signalbox-small`, `westinghouse-lms-box`, `underground-signal-cabin-tcb` | local, classification gap; no measured 1902-34 power-box capital rate | open; the mechanical rate is a stated fallback; the next check is a measured pre-1951 power-box capital figure |
 | A37 | Mechanical signalbox maintenance is GBP 6 a year for every box, the Spetisbury 9-lever whole-box figure, while capital is per lever; a 4-lever box and a 28-lever box carry the same maintenance | 11 mechanical objects | local, measured whole-box figure applied to a capacity-varying class | open; the current value is the measured whole-box figure, and the next check is a per-lever apparatus maintenance figure or a second measured box |
 | A38 | `measured_infra.to1900()` defaulted to the `infrastructure` series; `station_rate` and the depot rates are building-class objects, so their non-1900 sources were deflated with the wrong series; the depot family rates also used the wrong index year for three families | station and bus-stop rows whose source year is not 1900, and all 27 depots | fundamental for those classes; boundary proved to exclude ways, signals, roadsigns, bridges, tunnels, piers, way objects and the signalboxes corrected by A34 | closed 2026-12-06 by the building-class pass: stations and depots rebuilt on source-year `buildings`; applied values and cross-check in [cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md) |
@@ -533,26 +535,33 @@ fixed-share limitation and the applied values are a lower bound. The cross-check
 depots and signals is in
 [cost-balancing/building-class-pass-2026-12-06](cost-balancing/building-class-pass-2026-12-06.md).
 
-## A35 — Lineside signal price is not `.dat`/100
+## A35 — Lineside roadsign capital was 100 times the GBP target
 
-Issue 177 reported a colour-light signal at 1,917.69 against the class value of GBP 95. The
-1,917.69 is `cost=191769` divided by 100. A `roadsign_desc_t` is a scaled descriptor: the engine
-price is `191769 x 125/1000 = 23971` Simucents, displayed as 239.71 SC at 1900 and GBP 95.00 real
-1900. At 2026 the `infrastructure` index 9,255 gives 22,185.28 SC, or GBP 8,792.27 real. The 20.19
-ratio between `.dat`/100 and the real 1900 value is `8 x 2.5233`: the descriptor scale and the
-capital rate. The signal values are correct, and the worked example is in
-[cost-balancing/research-signal-lineside-prices](cost-balancing/research-signal-lineside-prices.md)
-"Reading an applied price in game".
+Game issue 715 reported a colour-light signal at about GBP 1,000,000 in 1995 money and an
+automatic semaphore at 24,929.97 Simucredits in 1910. The semaphore object carried
+`cost=191769`. `roadsign_writer_t::write_obj` stores `cost x 100` in Simucents, so the engine
+price is `.dat x 100 x 0.125 x index / 100` Simucents. At the 1910 index of 104 that is
+24,929.97 Simucredits, which is the reported figure: the engine applied the data as written.
 
-The concurrent report of a signal post above GBP 1m in game is not reproducible from the current
-`ways/signals.dat`. The highest railway signal is the early colour-light at `cost=242234`, which is
-28,022 SC at the 2026 `infrastructure` index. The 2026-11-29 pass carried the all-in Kent Coast
-rate `cost=4535832` on every colour-light signal; that is 524,700 SC at 2026 and exceeds GBP 1m at
-`meters_per_tile = 1000`. The 2026-11-30 lineside pass replaced the all-in value with the lineside
-values above.
+The 1,917.69 in the issue is `cost / 100`, the whole-credit `.dat` value at the 1900 index of
+100; it is a reading of the file, not an engine price. The reporter's expected 1,994.39 is
+1,917.69 raised by the 1910 index, so the engine price was 12.5 times the expectation, and the
+real GBP value was 100 times the GBP 95 class target.
 
-`signal_upgrade_cost` is outside this finding. The lineside pass sets it equal to `cost` for every
-roadsign, a convention with no measurement; the field quantity and the replacing evidence are in
+The correction re-encoded all 210 roadsign `cost` and `signal_upgrade_cost` values at 20.186
+`.dat` per GBP 1900. After the correction the automatic semaphore stores `cost=1918` and prices
+at 249.34 Simucredits in 1910; the colour-light stores `cost=1918` and prices at 239.75
+Simucredits, GBP 95.02 real, at 1900. The engine price chain, the applied values, the conversion
+code and the gates are in
+[cost-balancing/roadsign-capital-unit-error-2026-12-06](cost-balancing/roadsign-capital-unit-error-2026-12-06.md).
+
+The earlier report of a signal post above GBP 1m in game is the same defect. The early
+colour-light carried `cost=242234` before the correction and now carries `cost=2422`, which is
+302.75 Simucredits at 1900 and 28,019.51 at the 2026 index of 9,255.
+
+`signal_upgrade_cost` shares the `.dat` credit unit and was re-encoded with `cost`. The pakset
+sets it equal to `cost` for every roadsign, a convention with no measurement; the field quantity
+and the replacing evidence are in
 [cost-balancing/research-signal-lineside-prices](cost-balancing/research-signal-lineside-prices.md)
 "Terms and field quantities".
 

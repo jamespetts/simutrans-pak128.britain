@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New working tree, 2026-12-06
+verified: New working tree, 2026-12-07
 ---
 # Research report: lineside signal, beacon, sign and crossing-gate prices, separated from the signalling system
 
@@ -257,15 +257,16 @@ installation on multi-track, Mr Adamson, same discussion).
 
 ## Target-row summary for a later pass
 
-Values are real 1900 GBP per object, the `cost` field quantity. The conversion to `.dat` units
-for scaled objects is GBP x 2,018.6 (`PER_OBJECT_SCALED` in
-`New/ai/cost-balancing/measured_infra.py`). The in-game figure is a further conversion; the
-worked example is in "Reading an applied price in game" below.
+Values are real 1900 GBP per object, the `cost` field quantity. The conversion to `.dat` units for
+a roadsign is GBP x 20.186: `roadsign_writer_t::write_obj` stores `cost x 100` Simucents, so the
+`.dat` price is in whole Simucredits. The conversion code is `PER_OBJECT_ROADSIGN` in
+`New/ai/cost-balancing/measured_infra.py`. The in-game figure is a further conversion; the worked
+example is in "Reading an applied price in game" below.
 
 | Class | Matching objects (from `New/ai/cost-balancing/measured-infrastructure.csv`) | Field | Value | Band | Grade | Method | Confidence |
 |---|---|---|---|---|---|---|---|
-| Semaphore, simple post | `sp-semaphore-*`, `uq-semaphore-*`, `ib-semaphore-*`, `lq-semaphore-*` (simple), `vane-signal-*`, `flag-signal` | cost | 23 | 20-30 | MEASURED | measured | high |
-| Semaphore, complete automatic | `automatic-semaphore-*`, `electro-pneumatic-tunnel-signal-*` | cost | 95 | 85-110 | MEASURED | measured | high |
+| Semaphore, simple post | `sp-semaphore-*`, `uq-semaphore-*`, `ib-semaphore-*`, `lq-semaphore-*` (simple), `vane-signal-*`, `vane-station-signal-*`, `flag-signal`, `underground-mechanical-*`, `electro-pneumatic-tunnel-signal-stop*`, `electro-pneumatic-tunnel-signal-distant` | cost | 23 | 20-30 | MEASURED | measured | high |
+| Semaphore, complete automatic | `automatic-semaphore-*` | cost | 95 | 85-110 | MEASURED | measured | high |
 | Early colour-light signal | colour-light objects with introduction before 1945 | cost | 120 | 95-150 | ESTIMATE | interpolated | very low |
 | Conventional colour-light signal | `*-colour-light-*` (non-LED), `speed-signal-*`, `tvm-shunt-entry-marker*` | cost | 95 | 55-140 | DERIVED | derived | medium |
 | LED / modern signal | `*-colour-light-led-*` | cost | 95 | 55-140 | DERIVED | derived | medium |
@@ -277,36 +278,45 @@ worked example is in "Reading an applied price in game" below.
 
 ## Reading an applied price in game
 
-The class values in this report are real 1900 GBP. The `.dat` value is not the in-game price, and
-`.dat` divided by 100 is not a price in any unit. Three conversions sit between the two:
+The class values in this report are real 1900 GBP. Four conversions sit between the class value
+and the in-game price:
 
-1. `roadsign_desc_t` is a scaled descriptor: `roadsign_t::set_scale` calls
-   `obj_desc_transport_infrastructure_t::set_scale`, which sets
-   `price = base_cost x meters_per_tile / 1000`. At `meters_per_tile = 125`, the engine price is
-   `.dat x 0.125` Simucents.
-2. The display divides Simucents by 100 to show Simucredits (SC).
-3. One SC at 1900 is GBP 0.396311 for capital values; the engine applies the `infrastructure`
-   price index on top at the current game year.
+1. `roadsign_writer_t::write_obj` stores `cost x 100` in Simucents, so the `.dat` `cost` is in
+   whole Simucredits and the stored base price is `.dat x 100` Simucents.
+2. `roadsign_desc_t` is a scaled descriptor: `roadsign_t::set_scale` calls
+   `obj_desc_transport_related_t::set_scale`, which sets
+   `price = base_cost x meters_per_tile / 1000`, rounded half up. At `meters_per_tile = 125`,
+   the engine price is `.dat x 12.5` Simucents.
+3. The display divides Simucents by 100 to show Simucredits, so the displayed price is
+   `.dat x 0.125` Simucredits at the 1900 index of 100.
+4. One Simucredit at 1900 is GBP 0.396311 for capital values; the engine applies the
+   `infrastructure` price index on top at the current game year.
 
-The worked example for a conventional colour-light signal, `cost=191769`:
+The worked example for a conventional colour-light signal, `cost=1918`:
 
 | Quantity | Value |
 |---|---|
-| `.dat` `cost` | 191,769 |
-| engine `price` | 23,971 Simucents per object |
-| displayed at 1900 | 239.71 SC |
-| real 1900 | GBP 95.00 |
-| displayed at 2026, `infrastructure` index 9,255 | 22,185.28 SC |
-| real 2026 | GBP 8,792.27 |
+| `.dat` `cost` | 1,918 |
+| stored base price | 191,800 Simucents per object |
+| engine `price` at 1900 | 23,975 Simucents |
+| displayed at 1900 | 239.75 Simucredits |
+| real 1900 | GBP 95.02 |
+| displayed at 2026, `infrastructure` index 9,255 | 22,188.86 Simucredits |
+| real 2026 | GBP 8,793.69 |
 
-`.dat / 100 = 1,917.69` omits the 0.125 descriptor scale and the 0.396311 capital rate. The two
-omissions multiply to 8 x 2.5233 = 20.19, the ratio between `.dat / 100` and the real 1900 value.
-The same arithmetic applies to `Obj=building` objects with `type=signalbox`: after the 2026-12-06
-capacity and series correction, `signalboxes/signalling-centre.dat` carries `cost=91104209`, which
-is 113,880.26 SC at 1900, GBP 45,132 real 1900, and 8,153,827 SC at the 1989 `buildings` index.
+`.dat / 100 = 19.18` is the whole-credit `.dat` value at the 1900 index of 100, before the
+descriptor scale. The engine display is 12.5 times that value, and each Simucredit is 2.5233
+times a 1900 pound, so the `.dat / 100` reading is 4.9539 times too small as a pound figure.
 
-Use the workbook's `In-game SC @1900` column (column M of the type sheets) or the table in
-[conversion-chains](../conversion-chains.md); `.dat / 100` is not a check on any price.
+The same arithmetic applies to `Obj=building` objects with `type=signalbox`: those writers store
+`cost` in Simucents without the x 100, so `signalboxes/signalling-centre.dat` carries
+`cost=91104209`, which is 113,880.26 Simucredits at 1900, GBP 45,132 real 1900, and 8,153,827
+Simucredits at the 1989 `buildings` index.
+
+Use the workbook's `In-game SC @1900` column (columns L and M of the type sheets) or the table in
+[conversion-chains](../conversion-chains.md); `.dat / 100` is not a check on any price. The
+applied values and the correction are in
+[roadsign-capital-unit-error-2026-12-06](roadsign-capital-unit-error-2026-12-06.md).
 
 ## Sources
 

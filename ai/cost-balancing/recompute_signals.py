@@ -29,8 +29,12 @@ HERE = Path(__file__).resolve().parent
 NEW = HERE.parents[1]
 CAP = NEW / 'cost-balancing-capital.xlsx'
 
-# GBP 1900 per object -> .dat units. The same factor as the cost pass.
-COST_FACTOR = 1.0 / (0.00125 * 0.396311)
+# GBP 1900 per object -> .dat units. A roadsign `.dat` `cost` and `signal_upgrade_cost` are
+# in whole Simucredits: `roadsign_writer_t::write_obj` multiplies both by 100 before the
+# descriptor scale (`descriptor/writer/roadsign_writer.cc`). The factor is therefore
+# 1 / (0.00125 x 0.396311 x 100) = 20.186, not the 2,018.6 of a scaled object whose writer
+# stores the value unchanged. See roadsign-capital-unit-error-2026-12-06.md.
+COST_FACTOR = 1.0 / (0.00125 * 0.396311 * 100)
 
 CLASSES = {
     'simple-semaphore': dict(
@@ -41,7 +45,8 @@ CLASSES = {
         basis=('Simple semaphore post, arm, lamp and wire: GBP 16.65-33.35 in 1912 '
                '(GBP 15.42-30.88 in 1900); midpoint GBP 23. Lineside object only.'),
         scope='sp-semaphore-*, uq-semaphore-*, ib-semaphore-*, lq-semaphore-* (simple), '
-              'vane-signal-*, flag-signal',
+              'vane-signal-*, vane-station-signal-*, flag-signal, underground-mechanical-*, '
+              'electro-pneumatic-tunnel-signal-stop*, electro-pneumatic-tunnel-signal-distant',
     ),
     'automatic-semaphore': dict(
         gbp=95, low=85, high=110, grade='MEASURED', method='measured',
@@ -50,7 +55,7 @@ CLASSES = {
                 'research-signal-lineside-prices'),
         basis=('Complete automatic semaphore signal: GBP 97-100 in 1909 (GBP 94-97 in '
                '1900). The workbook previously gave this class the simple-post GBP 23.'),
-        scope='automatic-semaphore-*, electro-pneumatic-tunnel-signal-*',
+        scope='automatic-semaphore-*',
     ),
     'early-colour-light': dict(
         gbp=120, low=95, high=150, grade='ESTIMATE', method='interpolated',
@@ -202,9 +207,19 @@ def classify(d):
         return 'colour-light'
     if 'speed-signal' in low:
         return 'colour-light'
+    if 'electro-pneumatic' in low and 'choose' not in low:
+        # The class table's original scope placed the electro-pneumatic tunnel signal with
+        # the automatic semaphore, but the 2026-12-06 pass applied the simple-post rate to
+        # the stop and distant objects. That value is retained; the class question and the
+        # `-choose` variant, which the class order prices as a small sign, are recorded as
+        # open in roadsign-capital-unit-error-2026-12-06.md.
+        return 'simple-semaphore'
     if 'semaphore' in low:
-        if 'automatic' in low or 'electro-pneumatic' in low:
-            return 'automatic-semaphore'
+        return 'automatic-semaphore' if 'automatic' in low else 'simple-semaphore'
+    if 'mechanical' in low or low.startswith('vane-'):
+        # Underground mechanical and vane station signals: simple-post class.
+        return 'simple-semaphore'
+    if 'vane-signal' in low or 'flag-signal' in low:
         return 'simple-semaphore'
     if 'vane-signal' in low or 'flag-signal' in low:
         return 'simple-semaphore'
@@ -247,7 +262,9 @@ def main() -> int:
                 'dat_file': d['dat_file'], 'base_name': d['name'], 'obj': 'roadsign',
                 'field': field, 'value': new,
                 'grade': rule['grade'], 'basis': rule['basis'], 'source': rule['source'],
-                'conversion': 'GBP 1900 x %.3f = .dat cost' % COST_FACTOR,
+                'conversion': ('GBP 1900 x %.3f = .dat cost, where the roadsign writer multiplies '
+                               'the .dat value by 100 to store Simucents, so the .dat cost is in '
+                               'whole Simucredits' % COST_FACTOR),
                 'method': rule['method'], 'confidence': rule['confidence'],
                 'anchor': 'fleet-average', 'anchor_years': rule['years'],
                 'class': 'rail-lineside-' + cls, 'class_scope': rule['scope'],

@@ -326,8 +326,8 @@ def families(row):
         return Fam(FAC_WAY_KM, '$B$15', FAC_WAY_MONTH, '$B$17', None, None,
                    'infrastructure', 'per km (length-based)')
     if obj in ('roadsign', 'signal'):
-        return Fam(FAC_SCALED, '$B$12', FAC_BLD_MONTH, '$B$18', None, None,
-                   'infrastructure', 'per object (scaled)')
+        return Fam(FAC_SCALED * 100, ROADSIGN_FACTOR_CELL, FAC_BLD_MONTH, '$B$18', None, None,
+                   'infrastructure', 'per object (roadsign .dat is whole Simucredits)')
     if 'depot' in folder or 'depot' in name or 'headquarter' in name or 'hq' in name:
         return Fam(FAC_UNSCALED, '$B$16', FAC_UNSC_MONTH, '$B$19', None, None,
                    'buildings', 'per object (unscaled)')
@@ -424,7 +424,7 @@ PARAM_ROWS = [
     ('BASE_METERS_PER_TILE', BASE_MPT, 'ENGINE SETTING. base_meters_per_tile = 1000.'),
     ('BASE_BITS_PER_MONTH', BASE_BITS, 'ENGINE SETTING. base_bits_per_month = 18.'),
     ('FACTOR_SCALED', '=B8/1000/100', 'Scaled object: .dat -> SC (price = .dat x mpt/1000, display /100). '
-                                      'Stations, signalboxes, signals, industries, vehicles.'),
+                                      'Stations, signalboxes, industries, vehicles.'),
     ('FACTOR_MONTH', '=2^(B9-B11)/INT(B10/B8)', 'calc_adjusted_monthly_figure: 2^(bits-18) / INT(base_mpt/mpt) = 2 here.'),
     ('FACTOR_VEHICLE_MONTH', '=B12*B13', 'Vehicle fixed_cost -> SC per game month (.dat x 0.0025 at 125/22).'),
     ('FACTOR_WAY_KM', '=B8/1000*8/100', 'Way/tunnel/bridge/way-object -> SC per km (the tile factor cancels: 0.01 at any mpt).'),
@@ -434,6 +434,14 @@ PARAM_ROWS = [
     ('FACTOR_UNSCALED_MONTH', '=B16*B13', 'Unscaled object maintenance -> SC per object per month (0.02 at 125/22).'),
     ('MILES_TO_KM', 1.609344, 'Convert GBP per mile to GBP per km by dividing by this'),
 ]
+
+# The forge keys are written after PARAM_ROWS, so the roadsign factor goes after them and
+# does not move any existing Params row. `Obj=roadsign` capital is in whole Simucredits:
+# roadsign_writer_t::write_obj multiplies `cost` and `signal_upgrade_cost` by 100 before
+# the descriptor scale (descriptor/writer/roadsign_writer.cc).
+FORGE_KEYS = ('track', 'road', 'water', 'tram', 'narrowgauge', 'maglev', 'monorail', 'air')
+ROADSIGN_FACTOR_ROW = len(PARAM_ROWS) + 2 + len(FORGE_KEYS)
+ROADSIGN_FACTOR_CELL = '$B$%d' % ROADSIGN_FACTOR_ROW
 
 def write_params_sheet(wb):
     ws = wb.create_sheet('Params')
@@ -450,7 +458,7 @@ def write_params_sheet(wb):
         'air': '1,500,000-2,250,000', 'monorail': '90,000-125,000', 'maglev': '90,000-125,000',
     }
     r = len(PARAM_ROWS) + 2
-    for key in ('track', 'road', 'water', 'tram', 'narrowgauge', 'maglev', 'monorail', 'air'):
+    for key in FORGE_KEYS:
         if key in FORGE:
             ws.cell(r, 1, 'FORGE_' + key.upper()).font = LABEL_FONT
             if key == 'water':
@@ -482,6 +490,17 @@ def write_params_sheet(wb):
             ws.cell(r, 2, value)
             ws.cell(r, 3, note).alignment = WRAP
             r += 1
+    # Roadsign capital is in whole Simucredits, so its .dat -> SC factor is 100 times the
+    # scaled-object factor. Written after the forge rows so no existing Params row moves.
+    assert r == ROADSIGN_FACTOR_ROW
+    ws.cell(r, 1, 'FACTOR_ROADSIGN').font = LABEL_FONT
+    ws.cell(r, 2, '=B12*100')
+    ws.cell(r, 3, 'Roadsign (signal, sign, beacon, gate) capital: .dat -> SC (.dat x 0.125 at 125 '
+                  'm/tile). roadsign_writer_t::write_obj multiplies `cost` and '
+                  '`signal_upgrade_cost` by 100 to store Simucents, so a roadsign `.dat` price '
+                  'is in whole Simucredits. Maintenance is not multiplied by 100 and uses '
+                  'FACTOR_BUILDING_MONTH.').alignment = WRAP
+    r += 1
     ws.column_dimensions['A'].width = 30
     ws.column_dimensions['B'].width = 12
     ws.column_dimensions['C'].width = 110
@@ -523,6 +542,9 @@ def write_readme(wb, title, extra_lines):
         '      way maintenance   .dat x 0.02    x index/100  per km per month',
         '      building cost     .dat x 0.00125 x index/100',
         '      building maint.   .dat x 0.0025  x index/100  per month',
+        '      roadsign cost     .dat x 0.125   x index/100  (the roadsign writer multiplies the',
+        '                        .dat cost by 100 to store Simucents, so the .dat price is in',
+        '                        whole Simucredits; FACTOR_ROADSIGN = FACTOR_SCALED x 100)',
         '6. THE INDEX IS A TYPE INDEX, NOT ALWAYS general. A historical price must be brought to 1900',
         '   with the same series the engine applies to that object. Using general for everything',
         '   mismatches the .dat basis wherever the series diverge: by 2026 vehicle purchase is 0.90x',

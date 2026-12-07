@@ -13,6 +13,11 @@ verified: none
   `[CODE New master @ e36ec2321]`
 - Signalboxes are `Obj=building` objects with `type=signalbox`, not roadsign objects; see
   [public-buildings](buildings/public-buildings.md). `[CODE New master @ e36ec2321]`
+- `cost` and `signal_upgrade_cost` are in whole Simucredits: `roadsign_writer_t::write_obj`
+  multiplies both by 100 before the descriptor scale. The conversion to real 1900 GBP, the
+  applied values and the verification are in
+  [cost-balancing/roadsign-capital-unit-error-2026-12-06](../cost-balancing/roadsign-capital-unit-error-2026-12-06.md).
+  `[CODE simutrans-extended ex-15 @ d61933558f]`
 
 ## Planned sections
 

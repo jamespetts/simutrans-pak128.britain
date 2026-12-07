@@ -11,8 +11,11 @@ the object: `infrastructure` for ways, signals, roadsigns, bridges, tunnels, pie
 objects, and `buildings` for signalboxes. Comparing a nominal 1819 figure with a nominal 2005
 figure without deflating is the same class of error as taking the price from the `.dat`: it makes
 the comparison meaningless across eras. Station, signalbox and depot callers pass `buildings`; the
-lineside signal and roadsign callers use the applied `recompute_signals.py` class values. The
-pass record is `New/ai/cost-balancing/building-class-pass-2026-12-06.md`.
+lineside signal and roadsign callers use the applied `recompute_signals.py` class values. A
+roadsign `.dat` price is in whole Simucredits, so its per-object factor is `PER_OBJECT_ROADSIGN`,
+one hundredth of the scaled factor. The pass record is
+`New/ai/cost-balancing/building-class-pass-2026-12-06.md`; the roadsign unit correction is
+`New/ai/cost-balancing/roadsign-capital-unit-error-2026-12-06.md`.
 
 Attributes (`material`, `level`, `capacity`, `rail_weight`, `working_method`) come from
 `infrastructure-features.csv`; they are specifications, not prices.
@@ -37,8 +40,16 @@ OUT = os.path.join(HERE, 'measured-infrastructure.csv')
 # Real 1900 GBP to .dat units, from New/ai/infrastructure-base-costs.md:
 #   linear object   .dat = GBP per km x 252.3          (a tile is 125 m; 8 tiles to the km)
 #   scaled object   .dat = GBP per object x 2,019
+#
+# `Obj=roadsign` capital is the exception. `roadsign_writer_t::write_obj` multiplies both
+# `cost` and `signal_upgrade_cost` by 100 before the descriptor scale, so a roadsign `.dat`
+# price is in whole Simucredits, not in Simucents. The correct per-object factor is
+# 2,018.6 / 100 = 20.186. `maintenance` is not multiplied by 100 and keeps the scaled factor.
+# The defect and its correction are recorded in
+# New/ai/cost-balancing/roadsign-capital-unit-error-2026-12-06.md.
 PER_KM = 252.3
 PER_OBJECT_SCALED = 2018.6
+PER_OBJECT_ROADSIGN = PER_OBJECT_SCALED / 100.0
 PER_OBJECT_UNSCALED = 252.3
 
 _idx = {}
@@ -712,12 +723,12 @@ def capital(row):
     if t == 'signal':
         gbp = lineside_gbp(row)
         if gbp is not None:
-            return gbp * PER_OBJECT_SCALED, gbp, (
+            return gbp * PER_OBJECT_ROADSIGN, gbp, (
                 'lineside signal class from recompute_signals.py: the signal object is the post, '
                 'arm or head, lamp, mechanism, cable share and installation; the general '
                 'signalling infrastructure is in the signalbox (decision 2026-11-24)')
         gbp, basis = signal_rate(row)
-        return (None, None, basis) if gbp is None else (gbp * PER_OBJECT_SCALED, gbp, basis)
+        return (None, None, basis) if gbp is None else (gbp * PER_OBJECT_ROADSIGN, gbp, basis)
     if t in ('station', 'signalbox'):
         f = {'station': station_rate, 'signalbox': signalbox_rate}[t]
         gbp, basis = f(row)
@@ -774,12 +785,12 @@ def capital(row):
         if row.get('class') == 'roadsigns':
             gbp = lineside_gbp(row)
             if gbp is not None:
-                return gbp * PER_OBJECT_SCALED, gbp, (
+                return gbp * PER_OBJECT_ROADSIGN, gbp, (
                     'lineside sign or gate class from recompute_signals.py: the apparatus and its '
                     'installation only')
             gbp, basis = roadsign_rate(row)
             gbp = round(gbp)
-            return gbp * PER_OBJECT_SCALED, gbp, basis
+            return gbp * PER_OBJECT_ROADSIGN, gbp, basis
         return None, None, 'piers are bridge substructure; a single share cannot represent the measured 16-82%, so they stay unpriced'
     return None, None, 'no measured rate for this object type'
 

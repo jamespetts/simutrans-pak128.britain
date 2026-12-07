@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 working tree, 2026-11-29; New ex-15 @ e01f6b504
-  (cost-pass-2026-11-29), 2026-11-29
+verified: simutrans-extended ex-15 working tree, 2026-11-29; New ex-15 @ e01f6b504 plus the
+  2026-12-07 roadsign capital unit pass (working tree), 2026-12-07
 ---
 # Conversion chains
 
@@ -38,8 +38,9 @@ the factor, and the result is 1900 pounds.
 |---|---|---|---|---|---|---|
 | Way, bridge, tunnel, way-object **capital** | `.dat` `cost`, per tile | × 0.125, then × 8 tiles per km | capital | no | **0.00396311 per km** | verified |
 | Way, bridge, **maintenance** | `.dat` `maintenance`, per tile per month | × 0.125, then × 8 per km | capital | **yes** | **0.00792622 per km per month** | verified |
-| Scaled per-object **capital** (stations, platforms, signalboxes, signals) | `.dat` `cost` | × 0.125 | capital | no | **0.00049539 per object** | verified |
-| Scaled per-object **maintenance** | `.dat` `maintenance` | × 0.125 | capital | **yes** | **0.00099078 per object per month** | inferred |
+| Scaled per-object **capital** (stations, platforms, signalboxes) | `.dat` `cost` | × 0.125 | capital | no | **0.00049539 per object** | verified |
+| Roadsign **capital** (signals, signs, beacons, gates) | `.dat` `cost` | the writer stores `.dat × 100` Simucents, then × 0.125 | capital | no | **0.04953888 per object** (20.186 `.dat` per GBP 1900) | verified |
+| Scaled per-object **maintenance** (including signals) | `.dat` `maintenance` | × 0.125 | capital | **yes** | **0.00099078 per object per month** | inferred |
 | Unscaled object **capital** (depots, headquarters, city buildings) | `.dat` `cost` | none | capital | no | **0.00396311 per object** | verified |
 | Unscaled object **maintenance** | `.dat` `maintenance` | none | capital | **yes** | **0.00792622 per object per month** | inferred |
 | Vehicle **purchase** | `.dat` `cost` | × 0.125 (object scale) | capital | no | **0.00049539 per vehicle** | verified |

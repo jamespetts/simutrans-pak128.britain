@@ -1,7 +1,8 @@
 ---
 status: draft
 verified: New working tree @ 75ff24008, 2026-12-02; the engine definitions read at
-  simutrans-extended ex-15 @ e11022f203 plus working tree, 2026-12-02
+  simutrans-extended ex-15 @ e11022f203 plus working tree, 2026-12-02; the roadsign cost unit
+  added from simutrans-extended ex-15 @ d61933558f, 2026-12-07
 ---
 # Evidence standards for balancing data
 
@@ -254,7 +255,7 @@ added before it is researched.
 | `power` | vehicle | Published rated output of the traction equipment: the motor rating for an electric vehicle, the engine rating for a diesel, petrol or gas vehicle, and the measured rail figure for steam. The `.dat` value is the published number. `gear` and the output ratios are transmission-loss model parameters, set so the effective at-rail/at-wheel power matches the published at-rail/at-wheel figure. Steam is measured at the rail and uses `gear=100`. | Kilowatts. | `descriptor/vehicle_desc.h`; [objects/vehicle-fields](objects/vehicle-fields.md); user direction 2026-12-04 |
 | `weight` | vehicle | Tare (light) mass of the vehicle, without payload or fuel. | Tonnes in the `.dat` (read as kilogrammes by the engine). | `descriptor/reader/vehicle_reader.cc` |
 | `replenishment_seconds` | vehicle | Dwell at a range stop, including every part of the replenishment event the engine keeps with the same vehicle. | Seconds. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
-| `cost` | vehicle, way, building, etc. | Purchase or construction price of the object itself, excluding crew, fuel and station staff. | Raw cost; the cost scope is in [cost-balancing-register](cost-balancing-register.md). | [vehicle-cost-model](vehicle-cost-model.md) |
+| `cost` | vehicle, way, building, etc. | Purchase or construction price of the object itself, excluding crew, fuel and station staff. | Raw cost; the cost scope is in [cost-balancing-register](cost-balancing-register.md). An `Obj=roadsign` cost is in whole Simucredits, because `roadsign_writer_t::write_obj` stores it multiplied by 100; see [cost-balancing/roadsign-capital-unit-error-2026-12-06](cost-balancing/roadsign-capital-unit-error-2026-12-06.md). | [vehicle-cost-model](vehicle-cost-model.md) |
 | `fixed_cost` | vehicle | Monthly standing cost of the object itself. | Raw cost per game month. | [vehicle-cost-model](vehicle-cost-model.md) |
 | `runningcost` | vehicle | Per-kilometre cost of the object itself at the start of the overhaul cycle. | Raw cost per km. | [vehicle-cost-model](vehicle-cost-model.md) |
 

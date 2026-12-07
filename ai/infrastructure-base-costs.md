@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-28; simutrans-extended ex-15 @ 22cc3af plus the
-  2026-11-28 working tree
+verified: New ex-15 working tree, 2026-11-28; the per-object roadsign exception and the engine
+  price chain added from simutrans-extended ex-15 @ d61933558f, 2026-12-07
 ---
 # Infrastructure base costs
 
@@ -55,6 +55,12 @@ For per-object classes the same factor applies once the engine scale is used ins
 count: a scaled one-tile object is `.dat` × 0.125 ÷ 100 × 0.396311 = `.dat` × 0.00049539, and an
 unscaled object is `.dat` ÷ 100 × 0.396311 = `.dat` × 0.00396311.
 
+A roadsign object is the exception. `roadsign_writer_t::write_obj` stores `cost` and
+`signal_upgrade_cost` multiplied by 100, so a roadsign `.dat` price is in whole Simucredits:
+`.dat` × 0.125 × 0.396311 = `.dat` × 0.04953888, and GBP 1900 × 20.186 gives the `.dat` value.
+The applied values and the engine references are in
+[cost-balancing/roadsign-capital-unit-error-2026-12-06](cost-balancing/roadsign-capital-unit-error-2026-12-06.md).
+
 **Worked check.** `wssr` has `cost=55000`, so a kilometre costs 55,000 × 0.00396311 = **£218**.
 The measured permanent-way-only cost is £1,300-1,900 a kilometre, so the way capital in the
 present files is **three to nine times too low**, not a few times too high.
@@ -99,7 +105,8 @@ changed.
   `meters_per_tile`. Changing the setting from 125 to another value leaves these prices unchanged.
 - **Per-object classes.** Station buildings, platforms, signalboxes and signals carry `set_scale`
   but have no compensating tile count, so their price in game is proportional to
-  `meters_per_tile`. At 125 m a signal costs `.dat × 0.125`; at 250 m it would cost twice as much.
+  `meters_per_tile`. At 125 m a signal costs `.dat × 0.125` Simucredits, because a roadsign `.dat`
+  price is in whole Simucredits; at 250 m it would cost twice as much.
   **Changing `meters_per_tile` therefore rescales every building, platform and signal price in
   proportion, and leaves every per-kilometre price alone.** Any future change to the setting must
   be accompanied by a rebalancing of the per-object family.
