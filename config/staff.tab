@@ -4,367 +4,266 @@
 # calc_adjusted_monthly_figure (x2 at bits_per_month=22, meters_per_tile=125), and
 # interpolates linearly between the listed years, clamping at both ends.
 #
-# Basis (2026-11-23 v2): nominal annual wages in OLD pence (240 to the pound).
-# staff[N] value = annual old pence x 10/3.
-# Grades 0-6 are the land grades; 7-9 the sea grades and 10-11 the air grades, added in v4
-# (2026-11-23). Grade 20 is the van driver land grade, added in v6 (2026-12-03); its basis
-# and sources are in the v6 block at the end of this file. The sea and air basis and sources
-# are in the v4 block.
-# Derivation: 1 old penny = 80 Simucents; annual / 12 = monthly Simucents; the engine's
-# monthly factor doubles the charge, so store half: 80/12/2 = 10/3.
-# The stored value must include this conversion: without it the engine charges 3/10 of
-# the annual figure. Each grade has its own line.
+# Basis: nominal annual gross pay in OLD pence (240 to the pound).
+# staff[N] value = annual old pence x 10/3 (= annual GBP x 800).
+# Derivation: 1 old penny = 80 Simucents; annual / 12 = monthly Simucents; the
+# engine's monthly factor doubles the charge, so store half: 80/12/2 = 10/3.
+# Stored value x 3/10 / 240 (= stored / 800) recovers annual pounds sterling.
+#
+# Grade index map (22 grades, 0-21):
+#   0  Train driver                  11 Cabin crew
+#   1  Locomotive fireman            12 Workshop and maintenance staff
+#   2  Train guard                   13 Junior signaller
+#   3  Carriage attendant            14 Station and office staff (clerks)
+#   4  General labourer              15 Senior signaller
+#   5  Tram/bus driver               16 Signalling supervisor
+#   6  Tram/bus conductor            17 Foreman and supervisor
+#   7  Ship's officer                18 Operational manager
+#   8  Ship's ratings                19 Signaller (medium mechanical box)
+#   9  Ship's catering staff         20 Van driver
+#  10  Flight crew                   21 Senior manager and company officer
 #
 # Sources (full register and measured tables: New/ai/staff-wages.md and its children):
 # - 1710-1911 general labourer: Williamson (1982) via Alan Stanier, "Relative Value of
 #   Sums of Money" (archived 2011).
+# - 1879-1914 railway clerks, stationmasters and officers: Cassell's Family Magazine
+#   (1879); Alan A. Jackson, RCHS Journal 183 (Nov 2002); Anthony McMahon, The Railway
+#   Clerks' Association 1919-1939 (Open University PhD, 1993), citing Bagwell (1968).
 # - 1906-1907 grades: Board of Trade, Report of an Enquiry ... IV. Public Utility
 #   Services in 1906 (Cd. 5196); VII. Railway Service in 1907 (Cd. 6053), in the
 #   Fifteenth Abstract of Labour Statistics (Cd. 6514, 1913).
-# - 1914-1961 standard time rates: Hansard, HC Deb 2 February 1962, vol. 652,
-#   cols. 132-138W; 20 June 1922 (vol. 155, col. 1049); 30 July 1925 (vol. 187,
-#   cols. 671-3W).
-# - 1962-1968: Department of Employment and Productivity, British Labour Statistics:
-#   Historical Abstract 1886-1968 (1971), Table 50, applied to each grade's 1961
-#   differential.
-# - 1946 and 1885-1922 grades: Simutrans forum topic 6521 (see staff-wages.md S12).
-# - 1980-1995: ONS adhoc 005457, New Earnings Survey, Table 86 (full-time men on adult
-#   rates, mean gross weekly earnings excluding those whose pay was affected by
-#   absence). Years read: 1980, 1982, 1985, 1988, 1990, 1992, 1995. Locomotive
-#   drivers and motormen 115.20 / 151.70 / 191.70 / 248.50 / - / - / 386.90; bus and
-#   coach drivers 117.40 / 143.60 / 171.70 / 191.40 / 216.40 / 234.70 / 243.50;
-#   general labourers 94.00 / 113.10 / 134.00 / 166.30, then other building and civil
-#   engineering labourers 205.90 / 233.80 / 250.20; rail transport inspectors,
-#   supervisors and guards 323.50 in 1995.
-# - 1999-2026: ONS Annual Survey of Hours and Earnings, Table 14.7a annual gross pay,
-#   all employees, median, UK (1999-2016 from the ONS 4-digit occupational timeseries,
-#   adhoc 006334; 2017-2026 from the annual Table 14.7a releases).
-#
-# Method: measured points are listed; the unmeasured years (1981, 1983-84, 1986-87,
-# 1989, 1991, 1993-94, 1996-98) are filled by the engine's interpolation between them.
-# No rail driver row was published in 1990 or 1992, so the driver is interpolated
-# 1988-1995. 1999-2026 is measured annually. 2030-2050 holds 2026 real pay and rises
-# with the general index in prices.tab (16281 in 2026). The measured/derived/estimated
-# status of every point is in New/ai/staff-wages/reconstruction.md and
-# New/ai/staff-wages/post-1980.md.
-#
-# 2026-11-23 v2: the 1980 anchor was replaced. The previous figures (driver 142.77,
-# bus driver 99.94, labourer 85.66 a week) were of unverified provenance and did not
-# match the New Earnings Survey. The labourer is now ASHE elementary construction
-# occupations, not farm workers. Every stored value converts back to the intended
-# annual figure (stored x 3/10 / 240 = annual pounds).
-# 2026-11-23 v3: the 1980-1999 constant-rate bridge was replaced by the measured NES
-# years 1982, 1985, 1988, 1990, 1992 and 1995; see staff-wages/post-1980.md section 3.
+# - 1914-1961 standard time rates: Hansard, HC Deb 1 August 1919 (vol. 118, cc. 2436-7W);
+#   20 June 1922 (vol. 155, col. 1049); 30 July 1925 (vol. 187, cols. 671-3W);
+#   3 February 1955 (vol. 536, col. 1347-8); 2 February 1962 (vol. 652, cols. 132-138W);
+#   L&YR Clerical Classification circular (23 February 1920); NUR April 1938 signalman
+#   ladder; British Railways, Facts and Figures about British Railways (1958, p. 5).
+# - 1956-1968: Department of Employment and Productivity, British Labour Statistics:
+#   Historical Abstract 1886-1968 (1971), Table 50 (BR wages and workshop earnings).
+# - 1963-1978 senior officers and boards: Hansard 13 Feb 1963 (vol. 671), 10 Nov 1970
+#   (vol. 806), 27 Feb 1978 (vol. 945); Review Body on Top Salaries Report No. 10
+#   (Cmnd. 7253, April 1978).
+# - 1930-1969 airships and early civil aviation: Hansard 6 Nov 1930 (vol. 244, R.101
+#   awards under Treasury Warrant of 17 Jan 1919), 8 Jul 1954 (vol. 529, NJC pilots),
+#   31 Mar 1969 (vol. 781, BOAC captains); Historic Croydon Airport (1924 Imperial
+#   Airways pilots, 1930s Silver Wing stewards); 1946 BSAA air hostess; 1965 BOAC.
+# - 1970-1995: ONS adhoc 005457, New Earnings Survey, Table 86 (full-time men on adult
+#   rates, mean gross weekly earnings excluding pay affected by absence) and Table 87
+#   (full-time women); Hansard 27 Nov 1970 (catering), 18 Jun 1975 (Signalman A-F),
+#   12 Jul 1994 (1993 NES signalmen).
+# - 1999-2026: ONS Annual Survey of Hours and Earnings (ASHE), Table 14.7a annual gross
+#   pay, UK (1999-2016 ONS 4-digit timeseries adhoc 006334; 2017-2026 annual releases);
+#   ORR / Incomes Data Research, Review of rail industry employment costs (October 2022)
+#   used as rail-specific cross-check for signallers, catering, operational and senior
+#   management.
+# - 2030-2050: hold 2026 real pay constant and rise with the general index in
+#   config/prices.tab (16281 in 2026 to 27224 in 2050).
 
-# Train/engine driver. 1907 40s; 1914 40s6d; 1920 97s; 1922-1930 81s; 1940 91s;
+# ---------------------------------------------------------------------------
+# Land vehicle crew grades (0-6, 20).
+
+# Train/engine driver (0). 1907 40s; 1914 40s6d; 1920 97s; 1922-1930 81s; 1940 91s;
 # 1950 131s; 1961 240s (Hansard 1962); 1962-1968 1961 differential x Table 50;
-# 1980-1995 NES locomotive drivers and motormen, GBP 115.20 / 151.70 / 191.70 /
-# 248.50 / 386.90 a week (1980, 1982, 1985, 1988, 1995; no rail row in 1990 or
-# 1992); 1999-2026 ASHE 882/3514/8231 median; 2026-2050 real projection.
+# 1980-1995 NES locomotive drivers and motormen; 1999-2026 ASHE 882/3514/8231 median.
 staff[0]=1710,23067,1755,24900,1797,30110,1810,52730,1835,47150,1850,53797,1851,53793,1861,53013,1871,61730,1881,67053,1891,75213,1901,82680,1907,83200,1914,84240,1920,201760,1922,168480,1925,168480,1930,168480,1940,189280,1950,272480,1961,499200,1962,523897,1964,578577,1966,733807,1968,772613,1980,4792320,1982,6310720,1985,7974720,1988,10337600,1995,16095040,1999,20445600,2000,22672800,2001,23452533,2002,24232267,2003,25012000,2004,26396000,2005,26243200,2006,28248800,2007,29312800,2008,30810400,2009,32269600,2010,32952000,2011,34021600,2012,35662400,2013,37365600,2014,38364000,2015,39870400,2016,39773600,2017,42198400,2018,42648800,2019,44881600,2020,44436800,2021,47224800,2022,47088800,2023,51056000,2024,51088800,2025,60956160,2026,59098880,2030,66503936,2035,73426211,2040,81063583,2045,89506798,2050,98821197
 
-# Fireman. 1907 23s9d, 0.594 of driver; 1962-1968 1961 differential x Table 50;
-# 1980-2026 0.594 of driver, held for heritage steam (no fireman grade after 1968).
-# The 0.594 ratio is the 1907 measured differential; it is an assumption after 1930.
+# Locomotive fireman (1). 1907 23s9d, 0.594 of driver; 1962-1968 1961 differential x
+# Table 50; 1980-2026 0.594 of driver, held for heritage steam.
 staff[1]=1710,12763,1755,13777,1797,16660,1810,29177,1835,26090,1850,29767,1851,29767,1861,29333,1871,34157,1881,37103,1891,41620,1907,49400,1914,50040,1920,119847,1922,100077,1925,100077,1930,100077,1940,112433,1950,161853,1961,296523,1962,311193,1964,343673,1966,435880,1968,458930,1980,2846638,1982,3748568,1985,4736984,1988,6140534,1995,9560454,1999,12144686,2000,13467643,2001,13930805,2002,14393966,2003,14857128,2004,15679224,2005,15588461,2006,16779787,2007,17411803,2008,18301378,2009,19168142,2010,19573488,2011,20208830,2012,21183466,2013,22195166,2014,22788216,2015,23683018,2016,23625518,2017,25065850,2018,25333387,2019,26659670,2020,26395459,2021,28051531,2022,27970747,2023,30327264,2024,30346747,2025,36207959,2026,35104735,2030,39503338,2035,43615169,2040,48151768,2045,53167038,2050,58699791
 
-# Guards. 1907 passenger guard 27s8d, 0.69 of driver; 1962-1968 1961 differential x
-# Table 50; 1980-1988 0.780 of driver (the measured 1999 ASHE guard/driver ratio);
-# 1995 NES rail transport inspectors, supervisors and guards GBP 323.50 a week;
+# Train guard (2). 1907 passenger guard 27s8d, 0.69 of driver; 1962-1968 1961
+# differential x Table 50; 1980-1988 0.780 of driver (1999 ASHE guard/driver ratio);
+# 1995 NES rail transport inspectors, supervisors and guards GBP 323.50/wk;
 # 1999-2026 ASHE rail travel assistants 881/6215/6214 median.
 staff[2]=1710,10610,1755,11453,1797,13850,1810,24257,1835,21690,1850,24747,1851,24747,1861,24387,1871,28397,1881,30847,1891,34600,1907,57547,1914,58127,1920,139213,1922,116250,1925,116250,1930,116250,1940,130603,1950,188010,1961,344447,1962,361487,1964,399217,1966,506323,1968,533100,1980,3736236,1982,4920026,1985,6217330,1988,8059502,1995,13457600,1999,15940000,2000,17032000,2001,16829200,2002,16626400,2003,16845200,2004,17064000,2005,17062400,2006,17028000,2007,18370400,2008,20510400,2009,21617600,2010,20981600,2011,22512000,2012,23626400,2013,23576800,2014,24488800,2015,25673600,2016,24708000,2017,26308800,2018,27148800,2019,28990400,2020,27433600,2021,26562400,2022,28422400,2023,28556000,2024,32538400,2025,36217520,2026,38543760,2030,43373271,2035,47887917,2040,52868942,2045,58375532,2050,64450299
 
-# Carriage attendants (buffet, TPO, etc.). 1896 dining-car staff GBP 65 a year each;
-# 1907-2026 0.65 of driver (the 1896-1907 attendant/driver ratio). No attendant-
-# specific official series exists after 1896; this is the least-supported line.
-staff[3]=1750,16467,1800,23607,1839,32540,1850,35587,1896,52000,1907,54080,1914,54757,1920,131143,1922,109513,1925,109513,1930,109513,1940,123033,1950,177113,1961,324480,1962,340533,1964,376077,1966,476973,1968,502200,1980,3115008,1982,4101968,1985,5183568,1988,6719440,1995,10461776,1999,13289640,2000,14737320,2001,15244147,2002,15750973,2003,16257800,2004,17157400,2005,17058080,2006,18361720,2007,19053320,2008,20026760,2009,20975240,2010,21418800,2011,22114040,2012,23180560,2013,24287640,2014,24936600,2015,25915760,2016,25852840,2017,27428960,2018,27721720,2019,29173040,2020,28883920,2021,30696120,2022,30607720,2023,33186400,2024,33207720,2025,39621504,2026,38414272,2030,43227558,2035,47727037,2040,52691329,2045,58179419,2050,64233778
+# Carriage attendant (3): dining, buffet and Pullman car staff (TPO sorting staff
+# are assigned to staff[14]). 1896 LNWR dining car GBP 65/yr; 1907-1968 0.98 x general labourer
+# (consistent with 1896 GBP 65 and 1970-1980 NES catering ratios); 1970 NES catering
+# trades manual men GBP 18 12s/wk (Hansard 27 Nov 1970); 1975 and 1980 NES Table 86
+# Group X catering/personal service GBP 46.90 and GBP 93.80/wk; 1995 NES Table 86+87
+# 621 waiters sample-weighted FT mean GBP 160.11/wk (GBP 8,326/yr); 1999-2026 ASHE
+# Table 14.7a full-time median 621/9223/9273/9263 waiters and kitchen/catering
+# assistants (GBP 24,950 in 2026; cross-checked by ORR 2021 TOC on-board catering
+# median basic GBP 24,076).
+staff[3]=1750,16467,1800,23607,1839,32540,1850,35587,1896,52000,1907,56436,1914,54527,1920,152201,1930,106846,1940,122644,1946,171226,1950,217430,1961,388315,1968,600998,1970,773760,1975,1951040,1980,3902080,1995,6660661,1999,6608000,2000,6677600,2001,7295200,2002,7856000,2003,8353600,2004,8599200,2005,9063200,2006,9383200,2007,9794400,2008,9975200,2009,9915200,2010,10214400,2011,9617600,2012,9944000,2013,10482400,2014,10015200,2015,10671200,2016,11140800,2019,13400800,2020,13940000,2026,19959600,2030,22460526,2035,24798402,2040,27377789,2045,30229336,2050,33375109
 
-# General labourer. Williamson 1710-1911; 1946 platelayer 84s; 1950 local authority
-# labourer 106s8d; 1961 190s6d; 1962-1968 1961 differential x Table 50; 1980-1988
-# NES general labourers GBP 94.00 / 113.10 / 134.00 / 166.30 a week, then 1990-1995
-# other building and civil engineering labourers 205.90 / 233.80 / 250.20;
-# 1999-2026 ASHE elementary construction occupations (929/9129/9120).
+# General labourer (4). Williamson 1710-1911; 1914-1961 local authority labourer
+# (Hansard 1962) and 1946 platelayer 84s; 1962-1968 1961 differential x Table 50;
+# 1980-1988 NES general labourers, 1990-1995 building/civil engineering labourers;
+# 1999-2026 ASHE elementary construction occupations (929/9129/9120/9129).
 staff[4]=1710,15377,1737,16120,1755,16600,1781,18503,1797,20073,1805,29497,1810,35153,1815,35153,1819,33393,1827,34920,1835,31433,1851,35863,1861,35343,1871,41153,1881,44703,1891,50143,1901,55120,1911,59233,1914,55640,1920,155307,1930,109027,1940,125147,1946,174720,1950,221867,1961,396240,1962,415843,1964,459247,1966,582460,1968,613263,1980,3910400,1982,4704960,1985,5574400,1988,6918080,1990,8565440,1992,9726080,1995,10408320,1999,11253600,2000,11588000,2001,12409600,2002,13336000,2003,13666400,2004,13600800,2005,13570400,2006,13540000,2007,13848000,2008,14408000,2009,14732800,2010,14396800,2011,14880800,2012,16061600,2013,16528000,2014,16343200,2015,16118400,2016,16426400,2017,17220800,2018,16705600,2019,17767200,2020,18784800,2021,17154400,2022,17940800,2023,19360000,2024,20018400,2025,21277440,2026,22140160,2030,24914309,2035,27507595,2040,30368777,2045,33531851,2050,37021296
 
-# Tram/bus driver. 1906 31s7d; 1914 31s1d; 1920 73s11d; 1925 59s2d; 1930 60s4d;
-# 1940 73s; 1950 116s1d; 1961 205s11d (Hansard 1962); 1962-1968 1961 differential x
-# Table 50; 1980-1995 NES bus and coach drivers GBP 117.40 / 143.60 / 171.70 /
-# 191.40 / 216.40 / 234.70 / 243.50 a week (1980, 1982, 1985, 1988, 1990, 1992,
-# 1995); 1999-2026 ASHE 873/8213/8212 median; 2026-2050 real projection.
+# Tram/bus driver (5). 1906 31s7d; 1914-1961 Hansard 1962; 1962-1968 1961 differential
+# x Table 50; 1980-1995 NES bus and coach drivers; 1999-2026 ASHE 873/8213/8212 median.
 staff[5]=1750,24700,1800,35410,1839,48810,1850,53380,1890,62400,1906,65693,1914,64613,1920,153747,1925,123067,1930,125493,1940,151840,1950,241453,1961,428307,1962,449493,1964,496413,1966,629597,1968,662890,1980,4883840,1982,5973760,1985,7142720,1988,7962240,1990,9002240,1992,9763520,1995,10129600,1999,10712800,2000,11169600,2001,11758400,2002,11846400,2003,12572800,2004,13356800,2005,13984800,2006,14564000,2007,15655200,2008,16308000,2009,16417600,2010,16952800,2011,17250400,2012,17443200,2013,17994400,2014,17345600,2015,18386400,2016,18535200,2017,19038400,2018,19544000,2019,20161600,2020,20260000,2021,19012800,2022,20968000,2023,23511200,2024,25635200,2025,26999200,2026,27143600,2030,30544678,2035,33724018,2040,37231796,2045,41109692,2050,45387714
 
-# Tram/bus conductor. 1906 29s; 1914 27s10d; 1920 70s7d; 1925 54s4d; 1930 57s1d;
-# 1940 69s10d; 1950 112s3d; 1961 200s9d (Hansard 1962); 1962-1968 1961 differential
-# x Table 50; 1980 NES bus conductors GBP 104.60 a week, 0.891 of the bus driver;
-# the 0.891 ratio is held 1980-2050 (the 1982 NES figure, 83 in sample, is not used;
-# no conductor grade survives in ASHE).
+# Tram/bus conductor (6). 1906 29s; 1914-1961 Hansard 1962; 1962-1968 1961 differential
+# x Table 50; 1980 NES bus conductors GBP 104.60/wk, 0.891 of bus driver held 1980-2050.
 staff[6]=1750,16467,1800,23607,1839,32540,1850,35587,1890,41600,1900,58240,1906,60320,1914,57893,1920,146813,1925,113220,1930,118733,1940,145253,1950,233480,1961,417560,1962,438217,1964,483957,1966,613800,1968,646260,1980,4351360,1982,5322620,1985,6364164,1988,7094356,1990,8020996,1992,8699296,1995,9025474,1999,9544795,2000,9951790,2001,10476394,2002,10554799,2003,11202001,2004,11900522,2005,12460052,2006,12976102,2007,13948330,2008,14529956,2009,14627606,2010,15104454,2011,15369607,2012,15541386,2013,16032489,2014,15454427,2015,16381750,2016,16514326,2017,16962663,2018,17413138,2019,17963402,2020,18051073,2021,16939854,2022,18681881,2023,20947798,2024,22840221,2025,24055505,2026,24184161,2030,27214423,2035,30047124,2040,33172452,2045,36627545,2050,40439138
 
 # ---------------------------------------------------------------------------
-# 2026-11-23 v4: sea and air crew grades (7-11).
+# Sea and air crew grades (7-11).
 #
-# These five grades extend the file from the seven land grades. The complement
-# declared on each vehicle is in New/ai/staff-wages/crew-complements.md; the
-# evidence and the measured/derived/estimate status of every point are in
-# New/ai/staff-wages/crew-complements/ships.md, aircraft.md and their child
-# registers and source tables.
+# Sea grades (7-9) follow National Maritime Board panels, McConville's Maritime Earnings
+# Survey (1967-1980), NES Table 86 (1990, 1992) and ASHE (1999-2026 mean).
 #
-# The sea grades follow the National Maritime Board panels: officers (deck and
-# engineer certificates), ratings (deck and engine) and catering (cooks and
-# stewards). The 1928 assistant-steward rate, GBP 8 5s a month against the able
-# seaman's GBP 9, is the measured basis for the catering differential.
+# Air grades (10-11) begin with real airship-era anchors at 1909 (earliest pakset
+# aircraft is zeppelin-lz6, August 1909, carrying 3 flight-deck crew and 1 cabin
+# steward). Before 1909, both series are deflated back to 1710 along the general
+# wage path (staff[4]) at sparse points (1710, 1750, 1797, 1810, 1835, 1851, 1871,
+# 1891, 1900) so that pre-aviation wage charts stay unexpanded (below staff[21] throughout)
+# and timeline-off games (evaluated at January 1900) charge realistic 1900 pay.
 #
-# Ship's officer. 1700-1960 is 1.90 x the rating. That ratio is an assumption:
-# the only measured officer point is the 1937 masters' minimum of GBP 22 a
-# month, which is 2.57 x the 1936 able seaman and is the top of the officer
-# range. 1967 and 1970 are derived gross earnings: the measured basic-rate
-# officer/AB ratio (1.524 and 1.397) applied to the measured AB gross. 1973-1980
-# are McConville's Maritime Earnings Survey average officer earnings. 1999-2026
-# is ASHE ship and hovercraft officers, mean (SOC90 332, SOC2000 3512, SOC2010
-# 3513, SOC2020 3512). The 2002 and 2011 ASHE points are classification breaks
-# and are not used.
+# Flight crew (10). 1909 and 1914: derived from R.101 1930 civilian 4-person control-car
+# watch mean GBP 588.87/yr (First Officer Atherstone GBP 766.50, Navigator Johnston
+# GBP 816.50, Chief Coxswain Hunt GBP 390.97, Chief W/T Operator Keeley GBP 381.50;
+# Hansard 6 Nov 1930 vol. 244 cc. 1039-45, Treasury Warrant pension = 1/4 salary),
+# deflated via prices.tab general index (103/188 and 107/188) to GBP 322.63 (1909) and
+# GBP 335.16 (1914); DELAG 1909-1914 payrolls are UNAVAILABLE. 1924 Imperial Airways
+# scale midpoint GBP 830 (GBP 780-880); 1938 0.708 x GBP 1,500 senior Imperial Airways
+# pilot (Wonders of World Aviation); 1954 NJC minima midpoint GBP 1,695 (GBP 995-2,395,
+# BEA and BOAC shared one scale, Hansard 8 Jul 1954); 1969 0.708 x BOAC senior captain
+# GBP 5,880 (Hansard 31 Mar 1969); 1980 derived real growth; 1999-2020 ASHE 331/3512
+# aircraft pilots and flight engineers; 2024-2026 ASHE SOC2020 3511 aircraft pilots and
+# air traffic controllers median (2021-2023 omitted across the SOC2020 merger break).
 #
-# Ship's rating. 18th-century merchant able seaman 25-30s a lunar month (forum
-# source, secondary); 1850-1910 National Maritime Board firemen less 10s a
-# month for the able-seaman differential; 1912 able seaman 100s a month; the
-# 1928-1960 National Maritime Board rates; 1967-1980 McConville gross weekly
-# earnings (table 6.4); 1990 and 1992 NES Table 86, gross weekly earnings;
-# 1999-2026 ASHE marine and waterways transport operatives, mean (SOC90 880,
-# SOC2000/SOC2010/SOC2020 8232). The gross-earnings rows are used from 1967
-# because the 1999 ASHE anchor is gross earnings; the basic-rate rows in
-# McConville table 6.1 are recorded as the no-overtime alternative.
-#
-# Ship's catering. 1928 assistant steward GBP 8 5s a month, 0.92 of the able
-# seaman. The ratio falls linearly to 0.60 of the rating at 1999 and is held to
-# 2026. The 1999-2026 values are derived, not measured: no ship's steward
-# series exists, and the ASHE cook and air-travel-assistant rows are shore
-# proxies with classification breaks of their own. Every catering point is
-# computed from the rating point at the same year.
-#
-# Basis joins. 1960 is the last basic-rate anchor and 1967 the first
-# gross-earnings anchor, so 1960-1967 carries a rate-to-earnings step as well as
-# a pay rise. The 1990 and 1992 NES rows are a classification break: 1990 is
-# pre-SOC90 with 1,546 in sample, 1992 is SOC90 with 100. The 1990-1992 rise is
-# therefore part definition and part pay, and is not read as a wage increase.
-#
-# Aircraft flight deck. 1909 estimate (the 1924 scale deflated by the general
-# index); 1924 Imperial Airways scale midpoint; 1954 National Joint Council
-# scale midpoint; 1969 BOAC all-pilot proxy; 1980 derived by linear real growth
-# between 1969 and 1999; 1999-2026 ASHE aircraft pilots and flight engineers,
-# median (SOC90 331, SOC2000/SOC2010 3512). 2021-2023 are omitted: SOC2020 3511
-# merges air traffic controllers into the pilot code, and the 2022 median is
-# not comparable with 2020.
-#
-# Cabin crew. 1930 estimate at 0.167 of the flight deck (the measured 1965
-# ratio); 1965 BOAC entrant GBP 584 a year; 1980 derived by linear real growth;
-# 1999-2026 0.27 of the flight deck, the median measured cabin/pilot ratio over
-# the ASHE years. The ASHE air-travel-assistant series includes ground
-# passenger staff and is unstable in 2024-2025, so the ratio is used.
-#
-# 2030-2050 hold 2026 real pay and rise with the general index, as for 0-6.
+# Cabin crew (11). 1909 and 1914: 1930s Imperial Airways Silver Wing steward basic
+# midpoint GBP 143/yr deflated via prices.tab general index (103/188 and 107/188) to
+# GBP 78.35 (1909) and GBP 81.39 (1914). 1930 GBP 143 (midpoint of GBP 2 10s-GBP 3/wk
+# Imperial Airways Silver Wing steward; R.101 Chief Steward Savidge >=GBP 241/yr);
+# 1946 GBP 208 (BSAA air hostess GBP 4/wk); 1965 GBP 584 (BOAC entrant hostess); 1980
+# linear real growth 1965-1999; 1999-2026 ASHE Table 14.7a full-time median 630/6214/6213
+# air travel assistants (GBP 30,165 in 2026; full-time series avoids part-time noise).
 staff[7]=1700,27207,1850,63840,1890,68400,1912,91200,1928,164160,1936,155953,1947,437760,1960,652080,1967,1487410,1970,1810947,1973,2208800,1974,3009600,1976,4344000,1978,5953600,1980,8024000,1999,22915200,2016,31936800,2019,37155200,2026,44778160,2030,50388837,2035,55633720,2040,61420420,2045,67817693,2050,74875047
 staff[8]=1700,14320,1850,33600,1890,36000,1912,48000,1928,86400,1936,82080,1947,230400,1960,343200,1967,975937,1970,1296673,1975,2971903,1980,5857280,1990,10553920,1992,13191360,1999,14980000,2016,18159200,2019,24887200,2026,36199360,2030,40735120,2035,44975163,2040,49653223,2045,54824877,2050,60530150
 staff[9]=1700,13173,1850,30913,1890,33120,1912,44160,1928,79487,1936,75513,1947,201090,1960,276137,1967,749390,1970,975270,1975,2157310,1980,4098177,1990,6830637,1992,8399220,1999,8988000,2016,10895520,2019,14932320,2026,21719617,2030,24441073,2035,26985100,2040,29791933,2045,32894927,2050,36318090
-staff[10]=1909,338640,1924,664000,1938,849600,1954,1356000,1969,3330400,1980,14887303,1999,45856000,2002,48660800,2005,48894400,2008,47243200,2011,57244000,2014,72438400,2017,66952800,2020,73864000,2024,77132000,2025,86169600,2026,77298080,2030,86983487,2035,96037440,2040,106026700,2045,117069963,2050,129252683
-staff[11]=1930,134000,1965,467200,1980,3385760,1999,12381120,2002,13138417,2005,13201487,2008,12755663,2011,15455880,2014,19558367,2017,18077257,2020,19943280,2024,20825640,2025,23265793,2026,20870480,2030,23485540,2035,25930107,2040,28627207,2045,31608887,2050,34898223
-
-
-staff[17]=1710,26141,1737,27404,1750,27993,1755,28220,1781,31455,1797,34124,1805,50145,1810,59760,1815,59760,1819,56768,1827,59364,1835,53436,1851,60967,1861,60083,1871,69960,1881,75995,1891,85243,1901,93704,1911,100696,1914,94588,1920,264022,1930,185346,1940,212750,1946,297024,1950,377174,1961,673608,1962,706933,1964,780720,1966,990182,1968,1042547,1980,6647680,1982,7998432,1985,9476480,1988,11760736,1990,14561248,1992,16534336,1995,17694144,1999,19131120,2000,19699600,2001,21096320,2002,22671200,2003,23232880,2004,23121360,2005,23069680,2006,23018000,2007,23541600,2008,24493600,2009,25045760,2010,24474560,2011,25297360,2012,27304720,2013,28097600,2014,27783440,2015,27401280,2016,27924880,2017,29275360,2018,28399520,2019,30204240,2020,31934160,2021,29162480,2022,30499360,2023,32912000,2024,34031280,2025,36171648,2026,37638272,2030,42354325,2035,46762912,2040,51626921,2045,57004147,2050,62936203
-staff[18]=1710,70736,1737,74152,1750,75748,1755,75446,1781,78682,1797,81644,1805,117202,1810,137592,1815,135497,1819,127115,1827,129554,1835,113550,1851,122452,1861,116232,1871,130107,1881,135575,1891,145546,1901,152732,1907,154979,1911,153150,1914,139529,1920,365834,1925,302550,1930,261254,1940,326260,1946,477216,1950,596487,1961,1019123,1962,1065178,1964,1166736,1966,1467600,1968,1532445,1980,9288070,1982,11079425,1985,12957036,1988,15870534,1990,19477243,1992,21921261,1995,23146822,1999,24579136,2000,25282118,2001,27045318,2002,29032790,2003,29719793,2004,29545006,2005,29446915,2006,29348970,2007,29983884,2008,31162384,2009,31830096,2010,31070185,2011,32079599,2012,34587226,2013,35552576,2014,35116500,2015,34595448,2016,35217770,2017,36880325,2018,35737567,2019,37966706,2020,40096923,2021,36576327,2022,38210784,2023,41187803,2024,42541352,2025,45166815,2026,46945994,2030,52828301,2035,58327105,2040,64393954,2045,71100936,2050,78499957
-
-staff[19]=1750,14689,1755,14797,1781,16430,1797,17782,1805,26099,1810,31080,1815,31056,1819,29484,1827,30795,1835,27686,1851,31513,1861,31010,1871,36053,1881,39104,1885,40982,1891,45836,1897,50686,1901,57078,1907,66675,1911,68153,1946,190192,1950,242509,1961,437911,1962,460028,1964,509039,1966,646868,1968,682394,1980,4400746,1982,5304707,1985,6302228,1988,7842600,1990,9727545,1992,11065351,1995,11872955,1999,13975330,2000,14682532,2001,16035705,2002,17567781,2003,18345800,2004,18598370,2005,18896171,2006,19191953,2007,19973813,2008,21140263,2009,21983101,2010,21839137,2011,22942194,2012,25160204,2013,26299282,2014,26408530,2015,26442443,2016,27351867,2017,29097693,2018,28636954,2019,30891935,2020,32891989,2021,30247562,2022,31853870,2023,34610345,2024,36031731,2025,38557222,2026,40389961,2030,45450800,2035,50181693,2040,55401305,2045,61171653,2050,67537395
-# ---------------------------------------------------------------------------
-# 2026-11-29 v5: building staff grades (12-16).
-#
-# The twelve original grades are vehicle crew: seven land, three sea and two air; the van
-# driver grade (20) added on 2026-12-03 is the eighth land grade.
-# A building employs a different set of trades. The building staff[] field added
-# to buildings on 2026-11-29 needs them, and five grades are added here:
-#
-#   12 Workshop and maintenance staff: fitters, turners, boilermakers,
-#      electricians, aircraft engineers, farriers and harness-makers.
-#   13 Signalman: the working signaller at a small or medium mechanical box.
-#   14 Station and office staff: booking and goods clerks, ticket collectors,
-#      checkers, stationmasters, yardmasters and managers.
-#   15 Senior signaller: the signaller at a large mechanical box, a power box or
-#      a signalling centre, where the grade attaches to the location.
-#   16 Signalling supervisor: shift supervisors, relief and leading signalmen,
-#      and control-room staff.
-#
-# The general labourer (staff[4]) remains the grade for cleaners, porters, shed
-# labourers, stablemen, dockers and baggage handlers. The division of each
-# building's headcount between staff[4] and these grades is in
-# New/ai/staff-wages/building-staff.md.
-#
-# Method. Each grade is stored as a multiple of staff[4] at the anchor years, so
-# it inherits the labourer path and cannot drift away from it. The multiple at
-# each anchor is measured except where the comment says otherwise. The ratios are
-# applied to the labourer series, not to an absolute rate, because the pakset's
-# labourer is itself a long reconstructed series: the multiple is the measured
-# differential, and the level follows grades 0-6.
-#
-# Labourer, 1914-1945 (4). The series ran straight from the 1911 Williamson
-# point to the 1946 platelayer, so it missed the war-time rise and the
-# inter-war fall; every grade derived from it inherited the error. Four
-# standard time rates for local authority labourers are now inserted at 1914,
-# 1920, 1930 and 1940, on the same weekly-rate x 52 basis as the 1946 and 1950
-# points: 26s 9d, 74s 8d, 52s 5d and 60s 2d (Hansard, HC Deb 2 February 1962,
-# cols. 132-138W, recorded in staff-wages/evidence-1914-1946.md section 8).
-# That gives GBP 69.55, 194.13, 136.28 and 156.43 a year. The 1911-1914 step is
-# a basis join between annual earnings and a weekly rate, as at 1960-1967.
-#
-# Workshop (12). 1750 building craftsman 20.00d a day against building labourer
-# 12.89d (Clark, from Bank of England A47) = 1.552; 1850 44.13d against 29.13d
-# = 1.515; 1907 Board of Trade railway mechanic 29s7d against locomotive,
-# carriage and wagon labourer 20s0d = 1.479; 1956 British Rail workshop wages
-# staff GBP 11 18s 11d against wages staff other than workshop GBP 10 18s 10d
-# = 1.093, multiplied by the 1907 all-adult-men against locomotive-labourer
-# ratio of 1.217 to reach the labourer, giving 1.333; 1968 the same calculation
-# on GBP 21 17s 0d and GBP 21 18s 0d gives 1.218; 2019 ASHE metal working
-# production and maintenance fitters median GBP 32,719 against elementary
-# construction occupations GBP 22,209 = 1.473; 2026 GBP 41,147.90 against
-# GBP 27,675 = 1.487.
-#
-# Signalling (13, 15, 16). Before 2026-11-29 there was one signalling grade.
-# It is now three, because the rate attached to the location: a quiet rural box
-# and a main-line power box were different jobs at different rates, and a large
-# location also had supervisors above the signallers. staff[15] is the former
-# single series and holds the measured signalling average; staff[13] and
-# staff[16] are multiples of it. The average therefore sits on the senior grade,
-# not on the signalman, because the ASHE median that anchors the modern end is
-# drawn from a workforce concentrated at large locations and sits near the top
-# of the real signaller range.
-#
-# Senior signaller (15), the measured average. No signalman rate was found
-# before 1885. The 1885 multiple 0.931 (LBSCR New Cross Road signalman 20s a
-# week against the 1881 labourer GBP 55.88 a year, 21s6d a week) is carried back
-# to 1750 as an assumption, and no pakset building uses the grade before 1830.
-# 1897 London, Tilbury & Southend first-class signalman 23-26s, midpoint 24s6d,
-# against the 1891 labourer 24s1d = 1.016; 1907 Board of Trade signalman 24s8d
-# against locomotive labourer 20s0d = 1.233; 1946 film signalman GBP 4 to
-# GBP 6, midpoint GBP 5, against platelayer GBP 4 4s = 1.190; 1995 New Earnings
-# Survey rail transport inspectors, supervisors and guards GBP 323.50 a week
-# against general labourer GBP 250.20 = 1.290, a proxy grade and the weakest
-# point in the series; 2019 ASHE rail transport operatives GBP 44,344 against
-# GBP 22,209 = 2.000; 2026 GBP 58,369.90 against GBP 27,675 = 2.109. The 1907
-# Board of Trade figure is an average over all boxes, so the multiple describes
-# the average signaller, which is why it sits on 15.
-#
-# Signalman (13) as a multiple of 15. 1897 London, Tilbury & Southend fourth
-# class 20-23s, midpoint 21s6d, against first class 24s6d = 0.878; 1946 film
-# small box GBP 4 against large junction box GBP 6 = 0.667; 2026 Network Rail
-# Operations payscale grades 2-4, midpoint GBP 39,397, against grades 8-9,
-# midpoint GBP 58,268 = 0.676. 1907 holds the 1897 ratio because the Board of
-# Trade published one signalman rate only. The 1907-1946 segment is an
-# interpolation between two measured points with nothing between them.
-#
-# Signalling supervisor (16) as a multiple of 15. 1750-1885 1.05 and 1907 1.10
-# are assumptions for the leading-signalman premium. 1946 is measured: control
-# centre staff up to GBP 8 against large junction box GBP 6 = 1.333. 2026 is
-# measured between the two ends of the control range: Control 4 GBP 66,113 is
-# 1.135 of the grade 8-9 midpoint and Control 1 GBP 72,837 is 1.250, and 1.195
-# is the midpoint of that band.
-#
-#
-# Signalman, higher class (19). The 1897 London, Tilbury & Southend signalmen
-# were paid in four classes: first 23-26s, second 22-25s, third 21-24s, fourth
-# 20-23s a week. As a proportion of the first class the midpoints are 1.000,
-# 0.959, 0.918 and 0.878, a ladder of fourteen per cent across the whole range.
-# Grade 15 holds the measured signalling average, which corresponds to the first
-# class; grade 13 is 0.878 of it, the fourth class, for a block post; and this
-# grade is the middle band, for a medium mechanical box, at 0.939 of the senior
-# rate in 1907 falling to 0.865 in 2026. 1907 is the 1897 London, Tilbury &
-# Southend second and third class midpoints, 23.5s and 22.5s, averaged to 23s
-# against the first class 24.5s. 2026 is the Network Rail Operations payscale:
-# grades 5-7, midpoints GBP 47,067 and 53,788, averaged to GBP 50,427.50, against
-# grades 8-9 averaged to GBP 58,268.50. The two measured points are close to the
-# arithmetic midpoint of grades 13 and 15, which is 0.939 in 1907 and 0.838 in
-# 2026, but the measured middle band is used rather than the midpoint: they are
-# 3 per cent apart at the modern end, and a coincidence is not a derivation.
-# Station and office (14). No measured clerical rate was found before 1879, so a
-# 1.150 multiple is carried from 1750 as an assumption. 1907 is 1.250: railway
-# clerks' pay ran from GBP 78 8s a year with the Great Central to GBP 108 11s
-# with the London & South Western, a midpoint of GBP 93, against the general
-# labourer's GBP 71.99 (McMahon, The Railway Clerks' Association 1919-1939,
-# Open University 1993). 1925 is 1.150: an adult clerk on the 1920 settlement's
-# Class V scale was about GBP 190, against the corrected labourer GBP 165.
-# 1946 is 1.400: booking office clerk up to GBP 7, taken at GBP 5 17s, against
-# the platelayer GBP 4 4s. 1999 and 2026 are held at 1.180, the 2026 ASHE ratio
-# of book-keepers, payroll managers and wages clerks (GBP 32,598) against the
-# labourer (GBP 27,675). The old 1907 anchor of 1.170 and 1925 anchor of 1.105
-# were built from ticket collectors, a junior grade, against the railway
-# labourer rather than the general labourer; both are withdrawn.
-#
-# Supervision (17, 18). Types 14 covers clerks, and a depot's foreman, a
-# stationmaster and a head of department are not clerks. Two grades sit above
-# it.
-#
-# Foreman and supervisor (17). 1.70 times the general labourer throughout. The
-# 1907 Board of Trade railway return gives foreman 33s 11d and locomotive,
-# carriage and wagon labourer 20s 0d; the modern ratio is close to the same, a
-# depot team leader earning about 1.6-1.7 times an elementary worker. Against
-# the fitter the same return gives 33s 11d to 29s 7d, 1.147, which is what a
-# chargehand was.
-#
-# Manager and senior officer (18), as a multiple of 14. 1920 is 2.0, which
-# reproduces the measured figure directly: the Railway Clearing House paid four
-# heads of department GBP 450 a year, and grade 14 is GBP 229 at 1920, so 2.0
-# gives GBP 457. The pre-war multiple was far higher - the same clerks on
-# GBP 90-100 against those four heads on GBP 450 is 4.5 - and 1750 takes 4.0 as
-# an assumption for that level. The multiple falls to 1.8 by 2026 as management
-# pay compressed: ASHE 2026 gives office managers GBP 39,221 against
-# book-keepers and wages clerks GBP 32,598, and functional managers roughly
-# twice a clerk. The 1900-1920 collapse is the war-time compression of
-# differentials, not an arithmetic slip.
-#
-# Values 2030-2050 hold the 2026 real multiple, as grades 0-6 do.
-#
-staff[12]=1710,23865,1737,24903,1755,25566,1781,28369,1797,30692,1805,45039,1810,53628,1815,53582,1819,50864,1827,53116,1835,47746,1850,53913,1851,54310,1861,53299,1871,61801,1881,66850,1891,74668,1901,81731,1907,85172,1911,86900,1914,81131,1920,223683,1930,153779,1940,172787,1946,238108,1950,299715,1956,422534,1961,509201,1962,530408,1964,576967,1966,720600,1968,746954,1980,4997491,1982,6059988,1985,7263443,1988,9118029,1990,11374904,1992,13013495,1995,14082457,1999,15451193,2000,15968264,2001,17162477,2002,18510368,2003,19037295,2004,19013918,2005,19039271,2006,19064320,2007,19567224,2008,20430544,2009,20964774,2010,20558630,2011,21324186,2012,23096581,2013,23849904,2014,23664954,2015,23420035,2016,23949691,2017,25194030,2018,24523821,2019,26171086,2020,27707580,2021,25337049,2022,26534443,2023,28672160,2024,29687287,2025,31596998,2026,32922418,2030,37047577,2035,40903794,2040,45158371,2045,49861862,2050,55050667
-staff[13]=1750,13766,1755,13867,1781,15397,1797,16665,1805,24459,1810,29127,1815,29105,1819,27631,1827,28860,1835,25947,1851,29533,1861,29061,1871,33788,1881,36647,1885,38407,1891,42956,1897,47502,1901,53492,1907,62485,1911,62450,1946,138681,1950,177430,1961,323414,1962,340039,1964,376911,1966,479786,1968,507005,1980,3303619,1982,3989106,1985,4751552,1988,5928304,1990,7365926,1992,8393514,1995,9029646,1999,10665662,2000,11215165,2001,12259477,2002,13442504,2003,14050103,2004,14255995,2005,14496944,2006,14736760,2007,15350561,2008,16261262,2009,16924414,2010,16828337,2011,17693833,2012,19421491,2013,20318607,2014,20420959,2015,20465180,2016,21187672,2017,22559907,2018,22222262,2019,23993271,2020,25569227,2021,23534294,2022,24805988,2023,26976400,2024,28109115,2025,30105922,2026,31564872,2030,35519932,2035,39217138,2040,43296280,2045,47805824,2050,52780669
-
-staff[15]=1750,15643,1755,15758,1781,17497,1797,18937,1805,27794,1810,33099,1815,33074,1819,31399,1827,32796,1835,29485,1851,33560,1861,33024,1871,38395,1881,41644,1885,43644,1891,48814,1897,53979,1901,60786,1907,71006,1911,72773,1946,207917,1950,265833,1961,483655,1962,508432,1964,563374,1966,716901,1968,757317,1980,4924710,1982,5944573,1985,7077213,1988,8825493,1990,10962015,1992,12487096,1995,13426733,1999,15848820,2000,16662578,2001,18211088,2002,19965103,2003,20864037,2004,21166245,2005,21520393,2006,21872742,2007,22779960,2008,24127397,2009,25107147,2010,24960452,2011,26239811,2012,28797110,2013,30122280,2014,30268968,2015,30329456,2016,31394957,2017,33422703,2018,32916993,2019,35534400,2020,37862106,2021,34843037,2022,36719692,2023,39925851,2024,41595375,2025,44542801,2026,46693597,2030,52544278,2035,58013518,2040,64047751,2045,70718674,2050,78077913
-
-staff[16]=1750,16425,1755,16571,1781,18545,1797,20167,1805,29671,1810,35386,1815,35412,1819,33659,1827,35240,1835,31757,1851,36317,1861,35843,1871,41794,1881,45464,1885,47703,1891,53447,1897,59205,1901,66748,1907,78107,1911,81789,1946,277153,1950,352521,1961,632198,1962,663707,1964,733485,1966,930896,1968,980763,1980,6275804,1982,7554958,1985,8957805,1988,11124975,1990,13780349,1992,15654448,1995,16762940,1999,19677499,2000,20659097,2001,22547603,2002,24684853,2003,25760305,2004,26096922,2005,26496446,2006,26892536,2007,27968665,2008,29581395,2009,30739308,2010,30516649,2011,32035529,2012,35107997,2013,36671617,2014,36797984,2015,36819201,2016,38058537,2017,40459018,2018,39790061,2019,42892686,2020,45637089,2021,41937950,2022,44133398,2023,47918008,2024,49849977,2025,53305484,2026,55798848,2030,62790412,2035,69326154,2040,76537062,2045,84508815,2050,93303106
-staff[14]=1710,17684,1737,18538,1750,18937,1755,19143,1781,21644,1797,23685,1805,34955,1810,41769,1815,41881,1819,39870,1827,41871,1835,37850,1851,43550,1861,43143,1871,50498,1881,55138,1891,62168,1901,68689,1907,71985,1911,72725,1914,67386,1920,182917,1925,151992,1930,131871,1940,166267,1946,244608,1950,306930,1961,530064,1962,554562,1964,608632,1966,767089,1968,802565,1980,4922677,1982,5883863,1985,6901738,1988,8479217,1990,10427211,1992,11759381,1995,12454635,1999,13279248,2000,13672982,2001,14641490,2002,15733516,2003,16122303,2004,16043907,2005,16007041,2006,15970179,2007,16332434,2008,16991835,2009,17373791,2010,16976493,2011,17546117,2012,18937221,2013,19485900,2014,19266817,2015,19000609,2016,19362467,2017,20297583,2018,19689096,2019,20938974,2020,22136843,2021,20214237,2022,21139578,2023,22810382,2024,23584641,2025,25066400,2026,26081108,2030,29349056,2035,32403947,2040,35774419,2045,39500520,2050,43611087
+staff[10]=1710,67947,1750,72762,1797,88697,1810,155331,1835,138894,1851,158468,1871,181843,1891,221568,1900,241360,1909,258099,1914,268123,1924,664000,1938,849600,1954,1356000,1969,3330400,1980,14887303,1999,45856000,2002,48660800,2005,48894400,2008,47243200,2011,57244000,2014,72438400,2017,66952800,2020,73864000,2024,77132000,2025,86169600,2026,77298080,2030,86983487,2035,96037440,2040,106026700,2045,117069963,2050,129252683
+staff[11]=1710,16500,1750,17669,1797,21539,1810,37721,1835,33729,1851,38483,1871,44159,1891,53806,1900,58612,1909,62677,1914,65111,1930,114400,1946,166400,1965,467200,1980,3265750,1999,11708000,2000,12555200,2001,12629600,2002,13266400,2003,13189600,2004,14104000,2005,14892000,2006,16975200,2007,17230400,2008,17331200,2009,19051200,2010,18953600,2012,18612800,2013,18173600,2014,19716000,2015,18416800,2016,19495200,2019,18728800,2020,20652800,2026,24132080,2030,27155816,2035,29982416,2040,33101014,2045,36548666,2050,40352051
 
 # ---------------------------------------------------------------------------
-# 2026-12-03 v6: van driver grade (20).
+# Building, signalling, administrative and management grades (12-19, 21).
 #
-# Field quantity: annual gross pay of a driver of a light goods vehicle or a
-# small minibus, full-time equivalent, nominal. Gross pay includes overtime,
-# shift pay and bonuses and excludes employer on-costs; it is the NES/ASHE
-# quantity and the quantity this file stores.
+#   12 Workshop and maintenance staff: fitters, turners, boilermakers, electricians,
+#      aircraft engineers, farriers and harness-makers.
+#   13 Junior signaller: small mechanical box or one-man cabin.
+#   14 Station and office staff: booking and goods clerks, ticket collectors, checkers,
+#      office clerks and travelling post office sorting staff.
+#   15 Senior signaller: large mechanical box, power box or signalling centre.
+#   16 Signalling supervisor: shift supervisors, leading signalmen and control staff.
+#   17 Foreman and supervisor: depot chargehands and running foremen, station
+#      inspectors, dock foremen and office section heads.
+#   18 Operational manager: shedmasters, depot managers, stationmasters of large
+#      stations, harbour masters and managers of small company offices (HQ1).
+#   19 Signaller: medium mechanical box.
+#   21 Senior manager and company officer: heads of department, general managers,
+#      company secretaries, chief accountants and executive directors (HQ2-HQ4).
 #
-# Light goods vehicle: a motor goods vehicle of 3.0 t unladen or less, the NES
-# boundary between "heavy goods drivers (over 3 tons)" and "other goods
-# drivers". Small minibus: 9-16 passenger seats, the Transport Act 1980
-# definition, applied from 1971. Steam vans, horse carts, the Scammell
-# mechanical horse and pre-1971 16-seat omnibuses stay on grade 5. The 71
-# objects assigned are recorded in New/ai/staff-wages/van-driver.md.
+# Workshop and maintenance (12). 1710-1850 Clark building craftsman/labourer ratio
+# (1.552 in 1750, 1.515 in 1850) x staff[4], transitioning to measured 1907 Board of
+# Trade railway mechanic rate 29s 7d/wk = GBP 76.92/yr (direct pounds, avoiding the
+# 20s railway-labourer denominator mismatch); 1914-1950 1.10-1.15 x staff[4]; 1956-1968
+# direct measured British Rail workshop wages staff earnings (Table 50: GBP 11 18s 11d
+# to GBP 21 17s 0d/wk); 1975-1995 direct NES Table 86 maintenance fitters / 516 fitters
+# (GBP 62.80, 128.70, 191.10, 365.90/wk); 1999-2026 direct ASHE 516/5223 median.
+staff[12]=1710,23865,1737,25018,1755,25732,1781,28504,1797,30804,1805,45179,1810,53777,1815,53712,1819,50973,1827,53201,1835,47795,1851,54051,1861,50499,1871,55576,1881,56868,1891,59860,1901,61483,1907,61533,1914,61204,1920,173944,1930,125381,1940,143919,1946,200928,1950,255147,1956,496947,1958,509600,1960,611520,1962,619840,1964,696800,1966,852800,1968,908960,1975,2612480,1980,5353920,1985,7949760,1995,15221440,1999,16422400,2000,17116800,2001,17748800,2002,17938400,2003,18556000,2004,19047200,2005,20079200,2006,20492000,2007,21056000,2008,21856000,2009,22185600,2010,22097600,2011,22544000,2012,21757600,2013,22144800,2014,22830400,2015,23042400,2016,23954400,2017,24028800,2018,25232800,2019,26175200,2020,26021600,2021,25126400,2022,26979200,2023,28292800,2024,30660000,2025,31967200,2026,32918400,2030,37043057,2035,40898802,2040,45152860,2045,49855777,2050,55043948
+
+# Signalling grades (13, 19, 15, 16). Anchored directly on measured signalman pay on
+# staff[15] (Senior signaller): 1750-1881 0.931 x staff[4]; 1885 LBSCR 20s/wk; 1897
+# L&TSR 1st class 24s 6d/wk; 1907 Board of Trade average 24s 8d/wk = GBP 64.13/yr
+# (direct pounds); 1914 and 1919 Board of Trade UK signalman top of range 30s and
+# 63s/wk (Hansard 1 Aug 1919); 1921-1938 English National Signalmen's Scale Special
+# Class 75s/wk (GBP 195/yr, unchanged 1921-1939); 1946 large junction box GBP 6/wk;
+# 1955 Special C-class GBP 9 10s/wk (Hansard 3 Feb 1955); 1960 Guillebaud +8%
+# (GBP 533.52/yr); 1968 derived via Table 50 wages growth (438/274 = GBP 852.86/yr);
+# 1974-1975 Signalman F GBP 52.40 and GBP 61.20/wk (Hansard 18 Jun 1975); 1980 and 1982
+# NES Table 86 railway signalmen and shunters mean GBP 114.40 and GBP 144.90/wk; 1993
+# NES signalmen and shunters mean GBP 365.50/wk (Hansard 12 Jul 1994); 1999-2026 direct
+# ASHE 883/8216/8234 rail transport operatives median (2002 and 2018 interpolated).
+# Class ratios to staff[15]:
+# - Junior signaller (13): 0.878 (1907 L&TSR 4th/1st), 0.653 (1921-1938 Classes 5-6 /
+#   Special), 0.667 (1946 GBP 4/6), 0.637/0.605 (1974-1975 Sig A/F), 0.679 (2020 ORR
+#   Sig 3/9), 0.676 (2026 Network Rail Grades 2-4 / 8-9).
+# - Signaller (19): 0.939 (1907 L&TSR 2nd-3rd/1st), 0.833 (1921-1946 Classes 2-3 /
+#   Special), 0.840 (2020 ORR Sig 5-7/8-9), 0.865 (2026 Network Rail Grades 5-7 / 8-9).
+# - Signalling supervisor (16): 1.05 (1885), 1.10 (1907), 1.25 (1921-1938), 1.333 (1946
+#   control GBP 8/6), 1.192 (2020 ORR CONT 1-4 / Sig 8-9), 1.195 (2026 NR Control / 8-9).
+staff[13]=1750,13460,1755,13569,1781,15125,1797,16408,1805,24111,1810,28735,1815,28735,1819,27296,1827,28544,1835,25694,1851,29315,1861,28890,1871,33639,1881,36541,1885,36525,1897,44743,1907,45047,1914,47767,1919,89781,1921,101868,1930,101868,1938,101868,1946,166483,1955,259788,1960,278284,1968,439000,1974,1388558,1975,1540282,1980,2918349,1982,3716230,1993,9648966,1999,11637006,2000,11089851,2001,14183774,2003,13526620,2004,13570185,2005,14714125,2006,14240490,2007,15132676,2008,13828250,2009,16173817,2010,16570779,2011,17788870,2012,20408931,2013,20156562,2014,21543417,2015,21552358,2016,22236196,2017,20133023,2019,24029324,2020,25736816,2021,26050600,2022,26886768,2023,27188888,2024,28666888,2025,29556556,2026,31566496,2030,35521760,2035,39219156,2040,43298507,2045,47808283,2050,52783385
+staff[15]=1750,15330,1755,15455,1781,17226,1797,18688,1805,27462,1810,32727,1815,32727,1819,31089,1827,32511,1835,29264,1851,33388,1861,32904,1871,38313,1881,41618,1885,41600,1897,50960,1907,51307,1914,62400,1919,131040,1921,156000,1930,156000,1938,156000,1946,249600,1955,395200,1960,426816,1968,682283,1974,2179840,1975,2545920,1980,4759040,1982,6027840,1993,15204800,1999,18056800,2000,17164000,2001,21896800,2003,20776800,2004,20791200,2005,22487200,2006,21708800,2007,23011200,2008,20975200,2009,24472000,2010,25010400,2011,26782400,2012,30651200,2013,30197600,2014,32196000,2015,32130400,2016,33068800,2017,29868000,2019,35475200,2020,37904000,2021,38394400,2022,39656000,2023,40131200,2024,42344000,2025,43690400,2026,46696000,2030,52546982,2035,58016503,2040,64051046,2045,70722312,2050,78081930
+staff[16]=1750,16097,1755,16227,1781,18088,1797,19622,1805,28835,1810,34364,1815,34364,1819,32643,1827,34136,1835,30727,1851,35058,1861,34550,1871,40229,1881,43699,1885,43680,1897,54898,1907,56437,1914,73320,1919,160992,1921,195000,1930,195000,1938,195000,1946,332717,1955,520024,1960,557560,1968,880882,1974,2789429,1975,3253032,1980,6035492,1982,7621633,1993,18906347,1999,22246222,2000,21113576,2001,26893709,2003,25438945,2004,25416961,2005,27447451,2006,26455987,2007,27999344,2008,25482034,2009,29683544,2010,30288946,2011,32383903,2012,37003454,2013,36398310,2014,38745711,2015,38605544,2016,39670047,2017,35773388,2019,42354033,2020,45181568,2021,45785322,2022,47309608,2023,47896587,2024,50558736,2025,52188183,2026,55801720,2030,62793644,2035,69329721,2040,76540999,2045,84513163,2050,93307906
+staff[19]=1750,14395,1755,14512,1781,16175,1797,17548,1805,25787,1810,30731,1815,30731,1819,29192,1827,30527,1835,27479,1851,31352,1861,30897,1871,35976,1881,39080,1885,39062,1897,47851,1907,48177,1914,55286,1919,111141,1921,129948,1930,129948,1938,129948,1946,207917,1955,329538,1960,356103,1968,569761,1974,1821580,1975,2127735,1980,3979586,1982,5041718,1993,12733198,1999,15131842,2000,14385288,2001,18353957,2003,17419101,2004,17433140,2005,18857340,2006,18206643,2007,19301110,2008,17595358,2009,20531016,2010,20985078,2011,22474415,2012,25723812,2013,25345988,2014,27026367,2015,26974339,2016,27765279,2017,25080644,2019,29795812,2020,31839360,2021,32411273,2022,33641507,2023,34211848,2024,36274693,2025,37610153,2026,40392040,2030,45453140,2035,50184275,2040,55404154,2045,61174800,2050,67540870
+
+# Station and office staff (14). 1710-1901 1.15 x staff[4]; 1907 GBP 85 and 1914
+# GBP 84.20 (McMahon 1993: 1907 GCR GBP 78 8s to LSWR GBP 108 11s, 1905 NER 62% below
+# GBP 100, 1913 combined stationmasters and clerks mean GBP 88 16s); 1920 GBP 195 (L&YR
+# circular 23 Feb 1920 and McMahon Table 8: 57.2% of clerks in Class 5 GBP 80-200);
+# 1925-1930 GBP 175; 1940 GBP 193 (+GBP 18 wartime additions); 1946 GBP 255 (average
+# adult clerk below the GBP 7/wk booking-clerk ceiling and below driver GBP 299);
+# 1950 GBP 310; 1958 GBP 510 (~52% of BR 1958 GBP 985 salaried ceiling); 1961 GBP 565
+# (after Guillebaud +10% salaried award); 1968 GBP 850; 1975-1990 direct NES Table 86
+# clerical (Group VII / Major group 4: GBP 52.10, 103.50, 159.40, 194.10, 219.60/wk);
+# 1995 NES Table 86+87 Major group 4 all full-time clerical weighted mean GBP 242.66/wk
+# (GBP 12,618/yr); 1999-2026 direct ASHE Table 14.7a full-time median 41 administrative
+# occupations (GBP 32,042 in 2026).
+staff[14]=1710,17684,1737,18538,1755,19090,1781,21278,1797,23084,1805,33922,1810,40426,1815,40426,1819,38402,1827,40158,1835,36148,1851,41242,1861,40644,1871,47326,1881,51408,1891,57664,1901,63388,1907,68000,1914,67360,1920,156000,1925,140000,1930,140000,1940,154400,1946,204000,1950,248000,1958,408000,1961,452000,1968,680000,1975,2167360,1980,4305600,1985,6631040,1988,8074560,1990,9135360,1995,10094801,1999,11186400,2000,11760800,2001,12456800,2002,12443200,2003,12856800,2004,13300000,2005,13800000,2006,14178400,2007,14555200,2008,15235200,2009,15677600,2010,15864000,2011,16537600,2012,16633600,2013,16905600,2014,17133600,2015,17536000,2016,17833600,2019,19069600,2020,19600000,2026,25633520,2030,28845385,2035,31847850,2040,35160480,2045,38822636,2050,42862659
+
+# Foreman and supervisor (17). 1710-1901 1.225 x staff[4] (corrected 1907 ratio
+# GBP 88.18 / GBP 71.99); 1907 GBP 88.18 (Board of Trade railway foreman rate 33s 11d/wk);
+# 1914 GBP 89; 1920 GBP 230 (1920 Supervisory Agreement Classes 4-3 GBP 210-260); 1930
+# GBP 215; 1946 GBP 330; 1958 GBP 730 (1.147 x BR workshop GBP 637); 1968 GBP 1,306;
+# 1975-1988 direct NES Table 86 midpoint of supervisors of clerks and transport/machine
+# maintenance foremen (GBP 62.70, 124.90, 194.80, 247.30/wk); 1999-2010 chained via
+# 1.145 x mean(ASHE 41 FT, ASHE 516/5223 FT); 2011-2026 direct ASHE Table 14.7a
+# full-time midpoint of 4162/4142 office supervisors and 5250 skilled metal/electrical
+# trades supervisors (GBP 41,886 in 2026).
+staff[17]=1710,18836,1737,19746,1755,20334,1781,22665,1797,24588,1805,36132,1810,43060,1815,43060,1819,40904,1827,42775,1835,38503,1851,43930,1861,43293,1871,50410,1881,54758,1891,61422,1901,67519,1907,70547,1914,71200,1920,184000,1930,172000,1946,264000,1958,584000,1968,1044800,1975,2608320,1980,5195840,1985,8103680,1988,10287680,1999,15807301,2000,16555952,2001,17332535,2002,17436476,2003,18033108,2004,18548692,2005,19424179,2006,19915038,2007,20378881,2008,21319847,2009,21671049,2010,21747974,2011,22428400,2012,23006000,2013,22988000,2014,23299600,2015,23431600,2016,23642400,2019,24550400,2020,25205600,2026,33508480,2030,37707073,2035,41631935,2040,45962249,2045,50749469,2050,56030641
+
+# Operational manager (18): site and branch managers (stationmasters of large stations,
+# shedmasters, depot managers, harbour masters, HQ1 managers). 1710-1901 2.222 x staff[4]
+# (1907 GBP 160 / GBP 71.99); 1907-1914 GBP 160 (LB&SCR large/junction stationmasters
+# GBP 84.50-170 plus house; Three Bridges GBP 170, Jackson RCHS 2002); 1920 GBP 320
+# (Class 2-1 stationmaster/shedmaster; Class 5 GBP 170-200, Class 1 max GBP 350); 1930
+# GBP 300; 1946 GBP 460; 1958 GBP 1,100 (lower portion of BR 1958 GBP 985-2,230 senior
+# staff band); 1968 GBP 1,650; 1975 NES Table 86 Group VI Managerial GBP 67.70/wk;
+# 1980-1995 direct NES Table 86 transport managers (GBP 146.20, 228.40, 280.90, 328.90,
+# 448.70/wk); 1999-2026 direct ASHE Table 14.7a full-time median 140/1161/1241 managers
+# in transport and distribution (GBP 50,265 in 2026; cross-checked by ORR 2021 TOC
+# station managers GBP 41,334 basic / engineering managers GBP 61,288 basic).
+staff[18]=1710,34176,1737,35827,1755,36894,1781,41123,1797,44613,1805,65558,1810,78129,1815,78129,1819,74217,1827,77611,1835,69861,1851,79707,1861,78551,1871,91464,1881,99354,1891,111444,1901,122506,1907,128000,1914,128000,1920,256000,1930,240000,1946,368000,1958,880000,1968,1320000,1975,2816320,1980,6081920,1985,9501440,1988,11685440,1990,13682240,1995,18665920,1999,18535200,2000,19335200,2001,20042400,2002,20796800,2003,22156800,2004,23177600,2005,24156800,2006,24187200,2007,24983200,2008,26898400,2009,27574400,2010,27779200,2011,27586400,2012,27928800,2013,28536800,2014,29632000,2015,30163200,2016,29942400,2019,31620000,2020,32065600,2026,40211760,2030,45250271,2035,49960290,2040,55156871,2045,60901761,2050,67239417
+
+# ---------------------------------------------------------------------------
+# Van driver grade (20).
 #
-# Method. 1907 is the Board of Trade carman and drayman (one horse), 22s 10d a
-# week; it is 0.825 of the 1907 general labourer (GBP 71.99 a year). 1710-1968
-# is the general labourer (staff[4]) times a multiple rising linearly from
-# 0.825 at 1907 to 0.989 at 1979, the measured 1979 "other goods drivers" /
-# general labourer ratio (GBP 78.30 / 79.20 a week). 1979-1988 are NES Table 86
-# "other goods drivers", full-time men, mean gross weekly: 78.30, 94.10, (1982)
-# 112.80, (1985) 144.60, (1988) 172.90. 1989-2001 is the engine's interpolation;
-# no separate van row was published (SOC 90 and ASHE 1999-2001 combine vans and
-# heavy goods). 2002-2020 are ASHE Table 14.7a "van drivers" (SOC 8212), median
-# annual gross pay. 2021-2026 are ASHE "delivery drivers and couriers" (SOC 2020
-# 8214), the successor code that names van driver, chained at 2020 by
-# 20,450 / 18,823 = 1.0864 because the SOC 2020 split is a classification break.
-# 2030-2050 hold 2026 real pay and rise with the general index, as grades 0-6.
-#
-# Minibus evidence. The Exeter minibus conversion of 1984 paid a new "minibus
-# driver" grade; the measured differential is 15-25 per cent lower labour cost
-# (Banister and Mackett 1990) and typically 20 per cent below the full-size bus
-# driver's wage rate (White 1992). The 16-seat line is the legal minibus
-# definition, but a minibus used for hire or reward remained a PSV and its
-# driver needed a PSV licence; the saving was the new grade, not a statutory
-# exemption. The 1980 NES van/bus ratio is 0.802, matching the 20 per cent; the
-# 1988 ratio is 0.903 because bus drivers' gross earnings fell after
-# deregulation. The evidence, the vehicle list and the open gaps are in
-# New/ai/staff-wages/van-driver.md.
-#
+# Field quantity: annual gross pay of a driver of a light goods vehicle (<=3.0 t unladen)
+# or a small minibus (9-16 passenger seats, from 1971), full-time equivalent, nominal.
+# 1907 Board of Trade carman and drayman 22s 10d/wk (0.825 of general labourer);
+# 1710-1968 staff[4] x ratio rising linearly 0.825 (1907) to 0.989 (1979); 1979-1988
+# NES Table 86 other goods drivers; 2002-2020 ASHE 8212 van drivers median; 2021-2026
+# ASHE 8214 delivery drivers and couriers chained at 2020 by 20,450 / 18,823 = 1.0864.
+# Full evidence: New/ai/staff-wages/van-driver.md.
 staff[20]=1710,12680,1737,13293,1755,13689,1781,15258,1797,16553,1805,24324,1810,28988,1815,28988,1819,27537,1827,28796,1835,25921,1851,29574,1861,29145,1871,33936,1881,36864,1891,41350,1901,45454,1907,47493,1911,49385,1914,46770,1920,132670,1930,95619,1940,112607,1946,159601,1950,204690,1961,375491,1962,395015,1964,438337,1966,558593,1968,590928,1979,3257280,1980,3914560,1982,4692480,1985,6015360,1988,7192640,2002,12066400,2003,12280800,2004,12236000,2005,12225600,2006,13020800,2007,13400000,2008,13164800,2009,13384800,2010,13934400,2011,13804800,2012,13957600,2013,13655200,2014,14139200,2015,14260000,2016,14521600,2017,14453600,2018,14545600,2019,16376800,2020,16360000,2021,16360000,2022,17599407,2023,18342530,2024,20132978,2025,21349874,2026,22333577,2030,25131962,2035,27747902,2040,30634079,2045,33824786,2050,37344715
+
+# ---------------------------------------------------------------------------
+# Senior manager and company officer grade (21).
+#
+# Heads of department, general managers, company secretaries, chief accountants and
+# executive directors of regional and national transport undertakings (HQ2-HQ4).
+# 1710-1871 6.251 x staff[4] (pre-1914 RCH GBP 450 / GBP 71.99); 1879-1914 GBP 450
+# (Cassell's Family Magazine 1879 railway secretaries GBP 500-1,300, goods managers
+# GBP 300-800, audit chiefs GBP 250-500; McMahon 1993 p. 29 pre-1914 Railway Clearing
+# House four heads of department GBP 450); 1920 GBP 800, 1930 GBP 750, 1938 GBP 800
+# (post-WWI inflation and Civil Service scale war bonus on >GBP 150, interwar scale,
+# bounded by R.101 officers GBP 767-817 and Assistant Director >=GBP 1,200); 1958
+# GBP 2,500 (above BR 1958 Officer floor >GBP 2,230); 1963 GBP 3,800 (below BRB/LTB/BWB
+# board members GBP 5,000-12,000, Hansard 13 Feb 1963); 1969 GBP 5,000 (below BRB board
+# GBP 7,700-10,450, Hansard 10 Nov 1970); 1974 GBP 8,500 (below Group A/B board
+# GBP 10,100-17,600, Hansard 27 Feb 1978); 1978 GBP 14,000 (below Group B/A board
+# GBP 16,500-26,000, TSRB Report No. 10 Cmnd. 7253); 1980 GBP 19,560 (1978 x NES
+# all-men earnings rise 124.5/89.1); 1990 and 1995 direct NES Table 86 120 treasurers
+# and company financial managers GBP 659.40 and GBP 854.90/wk (GBP 34,289 and
+# GBP 44,455/yr); 1999-2010 ASHE Table 14.7a 12/113 functional managers and directors
+# full-time mean chained at 2011 SOC2010 break (x 78,948 / 64,765 = 1.2190); 2011-2026
+# direct ASHE 113 functional managers and directors full-time mean (GBP 114,124 in 2026;
+# cross-checked by ASHE 2026 1140 transport directors FT mean GBP 101,170, 1111 chief
+# executives FT median GBP 95,516 / mean GBP 174,391, and ORR 2021 TOC senior managers
+# median basic GBP 126,690).
+staff[21]=1710,96120,1737,100764,1755,103764,1781,115660,1797,125474,1805,184382,1810,219737,1815,219737,1819,208735,1827,218280,1835,196484,1851,224175,1861,220924,1871,257242,1879,360000,1907,360000,1914,360000,1920,640000,1930,600000,1938,640000,1958,2000000,1963,3040000,1969,4000000,1974,6800000,1978,11200000,1980,15648000,1990,27431040,1995,35563840,1999,41010783,2000,44643378,2001,46290480,2002,50545249,2003,50682751,2004,52301572,2005,54553294,2006,57678788,2007,59360022,2008,62212462,2009,60741871,2010,62051556,2011,63158400,2012,62312800,2013,61408800,2014,61987200,2015,60552800,2016,61413600,2019,63900800,2020,64134400,2026,91299280,2030,102739028,2035,113432949,2040,125231590,2045,138275146,2050,152664554

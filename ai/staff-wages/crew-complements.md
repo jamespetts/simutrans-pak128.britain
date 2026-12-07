@@ -24,7 +24,7 @@ The staff types are defined by `config/staff.tab` and are read by the engine as 
 | 0 | Train/engine driver | `driver[0]=1` | locomotive, railcar, multiple-unit driving car, tram engine (not trams, see 5) |
 | 1 | Fireman | `staff[1]=1` | steam locomotive only |
 | 2 | Guard | `staff[2]=1` | brake carriage, brake van, one car of a guarded multiple unit |
-| 3 | Carriage attendant | `staff[3]=n` | dining, kitchen, buffet, Pullman and TPO vehicles |
+| 3 | Carriage attendant | `staff[3]=n` | dining, kitchen, buffet and Pullman vehicles |
 | 4 | General labourer | not used | station and goods handling is a building cost |
 | 5 | Tram/bus driver | `driver[5]=1` | bus, tram, trolleybus, heavy lorry, horse omnibus, towpath tractor |
 | 6 | Tram/bus conductor | `staff[6]=1` | bus or tram before one-person operation; DLR train captain |
@@ -33,6 +33,7 @@ The staff types are defined by `config/staff.tab` and are read by the engine as 
 | 9 | Ship's catering | `staff[9]=n` | boats and ships with cooks or stewards |
 | 10 | Aircraft flight deck | `staff[10]=n` | every aircraft |
 | 11 | Cabin crew | `staff[11]=n` | passenger aircraft above the 19-seat threshold, with documented exceptions |
+| 14 | Station and office staff | `staff[14]=3` | Travelling Post Office (TPO) sorting vehicles (Post Office sorters and sorting clerks) |
 | 20 | Van driver | `driver[20]=1` | light goods vehicle of 3.0 t unladen or less; minibus of 9-16 seats from 1971 |
 
 `[USER-DIRECTION:2026-11-23]` confirmed these placements: one driver and one fireman on each
@@ -70,7 +71,8 @@ Objects by role:
 | `driver[0]` | 840 | 381 steam locomotives, 77 diesel and electric locomotives, 382 multiple-unit driving cars and unpowered driving trailers |
 | `staff[1]` | 381 | steam locomotives |
 | `staff[2]` | 521 | 381 brake carriages, brake vans and brake-ended vans, 134 multiple-unit guard cars, 6 non-driving guard cars |
-| `staff[3]` | 122 | 78 catering cars, 27 TPOs, 17 Pullman parlour cars |
+| `staff[3]` | 84 | catering, dining, kitchen, buffet and Pullman cars (live folders) |
+| `staff[14]` | 27 | Travelling Post Office (TPO) sorting vehicles (`New/trains/`, `staff[14]=3`) |
 | `driver[5]` | 622 | buses, trams, heavy lorries, horse omnibuses and the towpath tractor; 71 road vehicles moved to `driver[20]` on 2026-12-03 |
 | `driver[20]` | 71 | 69 light goods vehicles of 3.0 t unladen or less in 20 files, and the 2 minibuses (Ford Transit Mk1 minibus, Optare Alero) |
 | `staff[6]` | 281 | 238 bus conductors, 34 tram conductors, 6 pre-1900 tramcars, 3 DLR train captains |
@@ -135,7 +137,7 @@ once. The air totals are 596 flight-deck persons and 449 cabin crew. `[CODE New 
   ([../staff-wages/evidence-1914-1946](../staff-wages/evidence-1914-1946.md) section 6).
 - Buffet and miniature buffet cars: `staff[3]=1`; a restaurant buffet with a kitchen: 2.
 - Pullman parlour cars: `staff[3]=1` each.
-- TPO: `staff[3]=3`, matching the sorting staff already declared on the 1870s TPO.
+- TPO: `staff[14]=3`, matching Post Office sorting clerks and sorters ([admin-and-air-evidence](admin-and-air-evidence.md) section 5).
 
 ### Buses
 

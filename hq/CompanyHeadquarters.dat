@@ -1,9 +1,11 @@
-# Building staff, added 2026-11-29 and recalibrated 2026-12-07 for the depot/HQ
-# linkage (depots_allowed_with_hq_level = 1, 4, 10, 25, unlimited). staff[N] is
-# the simultaneous on-duty headcount for the whole building, not per tile; wages
+# Building staff, calibrated for the depot/HQ linkage
+# (depots_allowed_with_hq_level = 1, 4, 10, 25, unlimited). staff[N] is the
+# simultaneous on-duty headcount for the whole building, not per tile; wages
 # come from config/staff.tab. Type 4 general labourer (cleaners/messengers);
 # 14 station and office (clerks); 17 foreman and supervisor (section heads and
-# working office manager); 18 manager and senior officer (company officers).
+# working office manager); 18 operational manager (small-company branch manager
+# on HQ1-1840/1920/1955); 21 senior manager and company officer (general
+# managers and department chief officers on HQ2-HQ4).
 # Evidence and derivations: New/ai/staff-wages/building-staff.md,
 # New/ai/cost-balancing/research-headquarters-2026-12-07.md and
 # New/ai/cost-balancing/hq-depot-linkage-targets-2026-12-07.csv.
@@ -69,7 +71,7 @@ employment_capacity=12 # HQ1-1840 12 on-duty heads for 2-4 depot tier
 staff[4]=1 # HQ1-1840 grade 4 support staff
 staff[14]=9 # HQ1-1840 grade 14 office clerks
 staff[17]=1 # HQ1-1840 grade 17 section head
-staff[18]=1 # HQ1-1840 grade 18 senior officer
+staff[18]=1 # HQ1-1840 grade 18 operational manager
 mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=10
@@ -112,7 +114,7 @@ employment_capacity=12 # HQ1-1920 12 on-duty heads for 2-4 depot tier
 staff[4]=1 # HQ1-1920 grade 4 support staff
 staff[14]=9 # HQ1-1920 grade 14 office clerks
 staff[17]=1 # HQ1-1920 grade 17 section head
-staff[18]=1 # HQ1-1920 grade 18 senior officer
+staff[18]=1 # HQ1-1920 grade 18 operational manager
 mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=10
@@ -151,7 +153,7 @@ employment_capacity=10 # HQ1-1955 10 on-duty heads for 2-4 depot tier
 staff[4]=1 # HQ1-1955 grade 4 support staff
 staff[14]=7 # HQ1-1955 grade 14 office clerks
 staff[17]=1 # HQ1-1955 grade 17 section head
-staff[18]=1 # HQ1-1955 grade 18 senior officer
+staff[18]=1 # HQ1-1955 grade 18 operational manager
 mail_demand=2
 class_proportion[0]=0
 class_proportion[1]=10
@@ -190,7 +192,8 @@ employment_capacity=36 # HQ2 36 on-duty heads for 5-10 depot tier
 staff[4]=4 # HQ2 grade 4 support staff
 staff[14]=26 # HQ2 grade 14 office clerks
 staff[17]=5 # HQ2 grade 17 section heads
-staff[18]=1 # HQ2 grade 18 senior officer
+staff[18]=0 # HQ2 grade 18 operational managers (none)
+staff[21]=1 # HQ2 grade 21 senior company officer
 mail_demand=6
 class_proportion[0]=0
 class_proportion[1]=10
@@ -231,7 +234,8 @@ employment_capacity=90 # HQ3 90 on-duty heads for 11-25 depot tier
 staff[4]=9 # HQ3 grade 4 support staff
 staff[14]=66 # HQ3 grade 14 office clerks
 staff[17]=13 # HQ3 grade 17 section heads
-staff[18]=2 # HQ3 grade 18 senior officers
+staff[18]=0 # HQ3 grade 18 operational managers (none)
+staff[21]=2 # HQ3 grade 21 senior company officers
 mail_demand=16
 class_proportion[0]=0
 class_proportion[1]=10
@@ -272,7 +276,8 @@ employment_capacity=200 # HQ4 200 on-duty heads for 26+ unlimited depot tier
 staff[4]=20 # HQ4 grade 4 support staff
 staff[14]=148 # HQ4 grade 14 office clerks
 staff[17]=28 # HQ4 grade 17 section heads
-staff[18]=4 # HQ4 grade 18 senior officers
+staff[18]=0 # HQ4 grade 18 operational managers (none)
+staff[21]=4 # HQ4 grade 21 senior company officers
 mail_demand=36
 class_proportion[0]=0
 class_proportion[1]=10

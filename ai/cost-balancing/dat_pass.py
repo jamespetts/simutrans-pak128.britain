@@ -70,6 +70,7 @@ ANCHORS = {
     'staff[14]': ['staff[12]', 'staff[4]', 'employment_capacity', 'name'],
     'staff[17]': ['staff[14]', 'staff[12]', 'employment_capacity', 'name'],
     'staff[18]': ['staff[17]', 'staff[14]', 'employment_capacity', 'name'],
+    'staff[21]': ['staff[18]', 'staff[17]', 'staff[14]', 'employment_capacity', 'name'],
 }
 
 # Keys whose values are money and must be written as integers.
@@ -83,7 +84,7 @@ INTEGER_FIELDS = {
     'way_only_cost', 'signal_upgrade_cost', 'max_vehicles_under_maintenance',
     'subsea_maintenance', 'subwaterline_maintenance', 'wear_capacity',
     'monthly_base_wear', 'max_weight', 'employment_capacity',
-    'staff[4]', 'staff[12]', 'staff[14]', 'staff[17]', 'staff[18]',
+    'staff[4]', 'staff[12]', 'staff[14]', 'staff[17]', 'staff[18]', 'staff[21]',
 }
 
 

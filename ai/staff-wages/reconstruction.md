@@ -1,14 +1,16 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-03
+verified: New ex-15 working tree, 2026-12-07
 ---
-# Staff wage reconstruction, 2026-11-23
+# Staff wage reconstruction
 
-**Covers**: how the vehicle-crew `staff.tab` series were rebuilt from the measured rows in
-[evidence-1914-1946](evidence-1914-1946.md), [post-1980](post-1980.md) and
-[staff-wages](../staff-wages.md), the engine conversion from annual wages to monthly Simucents,
-and the status (measured, derived or estimated) of every anchor. The van driver grade added on
-2026-12-03 is reconstructed in [van-driver](van-driver.md) and summarised in section 2.
+**Covers**: how the `New/config/staff.tab` series are built from the measured rows in
+[evidence-1700-1913](evidence-1700-1913.md),
+[evidence-1914-1946](evidence-1914-1946.md), [post-1980](post-1980.md),
+[admin-and-air-evidence](admin-and-air-evidence.md) and [staff-wages](../staff-wages.md), the
+engine conversion from annual wages to monthly Simucents, and the status (measured, derived or
+estimated) of each anchor. The van driver grade (`staff[20]`) is reconstructed in
+[van-driver](van-driver.md).
 
 Read with [staff-wages](../staff-wages.md) for the pre-1980 register and the 1901-1968 official
 tables, [post-1980](post-1980.md) for the New Earnings Survey 1980 anchor, the ASHE annual
@@ -127,15 +129,19 @@ ratio of the driver rather than a measured guard figure.
 
 ### staff[3] — Carriage attendants
 
-| Year | Annual old pence | Status | Basis and source |
+| Year | Annual GBP | Status | Basis and source |
 |---:|---:|---|---|
-| 1750-1850 | 4,940-10,676 | estimated | general labourer; no attendant grade before the dining car |
-| 1896 | 15,600 | measured | £195 a year for three dining-car staff, £65 each |
-| 1907-2050 | 0.65 × driver | derived | the 1896-1907 attendant/driver ratio |
+| 1750-1850 | £20.6-£44.5 | estimated | general labourer; dining cars begin in 1879 |
+| 1896 | £65.0 | measured | £195 a year for three LNWR dining-car staff, £65 each |
+| 1907-1968 | 0.98 × general labourer | derived | consistent with 1896 (£65) and 1970-1980 NES catering ratios |
+| 1970 | £967.2 | measured | Hansard 27 Nov 1970, NES catering trades manual men £18 12s a week |
+| 1975, 1980 | £2,438.8, £4,877.6 | measured | NES Table 86 Group X catering, cleaning and personal service (£46.90 and £93.80/wk) |
+| 1995 | £8,325.7 | measured | NES Table 86 and 87 SOC90 `621` waiters sample-weighted full-time mean (£160.11/wk) |
+| 1999-2026 | £8,260-£24,950 | measured | ASHE Table 14.7a full-time median `621`/`9223`/`9273`/`9263` waiters and kitchen/catering assistants; cross-checked by ORR 2021 TOC on-board catering median basic £24,076 |
+| 2030-2050 | £28,076-£41,719 | projection | 2026 real pay × the general index |
 
-The post-1930 0.65 ratio is an assumption; no measured attendant rate was found after 1896, and
-the ratio gives £48,018 a year in 2026, which is above any catering wage. This is the least
-supported line in the file; see [post-1980](post-1980.md) section 6.
+Full evidence and the Travelling Post Office comparator are in
+[admin-and-air-evidence](admin-and-air-evidence.md).
 
 ### staff[4] — General labourer
 
@@ -322,19 +328,24 @@ The remaining sea gaps — no able-seaman rate for 1961-1966 or 1981-1989 and no
 1990-1992 — are accepted and left to the engine's linear interpolation. They sit between measured
 anchors and are small relative to the measured points. `[USER-DIRECTION:2026-11-23]`
 
-| Year | Flight deck (10) | Cabin (11) | Status |
+| Year | Flight deck (`staff[10]`) | Cabin (`staff[11]`) | Status |
 |---:|---:|---:|---|
-| 1909 | 101,592 | - | estimate: the 1924 scale deflated by the general index |
-| 1924 | 199,200 | - | measured: Imperial Airways scale midpoint |
-| 1938 | 254,880 | - | measured, weak: master pilot "may earn £1,500", 0.708 midpoint ratio |
-| 1930 | - | 40,200 | estimate at 0.167 of flight deck, the measured 1965 ratio |
-| 1954 | 406,800 | - | derived: National Joint Council scale midpoint |
-| 1965 | - | 140,160 | measured, secondary: BOAC entrant £584 a year |
-| 1969 | 999,120 | - | derived: 0.708 x the BOAC senior captain rate |
-| 1980 | 4,466,191 | 1,015,728 | derived by linear real growth |
-| 1999 | 13,756,800 | 3,714,336 | flight deck measured (ASHE median); cabin estimated at 0.27 x |
-| 2002-2020 | ASHE median | 0.27 x flight deck | flight deck measured; cabin estimated |
-| 2024-2026 | ASHE median | 0.27 x flight deck | flight deck measured, 2026 provisional; cabin estimated |
+| 1710-1900 | £84.9-£301.7 | £20.6-£73.3 | derived: 1909 airship anchors deflated along the general wage path (`staff[4]`) at sparse points (`1710, 1750, 1797, 1810, 1835, 1851, 1871, 1891, 1900`), keeping `staff[10]` below `staff[21]` on pre-aviation charts and supplying 1900 timeline-off pay |
+| 1909, 1914 | £322.63, £335.16 | £78.35, £81.39 | derived: 1930 R.101 4-man control-car watch mean (£588.87) and 1930s Imperial Airways *Silver Wing* steward midpoint (£143) deflated via `prices.tab` `general` (`103/188` and `107/188`) |
+| 1924 | £830.00 | — | measured: Imperial Airways scale midpoint (£780-£880) |
+| 1930 | — | £143.00 | measured (secondary): Imperial Airways *Silver Wing* steward £2 10s-£3/wk midpoint; R.101 Chief Steward ≥£241 |
+| 1938 | £1,062.00 | — | derived (weak): 0.708 × Imperial Airways senior pilot "may earn £1,500" |
+| 1946 | — | £208.00 | measured (secondary): BSAA air hostess £4/wk |
+| 1954 | £1,695.00 | — | measured midpoint: NJC minima £995-£2,395 (BEA and BOAC shared one scale) |
+| 1965 | — | £584.00 | measured (secondary): BOAC entrant air hostess |
+| 1969 | £4,163.00 | — | derived: 0.708 × BOAC senior captain £5,880 |
+| 1980 | £18,609.13 | £4,081.66 | derived by linear real growth (1969-1999 flight deck; 1965-1999 cabin) |
+| 1999-2020 | ASHE `331`/`3512` median | ASHE `630`/`6214` full-time median | both measured |
+| 2024-2026 | ASHE SOC2020 `3511` median (£96,623 in 2026) | ASHE SOC2020 `6213` full-time median (£30,165 in 2026) | both measured; SOC2020 `3511` combines pilots and air traffic controllers |
+
+Full airship and early aviation sources, including the R.101 1930 Hansard pension-derived salaries
+and the unavailable DELAG 1909-1914 searches, are in
+[admin-and-air-evidence](admin-and-air-evidence.md) section 4.
 
 Sources for the air anchors: the 1924 Imperial Airways scale is recorded at
 https://www.historiccroydonairport.org.uk/history/civil-operations-1920-1939/ ; the 1954 National
@@ -352,11 +363,11 @@ cent real fall to 1954, so it is recorded but treated cautiously.
 https://wondersofworldaviation.com/civil_flying.html
 
 The flight-deck series uses ASHE aircraft pilots and flight engineers (SOC90 331, SOC2000 and
-SOC2010 3512). The 2021-2023 years are omitted because SOC2020 3511 merges air traffic controllers
-into the pilot code and the 2022 median is not comparable with 2020. The 2005 point is the ASHE
-mean because the median was suppressed. The cabin series is 0.27 × the flight deck, the median
-measured cabin/pilot ratio over the ASHE years; the ASHE air-travel-assistant series includes
-ground passenger staff and is unstable in 2024-2025, so the ratio is used.
+SOC2010 3512) through 2020, and ASHE SOC2020 3511 (aircraft pilots and air traffic controllers)
+for 2024-2026; 2021-2023 are omitted across the SOC2020 merger break, and 2005 uses the ASHE mean
+because the median was suppressed. The cabin series uses the ASHE Table 14.7a full-time median
+for air travel assistants (SOC90 630, SOC2000/SOC2010 6214, SOC2020 6213) from 1999 to 2026
+(omitting suppressed 2011), avoiding the part-time volatility of the all-employee series.
 
 ## 3. What changed
 

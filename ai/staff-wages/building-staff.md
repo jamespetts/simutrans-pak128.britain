@@ -38,16 +38,17 @@ part of the maintenance array and must never be added to a `maintenance` field.
 | 4 | General labourer | cleaners, porters, shed labourers, stablemen, dockers, baggage handlers |
 | 12 | Workshop and maintenance staff | fitters, turners, boilermakers, electricians, aircraft engineers, farriers, harness-makers |
 | 13 | Junior signaller | the working signaller at a small mechanical box or a one-man cabin |
-| 14 | Station and office staff | booking and goods clerks, ticket collectors, checkers, yardmasters |
+| 14 | Station and office staff | booking and goods clerks, ticket collectors, checkers, office clerks (also Travelling Post Office sorting staff on TPO vehicles) |
 | 15 | Senior signaller | the signaller at a large mechanical box, power box or signalling centre |
 | 16 | Signalling supervisor | shift supervisors, relief and leading signalmen, control-room staff |
 | 17 | Foreman and supervisor | depot chargehands and running foremen, station inspectors, office section heads, dock foremen |
-| 18 | Manager and senior officer | shedmasters, stationmasters of large stations, heads of department, company officers |
+| 18 | Operational manager | shedmasters, depot managers, stationmasters of large stations, harbour masters, small-company managers (`HQ1-1840`, `HQ1-1920`, `HQ1-1955`) |
 | 19 | Signaller | the signaller at a medium mechanical box |
+| 21 | Senior manager and company officer | heads of department, general managers, company secretaries, chief accountants, executive directors (`HQ2`, `HQ3`, `HQ4`) |
 
-Types 12-18 were added on 2026-11-29 for this work; the ratios, anchors and sources are in the
-v5 block of `config/staff.tab`. Type 4 is the pre-existing general labourer and is not used by
-any vehicle. `[CODE New ex-15 working tree, 2026-11-29]`
+The wage series, measured anchors and sources for these grades are in `New/config/staff.tab` and
+[admin-and-air-evidence](admin-and-air-evidence.md). Type 4 is the general labourer grade.
+`[CODE New ex-15 working tree, 2026-12-07]`
 
 ## Scope
 
@@ -252,22 +253,23 @@ porter-and-checker pattern, and are the least evidenced values in this family. `
 
 ## Headquarters
 
-`HQ1` (four date variants), `HQ2`, `HQ3` and `HQ4` keep their recorded totals of 22, 22, 22, 20,
-48, 100 and 180. The measured comparators are much larger, because they are whole company
-offices rather than one building: the Midland Railway was said to employ "upwards of 2,000
-clerks" at Derby in 1879 and the London & North Western "upwards of 8,000"; the LNWR's salaried
-officers and clerks were 6,770 of 55,217 employees in 1889, and British Railways' administrative,
-technical and clerical group was 75,594 of 573,499 in 1957, both about 12-13 per cent of the
-undertaking. The Board's own headquarters held 617 in 1992 and 512 in 1994.
+`New/hq/CompanyHeadquarters.dat` declares simultaneous on-duty headcounts sized to the depot-tier
+linkage (`depots_allowed_with_hq_level = 1, 4, 10, 25, unlimited`): `HQ1-1750` carries 6 heads
+(1 general labourer, 4 clerks, 1 working chief clerk on type 17); `HQ1-1840` and `HQ1-1920` carry
+12 (1 support, 9 clerks, 1 section head, 1 operational manager on type 18); `HQ1-1955` carries 10
+(1 support, 7 clerks, 1 section head, 1 operational manager on type 18); `HQ2` carries 36 (4
+support, 26 clerks, 5 section heads, 1 senior company officer on type 21); `HQ3` carries 90 (9
+support, 66 clerks, 13 section heads, 2 senior company officers on type 21); and `HQ4` carries 200
+(20 support, 148 clerks, 28 section heads, 4 department chief officers on type 21). Full target
+rows: [hq-depot-linkage-targets-2026-12-07](../cost-balancing/hq-depot-linkage-targets-2026-12-07.csv).
+The measured national-company comparators (Midland Railway Derby 2,000+ clerks in 1879; LNWR 6,770
+salaried staff of 55,217 in 1889; British Railways 75,594 administrative, technical and clerical
+staff of 573,499 in 1957; BR Board headquarters 617 in 1992 and 512 in 1994) establish the
+clerical-to-workforce share of 12-13 per cent.
 https://www.victorianvoices.net/ARTICLES/CFM/CFM1879/CFM1879-RailwayClerks.pdf
 https://en.wikisource.org/wiki/The_Working_and_Management_of_an_English_Railway/Chapter_3
 https://my1950s.com/wp-content/uploads/2022/04/br-1958.pdf
 https://api.parliament.uk/historic-hansard/written-answers/2003/apr/01/br-headquarters-staff `[LITERATURE]`
-
-The 180 of HQ4 divide as 136 clerks on type 14, 24 section heads on 17, two senior officers on
-18, and 18 cleaners and messengers on type 4; the smaller headquarters scale the same way. The
-manager premium is measured at three times a mid-range clerk in 1920 and 1.8 times in 2026, so
-the management layer is a small share of heads but a visible share of the bill. `[UNVERIFIED]`
 
 ## Harbours
 
@@ -326,5 +328,3 @@ foremen on 17 and a harbour master on 18.
   than the pakset's, and only a judgement separates a "pakset-sized" depot from a real one.
 - Should horse-drawn vehicles declare a driver? They declare none, so no driver is charged for
   any horse vehicle, and the horse depots carry only stable and workshop staff.
-- The 1995 signalling ratio is a proxy grade (rail transport inspectors, supervisors and
-  guards) rather than signallers. A measured signaller series for 1946-1999 would replace it.

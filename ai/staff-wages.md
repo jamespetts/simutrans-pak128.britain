@@ -1,39 +1,40 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-03
+verified: New ex-15 working tree, 2026-12-07
 ---
 # Transport crew wages, 1750-2050
 
-**Covers**: published British wage rates for transport crew, 1750 to 2050, by grade and employer,
-with the period, hours basis and inclusions of each figure. This is the analysis and reconstruction
-record for `config/staff.tab`; the measured tables are in
+**Covers**: published British wage rates for transport crew, building, administrative and management
+grades, 1750 to 2050, by grade and employer, with the period, hours basis and inclusions of each
+figure. This is the analysis and reconstruction record for `New/config/staff.tab`; the measured
+tables are in
 [staff-wages/evidence-1700-1913](staff-wages/evidence-1700-1913.md),
-[staff-wages/evidence-1914-1946](staff-wages/evidence-1914-1946.md) and
-[staff-wages/post-1980](staff-wages/post-1980.md).
+[staff-wages/evidence-1914-1946](staff-wages/evidence-1914-1946.md),
+[staff-wages/post-1980](staff-wages/post-1980.md) and
+[staff-wages/admin-and-air-evidence](staff-wages/admin-and-air-evidence.md).
 
-Read with [balance-synthesis](balance-synthesis.md), which finds that railway crew is now charged
-across the vehicle fleet and records the effect on the operating account, and with
-[vehicle-cost-model](vehicle-cost-model.md), which records how the engine charges crew. The crew
-complements declared in the `.dat` files — who travels on which vehicle, and why — are in
+Read with [balance-synthesis](balance-synthesis.md), which records the effect of crew and staff
+wages on the operating account, and with [vehicle-cost-model](vehicle-cost-model.md), which records
+how the engine charges crew. The crew complements declared in the `.dat` files are in
 [staff-wages/crew-complements](staff-wages/crew-complements.md).
 
 Evidence file for the `staff` domain of the pakset cost calibration. Target: a wage rate per person
 per year, per hour, or per week, by staff type and era, for `New/config/staff.tab`.
 
-## Reconstruction, 2026-11-23
+## Current grade structure (22 grades, `staff[0]`-`staff[21]`)
 
-The file was rebuilt as twelve grade series in annual old pence: seven land grades, three sea grades
-and two air grades. On 2026-11-29 eight further grades were added — workshop and maintenance,
-signalman, station and office, senior signaller, signalling supervisor, foreman and supervisor,
-manager and senior officer, and the higher-class signalman — taking the file to twenty. The van
-driver grade was added on 2026-12-03 as grade 20, taking the file to twenty-one; it is the eighth
-land grade and covers the drivers of light goods vehicles and small minibuses. The evidence, the
-vehicle scope and the reconstruction are in [staff-wages/van-driver](staff-wages/van-driver.md).
-Every grade is converted to the engine's
-monthly Simucents at ×10/3 (1 old penny = 80 Simucents; /12 months; /2 for the engine's monthly
-factor). The previous file held annual pence unconverted, so the engine charged 3/10 of
-the intended wage, and it used one all-grades railway average for `staff[0]` rather than the
-driver rate.
+`New/config/staff.tab` holds twenty-two grade series in nominal annual old pence multiplied by
+`10/3` (equivalently `annual GBP x 800`): eight land vehicle grades (`staff[0]`-`staff[6]`,
+`staff[20]`), three sea grades (`staff[7]`-`staff[9]`), two air grades (`staff[10]`-`staff[11]`,
+anchored at 1909 for the earliest airship `zeppelin-lz6` in August 1909 and deflated back to 1710
+along the general wage path `staff[4]` at sparse points), four signalling grades (`staff[13]`,
+`staff[19]`, `staff[15]`, `staff[16]`), workshop and maintenance staff (`staff[12]`), and four
+administrative and management tiers (`staff[14]` station and office staff, also used on the 27
+Travelling Post Office vehicles, `staff[17]` foreman and supervisor, `staff[18]` operational
+manager, and `staff[21]` senior manager and company officer). The van driver grade (`staff[20]`)
+is documented in [staff-wages/van-driver](staff-wages/van-driver.md); the administrative,
+management, signalling, catering and airship-era tables are in
+[staff-wages/admin-and-air-evidence](staff-wages/admin-and-air-evidence.md).
 
 The method, anchor table and measured/derived/estimated status are in
 [staff-wages/reconstruction](staff-wages/reconstruction.md). The 1839-1946 evidence added in
@@ -183,6 +184,10 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
 
 ## Child docs
 
+- [staff-wages/admin-and-air-evidence](staff-wages/admin-and-air-evidence.md) — read when setting
+  or checking administrative, supervisory, operational and senior management (`staff[14]`,
+  `staff[17]`, `staff[18]`, `staff[21]`), signalling (`staff[13]`, `staff[15]`, `staff[16]`,
+  `staff[19]`), catering (`staff[3]`) or airship-era aviation (`staff[10]`, `staff[11]`) wages.
 - [staff-wages/crew-complements](staff-wages/crew-complements.md) — read when setting or checking
   which crew travel on a vehicle: the role map, the per-vehicle declarations and the gaps.
 - [staff-wages/van-driver](staff-wages/van-driver.md) — read when setting or checking the van
