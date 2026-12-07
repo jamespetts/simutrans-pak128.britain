@@ -17,6 +17,16 @@ B2), [infrastructure-cost-synthesis](../infrastructure-cost-synthesis.md) (the r
 [infrastructure-cost-evidence](../infrastructure-cost-evidence.md) (the measured figures) and
 [conversion-chains](../conversion-chains.md) (the unit arithmetic).
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [../maintenance-not-a-share-of-capital.md](../maintenance-not-a-share-of-capital.md).
+
+
 **Claim tags**: `[CODE New ex-15 @ 81ffb5911]` for pakset files; `[CODE
 simutrans-extended-sources ex-15 @ ebf26cfb9b]` for engine files; `[LITERATURE:<source>]` for an
 external source recorded in the knowledge base; `[UNVERIFIED]` for an inference that the stored
@@ -30,17 +40,19 @@ capital GBP1900 per km = raw value x 0.00396311; maintenance GBP1900 per km-year
 
 ## Terms
 
-- **Way object**: one `Obj=way` entry in a `ways/*.dat` file. Its `cost` field is a per-tile price
-  and its `maintenance` field a per-tile monthly price.
-- **Forge**: the engine's `forge_cost_<waytype>` setting in `config/simuconf.tab`. It is a per-tile
-  charge added once when a new plain way is first built on a tile. It has no `.dat` field of its
-  own.
-- **Way-only value**: the audited total minus the forge. It is the value the `.dat` `cost` field
-  would need so that `cost + forge` equals the measured total. A negative way-only value means the
-  forge is larger than the measured total from which it is subtracted.
+- **Way object**: one `Obj=way` entry in a `ways/*.dat` file. Its `cost` is the way-alone
+  renewal cost per kilometre; the engine scales it by `meters_per_tile / 1000` to the tile.
+  Its `maintenance` is per kilometre-year.
+- **Forge**: the engine's `forge_cost_<waytype>` setting in `config/simuconf.tab`. It is the
+  cost of creating the formation, measured by comparing the actual renewal or upgrade cost
+  of track on an existing formation with the cost of creating that formation. It is charged
+  once when a plain way is first built on a tile. It has no `.dat` field of its own.
+- **Way-only value**: the way-alone renewal cost. In the `.dat` file this is `cost`. The
+  audit's earlier "total minus forge" residual is not the way-only cost and is not the forge.
 - **Combined total**: a measured price for the finished object, including formation and surface.
-  **Formation-only**: a measured price for the bed alone. **Pavement-only** or **way-only**: a
-  measured price for the surface layers or the permanent way, with the formation excluded.
+  **Formation-only**: a source line item for the bed alone; it is not the forge. **Pavement-only**
+  or **way-only**: a measured price for the surface layers or the permanent way, with the
+  formation excluded.
 - **Class target**: the value in the workbook's class group. **Measured target**: the value the
   workbook binds from the research register. The Match verdict uses the measured target when one
   exists.
@@ -49,9 +61,10 @@ capital GBP1900 per km = raw value x 0.00396311; maintenance GBP1900 per km-year
 
 The way/forge decomposition is undefined without a scope for each measured price and each object.
 The forge is a single constant per waytype; the measured prices are per object and cover
-combined-total, formation-only and pavement-only scopes. The subtraction `way = total - forge` is
-valid only where the measured price is a combined total for the same object and the forge is its
-formation component. The workbook applies it to every row.
+combined-total, formation-only and pavement-only scopes. The values in this audit were
+re-derived and applied on 2026-12-07; the model is in
+[way-cost-method](way-cost-method.md) and the applied values in
+[way-cost-and-maintenance-pass-2026-12-07](way-cost-and-maintenance-pass-2026-12-07.md).
 
 Consequences established by the audit:
 
@@ -95,8 +108,10 @@ The user's directions of 2026-11-27 changed two spreadsheet treatments and the r
   Examples at 1900: brick rail/narrow 56.67 GBP/km-year (596 raw units), iron 246.67 (2,593),
   masonry 51.67 (543), timber 536.67 (5,642), concrete 56.67 using the brick proxy; brick road
   71.57 (752), iron road 261.57 (2,750), timber road 551.57 (5,799). The previous figures were about
-  98-100 per cent of capital a year and are withdrawn. The ground/bed preparation is the forge
-  capital item, which is retained; the plain-way upkeep covers the bed's routine upkeep. There is no
+  98-100 per cent of capital a year and are withdrawn. The ground/bed preparation is a source
+  line item, not the forge; the forge is measured by comparing the actual renewal or upgrade
+  cost of track on an existing formation with the cost of creating that formation, using a
+  low-earthwork line. The plain-way upkeep covers the bed's routine upkeep. There is no
   separate measured ground-levelling upkeep figure.
 - **The per-waytype forge is retained for every non-canal waytype.** The user's direction is that
   the formation-versus-way distinction is real for road, rail, narrow gauge, maglev, monorail,

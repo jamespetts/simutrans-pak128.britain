@@ -11,6 +11,16 @@ target for every row of `Ways - road` and `Ways - air` in `New/cost-balancing-ca
 the routine-maintenance band for both families. Read-only research: no workbook, `.dat`, config,
 script, knowledge-base or git file was changed.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [../maintenance-not-a-share-of-capital.md](../maintenance-not-a-share-of-capital.md).
+
+
 **Companions**: [infrastructure-cost-evidence](../infrastructure-cost-evidence.md) §3 and §9 (the
 measured figures), [infrastructure-cost-synthesis](../infrastructure-cost-synthesis.md) §3.2, §3.7
 and §5 (the earlier recommendations), [way-cost-audit-2026-11-26](way-cost-audit-2026-11-26.md)
@@ -401,8 +411,13 @@ defensible band of GBP45-79/km (11,400-20,000 raw).**
 
 The derivation:
 
-1. The forge is bed preparation: clearing, drainage, grading to level and crossfall, soiling and
-   fencing. It is not bulk earthworks (land tool) and it is not the pavement.
+1. The report's earlier definition treated the forge as bed preparation: clearing, drainage,
+   grading to level and crossfall, soiling and fencing. That definition is superseded
+   (2026-12-07). The forge is the measured cost of creating the formation, taken from a
+   component account that separates it from the way (for road, Telford's own account).
+   The recommended value below was the right order and survived the re-derivation; the
+   applied setting is 20,000. See
+   [way-cost-and-maintenance-pass-2026-12-07](way-cost-and-maintenance-pass-2026-12-07.md).
 2. Telford's measured bed preparation for a 32 ft formation is £110.1/km at 1900: forming £44.0,
    drains £22.0, sodding £44.0. That is MEASURED for 1825 and is the only measured bed-preparation
    figure in the corpus.

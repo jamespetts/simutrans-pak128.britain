@@ -7,6 +7,16 @@ verified: New ex-15 @ 70a098c64 (working tree), 2026-11-25
 **Covers**: prices, costs, capacities, speeds, and intro/retire dates, and how they are chosen to
 be economically and historically realistic.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 ## Notes
 
 - Balancing is a stated long-term priority, and the ex-15 engine work is critical for balancing
@@ -42,9 +52,12 @@ be economically and historically realistic.
   timescale and capital or annual costs use the long timescale; the day counts as 16 active
   hours. `[FORUM:https://forum.simutrans.com/index.php/topic,21310.0.html]`
 - Interim findings: infrastructure capital and maintenance costs are broadly realistic except
-  that bridges are far too cheap and the rail forge cost is too high; operating costs are too
-  low relative to revenue; passenger revenue is possibly overstated, with roughly halved fares
-  proposed for the 1900 calibration. `[FORUM:https://forum.simutrans.com/index.php/topic,21310.0.html]`
+  that bridges are far too cheap and operating costs are too low relative to revenue; passenger
+  revenue is possibly overstated, with roughly halved fares proposed for the 1900 calibration.
+  The interim statement that the rail forge cost is too high is not a valid cost finding: the
+  current way and forge values were re-derived and applied on 2026-12-07; see
+  [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+  `[FORUM:https://forum.simutrans.com/index.php/topic,21310.0.html]`
 - Interim stance: where simulating features do not yet exist (inflation, vehicle wear and
   overhauls), balance errs on the side of being generous to the player, with more detail added
   as the feature set permits. `[FORUM:https://forum.simutrans.com/index.php/topic,21310.0.html]`

@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 NEW = Path(__file__).resolve().parents[2]  # New/
-KEY_RE = re.compile(r'^(?P<indent>[ \t]*)(?P<key>[A-Za-z0-9_]+)(?P<sep>[ \t]*=[ \t]*)(?P<value>.*?)(?P<tail>[ \t]*(?:#[^\r\n]*)?)(?P<eol>\r?\n)?$')
+KEY_RE = re.compile(r'^(?P<indent>[ \t]*)(?P<key>[A-Za-z0-9_\[\]]+)(?P<sep>[ \t]*=[ \t]*)(?P<value>.*?)(?P<tail>[ \t]*(?:#[^\r\n]*)?)(?P<eol>\r?\n)?$')
 OBJ_RE = re.compile(r'^[ \t]*obj[ \t]*=', re.IGNORECASE)
 SEP_RE = re.compile(r'^[ \t]*-{3,}[ \t]*(?:\r?\n)?$')
 NAME_KEY = 'name'
@@ -38,6 +38,7 @@ NAME_KEY = 'name'
 ANCHORS = {
     'cost': ['name', 'weight', 'payload[0]', 'freight', 'waytype'],
     'maintenance': ['cost', 'name'],
+    'max_vehicles_under_maintenance': ['maintenance', 'cost', 'name'],
     'runningcost': ['cost', 'runningcost', 'fixed_cost', 'name'],
     'fixed_cost': ['runningcost', 'cost', 'name'],
     'fixed_maintenance': ['runningcost', 'cost', 'name'],
@@ -58,6 +59,17 @@ ANCHORS = {
     'overhaul_month_tenths': ['max_distance_between_overhauls', 'max_months_between_overhauls', 'overhauls_before_max_cost', 'max_overhaul_cost', 'initial_overhaul_cost', 'fixed_cost', 'name'],
     'way_only_cost': ['cost', 'name'],
     'signal_upgrade_cost': ['cost', 'name'],
+    'subsea_maintenance': ['subsea_cost', 'allow_subsea', 'maintenance', 'cost', 'name'],
+    'subwaterline_maintenance': ['subwaterline_cost', 'subsea_maintenance', 'maintenance', 'cost', 'name'],
+    'wear_capacity': ['max_weight', 'topspeed', 'maintenance', 'cost', 'name'],
+    'monthly_base_wear': ['wear_capacity', 'max_weight', 'maintenance', 'cost', 'name'],
+    'max_weight': ['topspeed', 'maintenance', 'cost', 'name'],
+    'employment_capacity': ['population_and_visitor_demand_capacity', 'level', 'maintenance', 'cost', 'name'],
+    'staff[4]': ['employment_capacity', 'level', 'maintenance', 'name'],
+    'staff[12]': ['staff[4]', 'employment_capacity', 'name'],
+    'staff[14]': ['staff[12]', 'staff[4]', 'employment_capacity', 'name'],
+    'staff[17]': ['staff[14]', 'staff[12]', 'employment_capacity', 'name'],
+    'staff[18]': ['staff[17]', 'staff[14]', 'employment_capacity', 'name'],
 }
 
 # Keys whose values are money and must be written as integers.
@@ -68,7 +80,10 @@ INTEGER_FIELDS = {
     'max_months_between_overhauls', 'max_takeoffs', 'availability_decay_start_km',
     'starting_availability', 'minimum_availability', 'max_running_cost',
     'replenishment_seconds', 'range', 'replenish_enable',
-    'way_only_cost', 'signal_upgrade_cost',
+    'way_only_cost', 'signal_upgrade_cost', 'max_vehicles_under_maintenance',
+    'subsea_maintenance', 'subwaterline_maintenance', 'wear_capacity',
+    'monthly_base_wear', 'max_weight', 'employment_capacity',
+    'staff[4]', 'staff[12]', 'staff[14]', 'staff[17]', 'staff[18]',
 }
 
 

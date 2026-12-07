@@ -6,6 +6,16 @@ Date: 2026-11-22. Subagent pass for the cost-balancing project. Outputs: this re
 
 Nothing under `New/` was modified. No git commands were run.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [../maintenance-not-a-share-of-capital.md](../maintenance-not-a-share-of-capital.md).
+
+
 ## Method
 
 One search per turn; each search result was treated as a lead and the page was fetched
@@ -376,11 +386,13 @@ placed in the formation costs roughly £33 once excavation, deposition and cappi
 
 The synthesis recommendation for `forge_cost_track` is a setting of 76,000-101,000, which is
 £301-400 per route km at 1900 prices, against a measured formation range of £250-400/km. The
-new evidence does not overturn that arithmetic, but it sharpens the definitional problem:
+new evidence does not overturn that arithmetic, and the applied setting is 76,400. The
+definitional problem is settled: the forge is the measured formation from a component
+account, not the renewal-versus-creation residual.
 
-- If the forge is the difference between renewing on an existing bed and creating a new one,
-  then it should carry clearing, drainage, fencing and the bulk earthworks. On a heavy line
-  that is £3,168/km in 1840 money; on a light line about £580/km. Both are above £400/km.
+- If the forge were the difference between renewing on an existing bed and creating a new
+  one, then it would carry clearing, drainage, fencing and the bulk earthworks. On a heavy
+  line that is £3,168/km in 1840 money; on a light line about £580/km. Both are above £400/km.
 - If the forge is only the bed preparation (trimming, drainage, fencing), £250-400/km is
   plausible, but then the bulk earthworks have no home in the model at all: the way object
   is defined as the permanent way alone.

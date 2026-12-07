@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# JUNK (2026-12-07): this pass repurposed way_only_cost as a renewal share on ground-level
+# ways and overwrote the elevated values. Do not use or re-run it. The way-only cost is
+# `cost`; way_only_cost is elevated-only. The forge is measured by the renewal-versus-
+# creation comparison on a low-earthwork line. See way-and-forge-cost-status.md.
 # wb_fv_pass78.py - rebase the way sheets from the way-renewal audit.
 #
 # Source: ai/temp/way-rebase.csv, produced by the read-only audit in

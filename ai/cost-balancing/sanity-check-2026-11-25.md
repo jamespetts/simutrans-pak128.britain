@@ -15,6 +15,16 @@ workbook, patch script, `evidence_data.py`, `build_workbooks.py`, `.dat` file or
 was modified. Scratch work is in `New/ai/temp/sanity/`; the scratch rebuild output is in
 `New/ai/temp/sanity-rebuild/`.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [../maintenance-not-a-share-of-capital.md](../maintenance-not-a-share-of-capital.md).
+
+
 **Post-fix update, 2026-11-28.** Finding B1 is resolved. The engine now uses signed 64-bit
 `base_cost`/`price` and the pak writers append 64-bit cost fields (way extended version 3;
 vehicle extended versions 12 and 13). The 19 workbook values can be written as they stand; no cap
@@ -29,8 +39,11 @@ and the **head** is what remains for the continuous charge. These terms are defi
 the engine's cubic easing f(t) = t²(3 − 2t), used by `vehicle_t::get_overhaul_cost()` to raise
 the overhaul invoice from the first to the maximum value; its source is `utils/simrandom.h` and
 `vehicle/vehicle.cc` in the engine. A **sint32** is a 32-bit signed integer, range
-−2,147,483,648 to 2,147,483,647. The **forge cost** is the engine's per-tile way formation
-charge in `config/simuconf.tab`; the **way-only** .dat value is the suggested total net of it. A
+−2,147,483,648 to 2,147,483,647. The **forge cost** is the measured cost of creating the
+formation, charged when a way is built on new ground. The **way-only** `.dat` value is
+`cost`, the way-alone renewal cost; `way_only_cost` is elevated-only. The current way and
+forge values were re-derived and applied on 2026-12-07; see
+[way-cost-and-maintenance-pass-2026-12-07](way-cost-and-maintenance-pass-2026-12-07.md). A
 **capacity rule** prices a water object per passenger or per capacity tonne; the **per-gross-ton
 ladder** prices it at a measured rate per gross ton of hull. `first` and `max` are the
 `Overhauls & upgrades` sheet's suggested first and maximum overhaul costs, and N is its

@@ -22,3 +22,8 @@ ground_fuel_km,km,km,1,0,no,0-6553.5,vehicle_desc_t::get_ground_fuel_km_tenths,a
 fuel_density,grammes per litre,grammes per litre,1,absent,no,0-2000,karte_t::get_fuel_density,fuel_mass_identity
 regen_braking_percent,percent,percent,1,0,yes,0-100,vehicle_t::calc_fuel_consumption,regen_identity
 payload,capacity unit,capacity unit,1,0,indexed,0-1000000,vehicle_desc_t::get_total_capacity,capacity_identity
+way_only_cost,raw Simucents per km,engine money per km,makeobj stores raw; engine scales by meters_per_tile/1000 and applies infrastructure,cost (inherits the way's cost),no,elevated ways only; absent on ground-level ways,way_desc_t::get_way_only_cost; weg_t::renew; way_builder_t,way_only_cost_audit
+subsea_maintenance,raw Simucents per km-month (x2 monthly),milli-Simucents per tile-month,subsea_maintenance * meters_per_tile,0,no,tunnels with allow_subsea or subsea_cost,tunnel_builder_t::get_total_maintenance,evidence_gate
+subwaterline_maintenance,raw Simucents per km-month (x2 monthly),milli-Simucents per tile-month,subwaterline_maintenance * meters_per_tile,0,no,tunnels below waterline,tunnel_builder_t::get_total_maintenance,evidence_gate
+wear_capacity,wear units,uint32 wear units,1,4000000000 (100000000 road),no,0-4294967295,weg_t::wear_way,evidence_gate
+monthly_base_wear,wear units per month,uint32 wear units per month,1,wear_capacity/600 (0 water),no,0-4294967295,weg_t::wear_way,evidence_gate

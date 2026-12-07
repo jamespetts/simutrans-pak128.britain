@@ -18,6 +18,16 @@ record is [dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md). Every fi
 link or is arithmetic shown in the text. `[ASSUMPTION]` marks a working assumption no source
 supports; `[UNVERIFIED]` an agent inference.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 ## 1. The conversion basis
 
 The displayed unit is the **Simucredit**; the engine stores money in **Simucents**, 100 to the

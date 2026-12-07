@@ -27,6 +27,8 @@ REGISTER = {
     'max_distance_between_overhauls', 'max_months_between_overhauls', 'max_takeoffs',
     'overhaul_month_tenths', 'max_running_cost', 'replenishment_seconds', 'range',
     'cost', 'fixed_cost', 'runningcost', 'fixed_maintenance', 'maintenance',
+    'subsea_maintenance', 'subwaterline_maintenance', 'max_vehicles_under_maintenance',
+    'wear_capacity', 'monthly_base_wear', 'max_weight', 'level', 'employment_capacity',
     'upgrade_cost', 'upgrade_price', 'initial_overhaul_cost', 'max_overhaul_cost',
     'overhauls_before_max_cost', 'way_only_cost', 'signal_upgrade_cost',
     'fuel_per_kwh', 'aux_fuel_per_hour', 'regen_braking_percent', 'fuel_ref_weight',
@@ -71,7 +73,8 @@ def check_row(row: dict[str, str], legacy: bool, proposal: bool = False,
     errors: list[str] = []
     warnings: list[str] = []
     field = (row.get('field') or '').strip().lower()
-    if field not in REGISTER and field not in FLAGS:
+    is_staff_field = bool(re.fullmatch(r'staff(?:_hundredths)?\[\d+\]', field))
+    if field not in REGISTER and field not in FLAGS and not is_staff_field:
         warnings.append(f'field {field!r} is not in the evidence-standards register')
     if not (row.get('value') or '').strip():
         errors.append('empty value')

@@ -1,5 +1,13 @@
 # Cost-balancing workbooks: handoff
 
+> **The way and forge work described in this document is complete (2026-12-07).** The
+> method it describes for the forge — the renewal-versus-creation residual — is
+> withdrawn, and the way and forge settings and targets it lists are superseded. Current
+> values and method:
+> [way-cost-and-maintenance-pass-2026-12-07](way-cost-and-maintenance-pass-2026-12-07.md)
+> and [way-cost-method](way-cost-method.md). The rest of the document remains the
+> research record for the other families.
+
 **Status**: the `.dat` pass is applied on branch `cost-pass-2026-11-29`. The workbooks carry the
 current treatments; the pass record, field mapping, way-only rebase, exceptions and the engine
 settings left for approval are in [dat-pass-2026-11-29](dat-pass-2026-11-29.md). The 2026-12-06
@@ -13,6 +21,16 @@ values behind them are in [wear-availability-synthesis](wear-availability-synthe
 The range and replenishment pass is applied in
 [range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md). Every fuelled vehicle
 now carries a `range` and a `replenishment_seconds` value: 1,461 fuelled vehicles, 0 missing ranges
+
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](../cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [../maintenance-not-a-share-of-capital.md](../maintenance-not-a-share-of-capital.md).
+
 and 0 missing dwells after the write. Ships use full-bunker endurance and a full-bunker dwell,
 replacing the 30-400 km service intervals of the earlier 2026-11-30 pass; sail, electric, hydrogen,
 unpowered and human-powered stock carry neither. Direct capacities exist for a minority of classes;

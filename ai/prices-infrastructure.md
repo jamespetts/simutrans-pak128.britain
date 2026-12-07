@@ -9,6 +9,16 @@ scales, the published index series that exist, how those series chain together, 
 about the period before 1980. General method, unit conversion and the other price types:
 [prices-config](prices-config.md).
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 The series is **implemented** in `prices.tab` as of 2026-11-16. Its lower end follows the
 `general` index and its 1980-2026 end follows the chained ONS series; the reasoning is below.
 

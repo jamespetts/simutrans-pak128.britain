@@ -12,6 +12,16 @@ source for each. This is the evidence base; the recommendations and the recorded
 Everything here is in 1900 prices unless stated. "Measured" means an actual account, contract or
 statutory return; "estimate" means a handbook rate or an author's figure.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 The purpose of this document is to preserve the evidence across the multi-domain research
 programme, so that when all domains are complete the balance implications can be derived from one
 body of figures rather than re-researched.
@@ -45,6 +55,20 @@ blocks and sleepers £586/mile); Leicester 1877 £1,790 (47 lb, including labour
 (L&M, 1830), £250-400/km typical (1855-1900). The Midland Counties 1840 heavy earthworks were about
 £3,200/km, independently confirming the L&M figure; the £250-400/km band is therefore **bed
 preparation**, not bulk earthworks. `[LITERATURE:research-pricing-report-3.md §4]`
+
+**The component-account formation is the forge.** The L&M 1830 component account separates the
+formation of the road (£365/km) and fencing (£181/km) from the land, the cuttings and embankments,
+Chat Moss, the tunnel, the bridges, the rails, the blocks and sleepers and the legal costs. The
+£546/km sum is the measured double-track formation including fencing, and it is the anchor for the
+track forge: £505.8/km at 1900 prices. Telford's 1825 road account separates forming, drains and
+sodding from the road-making, and the Gatwick 1960 airfield build-up separates earthworks and
+subgrade from the pavement; those are the road and air anchors. The full derivation and the applied
+values are in
+[cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+The renewal-versus-creation residual is not the forge, because a new build and a renewal differ in
+ballast and materials handling as well as in the formation; the London, Tilbury and Southend
+Railway's £22,524 is a capitalised fragment of a relay charged mainly to revenue and does not
+supply the comparison.
 
 **Heavy earthworks**: L&M cuttings and embankments £3,284/km plus Chat Moss £456/km. Grand
 Junction contracts 1837-39: 4.4 million cubic yards at about 9d a yard with leads under a mile,
@@ -267,12 +291,16 @@ Elizabeth II bridge £499,024/km in 1900 prices.
 
 Recorded from the forum, largely by the pakset owner, and the basis for every recommendation:
 
-- **Way and forge**: the way is the permanent way on a prepared bed; the forge is the difference
-  between renewing on that bed and forging virgin terrain. Halved for a parallel way. Charged again
-  on a full rebuild. Charged on a new tunnel but not an upgrade. Canals are the exception
-  (2026-11-24): for a canal the forging is the building and the formation differs by canal class,
-  so the canal way object carries the whole construction, the canal forge is 0, and canal ways
-  carry no wear and are not renewed. `[USER-DIRECTION:2026-11-24]`
+- **Way and forge**: the way is the full permanent way on a prepared bed; the forge is the cost
+  of creating that formation. The forge is measured from a component account that separates
+  the formation from the way, the land and the structures, not from a renewal-versus-creation
+  residual, which includes the difference between new and renewed ballast and materials.
+  Discounted for a parallel way by the measured marginal formation ratio (67 per cent for
+  track). Charged again on a full rebuild. Charged on a new tunnel but not an upgrade.
+  Canals are the exception (2026-11-24): for a canal the forging is the building and the
+  formation differs by canal class, so the canal way object carries the whole construction,
+  the canal forge is 0, and canal ways carry no wear and are not renewed.
+  `[USER-DIRECTION:2026-11-24]`
 - **Way objects** (catenary and similar) are objects laid over a way, distinct from the way itself.
 - **Signal objects** represent one post with its arms or lamps, mechanism and share of the wires;
   one signal object is one signal in reality (settled 2026-11-24).

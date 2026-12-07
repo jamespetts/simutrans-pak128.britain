@@ -7,6 +7,16 @@ verified: New ex-15 working tree, 2026-11-29; simutrans-extended ex-15 @ 2ec587a
 **Covers**: `New/config/prices.tab`: the price types, the year-index method, the unit
 conversion, and the research required for each type that has no series of its own.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 ## Mechanism
 
 - The engine multiplies a base price by index divided by 100, so an index of 100 leaves the

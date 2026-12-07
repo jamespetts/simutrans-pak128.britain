@@ -27,9 +27,9 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
 
 ## Notes
 
-- The base workspace root is not a git repository. Only `New/` and
-  `Git Blends/Pak128.Britain-blends/` are in-scope repositories; do not interact with any other
-  repository even where a `.git` directory exists. `[CODE base filesystem, 2026-09-19]`
+- **The base workspace root is not a git repository. Only `New/` and**
+  `Git Blends/Pak128.Britain-blends/` **are the in-scope repositories.** Do not interact with any
+  other repository even where a `.git` directory exists. `[CODE base filesystem, 2026-09-19]`
 - `.dat` files are text but may be reported as binary by some readers; read them as text.
   `[CODE New master @ e36ec2321]`
 - Pakset `.dat` values are consumed by Simutrans-Extended. Changing capacities, constraints,
@@ -107,11 +107,12 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   settings cover rail (including tram, narrow gauge, maglev and monorail), road, water and air. A
   depot's `cost` is charged unscaled; `cost_depot_*` is a savegame setting. Depot maintenance is
   charged through the `.dat` `maintenance` field, unscaled at 0.00792622 GBP per raw per month.
-  `level` is the depot size. Engine route:
-  [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price); figures:
-  [cost-balancing/research-pricing-report-59](cost-balancing/research-pricing-report-59.md) §4 and
-  [cost-balancing/dat-pass-2026-11-29](cost-balancing/dat-pass-2026-11-29.md).
-  `[CODE simutrans-extended ex-15 working tree, 2026-11-29]`
+  `level` is the fallback price multiplier read by `simtool.cc:get_depot_price` only when a depot
+  omits an explicit `cost`, while `max_vehicles_under_maintenance` sets simultaneous active
+  maintenance positions. Engine route:
+  [engine-feature-gaps](engine-feature-gaps.md#per-object-depot-price); current applied register:
+  [cost-balancing/depot-maintenance-capacity-2026-12-07](cost-balancing/depot-maintenance-capacity-2026-12-07.md).
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-07]`
 - **Mean annual distance is a class and era table, not a per-row default.** The value converts an
   overhaul interval in years to the engine's kilometre field and sets the reference duty for the
   fixed/per-km split. The table, its evidence and the rows it applies to:
@@ -225,6 +226,26 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   acceleration test; the 50 per cent diesel value is the standing example. Full rule:
   [verification-protocol](verification-protocol.md) section 3.1 and
   [objects/vehicle-fields](objects/vehicle-fields.md).
+- **A recurring cost is never a share of capital.** `maintenance`, `fixed_cost` and
+  `fixed_maintenance` are rates per unit of their own driver (route-kilometre-year,
+  square-metre-year, object-year); the drivers are extent, traffic, component count and
+  maintenance regime, not construction price. A share of capital is admissible only with
+  an evidenced scaling law for that asset type, or a stated inference after thorough
+  analysis; no routine-maintenance row in the pakset currently meets that test, so the
+  existing ratio-based rows are unverified estimates. Ask "would this value change if
+  the capital changed, and should it?". Within a class with one measurement, small
+  analytic adjustments for a named qualitative trait are permitted; fabricated
+  resolution and false uniformity are both refused. Rule, failure record and detector:
+  [maintenance-not-a-share-of-capital](maintenance-not-a-share-of-capital.md),
+  `cost-balancing/audit_capital_proportional.py`, hard rule 21 in `AGENTS.md`.
+  `[USER-DIRECTION:2026-12-07]`
+- **The way `cost` is the way alone and the forge is the formation.** Construction on
+  virgin ground charges `cost + forge`; renewal charges `cost`. The forge is measured
+  from a component account that separates the formation (Liverpool & Manchester 1830,
+  Telford 1825, Gatwick 1960, Munich 2007), not from a renewal-versus-creation residual.
+  The applied values, the per-waytype forge table and the residuals are in
+  [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+  `[CODE New working tree, 2026-12-07]`
 
 ## Planned sections
 

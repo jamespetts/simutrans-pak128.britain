@@ -15,6 +15,16 @@ Companions: [infrastructure-base-costs](infrastructure-base-costs.md) (the conve
 [infrastructure-cost-evidence](infrastructure-cost-evidence.md) (measured figures),
 [prices-infrastructure](prices-infrastructure.md) (year index).
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 **Figures recomputed 2026-11-17** for the interface's division of engine money by 100 before display:
 a raw `.dat` unit is £0.00396311, not £0.396311. Factors: `.dat` × **0.00396311** for way, bridge,
 tunnel, way-object and forge capital per kilometre, and `.dat` × **0.00792622** for way maintenance
@@ -70,6 +80,10 @@ post-1945 series is built on it (research pass 39, permanent way).
 "Now" is the current `.dat` value; every recommended value is 100 times the pre-correction draft's.
 
 ### 3.1 Track ways
+
+**Superseded 2026-12-07.** The applied values and the derivation are in
+[way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+The table below is the earlier recommendation and is not a current value.
 
 | Object | Cost now → recommended | Maintenance now → recommended |
 |---|---|---|
@@ -289,7 +303,10 @@ a recommendation 100 times too small: at the corrected rate the runway is £723 
 Nothing has been applied to any `.dat` file.
 
 - **4.1 The way object is the permanent way alone.** Netted of the forge, the `.dat` cost is the
-  permanent way; the forge is the *difference* between renewing on a bed and forging on virgin terrain.
+  permanent way. The forge is the measured cost of creating the formation, taken from a
+  component account that separates it from the way, the land and the structures. The
+  renewal-versus-creation residual is not the forge. The applied values are in
+  [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
 - **4.2 Track miles for the way, route miles for the forge.** Double-track statistics are halved for a
   single-track way object but not for the forge, because the engine already models the second track
   through the parallel-ways discount in `bauer/wegbauer.cc`.
@@ -316,18 +333,25 @@ Nothing has been applied to any `.dat` file.
 
 ## 5. Forge costs by way type
 
+**Superseded 2026-12-07.** The forge is measured from a component account that separates
+the formation from the way, the land and the structures, not from a renewal-versus-creation
+residual. The applied settings and the derivation of each are in
+[cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+The table below is retained as the record of the earlier recommendation and is not a
+current value.
+
 Values are 1900 pounds per **route** kilometre; the setting is the pound figure × 252.3.
 
-| Way type | Setting now | Recommended setting | Basis, 1900 prices |
+| Way type | Setting then | Recommended then | Basis, 1900 prices |
 |---|---|---|---|
-| track | 15,000 | **76,000-101,000** | £110/km flat (1803), £253/km with fencing (1830), £250-400/km typical (1855-1900), up to £4,600/km in heavy terrain |
-| narrow gauge | 10,000 | **76,000-114,000** | £250-450/km typical, £500-620/km for a Festiniog-type mountain line; terrain-dominated, not gauge-dominated |
-| road | 7,500 | **250,000-380,000** | turnpike and macadam formation £50-250/km, modern asphalt roadbed £2,000-8,000/km. One value cannot fit both eras; the recommendation favours the early road |
-| tram | 5,000 | **89,000** | £600 a mile (1911) deflated to 1900 = £352.70/km, the trench and concrete bed only; corrected in pass 74, superseding the 150,000-300,000 derived from a misread of the same figure |
-| water | 25,000 | **0** | canals: formation folded into the way cost (§4.5, 2026-11-24) |
-| air | 22,500 | **1,500,000-2,250,000** | £6,000-9,000/km formation, 30-40% of the pavement cost; the present value is 67 to 100 times below the range |
-| monorail | 20,000 | **90,000-125,000** if a ground formation | no British historical basis |
-| maglev | 20,000 | **90,000-125,000** if a ground formation | if these are elevated guideways the forge belongs with pier foundations instead |
+| track | 15,000 | 76,000-101,000 | £110/km flat (1803), £253/km with fencing (1830), £250-400/km typical (1855-1900) |
+| narrow gauge | 10,000 | 76,000-114,000 | £250-450/km typical; terrain-dominated, not gauge-dominated |
+| road | 7,500 | 250,000-380,000 | turnpike and macadam formation £50-250/km, modern asphalt roadbed £2,000-8,000/km |
+| tram | 5,000 | 89,000 | £600 a mile (1911) deflated to 1900 = £352.70/km, the trench and concrete bed only |
+| water | 25,000 | 0 | canals: formation folded into the way cost (§4.5, 2026-11-24) |
+| air | 22,500 | 1,500,000-2,250,000 | £6,000-9,000/km formation; withdrawn, no measured basis |
+| monorail | 20,000 | 90,000-125,000 | no British historical basis |
+| maglev | 20,000 | 90,000-125,000 | no measured basis |
 
 **Canal formation, resolved 2026-11-24.** The formation — cut, drainage, fencing, land clearance —
 is large at £1,200-2,200/km; re-puddling is small. Section 4.1 put the formation in the forge
@@ -336,14 +360,13 @@ canals: the formation is in the way cost and the canal forge is 0.
 
 **Parallel ways.** Track 35%, road 50%, water 75% and air 85% hold on the marginal cost of a second way; tram does not, at nearer 40% than 85%. The water percentage is moot for canals now that the canal forge is 0 (§4.5).
 
-**Definitional choice, 2026-11-22.** Heavy earthworks are **excluded** from the forge by user
-direction: cuttings and embankments are made with the raise/lower land tool, not the forge. The
-forge is bed preparation only, which is the £250-400/km band behind the track recommendation (the
-1840 Midland Counties heavy earthworks were about £3,200/km, matching the L&M figure, and are not
-in the forge). The recommended settings were applied on 2026-11-22 as the midpoints of the ranges
-above: track 88,000, narrow gauge 95,000, road 315,000, tram 225,000, water 125,000 (superseded
-2026-11-24 by §4.5: water → 0), air 1,875,000, monorail and maglev 108,000. `[USER-DIRECTION:2026-11-22]`
-`[LITERATURE:research-pricing-report-3.md §4.5]`
+**Definitional choice, 2026-11-22 — resolved 2026-12-07.** Heavy earthworks are excluded
+from the forge; cuttings and embankments are made with the raise/lower land tool. The forge
+is the measured cost of creating the formation, taken from a component account that
+separates it from the way. The 1840 Midland Counties heavy earthworks were about £3,200/km
+and are a major-works check, not the forge. The applied settings are in
+[cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+`[USER-DIRECTION:2026-11-22]` `[LITERATURE:research-pricing-report-3.md §4.5]`
 
 **Tram forge correction, 2026-11-27.** The 1911 £600 a mile figure is £352.70 a kilometre at 1900
 money, which is 89,000 raw. The recommendation of 150,000-300,000 read the same figure at £600-1,200

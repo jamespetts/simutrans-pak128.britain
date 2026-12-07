@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 working tree, 2026-12-06 (make_smoke and
-  is_using_electric_power read); get_maintenance_duration read in the ex-15 working tree, 2026-11-30
+verified: simutrans-extended ex-15 working tree, 2026-12-07 (brueckenbauer.cc and bruecke.cc
+  bridge way-maintenance suppression added; make_smoke and is_using_electric_power read 2026-12-06)
 ---
 # Engine bugs
 
@@ -178,6 +178,28 @@ reported symptom is not yet reproduced, so the entry separates the two.
   line. A correct engine emits smoke only in the second case.
 - Effect on the pakset: cosmetic. The smoke sprite is wrong; no cost, mass or performance value is
   affected.
+
+## 6. Ways laid on bridges do not charge their own maintenance
+
+Planned engine change, recorded 2026-12-07 under `[USER-DIRECTION:2026-12-07]`.
+
+- Code path: `bridge_builder_t::build_bridge()` (`bauer/brueckenbauer.cc:1020`) calls
+  `weg->stop_charging_own_maintenance()`, and `bruecke_t::finish_rd()` (`obj/bruecke.cc:264-268`)
+  leaves the way's own maintenance suppressed so only `bridge_desc_t::get_maintenance_milli()` is
+  booked on non-power bridge tiles. By contrast, a way laid on a pier (`pier_t`) or inside a
+  tunnel (`tunnel_t`) continues to book its own maintenance alongside the structure.
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-07]`
+- Intended behaviour: ways laid on bridges should charge full way maintenance in the normal way,
+  matching piers and tunnels, while the bridge object charges structure upkeep alone.
+- Effect on the pakset: all 32 live non-power bridges in `New/ways/*.dat` carry structure-only
+  `maintenance` unified with deck-carrying piers (`New/ai/cost-balancing/bridges-targets-2026-12-07.csv`).
+  Until the engine removes `stop_charging_own_maintenance()` on bridge tiles, bridge tiles
+  undercharge maintenance by the amount of the way laid on top of them (most visibly on
+  `Concrete_Maglev_Bridge` and motorway bridges).
+- Test that distinguishes the behaviours: build one tile of `ConcreteViaductRoad` carrying
+  `motorway`, read monthly infrastructure maintenance before and after; a fixed engine increases
+  monthly maintenance by `ConcreteViaductRoad` plus `motorway`, rather than `ConcreteViaductRoad`
+  alone.
 
 ## Checked and not defects
 

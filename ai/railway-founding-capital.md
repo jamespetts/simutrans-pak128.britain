@@ -70,6 +70,12 @@ Whishaw 1840, pp. 187-188. STATED.
   ([prices-forum-fragments](prices-forum-fragments.md); Williams 1883 ch. 1; *Engineers' and
   Mechanics' Encyclopedia* 1839, p. 505). STATED. **The £739,183 in the pakset evidence base
   is therefore confirmed**, and is dated 31 May 1830, not the September opening.
+  The component account gives formation of the road £365/km and fencing £181/km, £546/km in
+  all, which is the measured double-track formation and the anchor for the track forge. It is
+  not a residual: the account separates the formation from the land, the earthworks, the
+  tunnel, the bridges, the permanent way and the legal costs. The applied forge is
+  £302.9/km single track; see
+  [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
 - **Expenditure to completion**: "about £100,000 more were required to complete the work"
   after 31 May 1830, and "a total expenditure, amounting to £820,000"
   (*Engineers' and Mechanics' Encyclopedia* 1839, p. 505). STATED. By 1840, with Lime Street

@@ -62,16 +62,22 @@ ROLE_WORDS = [
 # Add a word only when the body difference is real; a cargo name alone is not one.
 BODY_WORDS = ['milk']
 
-# A road trailer's body type is a real asset difference where the body carries its own
-# plant: refrigeration, pumping, hydraulic decks or livestock pens. The measured FTA
-# line covers the general-freight bodies only; the plant-bearing bodies are a separate
-# family and their body add-on is UNAVAILABLE until a measured figure exists.
-TRAILER_BODY = (
+# A road body type is a real asset difference where the body carries its own plant:
+# refrigeration, pumping, hydraulic decks or livestock pens. The measured general-freight
+# line covers the flatbed, dropside and box bodies only; the plant-bearing bodies are a
+# separate family even when two bodies share the same purchase price. The body is read
+# from the name or the `freight` key, so a rigid lorry and a trailer with the same
+# specialist body are separated in the same way.
+ROAD_BODY = (
     ('cool', 'refrigerated'),
+    ('meat', 'refrigerated'),
+    ('fish', 'refrigerated'),
     ('fluid', 'tanker'),
     ('oil', 'tanker'),
+    ('tanker', 'tanker'),
     ('livestock', 'livestock'),
     ('cars', 'carrier'),
+    ('autos', 'carrier'),
     ('milk', 'tank'),
 )
 
@@ -79,11 +85,9 @@ TRAILER_BODY = (
 def body_type(d: dict) -> str:
     if (d.get('waytype', '') or '').lower() != 'road':
         return ''
-    low = (d.get('name', '') or '').lower()
-    if 'trailer' not in low:
-        return ''
-    for token, body in TRAILER_BODY:
-        if token in low:
+    text = ((d.get('name', '') or '') + ' ' + (d.get('freight', '') or '')).lower()
+    for token, body in ROAD_BODY:
+        if token in text:
             return body
     return 'general'
 

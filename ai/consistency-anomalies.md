@@ -1,11 +1,6 @@
 ---
 status: draft
-verified: New working tree @ 2e423538d plus the 2026-12-05 traction cost sweep, the fuel-duty
-  series correction, the multiple-unit traction premium, the electric locomotive maintenance
-  rebase and the Class 88 bi-mode conversion, 2026-12-05; the signalbox, station, depot and
-  lineside-maintenance pass, 2026-12-06; the signalbox fixed-variable pass, 2026-12-06;
-  the roadsign capital unit pass,
-  2026-12-07
+verified: New ex-15 working tree, 2026-12-07; simutrans-extended ex-15 build #52489a5, 2026-12-07
 ---
 # Open consistency anomalies
 
@@ -56,7 +51,7 @@ value wrong is a new anomaly, not a fix.
 | A25 | Early tube and metro stock uses the pre-1960 multiple-unit band 100,000 km a year; the measured tube/metro duty is 120,000 km, so the applied per-km is 15-27 per cent too high | 43 sections | fundamental, class duty revision | closed 2026-12-05: rebased to 120,000 km in the same applied file |
 | A26 | 78 wagons are all-fixed (`runningcost` 0) although the method gives wagons a 65/35 fixed/running split at 40,000 km; 19 more are below the integer resolution | 97 sections | fundamental, method-vs-data gap | open; no measured standing/per-km pair; a re-split is a method proposal |
 | A27 | 115 carriages are all-fixed and 724 have `runningcost` 1-4 below the resolution; the method gives carriages a 70/30 split | 839 sections | fundamental, method-vs-data gap and integer resolution | open; the 59 checked carriages pass; a larger per-km charge or a different field resolution is needed |
-| A28 | Every ship (342) and aircraft (230) is all-fixed; the method gives ships a 50-65 per cent standing share and aircraft a 30-35 per cent calendar share | 572 sections | fundamental, method-vs-data gap | open; no measured standing/per-km pair; the utilisation signal is absent |
+| A28 | Ships (342) and aircraft (230) were all-fixed with no per-kilometre utilisation charge | 572 sections | fundamental, method-vs-data gap | closed 2026-12-07: all 230 aircraft carry calendar `fixed_cost` plus per-kilometre `runningcost`/`max_running_cost` from measured Direct Maintenance Cost benchmarks, and all 123 powered water vessels carry a 60/40 fixed/running split; sailing ships, unpowered barges, rowed skiffs, boat horses and zero-cost holds (219 sections) remain 100% fixed by design ([cost-balancing/anomaly-closure-pass-2026-12-07](cost-balancing/anomaly-closure-pass-2026-12-07.md)) |
 | A29 | 704 road vehicles have a duty-dependent split band, not a single fixed/running ratio | 704 sections | fundamental, split model | open; the road audit must compare the method's absolute standing/per-km figures |
 | A30 | 22 maglev, 120 unpowered, 6 ambiguous and 787 rounding sections cannot be checked by the duty identity | 935 sections | coverage gaps | open; each group's reason and next check are in the forensic report section 5.1 |
 | A31 | `fuel_duty[petrol,air]` charged the full light-oil rate in 1982-2007 and held 31.03 ppl in 2009-2012, although HODA 1979 s.6(3) charged avgas at one half of the light-oil rate from 9 March 1982 and the free-standing amount changed to 33.34, 38.35 and 37.70 in 2009-2011. The duty pass recorded "no separate avgas rate before 1 November 2008" | one series; every petrol aircraft bears about twice the statutory duty in 1982-1986 | local, statutory series error; the gate passed because the series was checked against a prose premise, not the statute | closed 2026-12-05: the half rate and the 2009-2012 amounts applied from [fuel/duty-series-research](fuel/duty-series-research.md) section 7; the validator now tests every half-rate year |
@@ -71,6 +66,11 @@ value wrong is a new anomaly, not a fix.
 | A40 | The eight goods and mail extension buildings used a passenger-place rate for a goods or mail capacity | 8 station extensions | local, method mismatch | closed 2026-12-06: report 59 floor-area ladder, GBP 225-1,800, maintenance 1.5-5 per cent |
 | A41 | Marker boards and beacons carried the colour-light or semaphore maintenance rate, and signs carried GBP 0.03 a year against a stated GBP 3 | 210 signal and roadsign objects | local, maintenance-capital mismatch | closed 2026-12-06: signals keep the measured apparatus rates; a balise takes the LED rate; an unpowered board or sign takes 1.5 per cent of its own capital |
 | A42 | The modern signalbox capital applied a linear `capacity x rate` model, which assumed the fixed building and telecommunications share of the Euston box was zero; the GBP 2m Euston figure includes a building and a 3,000-line telephone exchange | 7 modern signalboxes; the 3 power rows used the same linear rate | model limitation; fixed share not measured | closed 2026-12-06: `cost = GBP 5,824.57 + GBP 589.879 x capacity` applied to the 10 power and modern rows; the fixed term is a 375 m2 minimum building at the Basingstoke 2013 rate, the marginal rate preserves the 488-route Euston total; mechanical rows proved a checked boundary; evidence and pass in [cost-balancing/signalbox-fixed-variable-2026-12-06](cost-balancing/signalbox-fixed-variable-2026-12-06.md) |
+| A43 | `way_only_cost` was repurposed from the track component of an elevated way to a ground-level renewal share. The 2026-11-29 pass wrote the key to all 107 `Obj=way` sections, set rail to 51.76 per cent of the new permanent way and overwrote the 19 elevated values | all 107 `Obj=way` sections; 88 ground-level sections and 19 elevated sections | fundamental, field semantics and process | field corrected 2026-12-07: key removed from the 88 ground-level sections (including the mothballed rows, which keep only their alignment), 19 elevated values restored, `field-registry.csv` row added; audit in [cost-balancing/way-only-cost-audit-2026-12-07](cost-balancing/way-only-cost-audit-2026-12-07.md). The ground-level `cost` and `forge_cost_*` re-derivation remains open under A44-A45 |
+| A44 | Ground-level rail and other waytypes carried single class-column `cost` and `maintenance` values in place of per-object permanent-way rates | 84 ground-level way sections | fundamental, class average | closed 2026-12-07 by [cost-balancing/ways-tunnels-depots-rebalance-2026-12-07](cost-balancing/ways-tunnels-depots-rebalance-2026-12-07.md) and [cost-balancing/infrastructure-stations-depot-staff-rebalance-2026-12-07](cost-balancing/infrastructure-stations-depot-staff-rebalance-2026-12-07.md) |
+| A45 | `forge_cost_<waytype>` and way `cost` were derived as residuals of one another, mixing formation and permanent-way accounts | every waytype with a forge setting | fundamental, method | closed 2026-12-07 for the pakset settings: all `forge_cost_*` values in `New/config/simuconf.tab` are set from component bed-preparation accounts ([cost-balancing/ways-tunnels-depots-rebalance-2026-12-07](cost-balancing/ways-tunnels-depots-rebalance-2026-12-07.md)); an optional per-object `forge_cost=` engine feature remains an open enhancement |
+| A46 | Recurring `maintenance`, `fixed_maintenance` and `fixed_cost` fields derived as a round percentage of purchase/construction `cost` across ways, buildings, depots, stations, tunnels, piers, transformers, headquarters, horse carts/wagons/trailers, aircraft and water vessels | pakset-wide recurring-cost fields | fundamental, field-quantity error (hard rule 21) | closed 2026-12-07: all recurring-cost fields re-derived on independent physical drivers; `audit_capital_proportional.py` reports 387 explained coincidences (`282 measured-absolute`, `105 driver-rate`) and 0 unexplained rows ([cost-balancing/anomaly-closure-pass-2026-12-07](cost-balancing/anomaly-closure-pass-2026-12-07.md)) |
+| A47 | Road freight, bus and trailer same-chassis variants disagreed on `cost`, `fixed_cost`, `runningcost` and overhauls because raw non-tonne `payload` counts were passed to tonnage formulas, `Bucher` piece-goods bodies on lorries and steam wagons were routed to the light-van ladder, multi-door buses were discounted by seat count, and articulated buses carried only front-section seat counts plus stray rear overhauls | 85 files (193 sections) plus 140 specialist-body sections in `New/bus/` | fundamental, payload-unit and variant-family mismatch | closed 2026-12-07 by [cost-balancing/road-vehicle-consistency-targets-2026-12-07.csv](cost-balancing/road-vehicle-consistency-targets-2026-12-07.csv) (1,070 rows) and [cost-balancing/special-road-bodies-targets-2026-12-07.csv](cost-balancing/special-road-bodies-targets-2026-12-07.csv) (644 rows): all general-freight, mail, bus and articulated chassis unified and all 140 refrigerated, tanker, livestock and car-carrier road sections differentiated by researched body capital and physical-driver upkeep add-ons; `validate_vehicle_families.py` 179 families checked, 0 defects; `audit_capital_proportional.py` 392 explained, 0 unexplained; `bus.pak` rebuilt and `MAP-GEN: PASS` ([cost-balancing/anomaly-closure-pass-2026-12-07](cost-balancing/anomaly-closure-pass-2026-12-07.md)) |
 
 ## What the 2026-12-03 fuel pass closed
 
@@ -667,6 +667,59 @@ The applied values, the nominal-at-introduction cross-check and the gates are in
 [cost-balancing/signalbox-fixed-variable-2026-12-06](cost-balancing/signalbox-fixed-variable-2026-12-06.md).
 The fixed building area and the telephone-exchange split are the residuals: a measured small-centre
 price or exchange cost would replace the inference.
+
+## A46 — Recurring costs derived as a share of capital (closed 2026-12-07)
+
+**Class**: field-quantity error, pakset-wide. **Scope**: recurring `maintenance`,
+`fixed_maintenance` and `fixed_cost` fields across ways, buildings, depots, stations, tunnels,
+piers, grid transformers, headquarters, horse-drawn carts/wagons/trailers, aircraft and water
+vessels ([maintenance-not-a-share-of-capital](maintenance-not-a-share-of-capital.md)).
+
+**Resolution**: every affected class has been re-derived on its own physical driver (route-km-year,
+square-metre-year, aircraft Direct Maintenance Cost, gross-tonnage or all-up-weight vessel curve,
+or per-vehicle-year upkeep) in
+[cost-balancing/ways-tunnels-depots-rebalance-2026-12-07](cost-balancing/ways-tunnels-depots-rebalance-2026-12-07.md),
+[cost-balancing/infrastructure-stations-depot-staff-rebalance-2026-12-07](cost-balancing/infrastructure-stations-depot-staff-rebalance-2026-12-07.md)
+and [cost-balancing/anomaly-closure-pass-2026-12-07](cost-balancing/anomaly-closure-pass-2026-12-07.md).
+`New/ai/cost-balancing/audit_capital_proportional.py` scans all three recurring fields across live
+`.dat` files and exits 0 with 387 explained coincidences (`282 measured-absolute`,
+`105 driver-rate`) and 0 unexplained rows.
+
+## A47 — Road vehicle same-chassis variant splits (closed 2026-12-07)
+
+**Class**: payload-unit and variant-classification mismatch. **Scope**: 85 files (193 sections) in
+`New/bus/`.
+
+**Resolution**: applied 1,070 validated target rows in
+[cost-balancing/road-vehicle-consistency-targets-2026-12-07.csv](cost-balancing/road-vehicle-consistency-targets-2026-12-07.csv)
+(described in [cost-balancing/anomaly-closure-pass-2026-12-07](cost-balancing/anomaly-closure-pass-2026-12-07.md)):
+
+- 17 steam-wagon lorry files (101 sections) and 14 rigid petrol/diesel lorry files (80 sections)
+  unified to each chassis's true-tonne `Bulk` (`Kohle`, 1,000 kg/unit) capital, upkeep and
+  overhaul profile; `New/bus/thornycroft-steam-van.dat` unified to its 1.0-ton steam-van profile.
+- 17 light petrol/diesel van files (51 sections) unified across `Piece`, `Cool` and `Post` to each
+  van's calibrated 25,000 km light-van profile.
+- 5 articulated mail tractors (`large-artics.dat`, `standard-artics.dat`) unified to their
+  matching base articulated tractor units.
+- `CartCool`, `WagonPiece`, `WagonCool`, all six `EagleTrailer*` sections, all 14 Thornycroft
+  articulated semi-trailers and `ScammellMechHorseTrailerPiece` (`max_running_cost=10`, closing
+  the `A18` reconciliation note) unified to their physical-chassis profiles.
+- 24 1-door/2-door bus pairs, `leyland-national.dat` (`Leyland_National_11(LC)` and its 2-door
+  sibling), and `leyland-national-2-standee.dat` unified to their 1-door full-seat chassis
+  profiles; articulated buses `MercedesCitaroG` (49 combined seats) and `WrightStreetcar`
+  (42 combined seats) rebased on the leading section with rear-section overhauls zeroed.
+- **Specialist road bodies (140 sections across 63 files, 644 rows in
+  [cost-balancing/special-road-bodies-targets-2026-12-07.csv](cost-balancing/special-road-bodies-targets-2026-12-07.csv))**:
+  differentiated refrigerated/insulated (`Cool`, 60 sections), road tankers (`Tanker`/`Fluid`/`Oil`,
+  31 sections), livestock carriers (`Livestock`, 38 sections) and car transporters (`Cars`, 11
+  sections) above each chassis's general-freight base using primary UK body differentials and
+  physical-driver upkeep add-ons from
+  [cost-balancing/research-special-bodies-reefer-tanker-2026-12-07](cost-balancing/research-special-bodies-reefer-tanker-2026-12-07.md)
+  and [cost-balancing/research-special-bodies-livestock-carcarrier-2026-12-07](cost-balancing/research-special-bodies-livestock-carcarrier-2026-12-07.md);
+  extended `body_type()` in `New/ai/cost-balancing/vehicle_families.py` to all road vehicles so
+  each specialist body forms its own distinct asset family. Transport Refrigeration Unit
+  donkey-engine diesel and pre-1950 ice remain excluded from maintenance fields per the
+  single-source rule.
 
 ## A6 — Cross-sector calibration
 

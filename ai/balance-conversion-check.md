@@ -49,9 +49,11 @@ scales anything charged per kilometre of travel.
 | `wssri` | 75,000 | 500 | 750.00 | 880.00 | 1,630.00 | 10.00 |
 | `wssr_light` | 32,000 | 375 | 320.00 | 880.00 | 1,200.00 | 7.50 |
 
-The way and total columns are `.dat × 0.01`; the maintenance column is `.dat × 0.02`. The forge is
-the `simuconf.tab` setting `forge_cost_track = 88000`, also at `.dat × 0.01`; it is indexed by
-`infrastructure` like the way. The drag estimate shows 16 tiles as 2.00 km, confirming the 125
+The way and total columns are `.dat × 0.01`; the maintenance column is `.dat × 0.02`. The
+`forge_cost_track = 88000` setting used in this check has since been re-derived to 76,400;
+the arithmetic here checks the engine conversion only, not the forge value. The current
+forge and its derivation are in
+[cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md). The drag estimate shows 16 tiles as 2.00 km, confirming the 125
 m/tile scale. The capital figures are exact; the maintenances are exact because the milli value
 carries the fraction instead of truncating it.
 

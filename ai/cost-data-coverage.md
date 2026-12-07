@@ -11,6 +11,16 @@ a cost of any kind, what each class's data can and cannot support, and the main 
 docs named below and in the working spreadsheets `New/cost-balancing-capital.xlsx` and
 `New/cost-balancing-maintenance.xlsx`.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 ## Rating scale
 
 - **Good** — measured figures spanning the era or a usable specification-normalised ladder; enough
@@ -345,10 +355,14 @@ the L&M 1830 component account; a derived continuous-cutting table by depth and 
 ([prices-infrastructure](prices-infrastructure.md) "Maintenance and landscaping") but no measured
 figure for any removal operation.
 
-**Forge costs — Good (rail), Fair (tram, water, air), Poor (narrow, monorail, maglev).** Formation
-and minor earthworks £110/km (1803) to £250-400/km typical (1855-1900) as the rail basis; each other
-way class has a derived basis recorded in
-[infrastructure-cost-synthesis](infrastructure-cost-synthesis.md) §5.
+**Forge costs — re-derived and applied 2026-12-07.** The forge is measured from a
+component account that separates the formation from the way, the land and the structures:
+the Liverpool & Manchester 1830 account for track, Telford 1825 for road, Gatwick 1960 for
+air and the Munich 2007 earthworks line for maglev. The renewal-versus-creation residual is
+not the forge, and the London, Tilbury and Southend Railway's £22,524 is a capitalised
+fragment of a relay charged mainly to revenue. The applied settings and the derivation are
+in
+[cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
 
 **Engine finance settings (`cost_depot_*`, `cst_*`) — Poor.** Derivable from the per-action structure
 ladders (building removal, found city/industry) but no measured figure is recorded per

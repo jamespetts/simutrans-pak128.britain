@@ -10,6 +10,16 @@ verified: New ex-15 working tree, 2026-11-28; the per-object roadsign exception 
 with the historical research. The year index that multiplies them: [prices-infrastructure](prices-infrastructure.md).
 The general balancing context: [balancing](balancing.md).
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 This is a first-pass audit. Nothing here has been tested in game, and the comparison against
 history rests on a small number of anchors.
 
@@ -74,26 +84,29 @@ ratio between `.dat` and pounds does not depend on that index, because it cancel
 
 ## Forge costs
 
-A plain way's build price is `cost + forge_cost_waytype` per tile, not `cost` alone. The forge
-charge is the **bed preparation** — trimming, drainage, fencing — and is a separate
-`simuconf.tab` setting. Bulk earthworks (cuttings and embankments) are deliberately **excluded**:
-they are made with the raise/lower land tool, not with the forge. `[USER-DIRECTION:2026-11-22]`
+A plain way's build price is `cost + forge_cost_waytype` per tile. The way cost is the
+full permanent way on an existing formation and is what renewal charges. The forge is the
+cost of creating the formation, measured from an account that separates the formation from
+the way, the land and the structures: the Liverpool & Manchester 1830 component account,
+Telford's 1825 road account, the Gatwick 1960 airfield build-up and the Munich 2007
+earthworks line. It is not the renewal-versus-creation residual, which includes the
+difference between new and renewed ballast and materials. The applied values and the
+arithmetic are in
+[cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
 
-Settings from 2026-11-22 (midpoints of the synthesis ranges, at 1900 prices): 88,000 for track,
-315,000 road, 125,000 water, 225,000 tram, 95,000 narrow gauge, 108,000 maglev, 108,000 monorail,
-1,875,000 air. They are scaled by `meters_per_tile/1000` and indexed by `infrastructure`, exactly
-like the way's own `cost`. `settings_t::get_forge_cost` (settings.cc) and `wegbauer`
-(bauer/wegbauer.cc) show the charge; the parallel-way rule reduces it to
-`parallel_ways_forge_cost_percentage_*` (35 per cent for track) when a way of the same type
-already runs alongside, and to zero on a tile that already carries one. Bridges, tunnels, piers
-and way objects do not pay it. `[CODE simutrans-extended ex-15 @ 2ec587a]`
+The engine settings are `settings_t::get_forge_cost` (`dataobj/settings.cc`) and the charge
+in `bauer/wegbauer.cc`. The setting is scaled by `meters_per_tile/1000` and indexed by
+`infrastructure`. The parallel-way rule reduces it to
+`parallel_ways_forge_cost_percentage_*` (67 per cent for track, the measured marginal
+formation of a second track) when a way of the same type already runs alongside, and to
+zero on a tile that already carries one. Bridges, tunnels, piers and way objects do not pay
+it. `[CODE simutrans-extended ex-15 @ 2ec587a]`
 
-The 2026-11-22 workbook revision splits the way figures explicitly: "way only" and "way + forge"
-in-game columns, and the same split in the suggested `.dat` values. The "way only" suggested
-figure is the value for the `.dat` `cost` field at the present settings; the "way only" in-game
-column is what the way object alone costs. At the new track forge of 88,000 the bed preparation
-is larger than most present way costs, which is the correction: the old 15,000 was £59 per route
-kilometre against a measured bed-preparation range of £250-400. `[USER-DIRECTION:2026-11-22]`
+The applied `forge_cost_track` is 76,400 raw, £302.9/km at 1900: the Liverpool & Manchester
+single-track formation of £302.9, which reproduces the measured double-track formation of
+£505.8 when the second track's 67 per cent is added. `forge_cost_road` is 20,000
+(£79.0/km), `forge_cost_narrowgauge` 54,300, `forge_cost_tram` 89,000, `forge_cost_air`
+124,600, `forge_cost_maglev` and `forge_cost_monorail` 3,682,800, and `forge_cost_water` 0.
 
 ## What changing meters_per_tile would do
 
@@ -139,20 +152,22 @@ sheet inherits the error.
 
 ## Track ways
 
-| Way | Intro | `.dat` cost | Implied £/km, 1900 | Implied £/km/year maintenance | Years of capital |
-|---|---|---|---|---|---|
-| Wooden waggonway | 1700 | 3,250 | 1,288 | 1,902 | 0.7 |
-| Plateway | 1767 | 10,000 | 3,963 | 2,853 | 1.4 |
-| Cast iron track | 1789 | 30,000 | 11,889 | 3,805 | 3.1 |
-| Wrought iron fishbelly | 1820 | 30,000 | 11,889 | 3,591 | 3.3 |
-| Wrought iron | 1845 | 40,000 | 15,852 | 3,329 | 4.8 |
-| Wrought iron improved | 1855 | 46,500 | 18,428 | 2,901 | 6.4 |
-| WSSR early | 1868 | 52,000 | 20,608 | 2,735 | 7.5 |
-| WSSR | 1874 | 55,000 | 21,797 | 2,616 | 8.3 |
-| WSSRI | 1888 | 75,000 | 29,723 | 2,378 | 12.5 |
-| WSSRI heavy | 1925 | 135,000 | 53,502 | 3,091 | 17.3 |
-| CSSR | 1968 | 140,000 | 55,484 | 1,783 | 31.1 |
-| TGV | 1981 | 250,000 | 99,078 | 4,518 | 21.9 |
+Applied 2026-12-07. The `.dat` value is the way alone; the forge is charged separately.
+
+| Way | Rail lb/yd | Intro | `.dat` cost | £/km, 1900 | £/km-year maintenance | Years of capital |
+|---|---|---:|---:|---:|---:|---:|
+| Wooden waggonway | wood | 1700 | 104,993 | 416 | 8.56 | 48.6 |
+| Plateway | cast plate | 1767 | 194,998 | 773 | 9.32 | 82.9 |
+| Cast iron track | cast iron | 1789 | 164,997 | 654 | 9.61 | 68.1 |
+| Wrought iron fishbelly | 28 | 1820 | 242,168 | 960 | 47.18 | 20.3 |
+| Wrought iron | 60 | 1845 | 337,361 | 1,337 | 44.51 | 30.0 |
+| Wrought iron improved | 82 | 1855 | 402,807 | 1,596 | 43.56 | 36.6 |
+| WSSR early | 80 | 1868 | 396,858 | 1,573 | 43.56 | 36.1 |
+| WSSR | 86 | 1874 | 414,706 | 1,644 | 43.18 | 38.1 |
+| WSSRI | 95 | 1888 | 441,480 | 1,750 | 42.71 | 41.0 |
+| WSSRI heavy | 109 | 1925 | 483,127 | 1,915 | 42.23 | 45.3 |
+| CSSR | 110 | 1968 | 4,873,533 | 19,314 | 334.04 | 57.8 |
+| TGV | slab | 1981 | 4,873,533 | 19,314 | 313.97 | 61.5 |
 
 The final column is the capital divided by the annual maintenance, which is the quantity the
 engine's economy actually depends on: it sets how many years of maintenance a route must earn

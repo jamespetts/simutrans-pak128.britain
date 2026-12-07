@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29
+verified: New ex-15 working tree, 2026-12-07
 ---
 # Building staff
 
@@ -133,14 +133,23 @@ same reasoning as the standard-gauge modern depot. `[UNVERIFIED]`
 
 ### Horse depots and stables
 
-`OldTrainDepotHorse`, `OldTrainDepotNarrowHorse`, `CoachStable` and `OldTramDepotHorse` keep
-their recorded totals. The London General Omnibus Company kept one horsekeeper to a stud of ten
-horses and contracted eight veterinary surgeons and twenty-five farriers for a stud of 6,000 in
-1879; its Highbury depot of 600 horses had twenty-six men on the strength.
-https://victorianlondon.org/publications5/business-04.htm `[LITERATURE]` The split gives the
-great majority to type 4 with a small farrier and harness shop (type 12) and a foreman's office
-(type 14). The recorded totals are larger than a stud of that size needs, so the horse depots
-are the least well-founded family here. `[UNVERIFIED]`
+Measured nineteenth-century British stable ratios stay constant across four decades: one
+horsekeeper per 10–12 horses (Garwood 1853 London City Mission; Yates 1879 London General Omnibus
+Company; Gordon 1893 McNamara mail contractor), with one in-house farrier on small self-shoeing
+stables (Fulham Vestry 1891: 2 horsekeepers, 2 stablemen and 1 farrier for 21–32 horses) and
+contract shoeing on large fleets (LGOC 1879: 25 contract farriers and 8 vets across 6,000 horses;
+Highbury depot of 600 horses carried ~60 horsekeepers, one in-house farrier, one vet, a yard
+foreman and a separate 190-man coach-building shop, while the 26 men cited in Yates worked at the
+separate Iron-gate Wharf provender depot). Horse tramways held 8.5–14.5 horses per car
+(Manchester Carriage & Tramways: Rusholme 720/85, Hollinwood 267/28, Ashton 145/10). Stable staff
+worked one continuous turn per day, so on-duty headcount equals establishment with no shift
+divisor. `[LITERATURE:cost-balancing/research-depot-staff-2026-12-07.md]`
+
+Applied simultaneous on-duty totals matching each depot's physical size in
+[depot-maintenance-capacity-2026-12-07](../cost-balancing/depot-maintenance-capacity-2026-12-07.md):
+`CoachStable` (400 m2, 15–20 horses) and `OldTrainDepotHorse` (400 m2) carry **5** (`4:2, 12:2,
+17:1`); `OldTrainDepotNarrowHorse` (320 m2, 12–16 horses) carries **4** (`4:2, 12:1, 17:1`);
+`OldTramDepotHorse` (450 m2, 20–30 horses plus horse-car shed) carries **6** (`4:3, 12:2, 17:1`).
 
 ### Road depots and tram depots
 
@@ -149,29 +158,42 @@ with fifteen omnibuses in stock and a shed for thirty-five, worked a day and a n
 yard foreman, four fitters, four fitters' mates, three turners, two machine hands, two
 labourers, two clerks, a storekeeper and a draughtsman by day, and a foreman, three fitters,
 three fitters' mates, three greasers and cleaners and three washers by night: thirty-three
-posts, of which nineteen are workshop. That gives the 9 general / 18 workshop / 6 office split
-used for the 33 recorded on `OldRoadDepot` and `OldRoadDepot2`.
+posts, of which nineteen are workshop (0.54 workshop posts per bus). For steam road wagons,
+Watney, Combe, Reid & Co. at Mortlake (1921) maintained 70 petrol and steam vehicles (24 steam)
+with 12 workshop hands (6 mechanics, 4 mates, 2 learners), one foreman and one works clerk
+(0.17 workshop hands per vehicle), while LCC Camberwell (1907) and Birmingham Public Works (1925)
+document fortnightly/monthly boiler washouts and night fire-lighting. `OldRoadDepotSteam`
+(1,100 m2, 4 repair pits, ~29 vehicles) carries **23** on duty (`4:4, 12:16, 14:2, 17:1`),
+adding boiler-trade labour above motor-bus garages.
 https://archive.commercialmotor.com/article/9th-november-1905/7/public-service-garages
-`[LITERATURE]`
+https://archive.commercialmotor.com/article/15th-march-1921/15/road-motor-beats-ri-for-beer-transport
+`[LITERATURE:cost-balancing/research-depot-staff-2026-12-07.md]`
 
-`ModernRoadDepot`, `ModernRoadDepotElectric` and `ModernRoadDepotMixed` were raised from 18, 12
-and 16 to 22, 16 and 24. Department for Transport figures for 2019 give 12,424 maintenance and
-cleaning staff and 10,802 administration staff across the Great British local bus fleet, about
-0.39 and 0.34 per bus; a garage of thirty buses therefore carries about twenty-two
-non-driving staff, and the three variants scale around that.
+`ModernRoadDepot`, `ModernRoadDepotElectric` and `ModernRoadDepotMixed` carry 18, 13 and 20
+on duty, anchored on Department for Transport local bus maintenance and administration ratios
+(0.39 and 0.34 per bus in 2019). `ModernTramDepot` carries 15 on duty.
 https://assets.publishing.service.gov.uk/media/6b0057695c66964971d168f4/bus07.ods `[LITERATURE]`
-
-`ModernTramDepot` was raised from 12 to 20 on the same reasoning; a modern tram depot needs
-fitters, electricians and cleaners but no conductors, who are on the vehicles. `[UNVERIFIED]`
 
 ### Water and air depots
 
-The boatyards and hangars keep their recorded totals, which the `.dat` marks as guesses. A BOAC
-hangar at Heathrow, 102 m by 43 m, held two of the largest aircraft in use inside a base of over
-5,000 workers in 1958, so the 99 recorded for one hangar is consistent with that.
-https://www.nationaltransporttrust.org.uk/heritage-sites/heritage-detail/heathrow--maintenance-base
-`[LITERATURE]` Engineers are type 12, ground and cleaning staff type 4 and offices type 14.
-`[UNVERIFIED]`
+British ship-repair yards worked single-turn day shifts with overtime, so on-duty headcount
+equals establishment. Measured 1–2 slip nineteenth-century wooden boatyards employed 12–40 hands
+(Seaham 12, Greenodd 11, Polruan 12–20, Dodbrooke 20–40, Aberdeen Footdee 30); Victorian
+steam-era repair-only firms employed 70–100 hands (E. Hanson Glasgow 1891 ~100, W. D. Podesta
+Cardiff 1893 70–80, Robinson Cork ~100 repair shipwrights). Modern four-cradle yard Macduff
+Shipyards employs 180 including two new-build fabrication halls, while single-dock Penzance Dry
+Dock employs 18; no repair-only four-cradle headcount is published. Applied on-duty totals:
+`OldBoatyard` (1,200 m2, 2 wooden slips) **36** (`4:8, 12:24, 14:2, 17:2`); `OldBoatyardSteam`
+(2,000 m2, 3 steam berths) **100** (`4:18, 12:72, 14:6, 17:3, 18:1`); `ModernBoatyard` (2,200 m2,
+4 cradles) **51** (`4:8, 12:36, 14:5, 17:1, 18:1`).
+`[LITERATURE:cost-balancing/research-depot-staff-2026-12-07.md]`
+
+For aircraft hangars, British Airways Maintenance Cardiff (BAMC, 2024–25) employs 453 staff (~440
+hangar-floor staff) across two shifts for five heavy-check aircraft positions (~44 on duty per
+aircraft bay per shift), and the BOAC 1971 Heathrow Boeing 747 hangar accommodated about 900 men
+per shift across 106,000 sq ft of hangar floor and 124,000 sq ft of workshops (ICE 1971).
+`AirHangarOld` (2 bays) carries **78** on duty and `AirHangarModern` (3 bays) carries **80**.
+`[LITERATURE:cost-balancing/research-depot-staff-2026-12-07.md]`
 
 ## Signal boxes and signalling centres
 

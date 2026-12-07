@@ -12,6 +12,16 @@ assembled for the purpose. The conversion chain and the first-pass ratios:
 Read this as a set of findings awaiting a decision, not as a record of changes made. Nothing
 below has been applied to any `.dat` file.
 
+> **Re-derived and applied 2026-12-07.** The way and forge values and the
+> maintenance values in this document are superseded by the applied pass; the
+> measured evidence it records stands. The forge is measured from a component
+> account that separates the formation from the way, not from a
+> renewal-versus-creation residual. Model, applied values and residuals:
+> [cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
+> Routine maintenance is a rate on its own driver, never a share of capital:
+> [maintenance-not-a-share-of-capital.md](maintenance-not-a-share-of-capital.md).
+
+
 ## The chain is right; the objects are not
 
 The audit's first question was whether the conversion chain itself is wrong, because a wrong
@@ -77,8 +87,11 @@ These are bugs, not calibration judgements, and are independent of any decision 
 1. **What is a way object?** Whole line, or permanent way only. This decides whether the track
    costs are right or twelve times too dear, and it decides whether structures should carry their
    full historical cost or only a premium. Settled 2026-11-16: the way is the permanent way alone
-   and the forge the formation — except canals, settled 2026-11-24: the canal way object is the
-   whole construction and the canal forge is 0 ([infrastructure-cost-synthesis](infrastructure-cost-synthesis.md) §4.1, §4.5).
+   and the forge is the measured cost of creating the formation — except canals, settled
+   2026-11-24: the canal way object is the whole construction and the canal forge is 0
+   ([infrastructure-cost-synthesis](infrastructure-cost-synthesis.md) §4.1, §4.5). The values
+   were re-derived and applied on 2026-12-07:
+   [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
 2. **Maintenance.** Whichever answer above, the maintenance of ways, tunnels and canals is far too
    high relative to capital, and tunnels by a factor of forty. This is the change with the largest
    effect on play and the strongest evidence behind it.
@@ -103,6 +116,6 @@ These are bugs, not calibration judgements, and are independent of any decision 
 ## Open questions
 
 - Is the motorway at 2.5 times too cheap part of the same problem, or a separate calibration?
-- Should the forge cost, which is £5,945 a kilometre at the track setting, be inside the way cost
-  or separate from it? As it stands the two together exceed whole-line capital before any
-  structure is built.
+- Should the forge cost be inside the way cost, or charged separately? It is charged
+  separately; the applied values are in
+  [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
