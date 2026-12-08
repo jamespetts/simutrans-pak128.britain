@@ -1,7 +1,8 @@
 obj=vehicle
 name=ThameslineRiverbus
+air_resistance=985 # non-displacement catamaran above-water drag (L=17.0 m, B=6.2 m, Cd=0.55); replaces erroneous water_resistance=1452649
+fuel_model=3 # non-displacement high-speed catamaran: fuel_model=3 (matching River-Runner-150/200)
 aux_fuel_per_hour=3571
-water_resistance=1452649
 fuel_ref_weight=20 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water

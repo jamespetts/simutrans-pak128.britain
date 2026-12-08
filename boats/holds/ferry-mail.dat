@@ -1,5 +1,6 @@
 obj=vehicle
 name=ferry-mail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James/JamesPetts
 waytype=water
 cost=0

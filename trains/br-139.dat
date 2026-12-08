@@ -1,8 +1,8 @@
 obj=vehicle
 name=BR-139
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
-aux_fuel_per_hour=4670
-air_resistance=460
+aux_fuel_per_hour=2370 # 64 kW idle 1.67 L/h + non-AC saloon 0.70 L/h = 2370 mL/h (Class 139 has no air conditioning)
+air_resistance=299 # Armstrong-Swift for actual 9.6x2.4x3.2 m 2-axle Class 139 bodyshell (replaces 23 m coach 460)
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=239 # fuel recalibration 2026-12-03: D200-mechanical; fuel 2026-12-04: output boundary x0.50 (272 -> 136); fuel 2026-12-04: reconverted for the literal gear

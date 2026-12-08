@@ -1,11 +1,11 @@
 obj=vehicle
 name=Blackpool-Millenium
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
-aux_fuel_per_hour=50000
-air_resistance=396
+aux_fuel_per_hour=6000 # rebuilt Balloon double-deck tram auxiliary load 6.0 kW (matching Blackpool-Jubilee, no AC)
+air_resistance=460 # double-deck Balloon bodyshell drag 460 (matching Blackpool-Balloon and Blackpool-Jubilee)
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # 2026-12-06 audit: the 2026-12-03 pass set 35 on every post-1990 electric class without the class-by-class documentation check the rule required
-fuel_per_kwh=1218 # fuel recalibration 2026-12-03: TRAM-MODERN; fuel 2026-12-04: output boundary x0.80 (1282 -> 1026); fuel 2026-12-04: reconverted for the literal gear
+fuel_per_kwh=1319 # fuel recalibration 2026-12-08: TRAM-DC rheostatic control (1389 x 0.95 = 1319, matching Blackpool-Balloon/Jubilee)
 engine_type=electric
 speed=70
 gear=95 # gear 2026-12-04: 0.8000 -> 0.9500 (electric final drive)

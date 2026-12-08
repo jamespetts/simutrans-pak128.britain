@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: 2026-12-05, fleet gear fix, DC third-rail fix, Class 88/93 design-speed tests, engine physics probe and 18-check probe
+verified: 2026-12-08, Issue #179 forensic post-mortem and 783-row fleet physics pass, repaired Gate 2, fleet equilibrium pre-gate, Makeobj-Extended build and built-engine test (#0b9287b)
 ---
 # Completion record: 2026-12-04/05 fuel and physics pass
 
@@ -37,6 +37,24 @@ Auxiliary coverage was audited complete: all land and water/air target rows matc
 `validate_evidence.py` 0 errors on the target file, `validate_field_semantics.py` 0 live errors and
 0 live warnings, rebuild of `maglev.pak`, `trains.pak`, `bus.pak` and `trams.pak`, and
 `Simutrans-Extended-debug.exe` load test `MAP-GEN: PASS`.
+
+**Change after this record (2026-12-08).** The Issue #179 forensic audit and fleet-wide physics
+remediation ([fuel/forensic-audit-2026-12-08](forensic-audit-2026-12-08.md)) repaired
+`New/ai/validate_field_semantics.py` (extending scalar checks to unpowered sections and adding
+eight domain/rolling/hold/maglev invariants) and added the fleet-wide Equilibrium Speed pre-gate
+`New/ai/fuel/audit_fleet_equilibrium.py`, then applied 783 evidence-validated target rows
+([fuel/issue179-physics-corrections-2026-12-08.csv](issue179-physics-corrections-2026-12-08.csv))
+across 247 `.dat` files plus 7 `water_resistance` removals, 53 road-trailer comment cleanups, and
+register/CSV syncs (`physical-register.csv`, `rail-air-drag.csv`, `water-resistance.csv`).
+Gates: Gate 0 regression `0` failures (was `111`), Gate 1 `validate_evidence.py --require-differentiation`
+`rows=783 errors=0 warnings=0`, Gate 2 `validate_field_semantics.py` `0` live errors and `0` live
+warnings (was `212`), `audit_fleet_equilibrium.py` `0` consist failures and `0` stalls (was `14`
+failures and `1` stall), `audit_power_basis.py` `0` flagged modes across `1,594` register rows,
+`verify_fuel_pass.py` `0` failures, `validate_traction_maintenance.py` `0` failures,
+`validate_vehicle_families.py` `0` defects, clean `Makeobj-Extended` rebuild of 9 paks, and
+`Simutrans-Extended-debug-optimised.exe` `MAP-GEN: PASS` with `99/99` `-physics_probe` scenarios
+passing up to the MSVC `note[320]` buffer-truncation defect at `physics_probe.cc:1383`
+([engine-bugs](../engine-bugs.md) section 9).
 
 ## 2. What the pass applied
 

@@ -42,19 +42,22 @@ TYPES = {
 }
 
 INLAND = ("narrowboat", "barge", "tub", "box", "flyboat", "keel", "wherry",
-          "packet", "market", "towpath")
+          "packet", "market")
 COASTAL = ("puffer", "tug")
-RIVER = ("river", "thamesline", "bantam", "pusher")
+RIVER = ("river", "bantam", "pusher")
 FERRY = ("ferry", "balmoral", "lochfyne", "mersey", "island", "tyne", "loch",
          "super-loch", "sealinkhorsa", "tteuropean", "popride", "pospirit",
          "posupereuropean")
 CARGO = ("clanline", "handysize")
-NONDISP = ("incat", "hss", "hsc", "mdv", "river-runner", "hydrocat", "ap1",
-           "bht", "sr-n")
+NONDISP = ("incat", "hss", "hsc", "mdv", "river-runner", "thamesline",
+           "hydrocat", "ap1", "bht", "sr-n")
+NONHULL = ("towpath", "boathorses", "addmail")
 
 
 def classify(name):
     n = name.lower()
+    if any(k in n for k in NONHULL):
+        return "nonhull"
     if any(k in n for k in NONDISP):
         return "nondisp"
     if any(k in n for k in INLAND):

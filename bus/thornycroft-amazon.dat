@@ -64,7 +64,7 @@ Constraint[Next][6]=ThornycroftAmazonCars
 obj=vehicle
 name=ThornycroftAmazonBulk
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Kohle, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
@@ -160,7 +160,7 @@ freightimage[0][NE]=./images/thornycroft-amazon-trailer-bulk-grain_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftAmazonLong
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Bretter, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
@@ -227,7 +227,7 @@ freightimage[0][NE]=./images/thornycroft-amazon-trailer-long-steel_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftAmazonPiece
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Bucher, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -273,7 +273,7 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-piece_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftAmazonCool
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight meat, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
@@ -319,7 +319,7 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-cool_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftAmazonLivestock
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight livestock, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
@@ -366,7 +366,7 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-livestock_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftAmazonFluid
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Oel, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Oel
@@ -413,7 +413,7 @@ EmptyImage[NE]=./images/thornycroft-amazon-trailer-tanker_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftAmazonCars
 rolling_resistance=55
-air_resistance=86 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 4 t, length 5 units, freight Autos, intro 1933. ESTIMATE: semi-trailer of the 1930s with a large gap to the tractor
+air_resistance=429 # standalone semi-trailer drag (CdA 7.00 m^2 -> 429; 20% trailing rule gives +0.86 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Autos

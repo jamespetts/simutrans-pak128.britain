@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 working tree, 2026-12-07 (brueckenbauer.cc and bruecke.cc
-  bridge way-maintenance suppression added; make_smoke and is_using_electric_power read 2026-12-06)
+verified: simutrans-extended ex-15 working tree, 2026-12-08 (vehicle_desc.h, convoy.cc and
+  physics_probe.cc read 2026-12-08)
 ---
 # Engine bugs
 
@@ -200,6 +200,69 @@ Planned engine change, recorded 2026-12-07 under `[USER-DIRECTION:2026-12-07]`.
   `motorway`, read monthly infrastructure maintenance before and after; a fixed engine increases
   monthly maintenance by `ConcreteViaductRoad` plus `motorway`, rather than `ConcreteViaductRoad`
   alone.
+
+## 7. `vehicle_desc_t::get_air_resistance()` replaces explicit `0` with `get_air_default(wtyp)`
+
+Confirmed defect, recorded 2026-12-08 during the Issue #179 forensic audit.
+
+- Code path: `vehicle_desc_t::get_air_resistance()` (`descriptor/vehicle_desc.h:1434-1442`) returns
+  `air_resistance.is_zero() ? get_air_default(wtyp) * float32e8_t::centi : air_resistance`.
+  `get_air_default(water_wt)` is `2500` (`25.0 N/(m/s)^2`). `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
+- Why the guard is obsolete: the comment states that a zero value would divide by zero in the cubic
+  solver in `convoy_t::calc_max_physical_speed()`. Commit `9ddb84f71d` replaced the cubic solver
+  with a binary search over the resistance law that handles zero quadratic drag without dividing by
+  `air_resistance`.
+- Effect on the pakset: a separate cargo hold module (`New/boats/holds/*` or `*AddMail`) or a
+  zero-length internal compartment (`mail-boot`, `railway-mail-locker`, `Garrett-*-middle`) cannot
+  declare `air_resistance=0`. On `water_wt`, every hold attached to a displacement hull (`has_water_resistance == true`
+  in `convoy.cc:221`) receives `25.0 N/(m/s)^2` per hold in `cf_all`. As a pakset workaround, all
+  134 water hold modules and 5 zero-length land modules carry `air_resistance=1` (`0.01 N/(m/s)^2`),
+  the smallest positive `uint16` value.
+- Intended behaviour: distinguish omitted `air_resistance` (apply `get_air_default(wtyp)` in the
+  reader/writer) from an explicit `air_resistance=0` (keep `0.0` at runtime), or allow `0` on
+  unpowered cargo hold sections without substituting the waytype default.
+- Test that distinguishes the behaviours: couple `ClipperHull` with three holds declaring
+  `air_resistance=0`; a fixed engine computes `cf` equal to `ClipperHull` alone, whereas the current
+  engine adds `75.0 N/(m/s)^2`.
+
+## 8. `adverse_summary_t::add_vehicle()` scales displacement `water_resistance` by hull mass alone, excluding coupled hold cargo
+
+Confirmed defect, recorded 2026-12-08 during the Issue #179 forensic audit.
+
+- Code path: `adverse_summary_t::add_vehicle(const vehicle_t &v)` (`convoy.cc:116-119`) calls
+  `active_drag_coefficient(*v.get_desc(), v.get_total_weight())` per vehicle. For
+  `fuel_model_displacement_hull`, `active_drag_coefficient()` (`convoy.cc:81-95`) scales
+  `water_resistance` by `(mass_kg / fuel_ref_weight_kg)^(2/3)` using only the hull object's own
+  `v.get_total_weight()`. `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
+- Effect on the pakset: for any ship that carries cargo in separate `New/boats/holds/*` objects
+  (`BlackwallFrigateHull`, `BrigHull`, `ClipperHull`, `EastIndiamanHull`, `SchoonerHull`,
+  `WindjammerHull`, `ClydeCargoSteamerHull`, `ChannelPaddleSteamerHull`, `BTCLordWarden`,
+  `SealinkHorsa`, `TTEuropeanFreight`, `POPride`, `POSpirit`, `POSuperEuropean*`), cargo loaded into
+  the holds leaves the hull object's own `v.get_total_weight()` unchanged, so displacement drag and
+  work-based fuel consumption stay at the bare-hull displacement regardless of cargo weight.
+- Intended behaviour: scale a displacement hull's `water_resistance` by the consist's total
+  displacement (`mass_sum`, combining the hull and its internal hold modules) divided by
+  `fuel_ref_weight_kg`.
+- Test that distinguishes the behaviours: compare `adverse_summary_t::cf` for `SealinkHorsa` coupled
+  to empty holds versus fully loaded holds; a fixed engine increases `cf` by
+  `(m_loaded / m_empty)^(2/3)`, whereas the current engine reports identical `cf`.
+
+## 9. `physics_probe.cc` overflows `char note[320]` on non-displacement `water-hovercraft` scenarios in MSVC debug/profile builds
+
+Confirmed defect, recorded 2026-12-08 while running `-physics_probe` on
+`Simutrans-Extended-debug-optimised.exe` and `Simutrans-Extended-Profile.exe`.
+
+- Code path: `run_scenario()` (`physics_probe.cc:1383-1389`) declares `char note[320];` and calls
+  `snprintf(note, sizeof(note), "coded %.1f km/h, model max %.1f km/h, model/coded %.3f. %s", ...)`
+  with a 271-character fallback string when `physical_hull == false` (`water-hovercraft/loaded/accelerating/0`).
+  The formatted output is 328 bytes plus NUL (`329 > 320`). `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
+- Effect on the pakset: MSVC debug and profile builds map `snprintf` to `sprintf_s` and abort with
+  `Unhandled exception 0x80000003` at scenario 100 of 132 (`water-hovercraft/loaded/accelerating/0`),
+  preventing the final 33 scenarios (`water-hovercraft/loaded/*` and `air/*`) from executing.
+- Intended behaviour: size `note` to at least `512` bytes (or use true truncating `snprintf`).
+- Test that distinguishes the behaviours: run
+  `Simutrans-Extended-debug-optimised.exe -objects pak128.Britain-Ex -generate_map -map_size 64,64 -physics_probe -nomidi -nosound`;
+  a fixed binary completes all 132 scenarios and prints `PHYSICS-PROBE: exit status 0`.
 
 ## Checked and not defects
 

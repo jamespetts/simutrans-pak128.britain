@@ -1,6 +1,7 @@
 #Pax
 obj=vehicle
 name=ChannelPaddleSteamerAddPax
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -58,6 +59,7 @@ FreightImage[NE]=../images/holds.1.0,64,0
 -------------
 obj=vehicle
 name=ChannelPaddleSteamerAddMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -111,6 +113,7 @@ FreightImage[NE]=../images/holds.1.1,64,0
 -------------
 obj=vehicle
 name=ChannelPaddleSteamerAddBulk
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -205,6 +208,7 @@ FreightImage[0][NE]=../images/holds.1.3,64,0
 -------------
 obj=vehicle
 name=ChannelPaddleSteamerAddLong
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -269,6 +273,7 @@ FreightImage[0][NE]=../images/holds.0.5,64,0
 -------------
 obj=vehicle
 name=ChannelPaddleSteamerAddPiece
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -322,6 +327,7 @@ FreightImage[NE]=../images/holds.1.7,64,0
 -------------
 obj=vehicle
 name=ChannelPaddleSteamerAddCool
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -375,6 +381,7 @@ FreightImage[NE]=../images/holds.1.6,64,0
 -------------
 obj=vehicle
 name=ChannelPaddleSteamerAddLivestock
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water

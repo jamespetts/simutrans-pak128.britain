@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: engine ex-15 @ 95dcd9caa5 plus the 2026-12-04 corrections and working tree; pakset values read 2026-12-05; section 1 applied 2026-12-04
+verified: New working tree @ 2026-12-08; TyneFerry and SeineNetterDiesel documented particulars applied 2026-12-08
 ---
 # Water data corrections for the post-engine session
 
@@ -49,9 +49,11 @@ nominal one, or the verdict depends on an estimated length.
 | `PSWaverley2` | the ihp/nhp ratio of the compound diagonal engine (the re-audit assumes 3 to 4, the model suggests about 6) and the wetted surface | an indicator diagram or a lines plan |
 | `RMSColumba` | the same two quantities | an indicator diagram or a lines plan |
 | `ClydeSteamer` | the waterline length, now an estimate | documented length |
-| `TyneFerry` | the waterline length, now an estimate | documented length |
-| `SeineNetterDiesel` | the waterline length, now an estimate | documented length |
 | `TSSQueenMary`, `PSPremier`, `PSIndustry` | the length estimate and the boundary | documented length or a measured trial |
+
+`TyneFerry` (`22.86 m x 5.52 m`, `11.0 knots` -> `20 km/h`, `tynebuiltships.co.uk`) and
+`SeineNetterDiesel` (`19.81 m x 5.67 m`, `20 km/h` hull speed, National Historic Ships #1603)
+hold documented particulars in [issue179-physics-corrections-2026-12-08.csv](issue179-physics-corrections-2026-12-08.csv).
 
 Do not change these objects' speed or power until the missing datum is found. A change made to move
 them off the boundary would be a fabricated value.

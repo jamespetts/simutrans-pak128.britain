@@ -249,7 +249,7 @@ Constraint[Next][0]=LargeArticTrailerMail
 obj=vehicle
 name=LargeArticTrailerBulk
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 7 t, length 6 units, freight Kohle, intro 1987
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Kohle
@@ -343,7 +343,7 @@ freightimage[0][NE]=./images/large-artic-trailer-bulk-grain_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerLong
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Bretter, intro 1987
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Bretter
@@ -406,7 +406,7 @@ freightimage[0][NE]=./images/large-artic-trailer-long-steel_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerPiece
 rolling_resistance=15
-air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight Bucher, intro 1987
+air_resistance=352 # 13-14 m semi-trailer standalone drag: 70 increment -> 352 (CdA 5.75 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -449,7 +449,7 @@ EmptyImage[NE]=./images/large-artic-trailer-piece_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerCool
 rolling_resistance=15
-air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight meat, intro 1987
+air_resistance=352 # 13-14 m semi-trailer standalone drag: 70 increment -> 352 (CdA 5.75 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -492,7 +492,7 @@ EmptyImage[NE]=./images/large-artic-trailer-cool_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerLivestock
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight livestock, intro 1987
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=livestock
@@ -536,7 +536,7 @@ EmptyImage[NE]=./images/large-artic-trailer-livestock_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerFluid
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Oel, intro 1987
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Oel
@@ -580,7 +580,7 @@ EmptyImage[NE]=./images/large-artic-trailer-tanker_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerCars
 rolling_resistance=15
-air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight Autos, intro 1987
+air_resistance=352 # 13-14 m semi-trailer standalone drag: 70 increment -> 352 (CdA 5.75 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Autos
@@ -633,7 +633,7 @@ freightimage[0][NE]=./images/large-artic-trailer-cars-loaded_NE.0.0,0,24
 obj=vehicle
 name=LargeArticTrailerMail
 rolling_resistance=15
-air_resistance=352 # 0.6125 x 1.150 x 100 = 70.4, rounded to 70; tare 5 t, length 7 units, freight Post, intro 1987
+air_resistance=352 # 13-14 m semi-trailer standalone drag: 70 increment -> 352 (CdA 5.75 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Post

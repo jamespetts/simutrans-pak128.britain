@@ -1,8 +1,10 @@
 obj=vehicle
 name=TowpathTractor
+rolling_resistance=55 # rolling resistance: 1950 cross-ply pneumatic tractor tyres, 55 raw
+air_resistance=220 # towpath tractor aerodynamic drag (~3.6 m^2 CdA), replaces erroneous displacement hull water_resistance
+fuel_model=1 # towpath tractor on land: land force law (not a vessel hull)
 aux_fuel_per_hour=1024
-water_resistance=6147
-fuel_ref_weight=10 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
+fuel_ref_weight=50 # towing reference mass: 10 t tractor + 40 t loaded narrowboat = 50 t
 engine_type=diesel
 smoke=Diesel
 speed=14

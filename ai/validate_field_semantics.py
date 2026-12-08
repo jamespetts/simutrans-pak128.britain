@@ -179,86 +179,149 @@ def main():
             ets = comma(one(o, "engine_type", ""))
             modes = len(ets)
             COUNTS[wt] += 1
-            if modes == 0:
-                continue
-            # Mode-varying list lengths.
-            for key in MODE_KEYS:
-                v = mode_values(o, key)
-                if not v:
-                    continue
-                if len(v) not in (1, modes):
-                    add_error(o, "%s: %s %s has %d values for %d modes"
-                                  % (o["_file"], name, key, len(v), modes))
-            # Per-mode checks.
-            for mode, et in enumerate(ets):
-                et = et.lower()
-                def get(key):
+            if modes > 0:
+                # Mode-varying list lengths.
+                for key in MODE_KEYS:
                     v = mode_values(o, key)
                     if not v:
-                        return None
-                    return v[0] if len(v) == 1 else v[mode]
-                gear = num(get("gear") or 100)
-                por = num(get("power_output_ratio") or 100)
-                forr = num(get("force_output_ratio") or 100)
-                if gear is None or not (0 <= gear <= 1000):
-                    add_error(o, "%s: %s mode %d gear=%r outside 0-1000"
-                                  % (o["_file"], name, mode, get("gear")))
-                if gear is not None and gear > 200:
-                    add_error(o, "%s: %s mode %d gear=%g looks like a 64ths value in a percent key"
-                                  % (o["_file"], name, mode, gear))
-                status = register_status(o, name, et, mode)
-                mode_power = num(get("power") or 0) or 0
-                # A gear or output ratio on a mode that supplies no traction has no
-                # effect; it needs no physical register row.
-                if gear is not None and gear != 100 and status is None and mode_power > 0:
-                    add_warning(o, "%s: %s mode %d gear=%g needs a physical register row"
-                                % (o["_file"], name, mode, gear))
-                if por is not None and por != 100 and status is None and mode_power > 0:
-                    add_warning(o, "%s: %s mode %d power_output_ratio=%g needs a register row"
-                                % (o["_file"], name, mode, por))
-                if forr is not None and forr != 100 and status is None and mode_power > 0:
-                    add_warning(o, "%s: %s mode %d force_output_ratio=%g needs a register row"
-                                % (o["_file"], name, mode, forr))
-                fk = num(get("fuel_per_kwh"))
-                fm = num(get("fuel_per_km"))
-                if fk and fm:
-                    add_error(o, "%s: %s mode %d has both fuel_per_kwh and fuel_per_km"
-                                  % (o["_file"], name, mode))
-                if wt in WATER_AIR and fk:
-                    add_error(o, "%s: %s mode %d water/air carries fuel_per_kwh"
-                                  % (o["_file"], name, mode))
-                if wt in LAND and fm:
-                    add_error(o, "%s: %s mode %d land carries fuel_per_km"
-                                  % (o["_file"], name, mode))
-                if fk is not None and fk > 100000:
-                    add_error(o, "%s: %s mode %d fuel_per_kwh=%g outside plausible range"
-                                  % (o["_file"], name, mode, fk))
-                aux = num(get("aux_fuel_per_hour"))
-                if aux is not None and aux > 10000000:
-                    add_error(o, "%s: %s mode %d aux_fuel_per_hour=%g outside plausible range"
-                                  % (o["_file"], name, mode, aux))
-                rng = num(get("range"))
-                if et == "electric" and rng not in (None, 0):
-                    add_error(o, "%s: %s mode %d electric range must be 0, got %g"
-                                  % (o["_file"], name, mode, rng))
-                if et in ("diesel", "battery", "petrol", "steam", "turbine") and rng == 0:
-                    WARNINGS.append("%s: %s mode %d consumable range is 0 (unlimited)"
-                                    % (o["_file"], name, mode))
-                regen = num(get("regen_braking_percent"))
-                if regen is not None and not (0 <= regen <= 100):
-                    add_error(o, "%s: %s mode %d regen=%g outside 0-100"
-                                  % (o["_file"], name, mode, regen))
-                power = num(get("power"))
-                if power is not None and power < 0:
-                    add_error(o, "%s: %s mode %d power negative" % (o["_file"], name, mode))
-            # Scalar fields.
+                        continue
+                    if len(v) not in (1, modes):
+                        add_error(o, "%s: %s %s has %d values for %d modes"
+                                      % (o["_file"], name, key, len(v), modes))
+                # Per-mode checks.
+                for mode, et in enumerate(ets):
+                    et = et.lower()
+                    def get(key):
+                        v = mode_values(o, key)
+                        if not v:
+                            return None
+                        return v[0] if len(v) == 1 else v[mode]
+                    gear = num(get("gear") or 100)
+                    por = num(get("power_output_ratio") or 100)
+                    forr = num(get("force_output_ratio") or 100)
+                    if gear is None or not (0 <= gear <= 1000):
+                        add_error(o, "%s: %s mode %d gear=%r outside 0-1000"
+                                      % (o["_file"], name, mode, get("gear")))
+                    if gear is not None and gear > 200:
+                        add_error(o, "%s: %s mode %d gear=%g looks like a 64ths value in a percent key"
+                                      % (o["_file"], name, mode, gear))
+                    status = register_status(o, name, et, mode)
+                    mode_power = num(get("power") or 0) or 0
+                    # A gear or output ratio on a mode that supplies no traction has no
+                    # effect; it needs no physical register row.
+                    if gear is not None and gear != 100 and status is None and mode_power > 0:
+                        add_warning(o, "%s: %s mode %d gear=%g needs a physical register row"
+                                    % (o["_file"], name, mode, gear))
+                    if por is not None and por != 100 and status is None and mode_power > 0:
+                        add_warning(o, "%s: %s mode %d power_output_ratio=%g needs a register row"
+                                    % (o["_file"], name, mode, por))
+                    if forr is not None and forr != 100 and status is None and mode_power > 0:
+                        add_warning(o, "%s: %s mode %d force_output_ratio=%g needs a register row"
+                                    % (o["_file"], name, mode, forr))
+                    fk = num(get("fuel_per_kwh"))
+                    fm_val = num(get("fuel_per_km"))
+                    if fk and fm_val:
+                        add_error(o, "%s: %s mode %d has both fuel_per_kwh and fuel_per_km"
+                                      % (o["_file"], name, mode))
+                    if wt in WATER_AIR and fk:
+                        add_error(o, "%s: %s mode %d water/air carries fuel_per_kwh"
+                                      % (o["_file"], name, mode))
+                    if wt in LAND and fm_val:
+                        add_error(o, "%s: %s mode %d land carries fuel_per_km"
+                                      % (o["_file"], name, mode))
+                    if fk is not None and fk > 100000:
+                        add_error(o, "%s: %s mode %d fuel_per_kwh=%g outside plausible range"
+                                      % (o["_file"], name, mode, fk))
+                    if wt == "maglev_track" and et == "electric" and fk is not None and not (1000 <= fk <= 1500):
+                        add_error(o, "%s: %s mode %d maglev electric fuel_per_kwh=%g outside linear-motor range 1000-1500"
+                                      % (o["_file"], name, mode, fk))
+                    aux = num(get("aux_fuel_per_hour"))
+                    if aux is not None and aux > 10000000:
+                        add_error(o, "%s: %s mode %d aux_fuel_per_hour=%g outside plausible range"
+                                      % (o["_file"], name, mode, aux))
+                    rng = num(get("range"))
+                    if et == "electric" and rng not in (None, 0):
+                        add_error(o, "%s: %s mode %d electric range must be 0, got %g"
+                                      % (o["_file"], name, mode, rng))
+                    if et in ("diesel", "battery", "petrol", "steam", "turbine") and rng == 0:
+                        WARNINGS.append("%s: %s mode %d consumable range is 0 (unlimited)"
+                                        % (o["_file"], name, mode))
+                    regen = num(get("regen_braking_percent"))
+                    if regen is not None and not (0 <= regen <= 100):
+                        add_error(o, "%s: %s mode %d regen=%g outside 0-100"
+                                      % (o["_file"], name, mode, regen))
+                    power = num(get("power"))
+                    if power is not None and power < 0:
+                        add_error(o, "%s: %s mode %d power negative" % (o["_file"], name, mode))
+            # Scalar fields (checked on ALL vehicles, including unpowered trailers, holds and carriages).
             ar = num(one(o, "air_resistance"))
             wr = num(one(o, "water_resistance"))
+            rr = num(one(o, "rolling_resistance"))
+            fm = num(one(o, "fuel_model"))
+            length = num(one(o, "length"))
+            weight = num(one(o, "weight"))
+            spd = num(mode_values(o, "speed")[0]) if mode_values(o, "speed") else None
+            iy = num(one(o, "intro_year"))
+            wwf = num(one(o, "way_wear_factor"))
+            et0 = ets[0].lower() if ets else ""
+
             if ar and ar > 65535:
                 add_error(o, "%s: %s air_resistance=%g exceeds uint16" % (o["_file"], name, ar))
             if ar and wr:
                 add_error(o, "%s: %s has both air_resistance and water_resistance" % (o["_file"], name))
-            fm = num(one(o, "fuel_model"))
+            if rr is not None and not (0 <= rr <= 500):
+                add_error(o, "%s: %s rolling_resistance=%g outside 0-500" % (o["_file"], name, rr))
+            # Non-wheeled bio traction must not carry wheeled rolling resistance (Issue #179).
+            if wt == "road" and et0 == "bio" and name != "MailBike":
+                if rr != 0:
+                    add_error(o, "%s: %s non-wheeled road bio vehicle has rolling_resistance=%r (must be 0)"
+                                  % (o["_file"], name, one(o, "rolling_resistance")))
+            if wt == "water" and (name.startswith("BoatHorses") or name == "TowpathTractor"):
+                if wr and wr > 0:
+                    add_error(o, "%s: %s towpath traction carries water_resistance=%g (not a vessel hull)"
+                                  % (o["_file"], name, wr))
+                if fm != 1:
+                    add_error(o, "%s: %s towpath traction fuel_model=%r (must be 1)"
+                                  % (o["_file"], name, one(o, "fuel_model")))
+                if name.startswith("BoatHorses") and rr != 0:
+                    add_error(o, "%s: %s towpath horse has rolling_resistance=%r (must be 0)"
+                                  % (o["_file"], name, one(o, "rolling_resistance")))
+            # Solid-tyred post-1927 steam wagons must not carry pneumatic rolling resistance.
+            if (wt == "road" and iy is not None and iy >= 1928 and spd is not None and spd <= 20
+                    and wwf is not None and wwf >= 5000 and rr is not None and rr <= 55):
+                add_error(o, "%s: %s solid-tyre steam wagon (speed=%g, wwf=%g) carries pneumatic rolling_resistance=%g"
+                              % (o["_file"], name, spd, wwf, rr))
+            # Water hold modules must suppress the 25.0 N/(m/s)^2 water default and never carry water_resistance.
+            is_water_hold = (wt == "water" and (o["_file"].startswith("boats/holds/")
+                             or name.endswith("AddMail") or name.endswith("(AddMail)")))
+            if is_water_hold:
+                if wr and wr > 0:
+                    add_error(o, "%s: %s water hold carries water_resistance=%g (must be absent)"
+                                  % (o["_file"], name, wr))
+                if ar != 1:
+                    add_error(o, "%s: %s water hold has air_resistance=%r (must be 1 to suppress 25.0 default)"
+                                  % (o["_file"], name, one(o, "air_resistance")))
+            # Zero-length, zero-weight land modules must carry air_resistance=1.
+            if (wt in ("road", "track", "narrowgauge_track") and length == 0
+                    and (weight is None or weight == 0)):
+                if ar != 1:
+                    add_error(o, "%s: %s zero-length zero-weight land module has air_resistance=%r (must be 1)"
+                                  % (o["_file"], name, one(o, "air_resistance")))
+            # Water displacement resistance domain and ceiling.
+            if wr and wr > 0:
+                if wt != "water":
+                    add_error(o, "%s: %s non-water vehicle carries water_resistance=%g" % (o["_file"], name, wr))
+                if fm not in (None, 0, 2):
+                    add_error(o, "%s: %s carries water_resistance=%g with fuel_model=%g"
+                                  % (o["_file"], name, wr, fm))
+                if wr > 500000:
+                    add_error(o, "%s: %s water_resistance=%g exceeds plausible hull ceiling 500000 (check non-displacement or Froude blowup)"
+                                  % (o["_file"], name, wr))
+            # Unpowered road trailers with speed >= 20 must carry standalone drag (>= 150), not pre-20% increment values.
+            if (wt == "road" and modes == 0 and (length is None or length > 0)
+                    and spd is not None and spd >= 20 and (ar is None or ar < 150)):
+                add_error(o, "%s: %s road trailer air_resistance=%r below standalone threshold 150"
+                              % (o["_file"], name, one(o, "air_resistance")))
             if fm is not None and not (0 <= fm <= 5):
                 add_error(o, "%s: %s fuel_model=%g outside 0-5" % (o["_file"], name, fm))
             alt = num(one(o, "cruise_altitude_meters"))
@@ -267,7 +330,6 @@ def main():
             gf = num(one(o, "ground_fuel_km"))
             if gf is not None and not (0 <= gf <= 6553.5):
                 add_error(o, "%s: %s ground_fuel_km=%g outside 0-6553.5" % (o["_file"], name, gf))
-            weight = num(one(o, "weight"))
             if weight is not None and weight > 1000000:
                 add_error(o, "%s: %s weight=%g outside plausible range" % (o["_file"], name, weight))
             frw = num(one(o, "fuel_ref_weight"))

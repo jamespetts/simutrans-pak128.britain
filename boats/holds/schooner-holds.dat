@@ -1,6 +1,7 @@
 #Pax
 obj=vehicle
 name=SchoonerAddPax
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -63,6 +64,7 @@ FreightImage[NE]=../images/holds.1.0,64,48
 -------------
 obj=vehicle
 name=SchoonerAddMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -121,6 +123,7 @@ FreightImage[NE]=../images/holds.1.1,64,48
 -------------
 obj=vehicle
 name=SchoonerAddBulk
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -220,6 +223,7 @@ FreightImage[0][NE]=../images/holds.1.3,64,48
 -------------
 obj=vehicle
 name=SchoonerAddLong
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -289,6 +293,7 @@ FreightImage[0][NE]=../images/holds.0.5,64,48
 -------------
 obj=vehicle
 name=SchoonerAddPiece
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -347,6 +352,7 @@ FreightImage[NE]=../images/holds.1.7,64,48
 -------------
 obj=vehicle
 name=SchoonerAddCool
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -405,6 +411,7 @@ FreightImage[NE]=../images/holds.1.6,64,48
 -------------
 obj=vehicle
 name=SchoonerAddLivestock
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water

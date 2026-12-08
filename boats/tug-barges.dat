@@ -373,7 +373,7 @@ FreightImage[0][NE]=./images/tug-barge-steel.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargePiece
-water_resistance=23800
+water_resistance=23301 # re-derived at actual laden mass 90.5 t (was 102.5 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 speed=20
@@ -443,7 +443,7 @@ FreightImage[NE]=./images/tug-barge-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeCool
-water_resistance=23800
+water_resistance=22007 # re-derived at actual laden mass 58.2 t (was 102.5 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 speed=20
@@ -514,7 +514,7 @@ FreightImage[NE]=./images/tug-barge-cool.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeLivestock
-water_resistance=23800
+water_resistance=21708 # re-derived at actual laden mass 36.5 t (was 102.5 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 speed=20

@@ -1,6 +1,8 @@
 obj=vehicle
 name=BoatHorsesSingle
-water_resistance=719
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0
+air_resistance=64 # towpath horse aerodynamic drag matching road horse team (0.64 N/(m/s)^2)
+fuel_model=1 # towpath horse on land: land force law (not a vessel hull)
 engine_type=bio
 speed=7
 power=1
@@ -93,7 +95,9 @@ EmptyImage[NE]=./images/boat-horse-single.0.7
 ---------------------------------
 obj=vehicle
 name=BoatHorsesFly
-water_resistance=53874
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0
+air_resistance=71 # towpath horse aerodynamic drag matching road horse team (0.71 N/(m/s)^2)
+fuel_model=1 # towpath horse on land: land force law (not a vessel hull)
 engine_type=bio
 speed=18
 # Necessary to allow canal restrictions to apply to all other boats

@@ -1,19 +1,19 @@
 obj=vehicle
 name=SeineNetterDiesel
 aux_fuel_per_hour=3333
-water_resistance=702860
+water_resistance=29017 # three-term hull model at documented L=19.81 m, B=5.67 m, 95 t, 20 km/h (Fr=0.399)
 fuel_ref_weight=95 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
 copyright=James
 waytype=water
 engine_type=diesel
-speed=30
+speed=20 # 10.8 kn displacement hull speed for documented 19.81 m seiner (NHS #1603); replaces 30 km/h
 power=200 # PHYSICS: also changes acceleration; diesel power in kW
 #gear=1200
 # Fuel: 1264 mL per km at 30 km/h. Basis and sources: New/ai/fuel/water.md
-fuel_per_km=1264
-range=3956 # range: SeineNetterDiesel; extrapolated; very low confidence; Estimate rung 5; anchor: the 3,000-8,000 L fishing vessel tank band
+fuel_per_km=1896 # re-derived for 20 km/h speed (37,917 mL/h / 20 km/h)
+range=2637 # preserves 5,000 L bunker volume at 1,896 mL/km (20 km/h)
 replenishment_seconds=1200 # replenishment: 1200 s full bunker; wear-report-bunkering.md
-calibration_speed=30
+calibration_speed=20 # aligned to corrected speed 20 km/h
 freight=FreshFish
 payload=50
 weight=40

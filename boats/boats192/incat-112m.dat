@@ -59,6 +59,7 @@ EmptyImage[NE]=../images/incat-112m.1.7,-31,-46
 ----
 obj=vehicle
 name=Incat112m(AddMail)
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01

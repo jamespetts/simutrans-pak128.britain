@@ -1,5 +1,6 @@
 obj=vehicle
 name=TSSKingEdwardMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=38
@@ -47,6 +48,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 
 obj=vehicle
 name=WoodenPaddleSteamerMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water
@@ -87,6 +89,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 
 obj=vehicle
 name=TSSQueenMaryMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=40
@@ -133,6 +136,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 ----------------------------------------
 obj=vehicle
 name=RMSColumbaMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=35
@@ -176,6 +180,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 ----------------------------------------
 obj=vehicle
 name=IronPaddleSteamerMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=22
@@ -226,6 +231,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 ----------------------------------------
 obj=vehicle
 name=PSChevalierMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=25
@@ -272,6 +278,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 ----------------------------------------
 obj=vehicle
 name=PSWaverley2Mail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=35
@@ -318,6 +325,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 ----------------------------------------
 obj=vehicle
 name=PSMadgeWildfireMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=30
@@ -364,6 +372,7 @@ FreightImage[NE]=../images/holds.1.1,64,64
 ----------------------------------------
 obj=vehicle
 name=PSCometMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 copyright=James
 waytype=water
 speed=15

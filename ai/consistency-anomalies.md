@@ -7,7 +7,7 @@ verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 build #0b
 **Covers**: the working register for the first-order consistency rule in
 [consistency-equilibrium](consistency-equilibrium.md). It lists every currently open anomaly in
 `New/` with its exact scope, classification, live counts and next check, followed by the closed
-anomaly index (`A1`–`A67`) for traceability.
+anomaly index (`A1`–`A75`) for traceability.
 
 ## Terms
 
@@ -90,7 +90,7 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 
 ---
 
-## Closed anomalies register (`A1`–`A67`)
+## Closed anomalies register (`A1`–`A75`)
 
 | ID | Summary | Closed | Resolution record |
 |---|---|---|---|
@@ -155,3 +155,11 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | A65 | Five sibling metadata typos (`LMR-4Wheel-Mail-Guard-rear` weight, `1992TubeStockRear` weight, `lswr-30ft-fruit-brake-6-wheel-elliptical` retire month, `BR-491[TC]Buffet` axles, `available_only_as_upgrade=1` omitted on 3 conversion siblings) | 2026-12-08 | Corrected directly in the five `.dat` files (`trains/lmr-4wheel-mail.dat`, `london-underground/1992-tube-stock.dat`, `trains/lswr-30ft-fruit-brake.dat`, `trains/br-491[tc].dat`, `bus/super-sentinel-pneumatic.dat`, `trains/sr-augmentation-trailers.dat`) |
 | A66 | Four unpowered EMU trailers (`BR-491[TC]`, `BR-499[TLV]`) carried carriage duty instead of 131,000 km/yr MU duty | 2026-12-08 | Rebased in [cost-balancing/br491-499-duty-targets-2026-12-08.csv](cost-balancing/br491-499-duty-targets-2026-12-08.csv), leaving 0 `AMBIGUOUS` sections in `validate_traction_maintenance.py` |
 | A67 | `power-signalbox-deco` carried stale 2026-11-29 capital-proportional `maintenance=84782` | 2026-12-08 | Replaced with per-controlled-post rate `58931` (`36 x 1636.98`) in [cost-balancing/signalbox-maintenance-rebalance-2026-12-08.csv](cost-balancing/signalbox-maintenance-rebalance-2026-12-08.csv) and synced in `measured-infrastructure.csv` |
+| A68 | Non-wheeled road biological traction (20 horse/drover/post-boy objects) and `MailBike` carried solid-tyre `rolling_resistance=110` (Issue #179) | 2026-12-08 | Restored `rolling_resistance=0` on 20 non-wheeled road `bio` objects and `15` on `MailBike` in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv); post-mortem in [fuel/forensic-audit-2026-12-08](fuel/forensic-audit-2026-12-08.md) |
+| A69 | 12 solid-tyred 1928 Sentinel DG4/DG6 wagons carried `rolling_resistance=55`; 23 documented pre-1928 pneumatic buses/coaches/trolleybuses carried `110`; 2 `LeylandT45Roadtrain*` radial tractors carried `30` | 2026-12-08 | Reclassified by documented tyre equipment (`110`, `55` and `15`) in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv) |
+| A70 | Towpath traction (`BoatHorsesSingle`, `BoatHorsesFly`, `TowpathTractor`) carried hull `water_resistance`; 134 water hold modules lacked `air_resistance=1` (triggering `25.0 N/(m/s)^2` fallback) or carried `water_resistance`; 3 zero-length land mail holds lacked `air_resistance=1` and host rolling resistance | 2026-12-08 | Moved towpath traction to `fuel_model=1` with land drag/rolling resistance; removed 7 erroneous `water_resistance` keys; set `air_resistance=1` across all 134 water holds and 3 land mail holds; logged engine defects in [engine-bugs](engine-bugs.md) sections 7–8 |
+| A71 | `ThameslineRiverbus` misclassified as displacement hull (`water_resistance=1452649`); `TyneFerry` and `SeineNetterDiesel` carried undocumented excessive speeds (`25`/`30 km/h`); 24 water hulls in `water-resistance.csv` treated non-tonne payload units as tonnes | 2026-12-08 | Moved `ThameslineRiverbus` to `fuel_model=3`, `air_resistance=985`; updated `TyneFerry` and `SeineNetterDiesel` to documented particulars (`20 km/h`) and re-derived 24 mass-bugged hulls in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv), `water-resistance.csv` and `hull_model.py` |
+| A72 | All 22 `New/maglev/*.dat` electric vehicles carried stale `fuel_per_kwh=2500` (fuel-cell) and `RMU-aerocab(rear)` omitted `gear=100` / `power_output_ratio=100` | 2026-12-08 | Set `fuel_per_kwh=1176` across all 22 maglev objects and `gear=100`, `power_output_ratio=100` on `RMU-aerocab(rear)`; synced `physical-register.csv` |
+| A73 | 161 powered road passenger diesel buses remained at `power_output_ratio=86` instead of documented `74` (`0.6512`); `optare-solo-ev` (`gear=50`) and `BR-Class93` mode 1 battery (`gear=80`) were skipped by `apply_literal_gear.py` | 2026-12-08 | Completed `power_output_ratio=74` with charge-preserving `fuel_per_kwh` reconversion across all 161 buses; set battery literal `gear=85` and `fuel_per_kwh=1000` on `optare-solo-ev` and `BR-Class93`; synced 164 rows in `physical-register.csv` |
+| A74 | 14 Thornycroft semi-trailers (`thornycroft-amazon.dat`, `thornycroft-q-artic.dat`) retained pre-20% incremental drag (`86`/`92`) and 53 converted trailers kept stale increment comments | 2026-12-08 | Converted 14 trailers to standalone drag (`429`/`459`) and updated 53 stale comments |
+| A75 | `Blackpool-Millenium` (`aux=50000, ar=396, fk=1218`), `BR-139` (`aux=4670, ar=460`), 4 streamlined GWR railcars and `leyland-railbus` (`ar=597`) misclassified by `intro_year`/body class; zero-length `Garrett-*-middle` carried duplicate `air_resistance=372`; `rail-air-drag.csv` drifted from `.dat` by 39 `A63` rows | 2026-12-08 | Corrected all 9 objects in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv), synced 48 rows in `rail-air-drag.csv`, and repaired Gate 2 (`validate_field_semantics.py`) plus added `audit_fleet_equilibrium.py` |

@@ -1,5 +1,6 @@
 obj=vehicle
 name=SECRQueenAddMail
+air_resistance=1 # hold module inside parent hull: minimal 1 (0.01 N/(m/s)^2) to suppress 25.0 water default (engine bug #7)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 copyright=James
 waytype=water

@@ -69,7 +69,7 @@ EmptyImage[SW]=./images/garrett-ngg16-front_NE.0.0
 
 obj=vehicle
 name=Garrett-NGG16-middle
-air_resistance=372
+air_resistance=1 # zero-length zero-weight Garratt middle section: minimal 1 to avoid duplicate locomotive drag
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired

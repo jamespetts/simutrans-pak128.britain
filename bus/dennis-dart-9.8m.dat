@@ -2,13 +2,13 @@
 # Original 9.8m version with Pointer body
 obj=vehicle
 name=dennis-dart-9.8m-1-door
-power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+power_output_ratio=74 # power_output_ratio 2026-12-08: 74 (0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
 aux_fuel_per_hour=2430
 air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 7.3 t, length 6 units, freight Passagiere, intro 1989, diesel
 rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
-fuel_per_kwh=241 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
+fuel_per_kwh=207 # fuel 2026-12-08: reconverted for power_output_ratio 86 -> 74 (241 -> 207, wheel-boundary SFC preserved)
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -24,7 +24,7 @@ range=776 # range: Dennis Dart and Dart SLF (modern); measured; medium confidenc
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=0 # calibration_speed retired
 tractive_effort=22
-gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
+gear=88 # gear 2026-12-08: 88 (road gearbox; 0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
 weight=7.3
 axles=2
 length=6
@@ -102,13 +102,13 @@ EmptyImage[NE][3]=./images/dennis-dart-9-8m-1-door-london-united_NE.0.0,0,24
 # Original 9.8m version with Pointer body
 obj=vehicle
 name=dennis-dart-9.8m-2-door
-power_output_ratio=86 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+power_output_ratio=74 # power_output_ratio 2026-12-08: 74 (0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
 aux_fuel_per_hour=2430
 air_resistance=292 # 0.6125 x 4.774 x 100 = 292.4, rounded to 292; tare 7.3 t, length 6 units, freight Passagiere, intro 1989, diesel
 rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
-fuel_per_kwh=241 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
+fuel_per_kwh=207 # fuel 2026-12-08: reconverted for power_output_ratio 86 -> 74 (241 -> 207, wheel-boundary SFC preserved)
 copyright=JamesPetts&JamesHood
 waytype=road
 engine_type=diesel
@@ -123,7 +123,7 @@ range=776 # range: Dennis Dart and Dart SLF (modern); measured; medium confidenc
 replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=0 # calibration_speed retired
 tractive_effort=22
-gear=88 # gear 2026-12-04: 0.5000 -> 0.7568 (road passenger diesel calibration 0.6512 from the 1969 Commercial Motor Road Test No. 10/69 Leyland Atlantean PDR2/1 at 15 t gross, 0-30 mph in 27.9 s; the built engine gives 26.807 s (0.961) at 0.6512)
+gear=88 # gear 2026-12-08: 88 (road gearbox; 0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
 weight=7.3
 axles=2
 length=6

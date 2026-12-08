@@ -2,6 +2,8 @@
 # This has to be with the boat holds because of the image sizes (32x32 rather than 128x128)
 obj=vehicle
 name=railway-mail-locker
+rolling_resistance=19 # rolling resistance inherited from host vehicle LMR-4Wheel-Mail
+air_resistance=1 # internal compartment of LMR-4Wheel-Mail: minimal 1 to suppress waytype air_resistance default
 cost=0
 copyright=James
 waytype=track
@@ -56,6 +58,8 @@ overhaul_month_tenths=0
 
 obj=vehicle
 name=railway-mail-locker-rear
+rolling_resistance=19 # rolling resistance inherited from host vehicle LMR-4Wheel-Mail-Guard-rear
+air_resistance=1 # internal compartment of LMR-4Wheel-Mail-Guard-rear: minimal 1 to suppress waytype air_resistance default
 cost=0
 copyright=James
 waytype=track

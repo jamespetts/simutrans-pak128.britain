@@ -3,18 +3,18 @@
 obj=vehicle
 name=TyneFerry
 aux_fuel_per_hour=1488
-water_resistance=49878
-fuel_ref_weight=50 # reference mass for the (m/fuel_ref_weight)^(2/3) charge; overrides the engine default of get_max_loading_weight()/1000
+water_resistance=21198 # three-term hull model at documented L=22.86 m, B=5.52 m, 72 t, 20 km/h (Fr=0.371)
+fuel_ref_weight=72 # laden reference mass: 50 t hull + 313 pax (21.9 t) = 72 t
 copyright=jamespetts
 waytype=water
 engine_type=diesel
 smoke=Diesel
 sound=ship-horn_b.wav
-speed=25
+speed=20 # 11.0 knots documented (Mid-Tyne Ferry No. 3, tynebuiltships.co.uk)
 power=100
 # Fuel: 686 mL per km at 25 km/h. Basis and sources: New/ai/fuel/water.md
-fuel_per_km=686
-calibration_speed=25
+fuel_per_km=857 # re-derived for documented 20 km/h speed (17,143 mL/h / 20 km/h)
+calibration_speed=20 # aligned to documented speed 20 km/h
 freight=Passagiere
 payload[0]=0
 payload[1]=313
@@ -40,7 +40,7 @@ comfort[0]=0
 comfort[1]=51
 min_loading_time=60
 max_loading_time=360
-range=8746 # range: TyneFerry; extrapolated; very low confidence; Estimate rung 5; anchor: The Marine Review, April 1930: a 503 GRT ferry carried 28 t of coal (coal, converted at 0.835 kg/L) Differentiated within the band by the class power/weight; still an estimate.
+range=7000 # preserves 6,000 L bunker volume at 857 mL/km (20 km/h)
 replenishment_seconds=1800 # replenishment: 1800 s full bunker; wear-report-bunkering.md
 
 way_constraint_prohibitive[5]=5 # Ship

@@ -181,7 +181,7 @@ FreightImage[0][NE]=./images/humber-keel-long-steel_NE.0.0
 ----------------------------------------
 obj=vehicle
 name=HumberKeelPiece
-water_resistance=4209
+water_resistance=4542 # re-derived at actual laden mass 62.0 t (was 70.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail
@@ -246,7 +246,7 @@ FreightImage[NE]=./images/humber-keel-piece_NE.0.0
 
 obj=vehicle
 name=HumberKeelCool
-water_resistance=4209
+water_resistance=5137 # re-derived at actual laden mass 40.5 t (was 70.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail
@@ -311,7 +311,7 @@ FreightImage[NE]=./images/humber-keel-cool_NE.0.0
 
 obj=vehicle
 name=HumberKeelLivestock
-water_resistance=4209
+water_resistance=5138 # re-derived at actual laden mass 26.0 t (was 70.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail
@@ -376,7 +376,7 @@ FreightImage[NE]=./images/humber-keel-livestock_NE.0.0
 
 obj=vehicle
 name=HumberKeelPassenger
-water_resistance=5083
+water_resistance=5036 # re-derived at actual laden mass 21.7 t (was 44.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail

@@ -62,7 +62,7 @@ Constraint[Next][6]=ThornycroftQArticCars
 obj=vehicle
 name=ThornycroftQArticBulk
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 3 units, freight Kohle, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
@@ -156,7 +156,7 @@ freightimage[0][NE]=./images/thornycroft-q-artic-trailer-bulk-grain_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftQArticLong
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 5 units, freight Bretter, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
@@ -220,7 +220,7 @@ freightimage[0][NE]=./images/thornycroft-q-artic-trailer-long-steel_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftQArticPiece
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 5 units, freight Bucher, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
@@ -265,7 +265,7 @@ EmptyImage[NE]=./images/thornycroft-q-artic-trailer-piece_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftQArticCool
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 4 units, freight meat, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
@@ -309,7 +309,7 @@ EmptyImage[NE]=./images/thornycroft-q-artic-trailer-cool_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftQArticLivestock
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 4 units, freight livestock, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
@@ -354,7 +354,7 @@ EmptyImage[NE]=./images/thornycroft-q-artic-trailer-livestock_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftQArticFluid
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 3 units, freight Oel, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Oel
@@ -399,7 +399,7 @@ EmptyImage[NE]=./images/thornycroft-q-artic-trailer-tanker_NE.0.0,0,24
 obj=vehicle
 name=ThornycroftQArticCars
 rolling_resistance=110
-air_resistance=92 # 0.6125 x 1.500 x 100 = 91.9, rounded to 92; tare 4 t, length 3 units, freight Autos, intro 1924. ESTIMATE: semi-trailer of the 1920s with a large gap to the tractor
+air_resistance=459 # standalone semi-trailer drag (CdA 7.50 m^2 -> 459; 20% trailing rule gives +0.92 N/(m/s)^2)
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Autos

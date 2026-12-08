@@ -1,7 +1,7 @@
 obj=vehicle
 name=pack-horse-bulk
 air_resistance=83 # 0.6125 x 1.360 x 100 = 83.3, rounded to 83; tare 1 t, length 3 units, freight Kohle, intro 1750, bio. ESTIMATE: horse with pack frames, wider than a ridden horse
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0 (restored pre-002e508 override)
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -60,7 +60,7 @@ EmptyImage[NE]=./images/pack-horse-grey_NE.0.0,0,24
 obj=vehicle
 name=pack-horse-piece
 air_resistance=83 # 0.6125 x 1.360 x 100 = 83.3, rounded to 83; tare 1 t, length 3 units, freight Bucher, intro 1750, bio. ESTIMATE: horse with pack frames, wider than a ridden horse
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0 (restored pre-002e508 override)
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -112,7 +112,7 @@ EmptyImage[NE]=./images/pack-horse-green_NE.0.0,0,24
 obj=vehicle
 name=pack-horse-food
 air_resistance=83 # 0.6125 x 1.360 x 100 = 83.3, rounded to 83; tare 1 t, length 3 units, freight meat, intro 1750, bio. ESTIMATE: horse with pack frames, wider than a ridden horse
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0 (restored pre-002e508 override)
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -165,7 +165,7 @@ EmptyImage[NE]=./images/pack-horse-blue_NE.0.0,0,24
 obj=vehicle
 name=pack-horse-long
 air_resistance=83 # 0.6125 x 1.360 x 100 = 83.3, rounded to 83; tare 1 t, length 3 units, freight Stahl, intro 1750, bio. ESTIMATE: horse with pack frames, wider than a ridden horse
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0 (restored pre-002e508 override)
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -218,7 +218,7 @@ EmptyImage[NE]=./images/pack-horse-red_NE.0.0,0,24
 obj=vehicle
 name=pack-horse-liquid
 air_resistance=83 # 0.6125 x 1.360 x 100 = 83.3, rounded to 83; tare 1 t, length 3 units, freight Chemicals, intro 1750, bio. ESTIMATE: horse with pack frames, wider than a ridden horse
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0 (restored pre-002e508 override)
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired

@@ -5,7 +5,7 @@ name=leyland-leveret-la
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=1200
 air_resistance=274 # 0.6125 x 4.480 x 100 = 274.4, rounded to 274; tare 3.9 t, length 4 units, freight Passagiere, intro 1926, petrol. ESTIMATE: single-deck body before 1930, about 2.0 m wide and 2.8 m
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=55 # rolling resistance: cross-ply pneumatic, 0.0095 total less 0.004 road way base
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear

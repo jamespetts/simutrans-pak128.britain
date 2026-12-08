@@ -3,7 +3,7 @@ name=LeylandT45Roadtrain
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=2280
 air_resistance=259 # 0.6125 x 4.224 x 100 = 258.7, rounded to 259; tare 10 t, length 2 units, intro 1978, diesel
-rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+rolling_resistance=15 # rolling resistance: radial heavy articulated lorry, 0.0055 total less 0.004 road way base
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
@@ -64,7 +64,7 @@ name=LeylandT45RoadtrainMail
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=2280
 air_resistance=259 # 0.6125 x 4.224 x 100 = 258.7, rounded to 259; tare 10 t, length 2 units, freight Post, intro 1978, diesel
-rolling_resistance=30 # rolling resistance: later cross-ply and light commercial, 0.007
+rolling_resistance=15 # rolling resistance: radial heavy articulated lorry, 0.0055 total less 0.004 road way base
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=280 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: output boundary x0.50 (318 -> 159); fuel 2026-12-04: reconverted for the literal gear
@@ -355,7 +355,7 @@ Constraint[Next][0]=StandardArticTrailerMail
 obj=vehicle
 name=StandardArticTrailerBulk
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 7 t, length 6 units, freight Kohle, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Kohle
@@ -449,7 +449,7 @@ freightimage[0][NE]=./images/standard-artic-trailer-bulk-grain_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerLong
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 5 units, freight Bretter, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood35
 waytype=road
 freight=Bretter
@@ -513,7 +513,7 @@ freightimage[0][NE]=./images/standard-artic-trailer-long-steel_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerPiece
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Bucher, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -557,7 +557,7 @@ EmptyImage[NE]=./images/standard-artic-trailer-piece_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerCool
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight meat, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -601,7 +601,7 @@ EmptyImage[NE]=./images/standard-artic-trailer-cool_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerLivestock
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight livestock, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=livestock
@@ -646,7 +646,7 @@ EmptyImage[NE]=./images/standard-artic-trailer-livestock_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerFluid
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 5 units, freight Oel, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Oel
@@ -691,7 +691,7 @@ EmptyImage[NE]=./images/standard-artic-trailer-tanker_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerCars
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Autos, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Autos
@@ -745,7 +745,7 @@ freightimage[0][NE]=./images/standard-artic-trailer-cars-loaded_NE.0.0,0,24
 obj=vehicle
 name=StandardArticTrailerMail
 rolling_resistance=15
-air_resistance=306 # 0.6125 x 1.000 x 100 = 61.2, rounded to 61; tare 5 t, length 6 units, freight Post, intro 1978
+air_resistance=306 # semi-trailer standalone drag: 61 increment -> 306 (CdA 5.00 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Post

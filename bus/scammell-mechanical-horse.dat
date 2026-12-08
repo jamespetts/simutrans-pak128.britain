@@ -176,7 +176,7 @@ Constraint[Next][4]=ScammellMechHorseTrailerMail
 obj=vehicle
 name=ScammellMechHorseTrailerLong
 rolling_resistance=55
-air_resistance=337 # 0.6125 x 1.100 x 100 = 67.4, rounded to 67; tare 2 t, length 5 units, freight Bretter, intro 1934. ESTIMATE: small trailer behind a mechanical horse, close-coupled
+air_resistance=337 # mechanical-horse trailer standalone drag: 67 increment -> 337 (CdA 5.50 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Bretter
@@ -242,7 +242,7 @@ freightimage[0][NE]=./images/scammell-mechanical-horse-trailer-long-steel_NE.0.0
 obj=vehicle
 name=ScammellMechHorseTrailerPiece
 rolling_resistance=55
-air_resistance=337 # 0.6125 x 1.100 x 100 = 67.4, rounded to 67; tare 2 t, length 5 units, freight Bucher, intro 1934. ESTIMATE: small trailer behind a mechanical horse, close-coupled
+air_resistance=337 # mechanical-horse trailer standalone drag: 67 increment -> 337 (CdA 5.50 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Bucher
@@ -289,7 +289,7 @@ EmptyImage[NE]=./images/scammell-mechanical-horse-trailer-piece_NE.0.0,0,24
 obj=vehicle
 name=ScammellMechHorseTrailerCool
 rolling_resistance=55
-air_resistance=337 # 0.6125 x 1.100 x 100 = 67.4, rounded to 67; tare 2 t, length 4 units, freight meat, intro 1934. ESTIMATE: small trailer behind a mechanical horse, close-coupled
+air_resistance=337 # mechanical-horse trailer standalone drag: 67 increment -> 337 (CdA 5.50 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=meat
@@ -336,7 +336,7 @@ EmptyImage[NE]=./images/scammell-mechanical-horse-trailer-cool_NE.0.0,0,24
 obj=vehicle
 name=ScammellMechHorseTrailerLivestock
 rolling_resistance=55
-air_resistance=337 # 0.6125 x 1.100 x 100 = 67.4, rounded to 67; tare 2 t, length 4 units, freight livestock, intro 1934. ESTIMATE: small trailer behind a mechanical horse, close-coupled
+air_resistance=337 # mechanical-horse trailer standalone drag: 67 increment -> 337 (CdA 5.50 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=livestock
@@ -383,7 +383,7 @@ EmptyImage[NE]=./images/scammell-mechanical-horse-trailer-livestock_NE.0.0,0,24
 obj=vehicle
 name=ScammellMechHorseTrailerMail
 rolling_resistance=55
-air_resistance=337 # 0.6125 x 1.100 x 100 = 67.4, rounded to 67; tare 2 t, length 4 units, freight Post, intro 1934. ESTIMATE: small trailer behind a mechanical horse, close-coupled
+air_resistance=337 # mechanical-horse trailer standalone drag: 67 increment -> 337 (CdA 5.50 m2); 20% trailing rule
 copyright=JamesHood
 waytype=road
 freight=Post

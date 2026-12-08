@@ -1,6 +1,6 @@
 obj=vehicle
 name=lorry-trailer-5t-bulk
-air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight Kohle, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
+air_resistance=582 # 5 t drawbar trailer standalone drag: 116 increment -> 582 (CdA 9.50 m2); 20% trailing rule
 copyright=jamespetts
 waytype=road
 freight=Kohle
@@ -197,7 +197,7 @@ FreightImage[0][NE]=./images/lorry-trailer-5t-bulk-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-long
-air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight Bretter, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
+air_resistance=582 # 5 t drawbar trailer standalone drag: 116 increment -> 582 (CdA 9.50 m2); 20% trailing rule
 copyright=jamespetts
 waytype=road
 freight=Bretter
@@ -363,7 +363,7 @@ FreightImage[0][NE]=./images/lorry-trailer-5t-flat-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-piece
-air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight vegetables, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
+air_resistance=582 # 5 t drawbar trailer standalone drag: 116 increment -> 582 (CdA 9.50 m2); 20% trailing rule
 copyright=jamespetts
 waytype=road
 freight=vegetables
@@ -518,7 +518,7 @@ FreightImage[NE]=./images/lorry-trailer-5t-flat-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-cool
-air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 3 units, freight fish, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
+air_resistance=582 # 5 t drawbar trailer standalone drag: 116 increment -> 582 (CdA 9.50 m2); 20% trailing rule
 copyright=jamespetts
 waytype=road
 freight=fish
@@ -672,7 +672,7 @@ FreightImage[NE]=./images/lorry-trailer-5t-flat-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=lorry-trailer-5t-livestock
-air_resistance=582 # 0.6125 x 1.900 x 100 = 116.4, rounded to 116; tare 0.9 t, length 4 units, freight livestock, intro 1907. ESTIMATE: drawbar trailer carries its own full frontal area behind the gap
+air_resistance=582 # 5 t drawbar trailer standalone drag: 116 increment -> 582 (CdA 9.50 m2); 20% trailing rule
 copyright=jamespetts
 waytype=road
 freight=livestock

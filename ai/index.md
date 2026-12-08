@@ -27,6 +27,7 @@ do not use line-number references to files that change. Never edit a document's 
 - [verification-protocol](verification-protocol.md) — read before any balancing pass: the mandatory gate chain, the symptom regression, the field-semantics gate, the whole-vehicle physical gate, the subagent rule and the completion status.
 - [claim-tags](claim-tags.md) — read before interpreting claims or statuses.
 - [fuel/forensic-audit-2026-12-04](fuel/forensic-audit-2026-12-04.md) — read when auditing the 2026-12-04 fuel pass or any escaped physical-data defect: the fundamental process failure and the established findings.
+- [fuel/forensic-audit-2026-12-08](fuel/forensic-audit-2026-12-08.md) — read when auditing Issue #179 or any fleet-wide rolling-resistance, water-hold, non-displacement, maglev or literal-transmission defect: root cause, repaired Gate 2 invariants, fleet equilibrium pre-gate and the 783-row applied correction set.
 - [fuel/gate-status](fuel/gate-status.md) — read before trusting or quoting the 2026-12-04 fuel pass: the current gate status, the field-semantics errors and the open physical findings.
 - [project-notes](project-notes.md) — read at the start of most tasks: short cross-cutting notes that are easy to miss.
 - [known-bugs](known-bugs.md) — read when starting any bug-fix task or after fixing a bug (the list must be updated); open bugs only, priority-ranked.

@@ -5,7 +5,7 @@ name=adc-424-coach
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=1040
 air_resistance=309 # 0.6125 x 5.040 x 100 = 308.7, rounded to 309; tare 6.3 t, length 5 units, freight Passagiere, intro 1927, petrol. ESTIMATE: coach body before 1970, lower and more rounded than a bu
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=55 # rolling resistance: cross-ply pneumatic, 0.0095 total less 0.004 road way base
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear

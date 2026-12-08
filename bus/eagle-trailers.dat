@@ -1,6 +1,6 @@
 obj=vehicle
 name=EagleTrailerBulk
-air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Kohle, intro 1857. ESTIMATE: small drawbar trailer of 1857
+air_resistance=429 # Eagle trailer standalone drag: 86 increment -> 429 (CdA 7.00 m2); 20% trailing rule
 copyright=James
 waytype=road
 freight=Kohle
@@ -102,7 +102,7 @@ FreightImage[0][NE]=./images/eagle-wagon-grain_NE.0.0,0,24
 ----------------------------------------
 obj=vehicle
 name=EagleTrailerLong
-air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Bretter, intro 1857. ESTIMATE: small drawbar trailer of 1857
+air_resistance=429 # Eagle trailer standalone drag: 86 increment -> 429 (CdA 7.00 m2); 20% trailing rule
 copyright=James
 waytype=road
 freight=Bretter
@@ -183,7 +183,7 @@ FreightImage[0][NE]=./images/eagle-wagon-steel_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerPiece
-air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight vegetables, intro 1857. ESTIMATE: small drawbar trailer of 1857
+air_resistance=429 # Eagle trailer standalone drag: 86 increment -> 429 (CdA 7.00 m2); 20% trailing rule
 copyright=James
 waytype=road
 freight=vegetables
@@ -243,7 +243,7 @@ FreightImage[NE]=./images/eagle-wagon-piece_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerCool
-air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight fish, intro 1857. ESTIMATE: small drawbar trailer of 1857
+air_resistance=429 # Eagle trailer standalone drag: 86 increment -> 429 (CdA 7.00 m2); 20% trailing rule
 copyright=James
 waytype=road
 freight=fish
@@ -302,7 +302,7 @@ FreightImage[NE]=./images/eagle-wagon-cool_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerLivestock
-air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight livestock, intro 1857. ESTIMATE: small drawbar trailer of 1857
+air_resistance=429 # Eagle trailer standalone drag: 86 increment -> 429 (CdA 7.00 m2); 20% trailing rule
 copyright=James
 waytype=road
 freight=livestock
@@ -361,7 +361,7 @@ FreightImage[NE]=./images/eagle-wagon-livestock_NE.0.0,0,24
 -----------------------------------------
 obj=vehicle
 name=EagleTrailerFluid
-air_resistance=429 # 0.6125 x 1.400 x 100 = 85.8, rounded to 86; tare 1 t, length 3 units, freight Oel, intro 1857. ESTIMATE: small drawbar trailer of 1857
+air_resistance=429 # Eagle trailer standalone drag: 86 increment -> 429 (CdA 7.00 m2); 20% trailing rule
 copyright=James
 waytype=road
 freight=Oel

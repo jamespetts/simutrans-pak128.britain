@@ -15,11 +15,11 @@ power_output_ratio=100, 100, 100 # power_output_ratio 2026-12-04: 100, or the me
 aux_fuel_per_hour=35000,2000,11830
 air_resistance=628
 regen_braking_percent=35,35,0 # battery mode of a documented-regenerative traction system left at 0 by the 2026-12-03 pass
-fuel_per_kwh=1316, 941, 240 # fuel recalibration 2026-12-03: AC-MODERN; BATTERY; D200-electric; fuel 2026-12-04: output boundary; electric 1316 x 0.80 = 1053; battery 1176 x 0.80 = 941; diesel 282 x 0.50 = 141; fuel 2026-12-04: reconverted for the literal gear
+fuel_per_kwh=1316, 1000, 240 # fuel 2026-12-08: mode 1 battery reconverted for literal gear 80 -> 85 (941 -> 1000, preserves 1176 Wh/rail-kWh)
 engine_type=electric, battery, diesel
 smoke=Diesel-light
 speed=177, 100, 177
-gear=100, 80, 85 # gear 2026-12-04: mode 0 (electric) 0.8000 -> 1.0000 (at rail/wheel); mode 2 (diesel) 0.5000 -> 0.8500 (diesel-electric)
+gear=100, 85, 85 # gear 2026-12-08: mode 0 electric 100 (at rail); mode 1 battery 80 -> 85 (battery-to-wheel); mode 2 diesel 85 (diesel-electric)
 power=4000, 400, 900
 # x 0.85 diesel-electric transmission). Electric 650 / 0.76 / 177 x 1000 = 4,834 Wh/km;
 # diesel 900 x 200 / 835 / 177 x 1000 x 0.85 = 1,035 mL/km. Battery 2,824 Wh/km is a

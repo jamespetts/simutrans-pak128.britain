@@ -183,7 +183,7 @@ FreightImage[0][NE]=./images/thames-sailing-barge-steel.1.7
 ----------------------------------------
 obj=vehicle
 name=ThamesSailingBargePiece
-water_resistance=10808
+water_resistance=10792 # re-derived at actual laden mass 93.0 t (was 105.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail
@@ -246,7 +246,7 @@ FreightImage[NE]=./images/thames-sailing-barge-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=ThamesSailingBargeCool
-water_resistance=10808
+water_resistance=10383 # re-derived at actual laden mass 60.8 t (was 105.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail
@@ -309,7 +309,7 @@ FreightImage[NE]=./images/thames-sailing-barge-cool.1.7
 ----------------------------------------
 obj=vehicle
 name=ThamesSailingBargeLivestock
-water_resistance=10808
+water_resistance=9619 # re-derived at actual laden mass 39.0 t (was 105.0 t payload-as-tonnes bug)
 copyright=James
 waytype=water
 engine_type=sail

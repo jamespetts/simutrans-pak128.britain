@@ -1,7 +1,7 @@
 obj=vehicle
 name=post-boy
 air_resistance=68 # 0.6125 x 1.105 x 100 = 67.7, rounded to 68; tare 1 t, length 1 units, freight Post, intro 1750, bio. ESTIMATE: mounted rider, the frontal body of the combination
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=0 # rolling resistance: non-wheeled biological traction, 0 (restored pre-002e508 override)
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
