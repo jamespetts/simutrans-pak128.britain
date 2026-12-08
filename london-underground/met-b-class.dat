@@ -22,8 +22,13 @@ tractive_effort=48
 copyright=James/jamespetts
 intro_year=1879
 intro_month=3
-retire_year=1885
-retire_month=11
+# Out of production 1885 (previous retire_year=1885, retire_month=11).
+# Retire-date policy (New/ai/objects/vehicle-fields.md): retiring 1885-11 leaves a 5.4-year gap
+# (1885-11 to 1891-04) with no purchasable sub-surface underground locomotive, so retirement
+# extends to Metropolitan-C-Class (intro 1891-04) plus a random 1-4 months; draw 3.
+# [USER-DIRECTION:2026-12-08]
+retire_year=1891
+retire_month=7
 waytype=track
 freight=None
 payload=0

@@ -30,6 +30,7 @@ axle_load=6
 way_wear_factor=8192
 length=4
 cost=1322194
+upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=11
 fixed_cost=682
 initial_overhaul_cost=66211
@@ -141,6 +142,7 @@ axle_load=6
 way_wear_factor=8192
 length=4
 cost=1322194
+upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=11
 fixed_cost=682
 initial_overhaul_cost=66211
@@ -221,6 +223,7 @@ axle_load=6
 way_wear_factor=8192
 length=4
 cost=1322194 # A47 road asset-family unification 2026-12-07: aligned to super-sentinel-pneumatic-bulk
+upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=11 # A47 road asset-family unification 2026-12-07: aligned to super-sentinel-pneumatic-bulk
 fixed_cost=682 # A47 road asset-family unification 2026-12-07: aligned to super-sentinel-pneumatic-bulk
 initial_overhaul_cost=66211 # A47 road asset-family unification 2026-12-07: aligned to super-sentinel-pneumatic-bulk
@@ -291,6 +294,7 @@ axle_load=6
 way_wear_factor=8192
 length=4
 cost=1652743 # special road bodies 2026-12-07: R1 cost = 1322194 x 1.25 = 1652743
+upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=11 # A47 road asset-family unification 2026-12-07: aligned to super-sentinel-pneumatic-bulk
 fixed_cost=737 # special road bodies 2026-12-07: R1 fixed_cost = 737 (add-on 55 raw, not a proportion of purchase price)
 initial_overhaul_cost=66211 # general sibling(s) super-sentinel-pneumatic-bulk,super-sentinel-pneumatic-long,super-sentinel-pneumatic-piece: 66211/198228 raw
@@ -360,6 +364,7 @@ axle_load=6
 way_wear_factor=8192
 length=4
 cost=1665964 # special road bodies 2026-12-07: L2 cost = 1322194 x 1.26 = 1665964
+upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=13 # special road bodies 2026-12-07: L2 runningcost = 13 (M=1.15 wear ramp)
 fixed_cost=951 # special road bodies 2026-12-07: L2 fixed_cost = 951 (add-on 269 raw, not a proportion of purchase price)
 initial_overhaul_cost=66211 # general sibling(s) super-sentinel-pneumatic-bulk,super-sentinel-pneumatic-long,super-sentinel-pneumatic-piece: 66211/198228 raw
@@ -374,6 +379,8 @@ intro_year=1931
 intro_month=6
 retire_year=1939
 retire_month=10
+
+available_only_as_upgrade=1
 
 constraint[prev][0]=none
 
@@ -420,6 +427,7 @@ axle_load=6
 way_wear_factor=8192
 length=4
 cost=1652743 # special road bodies 2026-12-07: T1 cost = 1322194 x 1.25 = 1652743
+upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=11
 fixed_cost=850 # special road bodies 2026-12-07: T1 fixed_cost = 850 (add-on 168 raw, not a proportion of purchase price)
 initial_overhaul_cost=66211 # general sibling(s) super-sentinel-pneumatic-bulk,super-sentinel-pneumatic-long,super-sentinel-pneumatic-piece: 66211/198228 raw

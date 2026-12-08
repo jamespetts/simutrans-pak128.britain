@@ -715,7 +715,7 @@ obj=vehicle
 name=BR-800FrontMS
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0,0 # cut_off_speed retired
 regen_braking_percent=35,0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=1250, 240 # fuel recalibration 2026-12-03: AC-MODERN; D200-electric; fuel 2026-12-04: output boundary; electric 1316 x 0.80 = 1053; diesel 282 x 0.50 = 141; fuel 2026-12-04: reconverted for the literal gear
@@ -835,7 +835,7 @@ obj=vehicle
 name=BR-800RearMS
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0,0 # cut_off_speed retired
 regen_braking_percent=35,0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=1250, 240 # fuel recalibration 2026-12-03: AC-MODERN; D200-electric; fuel 2026-12-04: output boundary; electric 1316 x 0.80 = 1053; diesel 282 x 0.50 = 141; fuel 2026-12-04: reconverted for the literal gear

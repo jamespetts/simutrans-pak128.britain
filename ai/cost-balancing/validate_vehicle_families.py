@@ -28,7 +28,7 @@ import vehicle_families as vf
 
 FIELDS = [
     'cost', 'fixed_cost', 'runningcost', 'initial_overhaul_cost', 'max_overhaul_cost',
-    'upgrade_cost', 'max_distance_between_overhauls', 'overhauls_before_max_cost',
+    'upgrade_price', 'max_distance_between_overhauls', 'overhauls_before_max_cost',
     'overhaul_month_tenths',
 ]
 
@@ -134,6 +134,15 @@ def main() -> int:
         print('targets applied in memory: %d; families touched: %d'
               % (applied, len(touched)))
 
+    # `upgrade_price` is charged only when an existing vehicle is converted into this
+    # one. Only a vehicle named by a live `upgrade[i]` is a conversion target; a
+    # donor, or a sibling variant that is never upgraded into, has no price to
+    # compare. `vf.vehicles()` keeps every `upgrade[i]` key on the donor section.
+    upgrade_targets = {value.strip().casefold()
+                       for d in vf.vehicles(args.root)
+                       for key, value in d.items()
+                       if re.fullmatch(r'upgrade\[\d+\]', key) and value.strip()}
+
     families = defaultdict(list)
     for r in registry:
         # A road trailer's body type is a different asset where the body carries its
@@ -156,13 +165,18 @@ def main() -> int:
             continue
         checked += 1
         for field in FIELDS:
-            values = {field_value(tree[n], field) for n in names}
+            checked_names = names
+            if field == 'upgrade_price':
+                checked_names = [n for n in names if n.casefold() in upgrade_targets]
+                if len(checked_names) < 2:
+                    continue
+            values = {field_value(tree[n], field) for n in checked_names}
             if len(values) > 1:
-                defects.append((label, field, names, values))
+                defects.append((label, field, checked_names, values))
 
     print('families_checked=%d defects=%d' % (checked, len(defects)))
     for family, field, names, values in defects:
-        print('  %-40s %-32s %s' % (family, field, sorted(values)))
+        print('  %-40s %-32s %s' % (family, field, sorted(values, key=str)))
         for n in names:
             print('      %-46s %s' % (n, field_value(tree[n], field)))
 
@@ -179,7 +193,7 @@ def main() -> int:
             w = csv.writer(fh)
             w.writerow(['family', 'field', 'values', 'members'])
             for family, field, names, values in defects:
-                w.writerow([family, field, '|'.join(map(str, sorted(values))), '|'.join(names)])
+                w.writerow([family, field, '|'.join(map(str, sorted(values, key=str))), '|'.join(names)])
             for stem, body, field, name, value, floor in floor_defects:
                 w.writerow(['%s [%s] floor' % (stem, body), field,
                             '%s<floor %s' % (value, floor), name])

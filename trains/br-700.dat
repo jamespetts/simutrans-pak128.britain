@@ -426,7 +426,7 @@ EmptyImage[NE][0]=./railcars/br-700-panto-front-tsgn_NE.0
 
 obj=vehicle
 name=BR-700PantoRear
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -450,7 +450,7 @@ rolling_resistance=13
 
 weight=30
 axles=4
-cost=28321197 # 14030.000 GBP1900 -> 28321197 raw
+cost=26166323 # 12962.500 GBP1900 -> 26166323 raw; plain trailer x0.85 matching BR-700Panto
 runningcost=30 # target 31.631; M 1.13; 30 raw
 fixed_cost=22308 # 0.50 x 530.445 / 0.01188936 = 22308 raw
 initial_overhaul_cost=1244904 # 616.712 GBP1900 -> 1244904 raw

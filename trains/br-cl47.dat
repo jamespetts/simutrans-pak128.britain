@@ -19,8 +19,13 @@ tractive_effort=255
 copyright=Kieron/Rollmaterial
 intro_year=1962
 intro_month=9
-retire_year=1972
-retire_month=1
+# Out of production 1968 (built 1962-1968; New/ai/cost-balancing/vehicle-features-locomotives.csv).
+# Retire-date policy (New/ai/objects/vehicle-fields.md): retiring earlier leaves a 21-year gap
+# (1978-10 to 2000-02) with no purchasable non-HST express/passenger diesel locomotive, so
+# retirement extends to the Class 67 (intro 2000-02) plus a random 1-4 months; draw 3.
+# [USER-DIRECTION:2026-12-08]
+retire_year=2000
+retire_month=5
 waytype=track
 freight=None
 payload=0

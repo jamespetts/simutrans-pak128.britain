@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-23; simutrans-extended master @ d09e920
+verified: New ex-15 working tree, 2026-12-08; simutrans-extended master @ d09e920
 ---
 # Vehicle fields
 
@@ -27,15 +27,18 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
   the engine's retired check meaning "no longer in production". Existing vehicles keep
   running, and upgrades to a retired type stop being offered. If omitted they default to the
   engine's 2999 retirement in month 1.
-  - **Retire-date policy (2026-12-02).** A vehicle's retire date is its actual
+  - **Retire-date policy (2026-12-02, clarified 2026-12-08).** A vehicle's retire date is its actual
     out-of-production date (the end of its new-build deliveries) unless that would leave the
-    pakset with no purchasable member of its role — a gap — in which case the retire date
-    extends to a random one to four months after the replacement class becomes available (the
-    replacement's `intro` date). The offset is drawn per class so replacement handovers do not
-    all fall in one month; the draw and the replacement link are recorded in the class's
-    `.dat` comment. Where there is no obvious replacement, the class carries no retire date
-    until a replacement is added, and the rule is then applied.
-    `[USER-DIRECTION:2026-12-02]`
+    pakset with a multi-year gap where a particular type of vehicle is absent from new purchase, in
+    which case the retire date extends to a random one to four months after the replacement class
+    becomes available (the replacement's `intro` date). The offset is drawn per class so replacement
+    handovers do not all fall in one month; the draw and the replacement link are recorded in the
+    class's `.dat` comment. Where there is no obvious replacement for an active vehicle type, the
+    class carries no retire date until a replacement is added, and the rule is then applied.
+    Shunting is abstracted in the game, so trip-freight classes such as `BR-Class09` are retired at
+    production end without creating a shunting gap; a donor retiring before a later upgrade
+    conversion introduces is also not a gap.
+    `[USER-DIRECTION:2026-12-02; USER-DIRECTION:2026-12-08]`
   `[CODE simutrans-extended master @ d09e920]`
 - The timeline must be on for dates to apply; this pakset runs `use_timeline = 3` from
   `starting_year = 1750`. `[CODE New master @ f8859c42d]`

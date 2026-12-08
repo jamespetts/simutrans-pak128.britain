@@ -15,8 +15,13 @@ tractive_effort=258
 copyright=Kieron/Rollmaterial
 intro_year=1987
 intro_month=2
-retire_year=1998
-retire_month=10
+# Out of production 1990 (built 1987-1990; New/ai/cost-balancing/vehicle-features-locomotives.csv).
+# Retire-date policy (New/ai/objects/vehicle-fields.md): retiring 1998-10 leaves a 10.7-year gap
+# (2003-06 to 2014-02, after Class 91 retires) with no purchasable fast (>=160 km/h) 25 kV AC
+# electric locomotive, so retirement extends to Class 88 (intro 2014-02) plus a random 1-4 months;
+# draw 2. [USER-DIRECTION:2026-12-08]
+retire_year=2014
+retire_month=4
 waytype=track
 freight=None
 payload=0

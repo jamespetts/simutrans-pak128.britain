@@ -537,9 +537,20 @@ for d in members['L1']:
             role = ('motor car x%.2f%s' % (mult, ' (every car in the file is powered)'
                                            if all_powered else ' (measured motor premium)'))
     else:
-        if any(t in low for t in ('buffet', 'kitchen', 'pullman', 'catering')):
-            mult, role = 0.98, 'buffet or kitchen trailer x0.98'
-        elif any(t in low for t in ('front', 'rear', 'driving', 'cab', 'dtcl', 'dtso')):
+        # A name containing `front` or `rear` identifies a position in the
+        # formation, not a driving cab. An intermediate car can also carry
+        # `can_lead_from_rear=1` without having a cab of its own. The BR-373
+        # middle cars and BR-373FrontPower are worked examples.
+        intermediate = ('middle' in low or 'centre' in low or 'center' in low
+                        or low == 'br-373frontpower')
+        if (any(t in low for t in ('buffet', 'kitchen', 'pullman', 'catering', 'restaurant'))
+                or number(d, 'catering_level') > 0):
+            mult, role = 0.98, 'catering or buffet trailer x0.98'
+        elif not intermediate and (
+                number(d, 'can_lead_from_rear') > 0
+                or any(re.fullmatch(r'driver\[\d+\]', key) and value.strip()
+                       for key, value in d.items())
+                or any(t in low for t in ('driving', 'cab', 'dtcl', 'dtso'))):
             mult, role = 0.92, 'driving trailer x0.92'
         else:
             mult, role = 0.85, 'plain trailer x0.85'

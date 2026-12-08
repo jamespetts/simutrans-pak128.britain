@@ -3,7 +3,7 @@ name=AustinSevenPiece
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=450
 air_resistance=81 # 0.6125 x 1.320 x 100 = 80.9, rounded to 81; tare 0.8 t, length 3 units, freight Bucher, intro 1926, petrol. ESTIMATE: van body on a car chassis of the 1926-1948 period, upright and
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=55 # cross-ply pneumatic: 0.0095 - 0.004 = 0.0055 -> 55 raw
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
@@ -65,7 +65,7 @@ name=AustinSevenCool
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=450
 air_resistance=81 # 0.6125 x 1.320 x 100 = 80.9, rounded to 81; tare 0.8 t, length 3 units, freight meat, intro 1926, petrol. ESTIMATE: van body on a car chassis of the 1926-1948 period, upright and n
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=55 # cross-ply pneumatic: 0.0095 - 0.004 = 0.0055 -> 55 raw
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear
@@ -126,7 +126,7 @@ name=AustinSevenPost
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=450
 air_resistance=81 # 0.6125 x 1.320 x 100 = 80.9, rounded to 81; tare 0.8 t, length 3 units, freight Post, intro 1926, petrol. ESTIMATE: van body on a car chassis of the 1926-1948 period, upright and n
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=55 # cross-ply pneumatic: 0.0095 - 0.004 = 0.0055 -> 55 raw
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: output boundary x0.50 (618 -> 309); fuel 2026-12-04: reconverted for the literal gear

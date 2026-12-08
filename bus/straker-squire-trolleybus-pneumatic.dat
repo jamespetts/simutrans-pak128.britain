@@ -3,7 +3,7 @@ name=straker-squire-trolleybus-pneumatic
 power_output_ratio=84 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4000
 air_resistance=312 # 0.6125 x 5.100 x 100 = 312.4, rounded to 312; tare 5.7 t, length 4 units, freight Passagiere, intro 1926, electric. ESTIMATE: single-deck trolleybus body; booms add little frontal
-rolling_resistance=110 # rolling resistance: solid tyres, 0.015
+rolling_resistance=55 # cross-ply pneumatic: 0.0095 - 0.004 = 0.0055 -> 55 raw
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=1108 # fuel 2026-12-04: output boundary; 1389 x 0.80 = 1111.2, rounded 1111; fuel 2026-12-04: reconverted for the literal gear
@@ -24,6 +24,7 @@ weight=5.7
 axles=2
 length=4
 cost=2109454
+upgrade_price=173853 # 86.125 GBP1900 -> 173853 raw upgrade price
 runningcost=29 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1926
 fixed_cost=2145 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1926
 initial_overhaul_cost=86447 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1926

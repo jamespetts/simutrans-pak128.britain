@@ -90,7 +90,7 @@ EmptyImage[NE][2]=./railcars/br-373-cab-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373FrontPower
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -116,7 +116,7 @@ rolling_resistance=13
 
 weight=44.6
 axles=4
-cost=26776066 # 13264.560 GBP1900 -> 26776066 raw
+cost=24738757 # 12255.300 GBP1900 -> 24738757 raw; plain trailer x0.85 matching BR-373Coach
 runningcost=26 # target 28.543; M 1.17; 26 raw
 fixed_cost=16379 # 0.50 x 389.474 / 0.01188936 = 16379 raw
 initial_overhaul_cost=914058 # 452.814 GBP1900 -> 914058 raw
@@ -457,7 +457,7 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373MiddleFront
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -483,7 +483,7 @@ rolling_resistance=13
 
 weight=44.6
 axles=4
-cost=26776066 # 13264.560 GBP1900 -> 26776066 raw
+cost=24738757 # 12255.300 GBP1900 -> 24738757 raw; plain trailer x0.85 matching BR-373Coach
 runningcost=26 # target 28.543; M 1.17; 26 raw
 fixed_cost=16379 # 0.50 x 389.474 / 0.01188936 = 16379 raw
 initial_overhaul_cost=914058 # 452.814 GBP1900 -> 914058 raw
@@ -544,7 +544,7 @@ EmptyImage[NE][2]=./railcars/br-373-middle-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373MiddleRear
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -570,7 +570,7 @@ rolling_resistance=13
 
 weight=44.6
 axles=4
-cost=26776066 # 13264.560 GBP1900 -> 26776066 raw
+cost=24738757 # 12255.300 GBP1900 -> 24738757 raw; plain trailer x0.85 matching BR-373Coach
 runningcost=26 # target 28.543; M 1.17; 26 raw
 fixed_cost=16379 # 0.50 x 389.474 / 0.01188936 = 16379 raw
 initial_overhaul_cost=914058 # 452.814 GBP1900 -> 914058 raw
@@ -631,7 +631,7 @@ EmptyImage[NE][2]=./railcars/br-373-middle-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CoachFirstClassRear
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -657,7 +657,7 @@ rolling_resistance=13
 
 weight=28.1
 axles=4
-cost=26776066 # 13264.560 GBP1900 -> 26776066 raw
+cost=24738757 # 12255.300 GBP1900 -> 24738757 raw; plain trailer x0.85 matching BR-373Coach
 runningcost=26 # target 28.543; M 1.17; 26 raw
 fixed_cost=16379 # 0.50 x 389.474 / 0.01188936 = 16379 raw
 initial_overhaul_cost=914058 # 452.814 GBP1900 -> 914058 raw
@@ -721,7 +721,7 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CateringRear
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -802,7 +802,7 @@ EmptyImage[NE][2]=./railcars/br-373-buffet-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CoachRear
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -828,7 +828,7 @@ rolling_resistance=13
 
 weight=28.1
 axles=4
-cost=26776066 # 13264.560 GBP1900 -> 26776066 raw
+cost=24738757 # 12255.300 GBP1900 -> 24738757 raw; plain trailer x0.85 matching BR-373Coach
 runningcost=26 # target 28.543; M 1.17; 26 raw
 fixed_cost=16379 # 0.50 x 389.474 / 0.01188936 = 16379 raw
 initial_overhaul_cost=914058 # 452.814 GBP1900 -> 914058 raw
@@ -892,7 +892,7 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373RearPower
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -918,7 +918,7 @@ rolling_resistance=13
 
 weight=39.4
 axles=4
-cost=26776066 # 13264.560 GBP1900 -> 26776066 raw
+cost=24738757 # 12255.300 GBP1900 -> 24738757 raw; plain trailer x0.85 matching BR-373Coach
 runningcost=26 # target 28.543; M 1.17; 26 raw
 fixed_cost=16379 # 0.50 x 389.474 / 0.01188936 = 16379 raw
 initial_overhaul_cost=914058 # 452.814 GBP1900 -> 914058 raw

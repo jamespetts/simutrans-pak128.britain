@@ -32,6 +32,7 @@ available_only_as_upgrade=1
 weight=57
 axle_load=17
 cost=7735339 # 3831.999 GBP1900 -> 7735339 raw
+upgrade_price=940331 # upgrade price ESTIMATE: 1.35 x 336.538 GBP1900 x (57.0/55)^0.7 = 465.829 GBP1900 -> 940331 raw; [USER-DIRECTION:2026-12-08]
 runningcost=20 # target 22.204; M 1.26; 20 raw
 fixed_cost=7225 # 0.65 x 132.161 / 0.01188936 = 7225 raw
 initial_overhaul_cost=307867 # 152.514 GBP1900 -> 307867 raw
@@ -44,7 +45,6 @@ max_running_cost=25 # target 22.204; M 1.26; 25 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 
-upgrade[0]=gwr-aberdare-superheated
 
 Constraint[Next][0]=gwr-churchward-tender
 

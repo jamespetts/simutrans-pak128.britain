@@ -19,8 +19,12 @@ tractive_effort=267
 copyright=Kieron
 intro_year=1982
 intro_month=12
+# Out of production 1987 (built 1982-1987; New/ai/cost-balancing/vehicle-features-locomotives.csv).
+# Retire-date policy (New/ai/objects/vehicle-fields.md): retiring 1989-07 leaves a 2-month gap
+# before Class 60 (intro 1989-09) in heavy-freight diesel locomotives, so retirement extends to
+# Class 60 intro plus a random 1-4 months; draw 2. [USER-DIRECTION:2026-12-08]
 retire_year=1989
-retire_month=7
+retire_month=11
 waytype=track
 freight=None
 payload=0

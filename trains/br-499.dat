@@ -21,7 +21,7 @@ rolling_resistance=13
 weight=32
 axles=4
 cost=4265338 # 2113.000 GBP1900 -> 4265338 raw
-runningcost=15 # runningcost 24 x 0.637693 = 15.305 -> 15
+runningcost=13 # target_rc 14.4241; M 1.17; rc 13
 fixed_cost=8277 # fixed_cost 12979 x 0.637693 = 8276.614 -> 8277
 initial_overhaul_cost=461997 # initial_overhaul_cost 724482 x 0.637693 = 461996.919 -> 461997
 max_overhaul_cost=659977 # max_overhaul_cost 1034945 x 0.637693 = 659976.923 -> 659977
@@ -29,7 +29,7 @@ overhauls_before_max_cost=3
 max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
 starting_availability=97 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=17 # max_running_cost 26 x 0.637693 = 16.580 -> 17
+max_running_cost=16 # target_rc 14.4241; M 1.17; max rc 16
 overhaul_month_tenths=5
 
 can_lead_from_rear=0

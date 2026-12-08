@@ -16,8 +16,12 @@ tractive_effort=178
 copyright=Kieron/JamesPetts
 intro_year=1941
 intro_month=12
+# Out of production 1945 (built 1941-1945; New/ai/cost-balancing/vehicle-features-locomotives.csv).
+# Retire-date policy (New/ai/objects/vehicle-fields.md): retiring 1958-06 leaves a 3-month gap
+# before Class 71 (intro 1958-09) in 750 V DC third-rail electric locomotives, so retirement
+# extends to Class 71 intro plus a random 1-4 months; draw 2. [USER-DIRECTION:2026-12-08]
 retire_year=1958
-retire_month=6
+retire_month=11
 waytype=track
 length=9
 payload=0

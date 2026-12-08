@@ -77,7 +77,7 @@ EmptyImage[NE][0]=./railcars/br-331-front-northern_NE.png
 
 obj=vehicle
 name=BR-331FrontPanto
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -102,7 +102,7 @@ rolling_resistance=13
 
 weight=35.5
 axles=4
-cost=30085468 # 14904.000 GBP1900 -> 30085468 raw
+cost=27796356 # 13770.000 GBP1900 -> 27796356 raw; plain trailer x0.85 matching BR-331Trailer
 runningcost=31 # target 33.071; M 1.13; 31 raw
 fixed_cost=23323 # 0.50 x 554.591 / 0.01188936 = 23323 raw
 initial_overhaul_cost=1301572 # 644.784 GBP1900 -> 1301572 raw
@@ -278,7 +278,7 @@ EmptyImage[NE][0]=./railcars/br-331-middle-northern_NE.png
 
 obj=vehicle
 name=BR-331RearPanto
-air_resistance=432
+air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -303,7 +303,7 @@ rolling_resistance=13
 
 weight=35.5
 axles=4
-cost=30085468 # 14904.000 GBP1900 -> 30085468 raw
+cost=27796356 # 13770.000 GBP1900 -> 27796356 raw; plain trailer x0.85 matching BR-331Trailer
 runningcost=31 # target 33.071; M 1.13; 31 raw
 fixed_cost=23323 # 0.50 x 554.591 / 0.01188936 = 23323 raw
 initial_overhaul_cost=1301572 # 644.784 GBP1900 -> 1301572 raw

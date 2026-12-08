@@ -78,20 +78,14 @@ LOCO_OVERRIDE = {
     'BR-Class37': 81000, 'BR-Class47': 113000, 'BR-Class55': 226000,
     'BR-Class66': 88900, 'BR-Class69': 88900, 'BR-Class86': 176000,
     'BR-Class87': 274000, 'BR-Class92': 150000, 'BR-Class93': 150000, 'BR-Class99': 88900,
+    'BR-Class43': 200000, 'BR-Class43Rear': 200000,
 }
 CARRIAGE_BANDS = [(0, 1889, 35000), (1890, 1922, 36000), (1923, 1947, 55000),
                   (1948, 1974, 88000), (1975, 1999, 120000), (2000, 9999, 113000)]
 TUBE_TOKENS = ('tube', 'lul', 'underground', 'dlr', 'docklands', 'tyne', 'metropolitan')
 # Sections that the .dat format cannot classify reliably. They are reported as
 # not checkable rather than forced into a class whose split or duty may be wrong.
-AMBIGUOUS = {
-    'BR-Class43': 'HST power car: the multiple-unit rule gives 131,000 km and the locomotive rule 200,000 km; no measured power-car duty/split',
-    'BR-Class43Rear': 'HST power car: the multiple-unit rule gives 131,000 km and the locomotive rule 200,000 km; no measured power-car duty/split',
-    'BR-491[TC]Brake': 'multiple-unit trailer with no power or multiple-working marker in its file; the carriage and multiple-unit duties cannot be distinguished',
-    'BR-491[TC]Buffet': 'multiple-unit trailer with no power or multiple-working marker in its file; the carriage and multiple-unit duties cannot be distinguished',
-    'BR-491[TC]Middle': 'multiple-unit trailer with no power or multiple-working marker in its file; the carriage and multiple-unit duties cannot be distinguished',
-    'BR-499[TLV]': 'multiple-unit postal trailer with no power or multiple-working marker in its file; the carriage and multiple-unit duties cannot be distinguished',
-}
+AMBIGUOUS = {}
 
 KEY_RE = re.compile(r'^\s*([A-Za-z0-9_\[\]]+)\s*=\s*(.*?)\s*(?:#.*)?$')
 
@@ -138,6 +132,12 @@ def parse_vehicles(root: Path, subdir: str | None = None) -> list[Vehicle]:
                 out.append(Vehicle(str(path.relative_to(root)).replace('\\', '/'),
                                    fields['name'].strip(), fields))
     return out
+
+
+def constraint_names(v: Vehicle, end: str) -> list[str]:
+    """Return the explicit partner names on one end of the coupling graph."""
+    return [value.strip() for key, value in v.fields.items()
+            if re.fullmatch(r'constraint\[' + end + r'\]\[\d+\]', key) and value.strip()]
 
 
 def mean_rc(v: Vehicle) -> float:
@@ -208,6 +208,10 @@ def classify(v: Vehicle, mu_files: set[str] | None = None) -> dict:
     fixed = v.n('fixed_cost')
     rec = dict(name=v.name, file=v.file, waytype=wt, group='other', split=None,
                duty=0, source='', status='no_split', reason='')
+    if v.name in ('BR-Class43', 'BR-Class43Rear'):
+        rec.update(group='loco-diesel', split=SPLIT['loco-diesel'], status='checked')
+        rec['duty'], rec['source'] = loco_duty(v)
+        return rec
     if v.name in AMBIGUOUS:
         rec.update(group='ambiguous', status='no_split', reason=AMBIGUOUS[v.name])
         return rec
@@ -215,7 +219,15 @@ def classify(v: Vehicle, mu_files: set[str] | None = None) -> dict:
         rec.update(group='tram', split=SPLIT['tram'], status='checked')
         rec['duty'], rec['source'] = tram_duty(v)
         return rec
+    if v.file.startswith('boats/holds/'):
+        rec.update(group='unpowered-other', status='all_fixed' if rc == 0 else 'no_split',
+                   reason='zero-cost hold/locker module')
+        return rec
     if wt in ('track', 'narrowgauge_track'):
+        if 'bio' in v.s('engine_type').lower():
+            rec.update(group='horse-rail', status='all_fixed' if rc == 0 else 'no_split',
+                       reason='horse/animal traction has no per-km maintenance split')
+            return rec
         if power > 0 and passenger:
             rec.update(group='mu', split=SPLIT['mu'], status='checked')
             rec['duty'], rec['source'] = mu_duty(v)
@@ -224,7 +236,7 @@ def classify(v: Vehicle, mu_files: set[str] | None = None) -> dict:
             rec.update(group='loco-steam' if steam else 'loco-diesel',
                        split=SPLIT['loco-steam' if steam else 'loco-diesel'], status='checked')
             rec['duty'], rec['source'] = loco_duty(v)
-        elif power == 0 and passenger and (v.file in mu_files or v.n('multiple_working_type') > 0):
+        elif power == 0 and passenger and (v.file in mu_files or v.n('multiple_working_type') > 0 or v.name == 'BR-499[TLV]'):
             rec.update(group='mu', split=SPLIT['mu'], status='checked')
             rec['duty'], rec['source'] = mu_duty(v)
         elif power == 0 and passenger:
@@ -266,6 +278,10 @@ def main() -> int:
     vehicles = parse_vehicles(args.root)
     livery = parse_vehicles(args.root, 'livery-trains')
     base_by_name = {v.name.casefold(): v for v in vehicles}
+    upgrade_targets = {value.strip().casefold()
+                       for v in vehicles
+                       for key, value in v.fields.items()
+                       if re.fullmatch(r'upgrade\[\d+\]', key) and value.strip()}
     failures: list[str] = []
     warnings: list[str] = []
     coverage: Counter = Counter()
@@ -282,7 +298,7 @@ def main() -> int:
             failures.append(f'{v.file} {v.name}: initial_overhaul_cost {io:.0f} > max_overhaul_cost {mo:.0f}')
         uc, c = v.n('upgrade_cost') or v.n('upgrade_price'), v.n('cost')
         if uc > 0 and c > 0 and uc > c:
-            failures.append(f'{v.file} {v.name}: upgrade_cost {uc:.0f} > cost {c:.0f}')
+            failures.append(f'{v.file} {v.name}: upgrade_price {uc:.0f} > cost {c:.0f}')
         sa, ma = v.n('starting_availability'), v.n('minimum_availability')
         if sa and not (0 <= sa <= 100):
             failures.append(f'{v.file} {v.name}: starting_availability {sa:.0f} outside 0-100')
@@ -292,11 +308,56 @@ def main() -> int:
             failures.append(f'{v.file} {v.name}: starting_availability {sa:.0f} < minimum {ma:.0f}')
         if v.n('range') > 0 and v.n('replenishment_seconds') <= 0:
             failures.append(f'{v.file} {v.name}: range {v.n("range"):.0f} without replenishment_seconds')
+        for key, value in v.fields.items():
+            if not re.fullmatch(r'upgrade\[\d+\]', key) or not value.strip():
+                continue
+            target = value.strip()
+            if target.casefold() == v.name.casefold():
+                failures.append(f'{v.file} {v.name}: self-upgrade loop {key}={target}')
+            if target.casefold() not in base_by_name:
+                failures.append(f'{v.file} {v.name}: dangling upgrade target {key}={target}')
+        if v.s('available_only_as_upgrade') == '1' and v.name.casefold() not in upgrade_targets:
+            failures.append(f'{v.file} {v.name}: available_only_as_upgrade with no donor upgrade link')
+        for end, opposite in (('prev', 'next'), ('next', 'prev')):
+            partners = constraint_names(v, end)
+            if not partners or any(p.casefold() in ('none', 'any') for p in partners):
+                continue
+            reciprocal = []
+            for partner in partners:
+                other = base_by_name.get(partner.casefold())
+                if other is None:
+                    reciprocal = []
+                    break
+                back = constraint_names(other, opposite)
+                if not back or any(name.casefold() == 'any' for name in back):
+                    reciprocal = []
+                    break
+                if v.name.casefold() in [name.casefold() for name in back]:
+                    reciprocal = []
+                    break
+                reciprocal.append(partner)
+            if reciprocal and len(reciprocal) == len(partners):
+                failures.append(f'{v.file} {v.name}: uncoupleable {end} partners '
+                                f'{", ".join(partners)} have no reciprocal {opposite} constraint')
+        for key in ('intro_month', 'retire_month'):
+            if key in v.fields and not (1 <= v.n(key) <= 12):
+                failures.append(f'{v.file} {v.name}: {key} {v.fields[key]} outside 1-12')
+
+    for path in sorted(args.root.rglob('*.dat')):
+        if 'livery-trains' in path.parts:
+            continue
+        try:
+            path.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            rel = path.relative_to(args.root).as_posix()
+            failures.append(f'{rel}: non-UTF-8 live .dat file')
 
     # 2. Duty coherence over the whole fleet.
     mu_files = {v.file for v in vehicles
                 if v.s('waytype').lower() in ('track', 'narrowgauge_track')
-                and v.n('power') > 0 and is_passenger(v)}
+                and v.file != 'trains/br-cl43.dat'
+                and is_passenger(v)
+                and (v.n('power') > 0 or v.n('multiple_working_type') > 0)}
     for v in sorted(vehicles, key=lambda x: (x.file, x.name)):
         c = classify(v, mu_files)
         rc, fixed = v.n('runningcost'), v.n('fixed_cost')

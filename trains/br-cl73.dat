@@ -18,8 +18,13 @@ replenishment_seconds=1500
 copyright=Kieron
 intro_year=1962
 intro_month=12
-retire_year=1974
-retire_month=9
+# Out of production 1967 (built 1962-1967; New/ai/cost-balancing/vehicle-features-locomotives.csv).
+# Retire-date policy (New/ai/objects/vehicle-fields.md): retiring 1974-09 leaves a 16.5-year gap
+# in 750 V DC third-rail locomotives (1977-12 to Class 92 in 1994-06) and a 36.2-year gap in
+# electro-diesel/bi-mode locomotives (1977-12 to Class 88 in 2014-02), so retirement extends to
+# Class 88 (intro 2014-02) plus a random 1-4 months; draw 3. [USER-DIRECTION:2026-12-08]
+retire_year=2014
+retire_month=5
 waytype=track
 freight=None
 payload=0

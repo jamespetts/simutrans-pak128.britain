@@ -9,7 +9,7 @@ regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=diesel
 smoke=Diesel-light
-speed=145
+speed=160
 power=0
 intro_year=2020
 intro_month=11
@@ -27,6 +27,7 @@ rolling_resistance=13
 weight=36
 axles=4
 cost=34514717 # 17098.200 GBP1900 -> 34514717 raw
+upgrade_price=12080151 # upgrade price ESTIMATE: 0.35 x 34514717 = 12080151 raw; [USER-DIRECTION:2026-12-08]
 runningcost=37 # target 39.696; M 1.13; 37 raw
 fixed_cost=27995 # 0.50 x 665.694 / 0.01188936 = 27995 raw
 initial_overhaul_cost=1562321 # 773.956 GBP1900 -> 1562321 raw
@@ -81,7 +82,7 @@ regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=diesel
 smoke=Diesel-light
-speed=145
+speed=160
 power=0
 copyright=Kieron
 intro_year=2020
@@ -102,6 +103,7 @@ rolling_resistance=13
 weight=32
 axles=4
 cost=34514717 # 17098.200 GBP1900 -> 34514717 raw
+upgrade_price=12080151 # upgrade price ESTIMATE: 0.35 x 34514717 = 12080151 raw; [USER-DIRECTION:2026-12-08]
 runningcost=37 # target 39.696; M 1.13; 37 raw
 fixed_cost=27995 # 0.50 x 665.694 / 0.01188936 = 27995 raw
 initial_overhaul_cost=1562321 # 773.956 GBP1900 -> 1562321 raw
@@ -156,13 +158,13 @@ fuel_per_km=0 # fuel_per_km retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=diesel
-speed=145
+speed=160
 power=0
 copyright=Kieron/jonbridg
 intro_year=2020
-#intro_month=11
+intro_month=11
 #retire_year=2040
-retire_month=9
+#retire_month=9
 waytype=track
 freight=Passagiere
 payload[0]=0
@@ -175,6 +177,7 @@ rolling_resistance=13
 weight=31
 axles=4
 cost=31888597 # 15797.250 GBP1900 -> 31888597 raw
+upgrade_price=11161009 # upgrade price ESTIMATE: 0.35 x 31888597 = 11161009 raw; [USER-DIRECTION:2026-12-08]
 runningcost=37 # target 39.696; M 1.13; 37 raw
 fixed_cost=27995 # 0.50 x 665.694 / 0.01188936 = 27995 raw
 initial_overhaul_cost=1562321 # 773.956 GBP1900 -> 1562321 raw
@@ -216,21 +219,21 @@ EmptyImage[NE][0]=./railcars/br-319-tsol-northern2016_NE.png
 
 obj=vehicle
 name=BR-769Motor
-power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
-aux_fuel_per_hour=8830
+power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
+aux_fuel_per_hour=20000, 8830 # electric hotel load 20000 Wh/h (Class 319); diesel idle 8830 mL/h
 air_resistance=460
-cut_off_speed=0 # cut_off_speed retired
-regen_braking_percent=0 # regen: 35 where regenerative, else 0
-fuel_per_kwh=240 # fuel recalibration 2026-12-03: D200-electric; fuel 2026-12-04: output boundary x0.58 (282 -> 164); fuel 2026-12-04: reconverted for the literal gear
-engine_type=diesel
-speed=145
-power=780
-fuel_per_km=0 # fuel_per_km retired
-range=1863 # range: br-769; extrapolated; very low confidence; Dwell 1500 s. A per-class tank figure would replace this estimate. Differentiated within the band by the class power/weight; still an estimate.
-replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
-calibration_speed=0 # calibration_speed retired
-gear=85 # gear 2026-12-04: 0.5800 -> 0.8500 (diesel-electric)
-tractive_effort=130
+cut_off_speed=0, 0 # cut_off_speed retired
+regen_braking_percent=0, 0 # friction disc brake only; no electric braking per GEC Traction GT-029 (1988)
+fuel_per_kwh=1218, 240 # electric: Class 319 AC-LEGACY 1218 Wh/motor-kWh; diesel: D200-electric 240 mL/engine-kWh
+engine_type=electric, diesel
+speed=160, 137 # 100 mph electric / 85 mph diesel design (Modern Railways 22 Nov 2018)
+power=990, 780 # 990 kW continuous retained Class 319 electric (4x GEC G315BZ); 2x 390 kW MAN D2876 rated diesel (Rail Engineer 27 Sep 2018)
+fuel_per_km=0, 0 # fuel_per_km retired
+range=0, 966 # 0 electric; 600 miles (966 km) published diesel-only range on 2x 1000 L = 2000 L tanks (Porterbrook / Modern Railways 25 May 2017 & 22 Nov 2018)
+replenishment_seconds=1500
+calibration_speed=0, 0 # calibration_speed retired
+gear=95, 85 # gear: mode 0 electric final drive 95%, mode 1 diesel-electric 85%
+tractive_effort=93, 93 # retained Class 319 4x GEC G315BZ motors (BR-319Engine)
 copyright=Kieron/jonbridg
 intro_year=2020
 intro_month=11
@@ -248,6 +251,7 @@ rolling_resistance=13
 weight=50.6
 axles=4
 cost=43143396 # 21372.750 GBP1900 -> 43143396 raw
+upgrade_price=15100189 # upgrade price ESTIMATE: 0.35 x 43143396 = 15100189 raw; [USER-DIRECTION:2026-12-08]
 runningcost=37 # target 39.696; M 1.13; 37 raw
 fixed_cost=27995 # 0.50 x 665.694 / 0.01188936 = 27995 raw
 initial_overhaul_cost=1562321 # 773.956 GBP1900 -> 1562321 raw
@@ -263,6 +267,9 @@ increase_maintenance_after_years=24
 can_lead_from_rear=0
 bidirectional=1
 available_only_as_upgrade=1
+
+# 25 kV AC overhead catenary on electric mode 0; Northern Class 769/4 shoegear removed
+way_constraint_permissive_mode[0][2]=2
 
 min_loading_time=15
 max_loading_time=55
@@ -297,7 +304,7 @@ regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
 engine_type=diesel
 smoke=Diesel-light
-speed=145
+speed=160
 power=0
 copyright=Kieron/jonbridg
 intro_year=2020
@@ -315,6 +322,7 @@ rolling_resistance=13
 
 weight=36
 cost=34514717 # 17098.200 GBP1900 -> 34514717 raw
+upgrade_price=12080151 # upgrade price ESTIMATE: 0.35 x 34514717 = 12080151 raw; [USER-DIRECTION:2026-12-08]
 runningcost=37 # target 39.696; M 1.13; 37 raw
 fixed_cost=27995 # 0.50 x 665.694 / 0.01188936 = 27995 raw
 initial_overhaul_cost=1562321 # 773.956 GBP1900 -> 1562321 raw

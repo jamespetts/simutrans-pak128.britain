@@ -1,7 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ fcd40c0bc + passes 62-65 (working tree), 2026-11-25;
-  tram and goods-shed routes added for pass 74, 2026-11-27
+verified: New ex-15 working tree, 2026-12-08
 ---
 # Negative findings and archive routes
 
@@ -122,6 +121,18 @@ supplied the class override. The 1995 rung remains DERIVED. Do not re-run the sa
 **Status**: the tram routine figure is entered with a band; the route mileage and the renewal split
 would each narrow it. The depot per-unit rates are measured; the missing measurement is a single
 account that states a building's maintenance and its capital value (report 16 §3.5 says the same).
+
+## Pre-1951 power signalboxes, vehicle conversions and traction measurements (2026-12-08)
+
+| Sought | Sources checked | Result | Remaining route | Anomaly |
+|---|---|---|---|---|
+| Pre-1951 British power signalbox capital cost | O. S. Nock (Institution of Railway Signal Engineers [IRSE] 1956), J. F. H. Tyler (IRSE 1962), A. T. Blackall (Institution of Civil Engineers [ICE] 1911), *Railway Signaling* 1934 Paddington reprint, General Railway Signal Co. Bristol bulletin, *Railway Gazette* 1933 Brighton reprint, Westinghouse frame histories, Grace's Guide (*Metropolitan-Vickers* 1949; *The Engineer* 1929 index), Journal of the Institution of Electrical Engineers 1930 | Lever counts and dates established; no pre-1951 power-box capital total readable online (H. W. Moore, IRSE 1929 pp. 163–183 lists "price schedule" behind scripted IRSE library; *The Engineer* 1929 pp. 498, 681 print-only) | Download H. W. Moore (IRSE 1929) from `irse.org`; bound *Railway Gazette* 1928–1939 (National Railway Museum / British Library); The National Archives `RAIL` board and committee minutes for Great Western, London & North Eastern, London Midland & Scottish and Southern Railway resignalling | `A36` |
+| British Rail Class 71 new-build cost and Class 74 annual mileage | Hansard 1958/1959/1967/1970, Southern Electric Group, Southern Railway E-mail Group, Science Museum E5001, Institution of Electrical Engineers 1975 abstract (Hawes, DOI `10.1049/piee.1975.0225`) | No Class 71 unit price or Class 74 annual mileage online; Class 74 rebuild forecast (GBP 625,000 for 10 locomotives, 15 Jun 1967) exists only as a secondary RMweb quotation | Full text of Hawes (Proceedings of the Institution of Electrical Engineers, Aug 1975); The National Archives `AN` series British Railways Board rolling-stock expenditure papers for June 1967 | `A57` |
+| Conversion outturn prices for steam wagons, narrow-gauge vacuum brakes, Victorian lavatories, push-pull and driving-brake standard open (DBSO) coaches, superheater retrofits, steam boiler rebuilds and Class 141, 28-2, 29 and 769 rebuilds | *Commercial Motor* archive 1925–1933, Hansard 1879/1881, LMS Society Monographs 7 & 11, Festipedia, BloodandCustard, Warwickshire Railways, scot-rail, Key Model World, Hughes (Institution of Mechanical Engineers 1910), SteamIndex (Marsh), Southern Railway E-mail Group, *Railway Magazine* Apr 1956, Royal Air Force Museum, *Rail* Aug 2019, BRDatabase | Measured anchors found for Sheffield 1925–26 buses, 1879 standard-gauge vacuum brakes, 1915–16 London & South Western Railway electric multiple-unit conversions, Jan 1955 Bulleid estimate and Hughes/Marsh new-build superheater differentials; direct outturns `UNAVAILABLE` for the remaining conversion classes | Sentinel Drivers Club archive; The National Archives `RAIL` locomotive and carriage committee minutes (London Midland & Scottish Railway minute 3006 of 26 Apr 1934, Great Western, London & South Western and Midland Railway superheater and carriage minutes); Lacy & Dow *Midland Railway Carriages*; Jenkinson pp. 303–304; Eastleigh works accounts 1956–61; British Railways Board and Scottish Region DBSO, Class 29 and Class 141 minutes | `A58` |
+| British class-level diesel-electric transmission efficiency | Jet Propulsion Laboratory (JPL) Publication 8M01 (1981, NASA NTRS `19820018174`), National Railway Museum John G. Click archive list | JPL 8M01 measures 88%–90% peak efficiency on United States alternator-rectifier direct-current motor locomotives; British Transport Commission Performance and Efficiency Test Bulletins exist in print only | National Railway Museum Search Engine / library bound British Transport Commission Bulletins (Nos. 10, 12, 16, 17, 18, 21) | `A9` |
+| British Rail Class 93 tri-mode battery efficiency and range trial measurements | Stadler Class 93 data sheet, Rail Operations Group releases, *Rail Engineer* / *Modern Railways* | Published 1,300 kW boost and 400 kW battery discharge ratings confirmed; no measured battery-only range or battery-to-wheel efficiency published | Future Rail Operations Group or Stadler service-trial engineering paper or Rail Safety and Standards Board report | `A10` |
+
+**Status**: `A36`, `A57` and `A58` carry user-authorized bounded `ESTIMATE` values (`[USER-DIRECTION:2026-12-08]`) pending the archive routes above; `A9` and `A10` remain open in [consistency-anomalies](../consistency-anomalies.md). Do not repeat the web searches listed above.
 
 ## Closed questions
 
