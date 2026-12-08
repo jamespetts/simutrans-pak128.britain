@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-07
+verified: New ex-15 working tree, 2026-12-08
 ---
 # Administrative, management, signalling, catering and airship-era wage evidence
 
@@ -27,7 +27,7 @@ grades `staff[3]` (carriage attendant), `staff[10]` (flight crew), `staff[11]` (
 
 ## 2. Administrative, supervisory and management grades (`staff[14]`, `staff[17]`, `staff[18]`, `staff[21]`)
 
-### 2.1 Historical measured anchors, 1879-1978
+### 2.1 Historical measured anchors, 1879-1991
 
 | Year | Grade and employer | Amount | Period | Inclusions | Status | Source |
 |---:|---|---|---:|---|---|---|
@@ -47,7 +47,11 @@ grades `staff[3]` (carriage attendant), `staff[10]` (flight crew), `staff[11]` (
 | 1963 | Full-time board members (BRB, LTB, BWB) | BRB members £7,500-£12,000 (Chairman £24,000); LTB £6,000-£7,000; BWB £5,000 | year | salary (upper bound above department heads) | Primary | Hansard, HC Deb 13 Feb 1963, vol. 671, cc. 201-2W, https://api.parliament.uk/historic-hansard/written-answers/1963/feb/13/paid-appointments |
 | 1969-1971 | British Railways Board full-time members | £7,700-£10,450 (1969); £7,850-£12,725 (1970); £8,000-£15,000 (1971) | year | salary (upper bound above department heads) | Primary | Hansard, HC Deb 10 Nov 1970, vol. 806, https://hansard.parliament.uk/commons/1970-11-10/debates/d47947c4-2d0d-4231-8d2c-3cb6db199395/NationalisedBoards(Salaries) |
 | 1974 | Nationalised industry board members | Group A (BRB, BA) £12,600-£17,600; Group B (NBC, NFC) £10,100-£14,100 | year | salary (upper bound) | Primary | Hansard, HC Deb 27 Feb 1978, vol. 945, cc. 22-3W, https://api.parliament.uk/historic-hansard/written-answers/1978/feb/27/nationalised-industry-boards-members |
-| 1978 | Recommended full-time board members (TSRB Report No. 10) | BRB and BA £21,000-£26,000 (Chairman £40,000); NBC, NFC, CAA, BAA £16,500-£20,000 | year | salary (upper bound) | Primary | Review Body on Top Salaries, Report No. 10, Cmnd. 7253 (April 1978), pp. 35, 38, 43, https://assets.publishing.service.gov.uk/media/6a33f3f1c6e94f095f3efa71/1978_06_30_TSRB_Report_No_10__Cmnd_7253_.pdf |
+| 1978 | Recommended full-time board members (TSRB Report No. 10) | BRB and BA £21,000-£26,000 (Chairman £40,000); NBC, NFC, CAA, BAA £16,500-£20,000 | year | salary | Primary | Review Body on Top Salaries, Report No. 10, Cmnd. 7253 (April 1978), pp. 35, 38, 43, https://assets.publishing.service.gov.uk/media/6a33f3f1c6e94f095f3efa71/1978_06_30_TSRB_Report_No_10__Cmnd_7253_.pdf |
+| 1980 | Nationalised transport board members (TSRB Report No. 14) | BRB and BA £26,000-£32,750 (Chairman £48,000); NBC, BAA, CAA £20,500-£26,000 (Chairman £34,000) | year | salary | Primary | Hansard, HC Deb 7 Jul 1980, vol. 988, cc. 29-45, https://api.parliament.uk/historic-hansard/commons/1980/jul/07/top-salaries-review-body-reports |
+| 1985 | Private-sector senior executive comparators (TSRB Report No. 22) | Under Secretary equivalent median £38,500 base (£40,600 incl. bonus); Deputy Secretary / main-board equivalent median £55,300 base (£59,300 incl. bonus) | year | OME private-sector survey | Primary | Review Body on Top Salaries, Report No. 22, Cmnd. 9525-I (July 1985), Table 17, p. 29, https://assets.publishing.service.gov.uk/media/6a47b823d200ca05e289e52f/1985_07_18_TSRB_Report_No_22__Vol_1_of_2___Cmnd_9525-I_.pdf |
+| 1986, 1987 | Private-sector non-financial "Other main Board members" (TSRB Report No. 27) | 1986: £48,700 base / £53,700 salary + bonus; 1987: £54,800 base / £60,600 salary + bonus (n=445, scaled 2,981) | year | OME mean | Primary | Review Body on Top Salaries, Report No. 27, Cm. 359 (April 1988), Table 3, p. 64, https://assets.publishing.service.gov.uk/media/6a47d16cd200ca05e289e551/1988_04_21_TSRB_Report_No_27__Cm_359_.pdf |
+| 1990, 1991 | Private-sector non-financial "Other main Board members" (TSRB Report No. 33) | 1990: £81,300 base / £93,100 salary + bonus; 1991: £89,000 base / £97,800 salary + bonus | year | OME mean | Primary | Review Body on Top Salaries, Report No. 33, Cm. 2015 (July 1992), Table 2, p. 50, https://assets.publishing.service.gov.uk/media/6a47e4fb045e1108aaa5eb72/1992_07_09_TSRB_Report_No_33__Cm_2015_.pdf |
 
 ### 2.2 ONS New Earnings Survey (NES) Table 86 and Table 87, 1975-1995
 
@@ -58,7 +62,7 @@ ONS adhoc 005457 (`Research/staff-wages/nes-1970-1996-table86.zip`). Full-time m
 | Year | Clerical (`staff[14]`) | Foremen & clerical supervisors (`staff[17]`) | Operational / transport managers (`staff[18]`) | Senior financial / corporate managers (`staff[21]`) | Maintenance fitters (`staff[12]`) | Catering (`staff[3]`) |
 |---:|---:|---:|---:|---:|---:|---:|
 | 1975 | £52.10 (Group VII Clerical) | £62.70 (midpoint: clerks sup £60.20, maint foremen £65.20) | £67.70 (Group VI Managerial) | — | £62.80 (maint fitters) | £46.90 (Group X Catering/personal) |
-| 1980 | £103.50 (Group VII; shipping/travel clerks £104.00) | £124.90 (midpoint: clerks sup £124.70, transport foremen £125.10) | £146.20 (Transport managers, n=332) | — (1978 £14,000 × 124.5/89.1 = £19,560/yr) | £128.70 (maint fitters, n=1,760) | £93.80 (Group X) |
+| 1980 | £103.50 (Group VII; shipping/travel clerks £104.00) | £124.90 (midpoint: clerks sup £124.70, transport foremen £125.10) | £146.20 (Transport managers, n=332) | — (see TSRB Report No. 14 in section 2.1) | £128.70 (maint fitters, n=1,760) | £93.80 (Group X) |
 | 1985 | £159.40 (Group VII; shipping/travel clerks £161.00) | £194.80 (midpoint: clerks sup £190.20, maint foremen £199.40) | £228.40 (Transport managers, n=298) | — | £191.10 (maint fitters, n=1,306) | — |
 | 1988 | £194.10 (Group VII; shipping/travel clerks £198.50) | £247.30 (Supervisors of clerks, n=753) | £280.90 (Transport managers, n=323) | — | — | — |
 | 1990 | £219.60 (SOC90 Major group 4) | — | £328.90 (Transport managers, n=290) | £659.40 (Treasurers & co. fin. mgrs, n=459) | — | — |
@@ -79,7 +83,7 @@ clerical, catering, cabin-crew and director groups.
 | `staff[14]` Station & office staff | Full-time median `41` administrative occupations | £13,983 | £20,672 | £22,292 | £23,837 | £24,500 | £32,042 | General administrator £28,835 / £32,829; ticket office £27,050 / £31,167 |
 | `staff[17]` Foreman & supervisor | Full-time midpoint of `4162`/`4142` office supervisors and `5250` skilled metal/electrical trades supervisors (1999-2010 chained at 1.145 × mean of `41` and `516`/`5223`) | £19,759 | £28,036 | £29,553 | £30,688 | £31,507 | £41,886 | Ticket office team leader £30,796 / £38,200; depot engineering supervisor £47,264 / £59,869 |
 | `staff[18]` Operational manager | Full-time median `140`/`1161`/`1241` managers in transport and distribution | £23,169 | £34,483 | £37,428 | £39,525 | £40,082 | £50,265 | Station manager £41,334 / £45,200; traincrew manager £51,489 / £56,411; engineering/depot manager £61,288 / £65,984 |
-| `staff[21]` Senior manager & company officer | Full-time **mean** `12`/`113` functional managers and directors (1999-2010 chained across 2011 SOC2010 break by `78,948 / 64,765 = 1.2190`) | £51,263 | £78,948 | £76,767 | £79,876 | £80,168 | £114,124 | TOC senior managers (COOs & directors) £126,690 / £149,934 (market basic £107,359); ASHE 2026 `1140` transport directors FT mean £101,170; `1111` chief executives FT median £95,516, mean £174,391 |
+| `staff[21]` Senior manager & company officer | Full-time **mean** `1112`/`1115`/`1111` chief executives and senior officials (2002-2010 chained across 2011 SOC2010 break by `132,518 / 201,269 = 0.65841`) | £126,719 (2002) | £132,518 | £123,577 | £155,548 | £121,475 | £174,391 | TOC senior managers (COOs & directors) £126,690 basic / £149,934 total reward (2021); ORR executive directors £125k-£145k / CEO £170k-£175k (2023-24) |
 
 ORR source: Office of Rail and Road (Incomes Data Research), *Review of rail industry employment
 costs* (October 2022), Appendices 5, 6, 9 and 10, https://www.orr.gov.uk/media/23740/download .

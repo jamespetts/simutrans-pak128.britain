@@ -339,7 +339,7 @@ anchors and are small relative to the measured points. `[USER-DIRECTION:2026-11-
 | 1954 | £1,695.00 | — | measured midpoint: NJC minima £995-£2,395 (BEA and BOAC shared one scale) |
 | 1965 | — | £584.00 | measured (secondary): BOAC entrant air hostess |
 | 1969 | £4,163.00 | — | derived: 0.708 × BOAC senior captain £5,880 |
-| 1980 | £18,609.13 | £4,081.66 | derived by linear real growth (1969-1999 flight deck; 1965-1999 cabin) |
+| 1974-1995 | £7,064-£49,531 (`1974, 1978, 1980, 1985, 1990, 1995`) | £4,081.66 (1980) | derived by linear real growth via `prices.tab` `general` (1969-1999 flight deck; 1965-1999 cabin) |
 | 1999-2020 | ASHE `331`/`3512` median | ASHE `630`/`6214` full-time median | both measured |
 | 2024-2026 | ASHE SOC2020 `3511` median (£96,623 in 2026) | ASHE SOC2020 `6213` full-time median (£30,165 in 2026) | both measured; SOC2020 `3511` combines pilots and air traffic controllers |
 
