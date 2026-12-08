@@ -836,6 +836,20 @@ starting_money[0]=1750,1400000,1
 starting_money[1]=1900,2500000,1
 starting_money[2]=2000,182550000,1
 
+# Dividend policy bounds. The payout target is the annual dividend as a
+# percentage of the weighted required yield on outside capital, that is, the
+# capital-weighted average of the required yields fixed at each issue. A target
+# of zero would let a company raise outside capital without paying for it, so the
+# engine enforces a minimum. For a company earning its required yield, the
+# payout target equals the dividend payout ratio; 35 per cent is below the
+# long-run average UK dividend payout ratio of about 45-50 per cent, which
+# leaves room for a retention policy while requiring a dividend. The reserve
+# floor is the number of months of loan interest kept as cash before a dividend;
+# 15 months is above the 12-month Growth preset and prevents the reserve from
+# suppressing the dividend indefinitely.
+minimum_dividend_payout_percent = 35
+maximum_dividend_reserve_floor_months = 15
+
 # Maintenance costs of buildings
 # This is also in credit cents
 maintenance_building = 1800

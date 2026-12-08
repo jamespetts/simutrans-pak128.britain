@@ -171,9 +171,18 @@ The player sets three parameters as a standing instruction; the game applies the
 
 | Parameter | Meaning | Range |
 |---|---|---|
-| Payout target | Percentage of the weighted required yield the policy aims to pay on ordinary capital | 0-150 |
-| Reserve floor | Months of fixed charges kept before any ordinary dividend | 0-24 |
+| Payout target | Percentage of the weighted required yield the policy aims to pay on ordinary capital | Configured minimum to 150; the pakset sets 35 |
+| Reserve floor | Months of fixed charges kept before any ordinary dividend | 0 to configured maximum; the pakset sets 15 |
 | Shortfall rule | Draw on the reserve first, or cut the dividend first | Two values |
+
+The minimum payout target prevents a zero-dividend policy, which would let a company use
+outside capital without paying for it. For a company earning its required yield, the payout
+target equals the dividend payout ratio; 35 per cent is below the UK long-run average dividend
+payout ratio of 45-50 per cent. The maximum reserve floor limits how much cash the
+draw-on-reserve rule can hold back from the dividend. Both bounds are set in
+`config/simuconf.tab` as `minimum_dividend_payout_percent` and
+`maximum_dividend_reserve_floor_months`; the pakset uses
+35 per cent and 15 months, the same values as the engine defaults.
 
 Three presets make this a single choice:
 

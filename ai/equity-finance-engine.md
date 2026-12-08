@@ -98,6 +98,11 @@ Acts and proprietors' lists. The existing `startingmoneyperyear` array holds ten
 | Debenture rate | Base rate + 25 basis points | Railway debenture yields 3-4.5 per cent, 1854-1914 |
 | Equity premium over debt | 1.5-2 points in the 1850s, wider earlier | LT&SR 6 per cent against 4-5 per cent debentures; L&M 9 per cent against 4-5 per cent |
 | Reserve floor | 3-12 months of fixed charges | The policy presets |
+| Minimum payout target | 35 per cent | A game-design floor below the UK long-run average dividend payout ratio of 45-50 per cent, which equals the payout target when the company earns its required yield; it closes the zero-dividend policy |
+| Maximum reserve floor | 15 months | A game-design cap above the 12-month Growth preset and the 3-12 month preset range |
+
+The 45-50 per cent range is the long-run UK market payout ratio in KPMG's UK dividends study;
+Armitage and Gallagher (2020) report a median regular payout ratio of 47-48 per cent.
 | Rating penalty | 2 points of yield per point of rating | A construction, calibrated so that a rating of 50 doubles the required yield |
 | Rating weights | 40/20/20/20 | Return, dividend record, asset condition, peer; provisional |
 | Appetite coefficients | 20/10/50/10 | Return, dividend, failures, saturation; provisional |
@@ -127,7 +132,9 @@ The feature touches these files:
   equity.
 - `dataobj/settings.h`, `dataobj/settings.cc`: `starting_money`, `share_list_prior`, the
   required-yield series or premium, the rating window and weights, the appetite coefficients, the
-  equity multiple, the minimum equity limit, the policy presets and the statutory dividend cap.
+  equity multiple, the minimum equity limit, the policy presets, the statutory dividend cap and
+  the dividend policy bounds (`minimum_dividend_payout_percent` and
+  `maximum_dividend_reserve_floor_months`).
 - `gui/loan_frame.h`, `gui/loan_frame.cc`: a policy selector, the rating and appetite display, and
   the equity facility alongside the term-debt facility.
 - `simtool.cc`: an equity-issuance subcommand in `TOOL_CHANGE_PLAYER`, and a policy-change
@@ -137,7 +144,9 @@ The feature touches these files:
 - Savegame: new fields under a new save revision. An older save loads with no outside equity,
   the default policy, a rating of 100 and an appetite of 100. `share_list_prior` and
   `starting_money` are saved like `startingmoneyperyear`, so a loaded game keeps the values it
-  was created with.
+  was created with. `minimum_dividend_payout_percent` and
+  `maximum_dividend_reserve_floor_months` are saved from Extended save revision 36; an older
+  save uses the values configured by the pakset and the user's settings file.
 
 The equity instrument is not counted in `finance_t::get_total_secured_debt`, and its dividend is
 not interest. The credit rating's leverage calculation already uses cash plus the credit asset
