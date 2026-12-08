@@ -42,6 +42,8 @@ max_loading_time=50
 
 comfort[0]=0
 comfort[1]=133
+maximum_comfortable_journey_minutes[1]=192 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=614 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
 
@@ -230,8 +232,12 @@ max_loading_time=50
 
 comfort[0]=0
 comfort[1]=133
+maximum_comfortable_journey_minutes[1]=192 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=614 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
+maximum_comfortable_journey_minutes[3]=255 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[3]=816 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Next][0]=LNWR-45ft-cor-full-brake
 Constraint[Next][1]=LNWR-42ft-cor
@@ -354,8 +360,12 @@ max_loading_time=50
 
 comfort[0]=0
 comfort[1]=133
+maximum_comfortable_journey_minutes[1]=192 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=614 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
+maximum_comfortable_journey_minutes[3]=255 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[3]=816 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Prev][0]=LNWR-45ft-cor-full-brake
 Constraint[Prev][1]=LNWR-42ft-cor

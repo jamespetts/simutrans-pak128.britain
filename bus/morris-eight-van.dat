@@ -12,7 +12,7 @@ copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
 # Could carry 5cwt
-payload=5
+payload=1 # 5 cwt van body style from Wikipedia Morris Eight; 254 kg rated payload
 engine_type=petrol
 power=22
 fuel_per_km=0 # fuel_per_km retired
@@ -23,7 +23,7 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 tractive_effort=4
 speed=80
 weight=0.9
-axle_load=3
+axle_load=1 # 0.9 t tare + 0.254 t rated payload = 1.154 t gross on two axles (0.58 t/axle); the integer-tonne axle_load field takes 1
 cost=333072
 runningcost=3 # true tons 0.25, intro 1934, H 5.6547 GBP1900/yr, mdo 1051
 fixed_cost=119 # true tons 0.25, intro 1934, H 5.6547 GBP1900/yr, mdo 1051
@@ -70,7 +70,7 @@ fuel_per_kwh=463 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
-payload=5
+payload=1 # 5 cwt van body style from Wikipedia Morris Eight; 254 kg rated payload
 engine_type=petrol
 power=22
 fuel_per_km=0 # fuel_per_km retired
@@ -81,7 +81,7 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 tractive_effort=4
 speed=80
 weight=0.9
-axle_load=3
+axle_load=1 # 0.9 t tare + 0.254 t rated payload = 1.154 t gross on two axles (0.58 t/axle); the integer-tonne axle_load field takes 1
 cost=416340 # special road bodies 2026-12-07: R1 cost = 333072 x 1.25 = 416340
 runningcost=3 # true tons 0.25, intro 1934, H 5.6547 GBP1900/yr, mdo 1051
 fixed_cost=129 # true tons 0.25, intro 1934, H 5.6547 GBP1900/yr, mdo 1051

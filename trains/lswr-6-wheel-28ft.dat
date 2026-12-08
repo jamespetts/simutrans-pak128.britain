@@ -37,6 +37,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=69
+maximum_comfortable_journey_minutes[1]=83 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=190 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -141,6 +143,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=69
+maximum_comfortable_journey_minutes[1]=83 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=190 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Prev][0]=4-wheel-1870s-fitted
 Constraint[Prev][1]=4-wheel-1870s-brake-fitted
@@ -245,6 +249,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=69
+maximum_comfortable_journey_minutes[1]=83 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=190 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -400,7 +406,11 @@ max_loading_time=47
 comfort[0]=0
 comfort[1]=69
 comfort[2]=73
+maximum_comfortable_journey_minutes[2]=88 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[2]=219 # comfort pass 2026-12-08: R4 regional rail
 comfort[3]=83
+maximum_comfortable_journey_minutes[3]=100 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=249 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted

@@ -25,7 +25,7 @@ replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
 calibration_speed=0 # calibration_speed retired
 tractive_effort=16
 gear=88 # gear 2026-12-08: 88 (road gearbox; 0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
-weight=15.6
+weight=11.1 # IRU/NEA UK test vehicle empty weight 11,134 kg, rounded to 11.1 t
 axles=2
 length=7
 cost=3361898 # eff_seats=49, intro=1991, cost=1665.446 GBP1900, 3361898 raw
@@ -46,6 +46,8 @@ retire_month=3
 sound=hkmtrhah-volvo-bm10.wav
 
 comfort=95
+maximum_comfortable_journey_minutes=114 # comfort pass 2026-12-08: B4 intercity coach
+maximum_tolerable_journey_minutes=650 # comfort pass 2026-12-08: B4 intercity coach
 catering_level=1
 # Coach: 7.5 seconds per passenger
 min_loading_time=30

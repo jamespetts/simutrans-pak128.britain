@@ -35,6 +35,8 @@ overhaul_month_tenths=5 # 5 tenths of a month
 # Nearly full lavatory access in the thirds
 comfort[0]=0
 comfort[1]=99
+maximum_comfortable_journey_minutes[1]=119 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=297 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=103
 comfort[3]=141
 
@@ -240,8 +242,14 @@ overhaul_month_tenths=5 # 5 tenths of a month
 # No lavatory access in the third class compartment
 comfort[0]=0
 comfort[1]=78
+maximum_comfortable_journey_minutes[1]=94 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=234 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=103
+maximum_comfortable_journey_minutes[2]=124 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[2]=309 # comfort pass 2026-12-08: R4 regional rail
 comfort[3]=141
+maximum_comfortable_journey_minutes[3]=234 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=480 # comfort pass 2026-12-08: R4 regional rail
 
 can_lead_from_rear=0
 bidirectional=1

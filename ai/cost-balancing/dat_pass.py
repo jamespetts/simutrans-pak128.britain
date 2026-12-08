@@ -71,6 +71,22 @@ ANCHORS = {
     'staff[17]': ['staff[14]', 'staff[12]', 'employment_capacity', 'name'],
     'staff[18]': ['staff[17]', 'staff[14]', 'employment_capacity', 'name'],
     'staff[21]': ['staff[18]', 'staff[17]', 'staff[14]', 'employment_capacity', 'name'],
+    'payload': ['freight', 'waytype', 'name'],
+    'axle_load': ['weight', 'axles', 'speed', 'name'],
+    'way_wear_factor': ['axle_load', 'axles', 'weight', 'name'],
+    'comfort': ['payload', 'payload[0]', 'speed', 'name'],
+    'maximum_comfortable_journey_minutes': ['comfort', 'comfort[0]', 'payload', 'payload[0]', 'name'],
+    'maximum_tolerable_journey_minutes': ['maximum_comfortable_journey_minutes', 'comfort', 'comfort[0]', 'payload', 'name'],
+    'maximum_comfortable_journey_minutes[0]': ['comfort[0]', 'comfort', 'payload[0]', 'payload', 'name'],
+    'maximum_tolerable_journey_minutes[0]': ['maximum_comfortable_journey_minutes[0]', 'comfort[0]', 'comfort', 'name'],
+    'maximum_comfortable_journey_minutes[1]': ['comfort[1]', 'maximum_tolerable_journey_minutes[0]', 'comfort[0]', 'name'],
+    'maximum_tolerable_journey_minutes[1]': ['maximum_comfortable_journey_minutes[1]', 'comfort[1]', 'name'],
+    'maximum_comfortable_journey_minutes[2]': ['comfort[2]', 'maximum_tolerable_journey_minutes[1]', 'comfort[1]', 'name'],
+    'maximum_tolerable_journey_minutes[2]': ['maximum_comfortable_journey_minutes[2]', 'comfort[2]', 'name'],
+    'maximum_comfortable_journey_minutes[3]': ['comfort[3]', 'maximum_tolerable_journey_minutes[2]', 'comfort[2]', 'name'],
+    'maximum_tolerable_journey_minutes[3]': ['maximum_comfortable_journey_minutes[3]', 'comfort[3]', 'name'],
+    'maximum_comfortable_journey_minutes[4]': ['comfort[4]', 'maximum_tolerable_journey_minutes[3]', 'comfort[3]', 'name'],
+    'maximum_tolerable_journey_minutes[4]': ['maximum_comfortable_journey_minutes[4]', 'comfort[4]', 'name'],
 }
 
 # Keys whose values are money and must be written as integers.
@@ -85,6 +101,15 @@ INTEGER_FIELDS = {
     'subsea_maintenance', 'subwaterline_maintenance', 'wear_capacity',
     'monthly_base_wear', 'max_weight', 'employment_capacity',
     'staff[4]', 'staff[12]', 'staff[14]', 'staff[17]', 'staff[18]', 'staff[21]',
+    'payload', 'payload[0]', 'payload[1]', 'payload[2]', 'payload[3]', 'payload[4]',
+    'axle_load', 'way_wear_factor',
+    'comfort', 'comfort[0]', 'comfort[1]', 'comfort[2]', 'comfort[3]', 'comfort[4]',
+    'maximum_comfortable_journey_minutes', 'maximum_tolerable_journey_minutes',
+    'maximum_comfortable_journey_minutes[0]', 'maximum_tolerable_journey_minutes[0]',
+    'maximum_comfortable_journey_minutes[1]', 'maximum_tolerable_journey_minutes[1]',
+    'maximum_comfortable_journey_minutes[2]', 'maximum_tolerable_journey_minutes[2]',
+    'maximum_comfortable_journey_minutes[3]', 'maximum_tolerable_journey_minutes[3]',
+    'maximum_comfortable_journey_minutes[4]', 'maximum_tolerable_journey_minutes[4]',
 }
 
 

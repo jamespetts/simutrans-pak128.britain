@@ -20,9 +20,9 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=35
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=90
-weight=18
-axle_load=12
-way_wear_factor=202500
+weight=10.5 # 10.5 t measured/derived complete tare for DAFCFRigid
+axle_load=8 # four-axle rigid at 8 t per axle
+way_wear_factor=40000 # four-axle rigid at a legal 8 t axle_load
 length=5
 cost=1748122
 runningcost=18
@@ -37,7 +37,7 @@ max_running_cost=20
 overhaul_month_tenths=5
 freight=Kohle
 mixed_load_prohibition=1
-payload=30
+payload=21 # statutory GVW less 10.5 t tare -> 21 units
 
 Constraint[Prev][0]=none
 
@@ -131,9 +131,9 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=35
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=90
-weight=7
-axle_load=12
-way_wear_factor=202500
+weight=10.5 # 10.5 t measured/derived complete tare for DAFCFRigid
+axle_load=8 # four-axle rigid at 8 t per axle
+way_wear_factor=40000 # four-axle rigid at a legal 8 t axle_load
 length=5
 cost=1748122
 runningcost=18
@@ -147,7 +147,7 @@ minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on 
 max_running_cost=20
 overhaul_month_tenths=5
 freight=Bretter
-payload=30
+payload=21 # statutory GVW less 10.5 t tare -> 21 units
 
 intro_year=2000
 intro_month=4
@@ -213,9 +213,9 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=35
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=90
-weight=18
-axle_load=12
-way_wear_factor=202500
+weight=10.5 # 10.5 t measured/derived complete tare for DAFCFRigid
+axle_load=8 # four-axle rigid at 8 t per axle
+way_wear_factor=40000 # four-axle rigid at a legal 8 t axle_load
 length=5
 cost=2185153 # special road bodies 2026-12-07: T3 cost = 1748122 x 1.25 = 2185153
 runningcost=18
@@ -230,7 +230,7 @@ max_running_cost=20
 overhaul_month_tenths=5
 freight=Oel
 mixed_load_prohibition=1
-payload=30
+payload=25 # statutory GVW less 10.5 t tare -> 25 units
 
 Constraint[Prev][0]=none
 

@@ -191,6 +191,49 @@ Confirmed defect, recorded 2026-12-08 during the Issue #179 forensic audit.
   `air_resistance=0`; a fixed engine computes `cf` equal to `ClipperHull` alone, whereas the current
   engine adds `75.0 N/(m/s)^2`.
 
+## 8. `weg_t::renew()` does not upgrade a player-owned public road when only `max_axle_load` increases
+
+Confirmed defect, recorded 2026-12-08 during the Issue #179 follow-up audit.
+
+- Code path: `weg_t::renew()` (`boden/wege/weg.cc:1612-1615`):
+  ```cpp
+  default_way_is_better_than_current_way  = way_desc->get_topspeed() > desc->get_topspeed();
+  default_way_is_better_than_current_way &= way_desc->get_max_axle_load() >= desc->get_max_axle_load();
+  set_desc(way_desc && (!owner || default_way_is_better_than_current_way) ? way_desc : desc);
+  ```
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
+- Effect on the pakset: for a player-owned public right of way (`owner != NULL`), automatic renewal
+  only upgrades to `default_road` when the replacement road has a strictly higher `topspeed`. Both
+  `hr-asphalt-road-medium` (1938–1996, `max_weight=12`, `topspeed=96`) and `sma-road-medium`
+  (1997 onward, `max_weight=14`, `topspeed=96`) share the same 96 km/h speed limit, so an axle-load
+  or durability upgrade alone never triggers on renewal for a player-owned public road. (Unowned
+  public roads bypass the check via `!owner`, though `hr-asphalt-road-medium` has
+  `wear_capacity=320,000,000`, so pre-1997 highways still remain 12 t until worn out.)
+- Intended behaviour: treat `(way_desc->get_topspeed() >= desc->get_topspeed() && way_desc->get_max_axle_load() >= desc->get_max_axle_load()) && (way_desc->get_topspeed() > desc->get_topspeed() || way_desc->get_max_axle_load() > desc->get_max_axle_load() || way_desc->get_wear_capacity() > desc->get_wear_capacity())` as better.
+- Test that distinguishes the behaviours: place a player-owned public-right-of-way tile of
+  `hr-asphalt-road-medium` in 1998, wear it below renewal threshold, and inspect its way descriptor
+  after renewal; a fixed engine upgrades it to `sma-road-medium` (14 t), whereas the current engine
+  renews it as `hr-asphalt-road-medium` (12 t).
+
+## 9. `maximum_tolerable_journey` uses a `uint16` tenths field (4.55-day ceiling) and wraps on underflow
+
+Confirmed design limit and guard omission, recorded 2026-12-08 during the player-vehicle comfort pass.
+
+- Code paths:
+  - `descriptor/writer/vehicle_writer.cc` (`vehicle_writer_t::write_obj()`) and
+    `descriptor/vehicle_desc.h` store `maximum_comfortable_journey` and `maximum_tolerable_journey`
+    as `uint16` tenths of minutes, giving a hard ceiling of `65,535` tenths (`6,553.5` minutes =
+    `4.55` days). Single-leg ocean passages (typically 9–11 days by Victorian steamship, weeks by
+    sailing ship) cannot be expressed in one leg and are clamped to `6,553` minutes
+    ([comfort/player-vehicles](comfort/player-vehicles.md)).
+  - `settings_t::get_comfort_time_cost` computes `uint32 range = maximum_tolerable - maximum_comfortable`
+    without checking `maximum_tolerable >= maximum_comfortable`; an inverted pair wraps unsigned
+    subtraction and silently removes connections. The pakset guards against this in
+    [validate_field_semantics.py](validate_field_semantics.py). `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
+- Test that distinguishes the behaviours: author a vehicle with `maximum_tolerable_journey_minutes=14400`
+  (10 days); `makeobj` truncates `144000` modulo `65536` to `12928` tenths (`1,292.8` minutes)
+  rather than preserving 10 days.
+
 ## Checked and not defects
 
 Recorded so that the same ground is not re-investigated.

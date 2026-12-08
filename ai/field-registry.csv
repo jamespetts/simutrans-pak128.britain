@@ -28,3 +28,8 @@ subsea_maintenance,raw Simucents per km-month (x2 monthly),milli-Simucents per t
 subwaterline_maintenance,raw Simucents per km-month (x2 monthly),milli-Simucents per tile-month,subwaterline_maintenance * meters_per_tile,0,no,tunnels below waterline,tunnel_builder_t::get_total_maintenance,evidence_gate
 wear_capacity,wear units,uint32 wear units,1,4000000000 (100000000 road),no,0-4294967295,weg_t::wear_way,evidence_gate
 monthly_base_wear,wear units per month,uint32 wear units per month,1,wear_capacity/600 (0 water),no,0-4294967295,weg_t::wear_way,evidence_gate
+axle_load,tonnes,uint16 tonnes,1,(weight/axles)/1000,no,0-9999,vehicle_desc_t::get_axle_load; convoi_t::calc_highest_axle_load,field_semantics + route_weight_check
+way_wear_factor,1/10000 standard axle loads,uint32 wear units,1,axles * (axle_load/standard_axle_load)^power * 10000,no,0-4294967295,vehicle_desc_t::set_scale; weg_t::wear_way,field_semantics
+comfort,legacy 0-255 comfort rating,uint8 points mapped via max_tolerable_journey(),settings_t::max_tolerable_journey(points)/6 tenths,0 (180 min fallback),indexed,0-255,vehicle_desc_t::get_maximum_comfortable_journey,field_semantics
+maximum_comfortable_journey_minutes,minutes,uint16 tenths of minutes,makeobj writes value*10,0 (derive from comfort),indexed,1-6553,vehicle_desc_t::get_maximum_comfortable_journey,field_semantics + load
+maximum_tolerable_journey_minutes,minutes,uint16 tenths of minutes,makeobj writes value*10,0 (3 x comfortable),indexed,1-6553,vehicle_desc_t::get_maximum_tolerable_journey,field_semantics + load

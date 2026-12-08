@@ -42,6 +42,8 @@ max_loading_time=40
 
 comfort[0]=0
 comfort[1]=72
+maximum_comfortable_journey_minutes[1]=86 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=199 # comfort pass 2026-12-08: R3 commuter rail
 comfort[2]=72
 comfort[3]=84
 
@@ -150,8 +152,12 @@ max_loading_time=40
 
 comfort[0]=0
 comfort[1]=72
+maximum_comfortable_journey_minutes[1]=86 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=216 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=72
 comfort[3]=84
+maximum_comfortable_journey_minutes[3]=101 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=252 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=gwr-hawksworth-non-corridor-third
 Constraint[Next][1]=gwr-hawksworth-non-corridor-composite
@@ -250,8 +256,12 @@ max_loading_time=40
 
 comfort[0]=0
 comfort[1]=72
+maximum_comfortable_journey_minutes[1]=86 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=216 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=72
 comfort[3]=84
+maximum_comfortable_journey_minutes[3]=101 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=252 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=gwr-hawksworth-non-corridor-third
 Constraint[Prev][1]=gwr-hawksworth-non-corridor-composite

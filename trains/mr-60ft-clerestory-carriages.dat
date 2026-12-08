@@ -39,6 +39,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=95
+maximum_comfortable_journey_minutes[1]=114 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=285 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=150
 
@@ -248,8 +250,12 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=95
+maximum_comfortable_journey_minutes[1]=114 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=285 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=150
+maximum_comfortable_journey_minutes[3]=281 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=480 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -457,6 +463,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=95
+maximum_comfortable_journey_minutes[1]=114 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=285 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=150
 
@@ -593,6 +601,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=95
+maximum_comfortable_journey_minutes[1]=114 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=285 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=150
 
@@ -729,6 +739,8 @@ overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=95
+maximum_comfortable_journey_minutes[1]=114 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=365 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=150
 
@@ -866,6 +878,8 @@ overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=142
+maximum_comfortable_journey_minutes[1]=239 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=766 # comfort pass 2026-12-08: R5 intercity rail
 can_lead_from_rear=0
 bidirectional=1
 min_loading_time=25

@@ -29,7 +29,7 @@ replenishment_seconds=240 # replenishment: 240 s coach fuel; DERIVED
 calibration_speed=0 # calibration_speed retired
 tractive_effort=28
 gear=88 # gear 2026-12-08: 88 (road gearbox; 0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
-weight=19
+weight=15.7 # RouteOne measured Levante II unladen weight 15,680 kg, rounded to 15.7 t
 axles=3
 length=8
 cost=4910312 # eff_seats=60, intro=2005, cost=2432.513 GBP1900, 4910312 raw
@@ -49,6 +49,8 @@ intro_month=9
 sound=clarkster92-caetano-levante.wav
 
 comfort=99
+maximum_comfortable_journey_minutes=119 # comfort pass 2026-12-08: B4 intercity coach
+maximum_tolerable_journey_minutes=660 # comfort pass 2026-12-08: B4 intercity coach
 catering_level=1
 # Coach: 7.5 seconds per passenger
 min_loading_time=30

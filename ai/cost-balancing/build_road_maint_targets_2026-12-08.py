@@ -323,10 +323,10 @@ TRAILER_FAMILIES = [
     ('bus/thornycroft-q-artic.dat', 'ThornycroftQArtic', 1924, 10.0, 40000),
     ('bus/thornycroft-amazon.dat', 'ThornycroftAmazon', 1933, 14.0, 40000),
     ('bus/scammell-mechanical-horse.dat', 'ScammellMechHorseTrailer', 1934, 6.0, 25000),
-    ('bus/scammell-1955-artic.dat', 'Scammell1955Trailer', 1955, 20.0, 40000),
-    ('bus/scammell-crusader.dat', 'ScammellCrusaderTrailer', 1968, 35.0, 40000),
-    ('bus/standard-artics.dat', 'StandardArticTrailer', 1978, 40.0, 40000),
-    ('bus/large-artics.dat', 'LargeArticTrailer', 1987, 48.0, 40000),
+    ('bus/scammell-1955-artic.dat', 'Scammell1955Trailer', 1955, 15.0, 40000),
+    ('bus/scammell-crusader.dat', 'ScammellCrusaderTrailer', 1968, 20.0, 40000),
+    ('bus/standard-artics.dat', 'StandardArticTrailer', 1978, 23.0, 40000),
+    ('bus/large-artics.dat', 'LargeArticTrailer', 1987, 27.0, 40000),
 ]
 M3_DONE = set()
 

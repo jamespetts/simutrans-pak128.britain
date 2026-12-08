@@ -42,6 +42,8 @@ min_loading_time=20
 max_loading_time=65
 comfort[0]=0
 comfort[1]=120
+maximum_comfortable_journey_minutes[1]=144 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=461 # comfort pass 2026-12-08: R5 intercity rail
 air_resistance=432
 
 Constraint[Prev][0]=BR-395Rear
@@ -112,6 +114,8 @@ min_loading_time=20
 max_loading_time=65
 comfort[0]=0
 comfort[1]=120
+maximum_comfortable_journey_minutes[1]=144 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=461 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Prev][0]=BR-395Front
 Constraint[Prev][1]=BR-395Middle
@@ -175,6 +179,8 @@ min_loading_time=20
 max_loading_time=65
 comfort[0]=0
 comfort[1]=120
+maximum_comfortable_journey_minutes[1]=144 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=461 # comfort pass 2026-12-08: R5 intercity rail
 air_resistance=432
 
 Constraint[Next][0]=BR-395Front

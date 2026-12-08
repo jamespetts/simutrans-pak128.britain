@@ -69,21 +69,22 @@ copyright=JamesHood
 waytype=road
 freight=Kohle
 mixed_load_prohibition=1
-payload=35
+payload=20 # 32.52 t articulated limit in 1964-1983 per Hansard and the CM 1971 Crusader 32-ton road test; 20 units on the ScammellCrusaderTrailer family
 speed=84
 weight=7
-axle_load=12
+axle_load=9 # 9 t axle_load on ScammellCrusaderTrailerBulk
+way_wear_factor=32036 # 2 trailer axles at 9 t
 length=6
 cost=720646 # 1969 35 t semi-trailer: 2094 / 5.87 = 357 GBP1900.
-runningcost=7 # split_rc(7.7165, 1.19) = 7/8 raw/km
-fixed_cost=451 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
+fixed_cost=350 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # general sibling(s) ScammellCrusaderTrailerBulk,ScammellCrusaderTrailerLong,ScammellCrusaderTrailerPiece: 237813/237813 raw
 max_overhaul_cost=237813 # general sibling(s) ScammellCrusaderTrailerBulk,ScammellCrusaderTrailerLong,ScammellCrusaderTrailerPiece: 237813/237813 raw
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=8 # split_rc(7.7165, 1.19) = 7/8 raw/km
+max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer
 intro_year=1968
 intro_month=8
@@ -161,22 +162,22 @@ air_resistance=398 # 1955/1968 semi-trailer standalone drag: 80 increment -> 398
 copyright=JamesHood
 waytype=road
 freight=Bretter
-payload=35
+payload=20 # 32.52 t articulated limit in 1964-1983 per Hansard and the CM 1971 Crusader 32-ton road test; 20 units on the ScammellCrusaderTrailer family
 speed=84
 weight=5
-axle_load=12
-way_wear_factor=101250
+axle_load=9 # 9 t axle_load on ScammellCrusaderTrailerLong
+way_wear_factor=32036 # 2 trailer axles at 9 t
 length=5
 cost=720646 # 1969 35 t semi-trailer: 2094 / 5.87 = 357 GBP1900.
-runningcost=7 # split_rc(7.7165, 1.19) = 7/8 raw/km
-fixed_cost=451 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
+fixed_cost=350 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # general sibling(s) ScammellCrusaderTrailerBulk,ScammellCrusaderTrailerLong,ScammellCrusaderTrailerPiece: 237813/237813 raw
 max_overhaul_cost=237813 # general sibling(s) ScammellCrusaderTrailerBulk,ScammellCrusaderTrailerLong,ScammellCrusaderTrailerPiece: 237813/237813 raw
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer-2
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=8 # split_rc(7.7165, 1.19) = 7/8 raw/km
+max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer-2
 intro_year=1968
 intro_month=8
@@ -224,22 +225,22 @@ air_resistance=398 # 1955/1968 semi-trailer standalone drag: 80 increment -> 398
 copyright=JamesHood
 waytype=road
 freight=Bucher
-payload=40
+payload=24 # 32.52 t articulated limit in 1964-1983 per Hansard and the CM 1971 Crusader 32-ton road test; 24 units on the ScammellCrusaderTrailer family
 speed=84
 weight=5
-axle_load=10
-way_wear_factor=48828
+axle_load=9 # 9 t axle_load on ScammellCrusaderTrailerPiece
+way_wear_factor=32036 # 2 trailer axles at 9 t
 length=6
 cost=720646 # 1969 35 t semi-trailer: 2094 / 5.87 = 357 GBP1900.
-runningcost=7 # split_rc(7.7165, 1.19) = 7/8 raw/km
-fixed_cost=451 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
+fixed_cost=350 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # general sibling(s) ScammellCrusaderTrailerBulk,ScammellCrusaderTrailerLong,ScammellCrusaderTrailerPiece: 237813/237813 raw
 max_overhaul_cost=237813 # general sibling(s) ScammellCrusaderTrailerBulk,ScammellCrusaderTrailerLong,ScammellCrusaderTrailerPiece: 237813/237813 raw
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer-3
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=8 # split_rc(7.7165, 1.19) = 7/8 raw/km
+max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer-3
 intro_year=1968
 intro_month=8
@@ -268,22 +269,22 @@ air_resistance=398 # 1955/1968 semi-trailer standalone drag: 80 increment -> 398
 copyright=JamesHood
 waytype=road
 freight=meat
-payload=40
+payload=46 # 32.52 t articulated limit in 1964-1983 per Hansard and the CM 1971 Crusader 32-ton road test; 46 units on the ScammellCrusaderTrailer family
 speed=84
 weight=5
-axle_load=10
-way_wear_factor=48828
+axle_load=9 # 9 t axle_load on ScammellCrusaderTrailerCool
+way_wear_factor=32036 # 2 trailer axles at 9 t
 length=6
 cost=1441292 # specialist body: 720646 x 2.00 = 1441292 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
-runningcost=7 # split_rc(7.7165, 1.19) = 7/8 raw/km
-fixed_cost=996 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
+fixed_cost=895 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 max_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer-4
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer-4
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=8 # split_rc(7.7165, 1.19) = 7/8 raw/km
+max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer-4
 intro_year=1968
 intro_month=8
@@ -319,15 +320,15 @@ axle_load=9
 way_wear_factor=32036
 length=6
 cost=1153034 # specialist body: 720646 x 1.60 = 1153034 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
-runningcost=14 # split_rc(14.9165, 1.19) = 14/16 raw/km
-fixed_cost=1292 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=12 # split_rc(13.1987, 1.19) = 12/14 raw/km
+fixed_cost=1191 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 max_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer-5
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer-5
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16 # split_rc(14.9165, 1.19) = 14/16 raw/km
+max_running_cost=14 # split_rc(13.1987, 1.19) = 12/14 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer-5
 intro_year=1968
 intro_month=8
@@ -358,22 +359,22 @@ copyright=JamesHood
 waytype=road
 freight=Oel
 mixed_load_prohibition=1
-payload=42
+payload=22 # 32.52 t articulated limit in 1964-1983 per Hansard and the CM 1971 Crusader 32-ton road test; 22 units on the ScammellCrusaderTrailer family
 speed=84
 weight=5
-axle_load=12
-way_wear_factor=101250
+axle_load=9 # 9 t axle_load on ScammellCrusaderTrailerFluid
+way_wear_factor=32036 # 2 trailer axles at 9 t
 length=6
 cost=1441292 # specialist body: 720646 x 2.00 = 1441292 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
-runningcost=7 # split_rc(7.7165, 1.19) = 7/8 raw/km
-fixed_cost=864 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
+fixed_cost=763 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 max_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer-6
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer-6
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=8 # split_rc(7.7165, 1.19) = 7/8 raw/km
+max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer-6
 intro_year=1968
 intro_month=8
@@ -410,15 +411,15 @@ axle_load=9
 way_wear_factor=32036
 length=6
 cost=1333195 # specialist body: 720646 x 1.85 = 1333195 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
-runningcost=10 # split_rc(10.4045, 1.19) = 10/11 raw/km
-fixed_cost=1158 # bulk 35 t, A_gross 30.6192 GBP1900/yr, H 21.4334, target_rc 7.7165 raw/km
+runningcost=8 # split_rc(8.6867, 1.19) = 8/9 raw/km
+fixed_cost=1057 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
 initial_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 max_overhaul_cost=237813 # overhaul equal to the general sibling (237813/237813 raw)
 overhauls_before_max_cost=1 # family recomputation: scammellcrusadertrailer-7
 max_distance_between_overhauls=5782 # family recomputation: scammellcrusadertrailer-7
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11 # split_rc(10.4045, 1.19) = 10/11 raw/km
+max_running_cost=9 # split_rc(8.6867, 1.19) = 8/9 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellcrusadertrailer-7
 intro_year=1968
 intro_month=8

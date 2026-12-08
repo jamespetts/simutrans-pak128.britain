@@ -37,6 +37,8 @@ REGISTER = {
     'cruise_altitude_meters', 'cruise_altitude_feet', 'ground_fuel_km',
     'power', 'speed', 'tractive_effort', 'weight',
     'gear', 'power_output_ratio', 'force_output_ratio',
+    'payload', 'axle_load', 'way_wear_factor', 'comfort',
+    'maximum_comfortable_journey_minutes', 'maximum_tolerable_journey_minutes',
 }
 AVAILABILITY = {'starting_availability', 'minimum_availability'}
 # Facility and object flags that are not balancing values.
@@ -73,8 +75,9 @@ def check_row(row: dict[str, str], legacy: bool, proposal: bool = False,
     errors: list[str] = []
     warnings: list[str] = []
     field = (row.get('field') or '').strip().lower()
+    base_field = re.sub(r'\[\d+\]$', '', field)
     is_staff_field = bool(re.fullmatch(r'staff(?:_hundredths)?\[\d+\]', field))
-    if field not in REGISTER and field not in FLAGS and not is_staff_field:
+    if field not in REGISTER and base_field not in REGISTER and field not in FLAGS and not is_staff_field:
         warnings.append(f'field {field!r} is not in the evidence-standards register')
     if not (row.get('value') or '').strip():
         errors.append('empty value')

@@ -11,8 +11,8 @@ engine_type=steam
 smoke=Steam
 waytype=road
 freight=Bucher
-payload=3
-axle_load=3
+payload=1 # 1 ton rated load from Wikipedia Thornycroft; 1016 kg rated payload
+axle_load=1 # 1.0 t tare + 1.016 t rated load = 2.016 t gross on two axles (1.01 t/axle); the integer-tonne axle_load field takes 1
 power=4
 fuel_per_km=0 # fuel_per_km retired
 range=222 # range: Thornycroft steam van; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive (Thornycroft technical publications and engineering drawings); Grace's Guide Thornycroft pages reproducing period Commercial Motor descriptions; Science Museum Group object records for the 1896 Thornycroft steam van. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
@@ -70,7 +70,7 @@ engine_type=steam
 smoke=Steam
 waytype=road
 freight=meat
-payload=3
+payload=2 # 1 ton rated load from Wikipedia Thornycroft; 1016 kg rated payload
 power=4
 fuel_per_km=0 # fuel_per_km retired
 range=222 # range: Thornycroft steam van; extrapolated; very low confidence; Measured-value route: Route: British Commercial Vehicle Museum archive (Thornycroft technical publications and engineering drawings); Grace's Guide Thornycroft pages reproducing period Commercial Motor descriptions; Science Museum Group object records for the 1896 Thornycroft steam van. | Estimate rung 4; anchor: The Commercial Motor, "Road Test No. 149" (Sentinel S4), 16 June 1933, pp.45-46: a 5 cwt coal bunker Differentiated within the band by the class power/weight; still an estimate.
@@ -79,7 +79,7 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=16
 weight=1.0
-axle_load=3
+axle_load=1 # 1.0 t tare + 1.016 t rated load = 2.016 t gross on two axles (1.01 t/axle); the integer-tonne axle_load field takes 1
 length=3
 cost=756981 # special road bodies 2026-12-07: R1 cost = 605585 x 1.25 = 756981
 runningcost=6 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftSteamVanMail

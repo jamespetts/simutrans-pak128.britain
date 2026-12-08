@@ -11,7 +11,7 @@ fuel_per_kwh=429 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesHood
 waytype=road
 freight=Bucher
-payload=6
+payload=1 # 7 cwt Marina van from Commercial Motor 4 Aug 1972; 356 kg rated payload
 engine_type=petrol
 power=55
 fuel_per_km=0 # fuel_per_km retired
@@ -22,7 +22,7 @@ tractive_effort=5
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=100
 weight=0.9
-axle_load=2
+axle_load=1 # 0.9 t tare + 0.356 t rated payload = 1.256 t gross on two axles (0.63 t/axle); the integer-tonne axle_load field takes 1
 cost=205899
 runningcost=3
 fixed_cost=120
@@ -70,7 +70,7 @@ fuel_per_kwh=429 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesHood
 waytype=road
 freight=meat
-payload=6
+payload=1 # 7 cwt Marina van from Commercial Motor 4 Aug 1972; 356 kg rated payload
 engine_type=petrol
 power=55
 fuel_per_km=0 # fuel_per_km retired
@@ -81,7 +81,7 @@ tractive_effort=5
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=100
 weight=0.9
-axle_load=2
+axle_load=1 # 0.9 t tare + 0.356 t rated payload = 1.256 t gross on two axles (0.63 t/axle); the integer-tonne axle_load field takes 1
 cost=319143 # special road bodies 2026-12-07: R2 cost = 205899 x 1.55 = 319143
 runningcost=3 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
 fixed_cost=614 # special road bodies 2026-12-07: R2 fixed_cost = 614 (add-on 494 raw, not a proportion of purchase price)

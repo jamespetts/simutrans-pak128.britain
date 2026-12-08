@@ -39,6 +39,8 @@ max_loading_time=50
 # These are 6'5 rather than 6'6 between compartments in the thirds as the 48ft versions were.
 comfort[0]=0
 comfort[1]=131
+maximum_comfortable_journey_minutes[1]=182 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=581 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
 
@@ -226,8 +228,12 @@ max_loading_time=50
 # These are 6'5 rather than 6'6 between compartments in the thirds as the 48ft versions were.
 comfort[0]=0
 comfort[1]=131
+maximum_comfortable_journey_minutes[1]=182 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=581 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
+maximum_comfortable_journey_minutes[3]=255 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[3]=816 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Next][0]=LNWR-45ft-cor-full-brake
 Constraint[Next][1]=LNWR-42ft-cor
@@ -415,6 +421,8 @@ comfort[0]=0
 comfort[1]=131
 comfort[2]=0
 comfort[3]=145
+maximum_comfortable_journey_minutes[3]=255 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[3]=816 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Next][0]=LNWR-45ft-cor-full-brake
 Constraint[Next][1]=LNWR-42ft-cor
@@ -600,6 +608,8 @@ max_loading_time=50
 # These are 6'5 rather than 6'6 between compartments in the thirds as the 48ft versions were.
 comfort[0]=0
 comfort[1]=131
+maximum_comfortable_journey_minutes[1]=182 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=581 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
 
@@ -725,6 +735,8 @@ max_loading_time=50
 # These are 6'5 rather than 6'6 between compartments in the thirds as the 48ft versions were.
 comfort[0]=0
 comfort[1]=131
+maximum_comfortable_journey_minutes[1]=182 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=581 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
 
@@ -849,8 +861,12 @@ max_loading_time=50
 
 comfort[0]=0
 comfort[1]=131
+maximum_comfortable_journey_minutes[1]=182 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=581 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
+maximum_comfortable_journey_minutes[3]=255 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[3]=816 # comfort pass 2026-12-08: R5 intercity rail
 catering_level=3
 
 Constraint[Next][0]=LNWR-45ft-cor-full-brake
@@ -974,8 +990,12 @@ min_loading_time=20
 max_loading_time=50
 comfort[0]=0
 comfort[1]=131
+maximum_comfortable_journey_minutes[1]=182 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=581 # comfort pass 2026-12-08: R5 intercity rail
 comfort[2]=0
 comfort[3]=145
+maximum_comfortable_journey_minutes[3]=255 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[3]=816 # comfort pass 2026-12-08: R5 intercity rail
 catering_level=3
 
 Constraint[Prev][0]=LNWR-45ft-cor-full-brake
@@ -1097,6 +1117,8 @@ min_loading_time=25
 max_loading_time=180
 comfort[0]=0
 comfort[1]=125
+maximum_comfortable_journey_minutes[1]=150 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=480 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Next][0]=LNWR-45ft-cor-full-brake
 Constraint[Next][1]=LNWR-42ft-cor
@@ -1280,6 +1302,8 @@ min_loading_time=25
 max_loading_time=180
 comfort[0]=0
 comfort[1]=125
+maximum_comfortable_journey_minutes[1]=150 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=480 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Next][0]=LNWR-45ft-cor-full-brake
 Constraint[Next][1]=LNWR-42ft-cor
@@ -1401,6 +1425,8 @@ min_loading_time=25
 max_loading_time=180
 comfort[0]=0
 comfort[1]=125
+maximum_comfortable_journey_minutes[1]=150 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=480 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Prev][0]=LNWR-45ft-cor-full-brake
 Constraint[Prev][1]=LNWR-42ft-cor

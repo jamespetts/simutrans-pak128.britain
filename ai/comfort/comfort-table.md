@@ -499,17 +499,16 @@ run out.
 
 ## Player vehicles
 
-Not yet populated. The method, the old 0–255 rating and the migration plan are in
-[player vehicles](player-vehicles.md). The table will carry, per vehicle and accommodation
-class: comfortable time, target tolerable time, intro, retire and the reason.
+All 2,130 live player-owned passenger vehicles (2,469 passenger-carrying classes across `air/`,
+`boats/`, `bus/`, `london-underground/`, `maglev/`, `narrowgauge/`, `trains/` and `trams/`) carry
+explicit `maximum_comfortable_journey_minutes` and `maximum_tolerable_journey_minutes` keys.
 
-| Vehicle | Class | Comfortable | Tolerable (target) | Intro | Retire | Note |
-| --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — | to be generated |
+- Method, category table (`B1`–`M1`) and spot checks: [player vehicles](player-vehicles.md).
+- Machine-readable register of all 2,469 passenger-carrying classes (4,938 journey-time rows plus
+  3 comfort-point data fixes): [player-comfort-targets-2026-12-08.csv](player-comfort-targets-2026-12-08.csv).
+- Deterministic generator: [build_player_comfort_targets_2026-12-08.py](build_player_comfort_targets_2026-12-08.py).
 
 ## Open questions
 
-- Should the register be generated automatically from the `.dat` files at each review, or
-  maintained by hand after the initial generation?
-- Should player vehicles be listed per vehicle or per accommodation class? A Mk 1 coach with
-  first and third class needs two rows.
+- Should the private-car table above be regenerated automatically from `New/citycars/` to include
+  the 36 models added on 2026-11-22/23?

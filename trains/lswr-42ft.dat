@@ -40,6 +40,8 @@ max_loading_time=30
 
 comfort[0]=0
 comfort[1]=77
+maximum_comfortable_journey_minutes[1]=92 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=210 # comfort pass 2026-12-08: R3 commuter rail
 comfort[2]=78
 comfort[3]=84
 
@@ -166,6 +168,8 @@ max_loading_time=30
 
 comfort[0]=0
 comfort[1]=77
+maximum_comfortable_journey_minutes[1]=92 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=210 # comfort pass 2026-12-08: R3 commuter rail
 comfort[2]=78
 comfort[3]=84
 
@@ -291,6 +295,8 @@ max_loading_time=30
 
 comfort[0]=0
 comfort[1]=77
+maximum_comfortable_journey_minutes[1]=92 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=210 # comfort pass 2026-12-08: R3 commuter rail
 comfort[2]=78
 comfort[3]=84
 
@@ -463,6 +469,8 @@ comfort[0]=0
 comfort[1]=77
 comfort[2]=78
 comfort[3]=84
+maximum_comfortable_journey_minutes[3]=101 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=252 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -632,8 +640,14 @@ max_loading_time=30
 comfort[0]=0
 # Third class extra cramped as first class accommodated in 7 compartment carriage
 comfort[1]=74
+maximum_comfortable_journey_minutes[1]=89 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=222 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=78
+maximum_comfortable_journey_minutes[2]=94 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[2]=234 # comfort pass 2026-12-08: R4 regional rail
 comfort[3]=84
+maximum_comfortable_journey_minutes[3]=101 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=252 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted

@@ -108,7 +108,7 @@ def parse(path):
         if OBJ.match(text):
             if cur:
                 yield cur
-            cur = {"_file": os.path.relpath(path, ROOT).replace("\\", "/"), "_vals": {}}
+            cur = {"_file": os.path.relpath(path, ROOT).replace("\\", "/"), "_vals": {}, "_indexed": {}}
             continue
         m = KEY.match(text)
         if m and cur is not None:
@@ -119,6 +119,13 @@ def parse(path):
                 cur["_vals"].setdefault("constraint_next", []).append(val)
             else:
                 cur["_vals"].setdefault(key_name, []).append(val)
+                if key_name in ("payload", "comfort",
+                                "maximum_comfortable_journey_minutes",
+                                "maximum_tolerable_journey_minutes",
+                                "maximum_comfortable_journey_tenths",
+                                "maximum_tolerable_journey_tenths"):
+                    idx = int(sub1) if sub1.isdigit() else 0
+                    cur["_indexed"].setdefault(key_name, {})[idx] = val
     if cur:
         yield cur
 
@@ -152,7 +159,10 @@ def check_registry():
     required = {"gear", "power", "tractive_effort", "speed", "weight",
                 "fuel_per_kwh", "fuel_per_km", "aux_fuel_per_hour", "range",
                 "air_resistance", "water_resistance", "rolling_resistance",
-                "fuel_model", "fuel_density", "regen_braking_percent"}
+                "fuel_model", "fuel_density", "regen_braking_percent",
+                "payload", "axle_load", "way_wear_factor", "comfort",
+                "maximum_comfortable_journey_minutes",
+                "maximum_tolerable_journey_minutes"}
     missing = required - fields
     if missing:
         ERRORS.append("field-registry.csv missing: %s" % sorted(missing))
@@ -352,6 +362,55 @@ def main():
                 if own_payload == 0 and cnext and (frw is None or frw <= 0):
                     add_error(o, "%s: %s zero-payload hull+holds vessel omits fuel_ref_weight (must declare whole-vessel laden displacement)"
                                   % (o["_file"], name))
+            # Issue #179 follow-up Gate 2 invariants:
+            # 1) Modern road vehicles (intro_year >= 1954) must not exceed 12 t single-axle load (UK legal max <= 11.5 t).
+            axl = num(one(o, "axle_load"))
+            if wt == "road" and iy is not None and iy >= 1954 and axl is not None and axl > 12:
+                add_error(o, "%s: %s modern road axle_load=%g exceeds 12 t default road limit"
+                              % (o["_file"], name, axl))
+            # 2) Cargo aircraft piece/cooled implied mass must not exceed 1.25 x fuel_ref_weight.
+            fr = (one(o, "freight", "") or "").lower()
+            if wt == "air" and fr in ("bucher", "meat", "fish", "vegetables", "fruit") and frw and frw > 0:
+                unit_kg = {"bucher": 810, "meat": 410, "fish": 410, "vegetables": 700, "fruit": 730}[fr]
+                own_pay = sum(num(v) or 0.0 for v in vals(o, "payload"))
+                cargo_t = own_pay * unit_kg / 1000.0
+                if cargo_t > 0.55 * frw:
+                    add_error(o, "%s: %s cargo aircraft implied load %.1f t exceeds 0.55 x fuel_ref_weight %.0f t"
+                                  % (o["_file"], name, cargo_t, frw))
+            # 3) Explicit comfort journey-time bounds (uint16 tenths <= 6553 min; comfortable <= tolerable)
+            #    and passenger comfort monotonicity across classes.
+            idx_map = o.get("_indexed", {})
+            pay_by_c = {k: num(v) or 0.0 for k, v in idx_map.get("payload", {}).items()}
+            comf_by_c = {k: num(v) or 0.0 for k, v in idx_map.get("comfort", {}).items()}
+            mc_by_c = {k: num(v) for k, v in idx_map.get("maximum_comfortable_journey_minutes", {}).items()}
+            mt_by_c = {k: num(v) for k, v in idx_map.get("maximum_tolerable_journey_minutes", {}).items()}
+            for c_idx in sorted(set(mc_by_c) | set(mt_by_c)):
+                mc_v = mc_by_c.get(c_idx)
+                mt_v = mt_by_c.get(c_idx)
+                if mc_v is not None and not (1 <= mc_v <= 6553):
+                    add_error(o, "%s: %s class %d maximum_comfortable_journey_minutes=%g outside 1-6553"
+                                  % (o["_file"], name, c_idx, mc_v))
+                if mt_v is not None and not (1 <= mt_v <= 6553):
+                    add_error(o, "%s: %s class %d maximum_tolerable_journey_minutes=%g outside 1-6553"
+                                  % (o["_file"], name, c_idx, mt_v))
+                if mc_v is not None and mt_v is not None and mc_v > mt_v:
+                    add_error(o, "%s: %s class %d comfortable=%g > tolerable=%g (unsigned wrap hazard)"
+                                  % (o["_file"], name, c_idx, mc_v, mt_v))
+            if fr == "passagiere":
+                active_c = sorted(k for k, p in pay_by_c.items() if p > 0)
+                for a, b in zip(active_c, active_c[1:]):
+                    ca, cb = comf_by_c.get(a, 0.0), comf_by_c.get(b, 0.0)
+                    if ca > 0 and cb > 0 and ca > cb:
+                        add_error(o, "%s: %s passenger comfort inversion class %d (%g) > class %d (%g)"
+                                      % (o["_file"], name, a, ca, b, cb))
+                    mca, mcb = mc_by_c.get(a), mc_by_c.get(b)
+                    if mca is not None and mcb is not None and mca > mcb:
+                        add_error(o, "%s: %s comfortable minutes inversion class %d (%g) > class %d (%g)"
+                                      % (o["_file"], name, a, mca, b, mcb))
+                    mta, mtb = mt_by_c.get(a), mt_by_c.get(b)
+                    if mta is not None and mtb is not None and mta > mtb:
+                        add_error(o, "%s: %s tolerable minutes inversion class %d (%g) > class %d (%g)"
+                                      % (o["_file"], name, a, mta, b, mtb))
     print("objects by waytype:", dict(COUNTS))
     print("live errors:", len(ERRORS))
     print("dormant errors (folder not in Makefile):", len(DORMANT_ERRORS))

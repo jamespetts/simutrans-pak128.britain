@@ -39,6 +39,8 @@ max_loading_time=47
 
 comfort[0]=0
 comfort[1]=100
+maximum_comfortable_journey_minutes[1]=120 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=300 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=111
 
@@ -266,8 +268,12 @@ max_loading_time=47
 # so comfort as non-lavatory carriages
 comfort[0]=0
 comfort[1]=89
+maximum_comfortable_journey_minutes[1]=107 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=267 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=111
+maximum_comfortable_journey_minutes[3]=133 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=333 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -488,6 +494,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=100
+maximum_comfortable_journey_minutes[1]=120 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=300 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -627,6 +635,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=100
+maximum_comfortable_journey_minutes[1]=120 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=300 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=4-wheel-1870s-fitted
 Constraint[Prev][1]=4-wheel-1870s-brake-fitted
@@ -766,6 +776,8 @@ max_loading_time=47
 # These were unusually comfortable suburban carriages
 comfort[0]=0
 comfort[1]=81
+maximum_comfortable_journey_minutes[1]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=243 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -907,6 +919,8 @@ max_loading_time=47
 # These were unusually comfortable suburban carriages
 comfort[0]=0
 comfort[1]=81
+maximum_comfortable_journey_minutes[1]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=243 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=4-wheel-1870s-fitted
 Constraint[Prev][1]=4-wheel-1870s-brake-fitted
@@ -1048,8 +1062,12 @@ max_loading_time=47
 # These were unusually comfortable suburban carriages
 comfort[0]=0
 comfort[1]=81
+maximum_comfortable_journey_minutes[1]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=243 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=90
+maximum_comfortable_journey_minutes[3]=108 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=270 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -1192,8 +1210,12 @@ max_loading_time=47
 # These were unusually comfortable suburban carriages
 comfort[0]=0
 comfort[1]=81
+maximum_comfortable_journey_minutes[1]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=243 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=90
+maximum_comfortable_journey_minutes[3]=108 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=270 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=4-wheel-1870s-fitted
 Constraint[Prev][1]=4-wheel-1870s-brake-fitted
@@ -1332,6 +1354,8 @@ max_loading_time=47
 # These were unusually comfortable suburban carriages
 comfort[0]=0
 comfort[1]=81
+maximum_comfortable_journey_minutes[1]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=243 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted

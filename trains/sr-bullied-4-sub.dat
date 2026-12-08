@@ -50,6 +50,8 @@ min_loading_time=10
 max_loading_time=40
 comfort[0]=0
 comfort[1]=70
+maximum_comfortable_journey_minutes[1]=84 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=193 # comfort pass 2026-12-08: R3 commuter rail
 way_constraint_permissive[0]=0
 
 Constraint[Prev][0]=SR-3SUB(rear)
@@ -167,6 +169,8 @@ min_loading_time=10
 max_loading_time=40
 comfort[0]=0
 comfort[1]=70
+maximum_comfortable_journey_minutes[1]=84 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=193 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Prev][0]=SR-4SUB(centre2)
 
@@ -280,6 +284,8 @@ min_loading_time=10
 max_loading_time=40
 comfort[0]=0
 comfort[1]=70
+maximum_comfortable_journey_minutes[1]=84 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=193 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Prev][0]=SR-4SUB(front)
 
@@ -375,6 +381,8 @@ min_loading_time=10
 max_loading_time=40
 comfort[0]=0
 comfort[1]=70
+maximum_comfortable_journey_minutes[1]=84 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=193 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Next][0]=SR-4SUB(rear)
 Constraint[Next][1]=SR-3SUB(rear)

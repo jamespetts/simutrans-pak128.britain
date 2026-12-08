@@ -49,6 +49,8 @@ min_loading_time=20
 max_loading_time=70
 comfort[0]=0
 comfort[1]=135
+maximum_comfortable_journey_minutes[1]=203 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=648 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Prev][0]=SR-3SUB(rear)
 Constraint[Prev][1]=LSWR-EMU(rear)
@@ -175,6 +177,8 @@ min_loading_time=20
 max_loading_time=70
 comfort[0]=0
 comfort[1]=129
+maximum_comfortable_journey_minutes[1]=171 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=428 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=152
 
@@ -283,6 +287,8 @@ min_loading_time=20
 max_loading_time=70
 comfort[0]=0
 comfort[1]=129
+maximum_comfortable_journey_minutes[1]=171 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=428 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=152
 catering_level=4
@@ -394,6 +400,8 @@ min_loading_time=20
 max_loading_time=70
 comfort[0]=0
 comfort[1]=120
+maximum_comfortable_journey_minutes[1]=144 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=360 # comfort pass 2026-12-08: R4 regional rail
 catering_level=3
 
 Constraint[Prev][0]=SR-404[COR]Front
@@ -501,8 +509,12 @@ min_loading_time=20
 max_loading_time=70
 comfort[0]=0
 comfort[1]=129
+maximum_comfortable_journey_minutes[1]=171 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[1]=428 # comfort pass 2026-12-08: R4 regional rail
 comfort[2]=0
 comfort[3]=152
+maximum_comfortable_journey_minutes[3]=292 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=480 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=SR-404[COR]Middle1
 Constraint[Prev][1]=SR-404[COR]Middle-Res
@@ -616,6 +628,8 @@ min_loading_time=20
 max_loading_time=70
 comfort[0]=0
 comfort[1]=135
+maximum_comfortable_journey_minutes[1]=203 # comfort pass 2026-12-08: R5 intercity rail
+maximum_tolerable_journey_minutes[1]=648 # comfort pass 2026-12-08: R5 intercity rail
 
 Constraint[Prev][0]=SR-404[COR]Middle2
 

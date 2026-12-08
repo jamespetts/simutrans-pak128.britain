@@ -40,6 +40,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=73
+maximum_comfortable_journey_minutes[1]=88 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=201 # comfort pass 2026-12-08: R3 commuter rail
 comfort[2]=76
 comfort[3]=81
 
@@ -206,6 +208,8 @@ max_loading_time=47
 comfort[0]=0
 comfort[1]=73
 comfort[2]=76
+maximum_comfortable_journey_minutes[2]=91 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[2]=210 # comfort pass 2026-12-08: R3 commuter rail
 comfort[3]=81
 
 Constraint[Prev][0]=LBSCR-4Wheel-Brake-front-fitted
@@ -372,7 +376,11 @@ max_loading_time=47
 comfort[0]=0
 comfort[1]=73
 comfort[2]=76
+maximum_comfortable_journey_minutes[2]=91 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[2]=228 # comfort pass 2026-12-08: R4 regional rail
 comfort[3]=81
+maximum_comfortable_journey_minutes[3]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=243 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=LBSCR-4Wheel-Brake-front-fitted
 Constraint[Prev][1]=LBSCR-4Wheel-First-fitted
@@ -538,6 +546,8 @@ comfort[0]=0
 comfort[1]=73
 comfort[2]=76
 comfort[3]=81
+maximum_comfortable_journey_minutes[3]=97 # comfort pass 2026-12-08: R4 regional rail
+maximum_tolerable_journey_minutes[3]=243 # comfort pass 2026-12-08: R4 regional rail
 
 Constraint[Prev][0]=LBSCR-4Wheel-Brake-front-fitted
 Constraint[Prev][1]=LBSCR-4Wheel-First-fitted
@@ -700,6 +710,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=73
+maximum_comfortable_journey_minutes[1]=88 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=201 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Next][0]=LBSCR-4Wheel-Brake-rear-fitted
 Constraint[Next][1]=LBSCR-4Wheel-First-fitted
@@ -824,6 +836,8 @@ min_loading_time=17
 max_loading_time=47
 comfort[0]=0
 comfort[1]=73
+maximum_comfortable_journey_minutes[1]=88 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=201 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Prev][0]=LBSCR-4Wheel-Brake-front-fitted
 Constraint[Prev][1]=LBSCR-4Wheel-First-fitted

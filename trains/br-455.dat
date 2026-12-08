@@ -47,6 +47,8 @@ min_loading_time=15
 max_loading_time=50
 comfort[0]=0
 comfort[1]=57
+maximum_comfortable_journey_minutes[1]=68 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=157 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Prev][0]=BR-456-DTSO
 Constraint[Prev][1]=BR-455-Driving-Rear
@@ -152,6 +154,8 @@ min_loading_time=15
 max_loading_time=50
 comfort[0]=0
 comfort[1]=57
+maximum_comfortable_journey_minutes[1]=68 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=157 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Next][0]=BR-455-Trailer
 Constraint[Next][1]=BR-507(centre2)
@@ -249,6 +253,8 @@ min_loading_time=15
 max_loading_time=50
 comfort[0]=0
 comfort[1]=57
+maximum_comfortable_journey_minutes[1]=68 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=157 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Prev][0]=BR-455-Motor
 
@@ -348,6 +354,8 @@ min_loading_time=15
 max_loading_time=50
 comfort[0]=0
 comfort[1]=57
+maximum_comfortable_journey_minutes[1]=68 # comfort pass 2026-12-08: R3 commuter rail
+maximum_tolerable_journey_minutes[1]=157 # comfort pass 2026-12-08: R3 commuter rail
 
 Constraint[Next][0]=BR-456-DMSO
 Constraint[Next][1]=BR-455-Driving-Front

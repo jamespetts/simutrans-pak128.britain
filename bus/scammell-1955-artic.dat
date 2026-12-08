@@ -126,22 +126,22 @@ copyright=JamesHood
 waytype=road
 freight=Kohle
 mixed_load_prohibition=1
-payload=20
+payload=15 # pre-1964 24 t four-axle articulated limit from the statutory C&U table; 15 units on the Scammell1955Trailer family
 speed=79
 weight=5
-axle_load=10
-way_wear_factor=48828
+axle_load=8 # 8 t axle_load on Scammell1955TrailerBulk
+way_wear_factor=20000 # 2 trailer axles at 8 t
 length=5
 cost=696423 # 1964 20 t semi-trailer: 1695 / 4.91 = 345 GBP1900.
-runningcost=5 # split_rc(5.7609, 1.19) = 5/6 raw/km
-fixed_cost=336 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
+fixed_cost=296 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
 max_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=6 # split_rc(5.7609, 1.19) = 5/6 raw/km
+max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer
 intro_year=1955
 intro_month=2
@@ -220,22 +220,22 @@ air_resistance=398 # 1955/1968 semi-trailer standalone drag: 80 increment -> 398
 copyright=JamesHood
 waytype=road
 freight=Bretter
-payload=20
+payload=15 # pre-1964 24 t four-axle articulated limit from the statutory C&U table; 15 units on the Scammell1955Trailer family
 speed=79
 weight=5
-axle_load=10
-way_wear_factor=48828
+axle_load=8 # 8 t axle_load on Scammell1955TrailerLong
+way_wear_factor=20000 # 2 trailer axles at 8 t
 length=5
 cost=696423 # 1964 20 t semi-trailer: 1695 / 4.91 = 345 GBP1900.
-runningcost=5 # split_rc(5.7609, 1.19) = 5/6 raw/km
-fixed_cost=336 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
+fixed_cost=296 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
 max_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=6 # split_rc(5.7609, 1.19) = 5/6 raw/km
+max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer
 intro_year=1955
 intro_month=2
@@ -285,22 +285,22 @@ air_resistance=398 # 1955/1968 semi-trailer standalone drag: 80 increment -> 398
 copyright=JamesHood
 waytype=road
 freight=Bucher
-payload=28
+payload=18 # pre-1964 24 t four-axle articulated limit from the statutory C&U table; 18 units on the Scammell1955Trailer family
 speed=79
 weight=5
 axle_load=7
 way_wear_factor=11724
 length=5
 cost=696423 # 1964 20 t semi-trailer: 1695 / 4.91 = 345 GBP1900.
-runningcost=5 # split_rc(5.7609, 1.19) = 5/6 raw/km
-fixed_cost=336 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
+fixed_cost=296 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
 max_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=6 # split_rc(5.7609, 1.19) = 5/6 raw/km
+max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer
 intro_year=1955
 intro_month=2
@@ -331,22 +331,22 @@ air_resistance=398 # 1955/1968 semi-trailer standalone drag: 80 increment -> 398
 copyright=JamesHood
 waytype=road
 freight=meat
-payload=28
+payload=34 # pre-1964 24 t four-axle articulated limit from the statutory C&U table; 34 units on the Scammell1955Trailer family
 speed=79
 weight=5
 axle_load=7
 way_wear_factor=11724
 length=5
 cost=1392846 # specialist body: 696423 x 2.00 = 1392846 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
-runningcost=5 # split_rc(5.7609, 1.19) = 5/6 raw/km
-fixed_cost=881 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
+fixed_cost=841 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-2
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=6 # split_rc(5.7609, 1.19) = 5/6 raw/km
+max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer-2
 intro_year=1955
 intro_month=2
@@ -383,15 +383,15 @@ axle_load=7
 way_wear_factor=11724
 length=5
 cost=1114277 # specialist body: 696423 x 1.60 = 1114277 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
-runningcost=12 # split_rc(12.9609, 1.19) = 12/14 raw/km
-fixed_cost=1177 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=11 # split_rc(12.2614, 1.19) = 11/13 raw/km
+fixed_cost=1137 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-3
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=14 # split_rc(12.9609, 1.19) = 12/14 raw/km
+max_running_cost=13 # split_rc(12.2614, 1.19) = 11/13 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer-3
 intro_year=1955
 intro_month=2
@@ -424,22 +424,22 @@ copyright=JamesHood
 waytype=road
 freight=Oel
 mixed_load_prohibition=1
-payload=26
+payload=16 # pre-1964 24 t four-axle articulated limit from the statutory C&U table; 16 units on the Scammell1955Trailer family
 speed=79
 weight=5
-axle_load=10
-way_wear_factor=48828
+axle_load=8 # 8 t axle_load on Scammell1955TrailerFluid
+way_wear_factor=20000 # 2 trailer axles at 8 t
 length=5
 cost=1392846 # specialist body: 696423 x 2.00 = 1392846 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
-runningcost=5 # split_rc(5.7609, 1.19) = 5/6 raw/km
-fixed_cost=749 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
+fixed_cost=709 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-4
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-4
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=6 # split_rc(5.7609, 1.19) = 5/6 raw/km
+max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer-4
 intro_year=1955
 intro_month=2
@@ -476,15 +476,15 @@ axle_load=6
 way_wear_factor=6328
 length=5
 cost=1288383 # specialist body: 696423 x 1.85 = 1288383 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
-runningcost=8 # split_rc(8.4489, 1.19) = 8/9 raw/km
-fixed_cost=1043 # bulk 20 t, A_gross 22.8593 GBP1900/yr, H 16.0015, target_rc 5.7609 raw/km
+runningcost=7 # split_rc(7.7494, 1.19) = 7/8 raw/km
+fixed_cost=1003 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
 initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
 overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-5
 max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-5
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=9 # split_rc(8.4489, 1.19) = 8/9 raw/km
+max_running_cost=8 # split_rc(7.7494, 1.19) = 7/8 raw/km
 overhaul_month_tenths=5 # family recomputation: scammell1955trailer-5
 intro_year=1955
 intro_month=2

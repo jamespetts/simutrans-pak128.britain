@@ -19,9 +19,9 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=35
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=86
-weight=18
-axle_load=12
-way_wear_factor=202500
+weight=9.6 # 9.6 t measured/derived complete tare for LeylandT45Constructor
+axle_load=8 # four-axle rigid at 8 t per axle
+way_wear_factor=40000 # four-axle rigid at a legal 8 t axle_load
 length=5
 cost=1572502
 runningcost=18
@@ -36,7 +36,7 @@ max_running_cost=20
 overhaul_month_tenths=5
 freight=Kohle
 mixed_load_prohibition=1
-payload=30
+payload=20 # statutory GVW less 9.6 t tare -> 20 units
 
 Constraint[Prev][0]=none
 
@@ -130,9 +130,9 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=35
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=86
-weight=18
-axle_load=12
-way_wear_factor=202500
+weight=9.6 # 9.6 t measured/derived complete tare for LeylandT45Constructor
+axle_load=8 # four-axle rigid at 8 t per axle
+way_wear_factor=40000 # four-axle rigid at a legal 8 t axle_load
 length=5
 cost=1572502
 runningcost=18
@@ -146,7 +146,7 @@ minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on 
 max_running_cost=20
 overhaul_month_tenths=5
 freight=Bretter
-payload=30
+payload=20 # statutory GVW less 9.6 t tare -> 20 units
 
 Constraint[Prev][0]=none
 
@@ -212,9 +212,9 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=35
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=86
-weight=18
-axle_load=12
-way_wear_factor=202500
+weight=9.6 # 9.6 t measured/derived complete tare for LeylandT45Constructor
+axle_load=8 # four-axle rigid at 8 t per axle
+way_wear_factor=40000 # four-axle rigid at a legal 8 t axle_load
 length=5
 cost=1965628 # special road bodies 2026-12-07: T3 cost = 1572502 x 1.25 = 1965628
 runningcost=18
@@ -229,7 +229,7 @@ max_running_cost=20
 overhaul_month_tenths=5
 freight=Oel
 mixed_load_prohibition=1
-payload=32
+payload=24 # statutory GVW less 9.6 t tare -> 24 units
 
 Constraint[Prev][0]=none
 
