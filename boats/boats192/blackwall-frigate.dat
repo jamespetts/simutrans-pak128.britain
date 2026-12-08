@@ -1,6 +1,7 @@
 obj=vehicle
 name=BlackwallFrigateHull
-water_resistance=9322
+fuel_ref_weight=1199 # whole-vessel laden displacement (300 t hull + 899 t holds); Option-A vessel-grouped water drag reference
+water_resistance=1 # three-term hull model at laden 1199 t and 16 km/h: below 0.002*m*g linear residual -> 1
 copyright=James
 waytype=water
 engine_type=sail

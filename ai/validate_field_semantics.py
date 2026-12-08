@@ -22,7 +22,7 @@ ROOT = os.path.dirname(NEW)
 REGISTRY = os.path.join(NEW, "field-registry.csv")
 PHYSICAL = os.path.join(NEW, "physical-register.csv")
 OBJ = re.compile(r"^\s*obj\s*=\s*vehicle\s*$", re.I)
-KEY = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)(?:\[(\d+)\])?\s*=\s*(.*?)\s*$")
+KEY = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)(?:\[([^\]]+)\])?(?:\[(\d+)\])?\s*=\s*(.*?)\s*$")
 
 MODE_KEYS = ["engine_type", "power", "tractive_effort", "gear", "power_output_ratio",
              "force_output_ratio", "speed", "range", "fuel_per_kwh", "fuel_per_km",
@@ -112,7 +112,13 @@ def parse(path):
             continue
         m = KEY.match(text)
         if m and cur is not None:
-            cur["_vals"].setdefault(m.group(1).lower(), []).append(clean(m.group(3)))
+            key_name = m.group(1).lower()
+            sub1 = (m.group(2) or "").lower()
+            val = clean(m.group(4))
+            if key_name == "constraint" and sub1 == "next":
+                cur["_vals"].setdefault("constraint_next", []).append(val)
+            else:
+                cur["_vals"].setdefault(key_name, []).append(val)
     if cur:
         yield cur
 
@@ -335,6 +341,17 @@ def main():
             frw = num(one(o, "fuel_ref_weight"))
             if frw is not None and frw > 1000000:
                 add_error(o, "%s: %s fuel_ref_weight=%g outside plausible range" % (o["_file"], name, frw))
+            # Vessel-grouped displacement scaling (convoy.cc Option-A water physics):
+            # a zero-payload displacement hull that couples to cargo holds must declare
+            # fuel_ref_weight equal to the whole vessel's laden displacement; omitting it
+            # falls back to bare hull tare (get_max_loading_weight() / 1000).
+            if wt == "water" and wr and wr > 0 and fm in (None, 0, 2):
+                payloads = [num(v) or 0.0 for v in vals(o, "payload")]
+                own_payload = sum(payloads)
+                cnext = [v for v in vals(o, "constraint_next") if v.lower() not in ("none", "any", "")]
+                if own_payload == 0 and cnext and (frw is None or frw <= 0):
+                    add_error(o, "%s: %s zero-payload hull+holds vessel omits fuel_ref_weight (must declare whole-vessel laden displacement)"
+                                  % (o["_file"], name))
     print("objects by waytype:", dict(COUNTS))
     print("live errors:", len(ERRORS))
     print("dormant errors (folder not in Makefile):", len(DORMANT_ERRORS))

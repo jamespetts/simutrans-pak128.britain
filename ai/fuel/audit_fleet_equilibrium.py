@@ -238,18 +238,48 @@ def solve_consist(consist: list[dict], loaded: bool, gw: dict[str, float], mode:
     cf_all = 0.0
     has_wr = False
 
+    # Option-A vessel-grouped displacement scaling (convoy.cc::adverse_summary_t):
+    # a displacement hull with water_resistance > 0 and reference mass > 0
+    # scales its coefficient by (vessel_mass / fuel_ref_weight)^(2/3), where
+    # vessel_mass sums the hull plus trailing vehicles up to the next hull.
+    pending_open = False
+    pending_water = 0.0
+    pending_ref = 0.0
+    pending_mass = 0.0
+
+    def close_pending_hull() -> None:
+        nonlocal pending_open, pending_mass, cf_all
+        if pending_open:
+            cf_all += pending_water * ((pending_mass / pending_ref) ** (2.0 / 3.0))
+            pending_open = False
+            pending_mass = 0.0
+
     for i, v in enumerate(consist):
         m = vehicle_mass_kg(v, loaded, gw)
         mass_sum += m
         fr_num += get_rolling_resistance(v) * m
-        d = active_drag(v, m, gw)
-        cf_all += d
-        if (gnum(v, "water_resistance", 0.0) or 0.0) > 0:
+        wr = (gnum(v, "water_resistance", 0.0) or 0.0) / 100.0
+        fm = fuel_model_of(v)
+        frw = gnum(v, "fuel_ref_weight", 0.0) or 0.0
+        ref_kg = frw * 1000.0 if frw > 0 else vehicle_mass_kg(v, True, gw)
+        if wr > 0:
             has_wr = True
+        if fm == 2 and wr > 0 and ref_kg > 0:
+            if pending_open:
+                close_pending_hull()
+            pending_open = True
+            pending_water = wr
+            pending_ref = ref_kg
+            d = active_drag(v, m, gw)
+        else:
+            d = active_drag(v, m, gw)
+            cf_all += d
+        pending_mass += m
         if i == 0:
             cf_lead = d
         else:
             cf_trail += d
+    close_pending_hull()
 
     if wt == "water":
         cf = cf_all if has_wr else cf_lead
@@ -332,6 +362,13 @@ COUPLED_TESTS = [
     ("SeineNetterDiesel solo", ["SeineNetterDiesel"], 0.95),
     ("SSGreatEastern + SSGreatEasternAddMail", ["SSGreatEastern", "SSGreatEasternAddMail"], 0.95),
     ("ClipperHull + 3 holds", ["ClipperHull", "ClipperAddBulk", "ClipperAddPiece", "ClipperAddMail"], 0.95),
+    ("BlackwallFrigateHull + Bulk hold", ["BlackwallFrigateHull", "BlackwallFrigateAddBulk"], 0.95),
+    ("BrigHull + Bulk hold", ["BrigHull", "BrigAddBulk"], 0.95),
+    ("SchoonerHull + Bulk hold", ["SchoonerHull", "SchoonerAddBulk"], 0.95),
+    ("EastIndiamanHull + Bulk hold", ["EastIndiamanHull", "EastIndiamanAddBulk"], 0.95),
+    ("WindjammerHull + Bulk hold", ["WindjammerHull", "WindjammerAddBulk"], 0.95),
+    ("BTCLordWarden + Mail hold", ["BTCLordWarden", "BTCLordWardenAddMail"], 0.95),
+    ("SealinkHorsa + Piece hold", ["SealinkHorsa", "SealinkHorsaAddPiece"], 0.95),
     ("RMU-aerocab + 2x RMUbox + rear", ["RMU-aerocab(front)", "RMUbox(piece)", "RMUbox(piece)", "RMU-aerocab(rear)"], 0.95),
     ("GWR-Gloucester-Railcar solo", ["GWR-Gloucester-Railcar"], 0.94),
     ("gwr-swindon-railcar solo", ["gwr-swindon-railcar"], 0.95),

@@ -1,6 +1,7 @@
 obj=vehicle
 name=ClipperHull
-water_resistance=24086
+fuel_ref_weight=792 # whole-vessel laden displacement (300 t hull + 492 t holds); Option-A vessel-grouped water drag reference
+water_resistance=21711 # three-term hull model at laden 792 t and 20 km/h -> 21711 hundredths
 copyright=James
 waytype=water
 engine_type=sail

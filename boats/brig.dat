@@ -1,6 +1,7 @@
 obj=vehicle
 name=BrigHull
-water_resistance=9465
+fuel_ref_weight=325 # whole-vessel laden displacement (80 t hull + 245 t holds); Option-A vessel-grouped water drag reference
+water_resistance=3638 # three-term hull model at laden 325 t and 15 km/h -> 3638 hundredths
 copyright=Druid/James
 waytype=water
 engine_type=sail

@@ -1,6 +1,7 @@
 obj=vehicle
 name=WindjammerHull
-water_resistance=14648
+fuel_ref_weight=1934 # whole-vessel laden displacement (500 t hull + 1434 t holds); Option-A vessel-grouped water drag reference
+water_resistance=1 # three-term hull model at laden 1934 t and 18 km/h: below 0.002*m*g linear residual -> 1
 copyright=James
 waytype=water
 engine_type=sail

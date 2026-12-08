@@ -1,13 +1,13 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 build #0b9287b, 2026-12-08
+verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling, physics_probe.cc), 2026-12-08
 ---
 # Consistency anomalies
 
 **Covers**: the working register for the first-order consistency rule in
 [consistency-equilibrium](consistency-equilibrium.md). It lists every currently open anomaly in
 `New/` with its exact scope, classification, live counts and next check, followed by the closed
-anomaly index (`A1`–`A75`) for traceability.
+anomaly index (`A1`–`A76`) for traceability.
 
 ## Terms
 
@@ -90,7 +90,7 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 
 ---
 
-## Closed anomalies register (`A1`–`A75`)
+## Closed anomalies register (`A1`–`A76`)
 
 | ID | Summary | Closed | Resolution record |
 |---|---|---|---|
@@ -163,3 +163,4 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | A73 | 161 powered road passenger diesel buses remained at `power_output_ratio=86` instead of documented `74` (`0.6512`); `optare-solo-ev` (`gear=50`) and `BR-Class93` mode 1 battery (`gear=80`) were skipped by `apply_literal_gear.py` | 2026-12-08 | Completed `power_output_ratio=74` with charge-preserving `fuel_per_kwh` reconversion across all 161 buses; set battery literal `gear=85` and `fuel_per_kwh=1000` on `optare-solo-ev` and `BR-Class93`; synced 164 rows in `physical-register.csv` |
 | A74 | 14 Thornycroft semi-trailers (`thornycroft-amazon.dat`, `thornycroft-q-artic.dat`) retained pre-20% incremental drag (`86`/`92`) and 53 converted trailers kept stale increment comments | 2026-12-08 | Converted 14 trailers to standalone drag (`429`/`459`) and updated 53 stale comments |
 | A75 | `Blackpool-Millenium` (`aux=50000, ar=396, fk=1218`), `BR-139` (`aux=4670, ar=460`), 4 streamlined GWR railcars and `leyland-railbus` (`ar=597`) misclassified by `intro_year`/body class; zero-length `Garrett-*-middle` carried duplicate `air_resistance=372`; `rail-air-drag.csv` drifted from `.dat` by 39 `A63` rows | 2026-12-08 | Corrected all 9 objects in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv), synced 48 rows in `rail-air-drag.csv`, and repaired Gate 2 (`validate_field_semantics.py`) plus added `audit_fleet_equilibrium.py` |
+| A76 | Six zero-payload sailing hull+holds ships (`BrigHull`, `SchoonerHull`, `EastIndiamanHull`, `BlackwallFrigateHull`, `ClipperHull`, `WindjammerHull`) omitted `fuel_ref_weight` and carried bare-hull `water_resistance`, inflating loaded hull drag under Option-A vessel-grouped scaling | 2026-12-08 | Whole-vessel laden `fuel_ref_weight` and re-derived `water_resistance` applied in [fuel/sailing-hull-ref-weight-2026-12-08.csv](fuel/sailing-hull-ref-weight-2026-12-08.csv), synced in [fuel/water-resistance.csv](fuel/water-resistance.csv), enforced in `validate_field_semantics.py` and verified in `audit_fleet_equilibrium.py` and engine `-physics_probe` |

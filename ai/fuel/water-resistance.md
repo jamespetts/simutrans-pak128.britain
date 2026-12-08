@@ -1,14 +1,20 @@
+---
+status: draft
+verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 working tree (convoy.cc Option-A vessel-grouped scaling), 2026-12-08
+---
 # Water resistance coefficients
 
-**Status 2026-12-04.** Derived from the three-term hull model in
-`New/ai/fuel/water-root-cause/hull_model.py`; not applied to `.dat` files yet.
-
-**Covers**: `water_resistance` for every displacement hull outside `boats/holds/`.
-The engine reads the coefficient as hundredths of a newton per (metre per
-second) squared and scales it by `(mass / fuel_ref_weight)^(2/3)`. The
-coefficient is the model's total hull resistance at the reference
-displacement and coded speed, less the `0.002 * m * g` low-speed residual
-that the vehicle rolling coefficient and the water way base already supply.
+**Covers**: `water_resistance` for every displacement hull outside `New/boats/holds/`, recorded in
+[water-resistance.csv](water-resistance.csv) and applied across `New/boats/`. The engine reads the
+coefficient as hundredths of a newton per (metre per second) squared and scales each hull by
+`(vessel displacement / fuel_ref_weight)^(2/3)`, where **vessel displacement** is the live total
+mass of the hull plus every vehicle coupled behind it up to the next displacement hull
+(`convoy.cc` `adverse_summary_t`). Every hull+holds vessel (fuelled or sailing) declares
+`fuel_ref_weight` equal to its whole-vessel laden displacement so loaded holds scale against the
+laden vessel mass rather than bare hull tare; `water_resistance` is calibrated at that same laden
+displacement and coded speed, less the `0.002 * m * g` low-speed residual that the vehicle rolling
+coefficient and the water way base already supply. Loaded ships therefore have higher drag, lower
+equilibrium speed where power-limited, and higher work-based fuel consumption than empty ships.
 
 ## Method
 

@@ -1,6 +1,7 @@
 obj=vehicle
 name=EastIndiamanHull
-water_resistance=4655
+fuel_ref_weight=1037 # whole-vessel laden displacement (300 t hull + 737 t holds); Option-A vessel-grouped water drag reference
+water_resistance=1 # three-term hull model at laden 1037 t and 15 km/h: below 0.002*m*g linear residual -> 1
 copyright=James
 waytype=water
 engine_type=sail

@@ -1,6 +1,7 @@
 obj=vehicle
 name=SchoonerHull
-water_resistance=14694
+fuel_ref_weight=324 # whole-vessel laden displacement (80 t hull + 244 t holds); Option-A vessel-grouped water drag reference
+water_resistance=17025 # three-term hull model at laden 324 t and 18 km/h -> 17025 hundredths
 copyright=Druid/James
 waytype=water
 engine_type=sail

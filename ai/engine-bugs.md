@@ -1,7 +1,7 @@
 ---
 status: draft
-verified: simutrans-extended ex-15 working tree, 2026-12-08 (vehicle_desc.h, convoy.cc and
-  physics_probe.cc read 2026-12-08)
+verified: simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc, convoy.h,
+  physics_probe.cc, vehicle_desc.h read 2026-12-08)
 ---
 # Engine bugs
 
@@ -141,43 +141,9 @@ movement and fuel.
   pakset protocol is `New/ai/verification-protocol.md` section 4.2.
 - Engine specification: `simutrans-extended-sources/ai/ex-15/fuel-kwh-boundary.md`.
 
-## 5. Smoke follows the convoy's traction mode, not the vehicle's, so a bi-mode's diesel smoke is reported in electric mode
+## 5. Closed (smoke from non-driving traction mode)
 
-Reported defect, recorded 2026-12-06. The code below is what was read in the working tree; the
-reported symptom is not yet reproduced, so the entry separates the two.
-
-- `vehicle_t::make_smoke()` (`vehicle/vehicle.cc:2362`) returns early when
-  `cnv->is_using_electric_power()`, and otherwise emits `desc->get_smoke()` when the vehicle's
-  `smoke` flag is set and either it is below seven-eighths of the convoy maximum speed with more
-  than four route entries left, or `desc->get_engine_type() == vehicle_desc_t::steam`.
-  `[CODE simutrans-extended ex-15 working tree, 2026-12-06]`
-- `convoi_t::is_using_electric_power()` (`simconvoi.h:929`) is
-  `traction_mode == vehicle_desc_t::electric`. `traction_mode` is one convoy-level value, chosen by
-  `convoi_t::select_traction_mode_for_way()` (`simconvoi.cc:4149`). `[CODE]`
-- `smoke` (`vehicle/vehicle.h:500`) and `vehicle_desc_t::get_smoke()`
-  (`descriptor/vehicle_desc.h:565`, the child at index 3) are descriptor-level: one smoke sprite
-  for the whole vehicle, with no traction-mode dimension. A bi-mode descriptor that carries
-  `smoke=Diesel-light` cannot say "diesel mode only". `[CODE]`
-- What the code implies: smoke is governed by the **convoy's** mode. In a convoy whose mode is
-  diesel, every vehicle with a smoke sprite emits it, including a car whose own engine is not
-  driving. In a convoy whose mode is electric, no vehicle emits smoke, even one whose diesel engine
-  is running for auxiliary power. Neither follows the individual vehicle's state.
-- Reported symptom (user, 2026-12-06): the Class 88's diesel smoke appears while the locomotive is
-  running in electric mode. The code reading above does not explain that on an electrified way,
-  because `select_traction_mode_for_way()` should set the convoy mode to electric; the first task is
-  to reproduce it with `convoi_t::traction_mode` logged, on an electrified line, at low speed, with
-  the consist empty and loaded, and with a mixed consist containing a diesel vehicle.
-- Affected pakset objects: the multi-mode descriptors that carry `smoke=Diesel-light`:
-  `trains/br-cl88.dat` (2 modes), `trains/br-cl93.dat` (3), `trains/br-cl99.dat` (2) and the six
-  `electric, diesel` sections of `trains/br-800.dat`. No `br-801` section carries smoke.
-- Intended behaviour: smoke should follow the vehicle's own active traction mode and the diesel
-  engine's running state; a vehicle on electric traction alone emits no smoke. The clean fix is a
-  per-mode smoke field, or a descriptor flag for "smoke only in modes whose engine type is diesel".
-- Test that distinguishes the behaviours: a bi-mode locomotive alone on an electrified line in
-  electric mode, observed below the speed threshold; and the same locomotive on a non-electrified
-  line. A correct engine emits smoke only in the second case.
-- Effect on the pakset: cosmetic. The smoke sprite is wrong; no cost, mass or performance value is
-  affected.
+Fixed in `simutrans-extended` commit `39db47c223`; section numbering is preserved so downstream `.dat` references to item 7 remain stable.
 
 ## 6. Ways laid on bridges do not charge their own maintenance
 
@@ -224,45 +190,6 @@ Confirmed defect, recorded 2026-12-08 during the Issue #179 forensic audit.
 - Test that distinguishes the behaviours: couple `ClipperHull` with three holds declaring
   `air_resistance=0`; a fixed engine computes `cf` equal to `ClipperHull` alone, whereas the current
   engine adds `75.0 N/(m/s)^2`.
-
-## 8. `adverse_summary_t::add_vehicle()` scales displacement `water_resistance` by hull mass alone, excluding coupled hold cargo
-
-Confirmed defect, recorded 2026-12-08 during the Issue #179 forensic audit.
-
-- Code path: `adverse_summary_t::add_vehicle(const vehicle_t &v)` (`convoy.cc:116-119`) calls
-  `active_drag_coefficient(*v.get_desc(), v.get_total_weight())` per vehicle. For
-  `fuel_model_displacement_hull`, `active_drag_coefficient()` (`convoy.cc:81-95`) scales
-  `water_resistance` by `(mass_kg / fuel_ref_weight_kg)^(2/3)` using only the hull object's own
-  `v.get_total_weight()`. `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
-- Effect on the pakset: for any ship that carries cargo in separate `New/boats/holds/*` objects
-  (`BlackwallFrigateHull`, `BrigHull`, `ClipperHull`, `EastIndiamanHull`, `SchoonerHull`,
-  `WindjammerHull`, `ClydeCargoSteamerHull`, `ChannelPaddleSteamerHull`, `BTCLordWarden`,
-  `SealinkHorsa`, `TTEuropeanFreight`, `POPride`, `POSpirit`, `POSuperEuropean*`), cargo loaded into
-  the holds leaves the hull object's own `v.get_total_weight()` unchanged, so displacement drag and
-  work-based fuel consumption stay at the bare-hull displacement regardless of cargo weight.
-- Intended behaviour: scale a displacement hull's `water_resistance` by the consist's total
-  displacement (`mass_sum`, combining the hull and its internal hold modules) divided by
-  `fuel_ref_weight_kg`.
-- Test that distinguishes the behaviours: compare `adverse_summary_t::cf` for `SealinkHorsa` coupled
-  to empty holds versus fully loaded holds; a fixed engine increases `cf` by
-  `(m_loaded / m_empty)^(2/3)`, whereas the current engine reports identical `cf`.
-
-## 9. `physics_probe.cc` overflows `char note[320]` on non-displacement `water-hovercraft` scenarios in MSVC debug/profile builds
-
-Confirmed defect, recorded 2026-12-08 while running `-physics_probe` on
-`Simutrans-Extended-debug-optimised.exe` and `Simutrans-Extended-Profile.exe`.
-
-- Code path: `run_scenario()` (`physics_probe.cc:1383-1389`) declares `char note[320];` and calls
-  `snprintf(note, sizeof(note), "coded %.1f km/h, model max %.1f km/h, model/coded %.3f. %s", ...)`
-  with a 271-character fallback string when `physical_hull == false` (`water-hovercraft/loaded/accelerating/0`).
-  The formatted output is 328 bytes plus NUL (`329 > 320`). `[CODE simutrans-extended ex-15 working tree, 2026-12-08]`
-- Effect on the pakset: MSVC debug and profile builds map `snprintf` to `sprintf_s` and abort with
-  `Unhandled exception 0x80000003` at scenario 100 of 132 (`water-hovercraft/loaded/accelerating/0`),
-  preventing the final 33 scenarios (`water-hovercraft/loaded/*` and `air/*`) from executing.
-- Intended behaviour: size `note` to at least `512` bytes (or use true truncating `snprintf`).
-- Test that distinguishes the behaviours: run
-  `Simutrans-Extended-debug-optimised.exe -objects pak128.Britain-Ex -generate_map -map_size 64,64 -physics_probe -nomidi -nosound`;
-  a fixed binary completes all 132 scenarios and prints `PHYSICS-PROBE: exit status 0`.
 
 ## Checked and not defects
 

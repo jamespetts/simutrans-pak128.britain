@@ -1,13 +1,13 @@
 ---
 status: draft
-verified: New working tree @ 2026-12-03 fuel pass; engine ex-15 working tree @ 95dcd9caa5
+verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling), 2026-12-08
 ---
 # Fuel consumption
 
 **Covers**: the per-vehicle `.dat` fields that make the engine charge fuel — `fuel_per_kwh`,
 `aux_fuel_per_hour`, `regen_braking_percent`, `fuel_ref_weight`, `fuel_model`,
-`fuel_air_resistance`, `rolling_resistance`, and the legacy `fuel_per_km`, `calibration_speed`
-and `cut_off_speed` — and the `config/fuel.tab` unit convention they depend on. The researched
+`water_resistance`, `air_resistance`, `rolling_resistance`, and the legacy `fuel_per_km`,
+`calibration_speed` and `cut_off_speed` — and the `config/fuel.tab` unit convention they depend on. The researched
 figures per sector are in the child documents; the pass that applied them is
 [fuel/pass-2026-12-03](fuel/pass-2026-12-03.md).
 
@@ -88,7 +88,7 @@ every such mode. The applied values and the conversion arithmetic are in
 | `fuel_per_kwh` | yes | Wh, mL or g per engine or motor output kWh | `0` | fuel or energy per kilowatt-hour of positive output work; the charge divides the rail or wheel work by `gear × power_output_ratio`; land uses this form |
 | `aux_fuel_per_hour` | yes | Wh, mL or g per hour | `0`, which charges nothing | everything except propulsion; measured per mode, no derived default |
 | `regen_braking_percent` | yes | integer 0 to 100 | `0` | share of braking work returned to the line or battery |
-| `fuel_ref_weight` | no | tonnes | `0`, meaning the maximum loading weight | gross mass at which a water or air vehicle's `fuel_per_km` holds |
+| `fuel_ref_weight` | no | tonnes | `0`, meaning `get_max_loading_weight() / 1000` | reference gross mass for a water or air vehicle's drag scaling and `fuel_per_km`; every hull+holds water vessel (fuelled or sailing) must declare whole-vessel laden displacement so zero-payload hulls do not fall back to bare hull tare |
 | `fuel_model` | no | integer 0 to 5 | `0`, meaning select by waytype | force law for the fuel charge |
 | `water_resistance` | no | hundredths of a newton per m/s squared | `0`, meaning the old `air_resistance` fallback | quadratic hull coefficient for a displacement hull |
 | `air_resistance` | no | hundredths of a newton per m/s squared | waytype default | standalone drag coefficient; land, air, hovercraft and non-displacement hull |
@@ -111,12 +111,24 @@ measurement carries 0; a value chosen to move a check is not a measurement and i
 
 Water and air keep `fuel_per_km` as the cruise burn at the object's `speed` and at
 `fuel_ref_weight`. A displacement hull carries a `water_resistance` coefficient, scaled by
-`(mass / fuel_ref_weight)^(2/3)` and by the square of speed. A hovercraft and a
-non-displacement hull carry `air_resistance`, unscaled by mass. Air carries `air_resistance`,
-scaled by `live mass / fuel_ref_weight`, and adds one climb charge on the transition to
-flight using the real `cruise_altitude_meters`; an airship takes no wing-lift climb charge.
-Ships and aircraft pay no slope term. The aircraft taxi and ground burn is `ground_fuel_km`,
-charged once at departure; it is not an hourly auxiliary.
+`(vessel displacement / fuel_ref_weight)^(2/3)` and by the square of speed (`convoy.cc`
+`adverse_summary_t`). The engine computes **vessel displacement** as the live total weight of the
+hull plus every vehicle coupled behind it up to the next displacement hull (including all cargo
+holds). Two pakset consequences follow:
+
+1. Every hull that carries cargo in separate `New/boats/holds/` modules — whether fuelled or
+   sailing — must declare `fuel_ref_weight` equal to the whole vessel's laden displacement. A hull
+   with zero payload of its own falls back to its own tare weight when `fuel_ref_weight` is omitted,
+   which overstates drag whenever holds are loaded. `New/ai/validate_field_semantics.py` enforces
+   this invariant.
+2. Loaded ships experience higher hydrodynamic drag and higher work-based fuel consumption than
+   empty ships, and reach lower equilibrium speeds where power-limited.
+
+A hovercraft and a non-displacement hull carry `air_resistance`, unscaled by mass. Air carries
+`air_resistance`, scaled by `live mass / fuel_ref_weight`, and adds one climb charge on the
+transition to flight using the real `cruise_altitude_meters`; an airship takes no wing-lift climb
+charge. Ships and aircraft pay no slope term. The aircraft taxi and ground burn is
+`ground_fuel_km`, charged once at departure; it is not an hourly auxiliary.
 
 ## Units
 
