@@ -32,16 +32,16 @@ rolling_resistance=19
 # Guessed
 weight=34.8
 axle_load=12
-cost=4572167
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493552
-max_overhaul_cost=1481261
+cost=3932064 # 1947.900 GBP1900 -> 3932064 raw
+runningcost=15 # target 16.977; M 1.26; 15 raw
+fixed_cost=5524 # 0.65 x 101.046 / 0.01188936 = 5524 raw
+initial_overhaul_cost=437125 # 216.547 GBP1900 -> 437125 raw
+max_overhaul_cost=1312687 # 650.290 GBP1900 -> 1312687 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=19 # target 16.977; M 1.26; 19 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 

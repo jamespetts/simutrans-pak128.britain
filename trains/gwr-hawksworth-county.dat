@@ -28,16 +28,16 @@ length=7
 weight=78
 # http://en.wikipedia.org/wiki/GWR_1000_Class
 axle_load=20
-cost=10466528
-runningcost=27
-fixed_cost=10093
-initial_overhaul_cost=367590
-max_overhaul_cost=1103376
+cost=10466528 # 5184.999 GBP1900 -> 10466528 raw
+runningcost=29 # target 32.698; M 1.26; 29 raw
+fixed_cost=10640 # 0.65 x 194.618 / 0.01188936 = 10640 raw
+initial_overhaul_cost=424294 # 210.190 GBP1900 -> 424294 raw
+max_overhaul_cost=1274156 # 631.202 GBP1900 -> 1274156 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1852
 starting_availability=63 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=35
+max_running_cost=36 # target 32.698; M 1.26; 36 raw
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 increase_maintenance_after_years=10

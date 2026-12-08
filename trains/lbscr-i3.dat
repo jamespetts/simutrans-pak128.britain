@@ -29,19 +29,19 @@ length=7
 
 weight=75
 axle_load=18
-cost=10103177
+cost=8688732 # 4304.300 GBP1900 -> 8688732 raw
 # This should be low: these were the first superheated locomotives and were efficient for their size.
 # See: http://www.semgonline.com/steam/i3class_01.html for information on the economies for this locomotive.
 # (30lbs of coal per mile compared to approx. 40lbs for the saturated equivalent)
-runningcost=15
-fixed_cost=5472
-initial_overhaul_cost=421891
-max_overhaul_cost=1265673
+runningcost=21 # target 23.508; M 1.26; 21 raw
+fixed_cost=7649 # 0.65 x 139.917 / 0.01188936 = 7649 raw
+initial_overhaul_cost=488901 # 242.196 GBP1900 -> 488901 raw
+max_overhaul_cost=1468171 # 727.315 GBP1900 -> 1468171 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=26 # target 23.508; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=24

@@ -97,15 +97,13 @@ def vehicle_specs():
                            'payload', 'length', 'cost'):
                     n = re.match(r'^-?[0-9.]+', v)
                     cur['engine' if k == 'engine_type' else k] = float(n.group(0)) if n else v
-                elif k == 'payload[1]':
-                    # passenger capacity: the conventional index for seats in this pakset
-                    n = re.match(r'^-?[0-9.]+', v)
-                    if n:
-                        cur['seats'] = float(n.group(0))
                 elif re.match(r'^payload\[\d+\]$', k):
+                    # sum all passenger class slots (payload[0]..payload[3]) rather than only payload[1]
                     n = re.match(r'^-?[0-9.]+', v)
                     if n:
-                        cur['payload_sum'] = cur.get('payload_sum', 0.0) + float(n.group(0))
+                        val = float(n.group(0))
+                        cur['payload_sum'] = cur.get('payload_sum', 0.0) + val
+                        cur['seats'] = cur.get('seats', 0.0) + val
             flush()
     _specs = specs
     return specs
@@ -1365,13 +1363,32 @@ def match(prows, cls, name):
     # scored name match against the measured rows: exact first, then the closest
     # containment; fleet totals and multi-vehicle orders are penalised, per-unit wording favoured
     nn = _norm(name)
+    # Domain guard: prevent cross-domain substring collisions (e.g. Island ferry -> Islander aircraft,
+    # vulcan loco -> paddle steamer, LBSCR-C loco -> coke wagon, Long12T wagon -> lorry, Toastrack tram -> NG coach).
+    allowed_domains = {
+        'rail-vehicles': {'locomotive', 'carriage', 'wagon', 'multiple-unit', 'rail', 'horse'},
+        'narrowgauge-vehicles': {'locomotive', 'carriage', 'wagon', 'multiple-unit', 'narrow-gauge', 'horse'},
+        'tram-vehicles': {'tram', 'horse'},
+        'road-vehicles': {'road-vehicle', 'road', 'horse'},
+        'water-vehicles': {'ship', 'boat', 'water', 'ferry', 'hovercraft', 'horse'},
+        'air-vehicles': {'aircraft', 'air', 'airship'},
+        'maglev-vehicles': {'maglev'},
+    }.get(cls)
     cands = []
     for pr in prows:
+        dom = (pr.get('domain') or '').strip().lower()
+        if allowed_domains is not None and dom and dom not in allowed_domains:
+            continue
         pn = _norm(pr.get('name_or_item'))
         s = _name_score(pn, nn)
         if s is None:
             continue
         raw = (pr.get('name_or_item') or '').lower()
+        # Exclude second-hand / used surplus prices from new-build vehicle capital bindings.
+        if pr.get('kind') == 'capital' and any(
+                k in raw or k in (pr.get('notes') or '').lower()
+                for k in ('second-hand', 'second hand', 'used surplus', 'in store')):
+            continue
         if 'per locomotive' in raw or 'per vehicle' in raw or 'per unit' in raw or raw.endswith('each'):
             s -= 2
         if ('fleet' in raw or 'order (' in raw
@@ -1752,8 +1769,8 @@ def extrapolation(cls, name, dat, gbp_per_dat=0.00396311, intro=None):
 
     if cls in ('rail-vehicles', 'narrowgauge-vehicles'):
         # Multi-part locomotives: the front unit carries the whole cost; tenders and Garratt
-        # middle/rear units are priced at zero. Their weight is added to the front unit instead.
-        if 'tender' in nm or nm.endswith('-middle') or nm.endswith('-rear'):
+        # middle/rear units are priced at zero. Do NOT zero independent -rear brake carriages or MU cars.
+        if 'tender' in nm or (('garratt' in nm or 'garrett' in nm) and (nm.endswith('-middle') or nm.endswith('-rear'))):
             x.update(capital_gbp=0, year=1900,
                      maint_gbp_yr=0.0, maint_year=1900,
                      basis='multi-part locomotive: the front unit carries the whole cost, so this '
@@ -1779,16 +1796,18 @@ def extrapolation(cls, name, dat, gbp_per_dat=0.00396311, intro=None):
             else:
                 diesel = any(t in eng for t in ('diesel', 'electric', 'turbine'))
                 if diesel and 'electric' in eng and yi and yi <= 1930:
+                    hp = pw * 1.341022
                     rate = 8.8 if (pw >= 1000 and 'ee1' in nm) else 4.4
-                    x.update(capital_gbp=round(rate * pw, 0), year=1900,
-                             basis=('early electric locomotive at GBP %.1f per hp: measured 1902-22 '
-                                    'series GBP 4.4/hp, one-off prototypes GBP 8.8/hp; ES1 5.66, '
-                                    'Met 1922 3.93, EE1 8.88' % rate))
+                    x.update(capital_gbp=round(rate * hp, 0), year=1900,
+                             basis=('early electric locomotive at GBP %.1f per hp (%.0f kW = %.0f hp): '
+                                    'measured 1902-22 series GBP 4.4/hp, one-off prototypes GBP 8.8/hp; '
+                                    'ES1 5.66, Met 1922 3.93, EE1 8.88' % (rate, pw, hp)))
                 elif diesel and 'electric' in eng and yi and yi <= 1955:
-                    x.update(capital_gbp=round(7.0 * pw, 0), year=1900,
-                             basis=('electric locomotive 1948-55 at GBP 7 per hp: Riddles 1951 '
-                                    'GBP 37,400 and the 1955 average of GBP 55,000 give 6.4-9.4 '
-                                    'per hp'))
+                    hp = pw * 1.341022
+                    x.update(capital_gbp=round(7.0 * hp, 0), year=1900,
+                             basis=('electric locomotive 1948-55 at GBP 7 per hp (%.0f kW = %.0f hp): '
+                                    'Riddles 1951 GBP 37,400 and the 1955 average of GBP 55,000 give 6.4-9.4 '
+                                    'per hp' % (pw, hp)))
                 elif diesel:
                     x.update(capital_gbp=round(LOCO_DIESEL_K * (pw ** LOCO_POWER_B), 0), year=1900,
                              basis=('power^0.889 x 28 GBP (1900), fitted on measured diesels/electric '
@@ -1797,8 +1816,8 @@ def extrapolation(cls, name, dat, gbp_per_dat=0.00396311, intro=None):
                     # The ladder is a complete-engine ladder fitted on the engine weight, so the
                     # tender's cost is already inside it. A tank engine has no tender and must not
                     # pay for one: the measured tank engines sit at 0.84-0.88 of the ladder, so
-                    # 0.86 is applied.
-                    wtf = float(wt)
+                    # 0.86 is applied. For multi-part Garratts, include middle and rear weight.
+                    wtf = float(wt) + (consist_extra_weight(name) if ('garratt' in nm or 'garrett' in nm) else 0.0)
                     k = LOCO_STEAM_K_POST if (yi and yi >= 1900) else LOCO_STEAM_K_PRE
                     capital = k * (wtf ** LOCO_STEAM_B)
                     if yi and yi >= 1900:
@@ -1924,7 +1943,7 @@ def extrapolation(cls, name, dat, gbp_per_dat=0.00396311, intro=None):
             x.update(maint_gbp_yr=0, maint_year=1900,
                      basis='articulated tram section: maintenance carried by the leading section')
             return x
-        cap = sp.get('payload_sum') or sp.get('capacity')
+        cap = sp.get('payload_sum') or sp.get('capacity') or sp.get('payload')
         # The modern anchors are whole-vehicle prices, so the seat exponent must not be applied
         # to them: a modern LRV's front section seats fewer than the whole tram carries.
         scale_cap = None if (intro or 0) >= 1990 else cap

@@ -28,15 +28,15 @@ axles=3
 length=5
 # £2,098 in 1929 (Nottingham Corp.)
 cost=3619708
-runningcost=40
-fixed_cost=3023
-initial_overhaul_cost=121924
-max_overhaul_cost=121924
+runningcost=30 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1929
+fixed_cost=2267 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1929
+initial_overhaul_cost=91443 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1929
+max_overhaul_cost=91443 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1929
 overhauls_before_max_cost=1
 max_distance_between_overhauls=460
 starting_availability=94 # availability: 94/85 within-cycle pair; defect-ramp on the 89 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=85 # availability: 94/85 within-cycle pair; defect-ramp on the 89 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
-max_running_cost=42
+max_running_cost=31 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1929
 overhaul_month_tenths=5
 intro_year=1929
 intro_month=10

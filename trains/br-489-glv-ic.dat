@@ -26,16 +26,16 @@ rolling_resistance=13
 
 weight=45
 axles=4
-cost=10848046
-runningcost=23 # runningcost 2026-12-05: 27 -> 23 at MU traction premium 0.8503 (electric); derived; applied
-fixed_cost=13984 # fixed_cost 2026-12-05: 16447 -> 13984 at MU traction premium 0.8503 (electric); derived; applied
-initial_overhaul_cost=780421 # initial_overhaul_cost 2026-12-05: 917865 -> 780421 at MU traction premium 0.8503 (electric); derived; applied
-max_overhaul_cost=1114936 # max_overhaul_cost 2026-12-05: 1311293 -> 1114936 at MU traction premium 0.8503 (electric); derived; applied
+cost=14453298 # 7160.000 GBP1900 -> 14453298 raw
+runningcost=23 # target 24.435; M 1.17; 23 raw
+fixed_cost=14021 # 0.50 x 333.412 / 0.01188936 = 14021 raw
+initial_overhaul_cost=782485 # 387.634 GBP1900 -> 782485 raw
+max_overhaul_cost=1117836 # 553.763 GBP1900 -> 1117836 raw
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles
 starting_availability=94 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=26 # max_running_cost 2026-12-05: 31 -> 26 at MU traction premium 0.8503 (electric); derived; applied
+max_running_cost=26 # target 24.435; M 1.17; 26 raw
 overhaul_month_tenths=5
 sound=x24tohayes-epb.wav
 

@@ -16,17 +16,17 @@ length=5
 # Estimated
 weight=13.5
 axles=3
-cost=1184928
-runningcost=1
-fixed_cost=399
-initial_overhaul_cost=32903
-max_overhaul_cost=47034
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=886033 # lswr-30ft-full-brake-6-wheel-elliptical 1893, 6w ladder, x0.65: 438.931 GBP1900 -> 886033 raw
+runningcost=3 # target_rc 2.649; wear factor 1.16; rc 3
+fixed_cost=975 # fixed share 0.70 x H 16.553 / 0.01188936 = 975 raw
+initial_overhaul_cost=43448 # 0.70 x 30.748 GBP1900 -> 43448 raw
+max_overhaul_cost=62069 # 2 x 5.227 x 5.0 / 1.70 GBP1900 -> 62069 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.649; wear factor 1.16; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -95,17 +95,17 @@ length=5
 # Estimated
 weight=13.5
 axles=3
-cost=1184928
-runningcost=1
-fixed_cost=399
-initial_overhaul_cost=32903
-max_overhaul_cost=47034
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=886033 # lswr-30ft-fruit-brake-6-wheel-elliptical 1893, 6w ladder, x0.65: 438.931 GBP1900 -> 886033 raw
+runningcost=3 # target_rc 2.781; wear factor 1.16; rc 3
+fixed_cost=905 # fixed share 0.65 x H 16.553 / 0.01188936 = 905 raw
+initial_overhaul_cost=43448 # 0.70 x 30.748 GBP1900 -> 43448 raw
+max_overhaul_cost=62069 # 2 x 5.227 x 5.0 / 1.70 GBP1900 -> 62069 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.781; wear factor 1.16; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

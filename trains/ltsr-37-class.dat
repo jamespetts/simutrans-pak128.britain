@@ -30,16 +30,16 @@ length=6
 axle_load=18
 # https://en.wikipedia.org/wiki/LT%26SR_37_Class
 weight=72.9
-cost=8637661
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=398879
-max_overhaul_cost=1196030
+cost=7428388 # 3679.940 GBP1900 -> 7428388 raw
+runningcost=19 # target 21.955; M 1.26; 19 raw
+fixed_cost=7144 # 0.65 x 130.677 / 0.01188936 = 7144 raw
+initial_overhaul_cost=456614 # 226.201 GBP1900 -> 456614 raw
+max_overhaul_cost=1371214 # 679.284 GBP1900 -> 1371214 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=24 # target 21.955; M 1.26; 24 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

@@ -15,17 +15,17 @@ fuel_per_km=96629
 calibration_speed=40
 weight=13000
 length=14
-cost=1714801113
-runningcost=1443 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=846411 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=34296022 # family recomputation: posupereuropean
-max_overhaul_cost=34296022 # family recomputation: posupereuropean
-overhauls_before_max_cost=6 # family recomputation: posupereuropean
-max_distance_between_overhauls=1511 # family recomputation: posupereuropean
+cost=2471271676 # ferry rate 121.2 x 28138^0.90
+runningcost=1443 # fixed=846411, running=1443/1588 raw
+fixed_cost=846411 # fixed=846411, running=1443/1588 raw
+initial_overhaul_cost=49425434 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
+max_overhaul_cost=49425434 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
+overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
+max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
 starting_availability=98 # availability: 98/97; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=97 # availability: 98/97; reconstructed budget for a no-curve class; very low confidence
-max_running_cost=1588 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: posupereuropean
+max_running_cost=1588 # fixed=846411, running=1443/1588 raw
+overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
 intro_year=1991
 intro_month=9
 is_tall=1

@@ -84,8 +84,8 @@ length=3
 cost=756981 # special road bodies 2026-12-07: R1 cost = 605585 x 1.25 = 756981
 runningcost=6 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftSteamVanMail
 fixed_cost=224 # special road bodies 2026-12-07: R1 fixed_cost = 224 (add-on 17 raw, not a proportion of purchase price)
-initial_overhaul_cost=30688 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 30279 x 1.013510 = 30688
-max_overhaul_cost=92065 # special road bodies 2026-12-07: R1 max_overhaul_cost = 90838 x 1.013510 = 92065
+initial_overhaul_cost=30279 # general sibling(s) ThornycroftSteamVanMail,ThornycroftSteamVanPiece: 30279/90838 raw
+max_overhaul_cost=90838 # general sibling(s) ThornycroftSteamVanMail,ThornycroftSteamVanPiece: 30279/90838 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1051
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.thornycroft-steam-van budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured)

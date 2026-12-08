@@ -19,17 +19,17 @@ length=11
 # Guessed
 weight=30.5
 axles=4
-cost=5466414
-runningcost=4
-fixed_cost=3776
-initial_overhaul_cost=48245
-max_overhaul_cost=69037
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=5752346 # gwr-hawksworth-autocoach 1950, bogie ladder, x1.10: 2849.647 GBP1900 -> 5752346 raw
+runningcost=7 # target_rc 6.970; wear factor 1.05; rc 7
+fixed_cost=6269 # fixed share 0.70 x H 106.480 / 0.01188936 = 6269 raw
+initial_overhaul_cost=48276 # 0.70 x 34.165 GBP1900 -> 48276 raw
+max_overhaul_cost=68965 # 2 x 14.520 x 2.0 / 1.70 GBP1900 -> 68965 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 6.970; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=1
 bidirectional=1
@@ -90,17 +90,17 @@ length=11
 # Guessed
 weight=30.5
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=5
-max_distance_between_overhauls=1577
+cost=5752346 # gwr-hawksworth-autocoach-rear 1950, bogie ladder, x1.10: 2849.647 GBP1900 -> 5752346 raw
+runningcost=7 # target_rc 6.970; wear factor 1.05; rc 7
+fixed_cost=6269 # fixed share 0.70 x H 106.480 / 0.01188936 = 6269 raw
+initial_overhaul_cost=48276 # 0.70 x 34.165 GBP1900 -> 48276 raw
+max_overhaul_cost=68965 # 2 x 14.520 x 2.0 / 1.70 GBP1900 -> 68965 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=7
+max_running_cost=7 # target_rc 6.970; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=1
 bidirectional=1

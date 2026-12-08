@@ -37,16 +37,16 @@ upgrade[0]=gwr-city-superheated
 # http://en.wikipedia.org/wiki/GWR_3700_Class
 weight=56
 axle_load=17
-cost=6732087
-runningcost=13
-fixed_cost=4888
-initial_overhaul_cost=500819
-max_overhaul_cost=1502053
+cost=6732087 # 3335.000 GBP1900 -> 6732087 raw
+runningcost=19 # target 21.018; M 1.26; 19 raw
+fixed_cost=6839 # 0.65 x 125.097 / 0.01188936 = 6839 raw
+initial_overhaul_cost=541170 # 268.089 GBP1900 -> 541170 raw
+max_overhaul_cost=1625135 # 805.074 GBP1900 -> 1625135 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=17
+max_running_cost=23 # target 21.018; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 increase_maintenance_after_years=36

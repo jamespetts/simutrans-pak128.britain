@@ -28,16 +28,16 @@ weight=109.8
 axle_load=22
 # Four cylinder
 way_wear_factor=144113
-cost=16823152
-runningcost=24
-fixed_cost=8928
-initial_overhaul_cost=290277
-max_overhaul_cost=871235
+cost=16823152 # 8333.999 GBP1900 -> 16823152 raw
+runningcost=28 # target 31.094; M 1.26; 28 raw
+fixed_cost=10118 # 0.65 x 185.074 / 0.01188936 = 10118 raw
+initial_overhaul_cost=337255 # 167.072 GBP1900 -> 337255 raw
+max_overhaul_cost=1012779 # 501.719 GBP1900 -> 1012779 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1548
 starting_availability=63 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=30
+max_running_cost=35 # target 31.094; M 1.26; 35 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 air_resistance=752
@@ -105,16 +105,16 @@ weight=106.9
 axle_load=22
 # Four cylinders
 way_wear_factor=140306
-cost=16427503
-runningcost=27
-fixed_cost=10246
-initial_overhaul_cost=309454
-max_overhaul_cost=928362
+cost=16427503 # 8137.999 GBP1900 -> 16427503 raw
+runningcost=29 # target 32.898; M 1.26; 29 raw
+fixed_cost=10705 # 0.65 x 195.811 / 0.01188936 = 10705 raw
+initial_overhaul_cost=356821 # 176.765 GBP1900 -> 356821 raw
+max_overhaul_cost=1071535 # 530.827 GBP1900 -> 1071535 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1548
 starting_availability=63 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=35
+max_running_cost=37 # target 32.898; M 1.26; 37 raw
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=7

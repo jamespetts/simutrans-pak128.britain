@@ -22,13 +22,13 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=105
 weight=0.9
 axles=2
-cost=207918
+cost=258383 # 1986 Escort Combi: 4682 / 36.58 = 128 GBP1900; equals 258383 raw.
 runningcost=3
 fixed_cost=124
-initial_overhaul_cost=40776
-max_overhaul_cost=122126
+initial_overhaul_cost=11585 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
+max_overhaul_cost=34754 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=2103 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=3
@@ -81,13 +81,13 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=105
 weight=0.9
 axles=2
-cost=322273 # special road bodies 2026-12-07: R2 cost = 207918 x 1.55 = 322273
+cost=400494 # specialist body: 258383 x 1.55 = 400494 raw on the general-freight floor 258383 raw
 runningcost=3 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
 fixed_cost=618 # special road bodies 2026-12-07: R2 fixed_cost = 618 (add-on 494 raw, not a proportion of purchase price)
-initial_overhaul_cost=85263 # special road bodies 2026-12-07: R2 initial_overhaul_cost = 40776 x 2.091021 = 85263
-max_overhaul_cost=255368 # special road bodies 2026-12-07: R2 max_overhaul_cost = 122126 x 2.091021 = 255368
+initial_overhaul_cost=11585 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
+max_overhaul_cost=34754 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=2103 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=3 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
@@ -139,13 +139,13 @@ speed=105
 weight=0.9
 tractive_effort=5
 axles=2
-cost=207918 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
+cost=258383 # 1986 Escort Combi: 4682 / 36.58 = 128 GBP1900; equals 258383 raw.
 runningcost=3 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
 fixed_cost=124 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
-initial_overhaul_cost=40776 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
-max_overhaul_cost=122126 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece
+initial_overhaul_cost=11585 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
+max_overhaul_cost=34754 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=2103 # H_gen 5.3803, A_gross 7.1737, mean overhaul 11.4779 GBP1900
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=3 # A47 road asset-family unification 2026-12-07: aligned to FordEscortPiece

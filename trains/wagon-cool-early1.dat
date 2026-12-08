@@ -17,17 +17,17 @@ rolling_resistance=20
 weight=1
 axle_load=1
 way_wear_factor=2788
-cost=42391
-runningcost=0
-fixed_cost=174
-initial_overhaul_cost=4643
-max_overhaul_cost=6258
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=38354 # 19 GBP1900 x 2018.617 = 38354 raw
+runningcost=0 # target 0.3024 raw, wear multiple 1.16, runningcost 0 and max_running_cost 0; implied duty 0 km/yr; all fixed: running charge below half a raw unit
+fixed_cost=151 # H = 0.80 x A = 1.7998 GBP1900/year; 0.65 x H / 0.01188936 = 151 raw; all fixed: running charge below half a raw unit
+initial_overhaul_cost=4671 # 0.75 x max 3.0854 GBP1900 x 2018.617 = 4671 raw
+max_overhaul_cost=6228 # 1.20 x A / 0.875 = 3.0854 GBP1900 x 2018.617 = 6228 raw
+overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
+max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
 starting_availability=96 # availability: 96/90 pair for interp:Tank wagon; mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; very low: private-owner regime not measured); decay start 0
 minimum_availability=93 # availability: interpolated 93%; Tank wagon; low confidence
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=5
+max_running_cost=0 # target 0.3024 raw, wear multiple 1.16, runningcost 0 and max_running_cost 0; implied duty 0 km/yr; all fixed: running charge below half a raw unit
+overhaul_month_tenths=2 # overhaul_month_tenths = 2
 
 bidirectional=1
 

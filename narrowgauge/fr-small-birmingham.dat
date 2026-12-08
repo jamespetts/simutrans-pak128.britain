@@ -24,17 +24,17 @@ brake_force=0
 # See Hamilton Ellis p. 181
 weight=1.3
 axles=2
-cost=1158686
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=282606 # 140 GBP1900 x 2018.617 = 282606 raw
+runningcost=1 # target 0.6678 raw; flat below five raw units; 1 raw
+fixed_cost=273 # 0.70 x 4.6370 / 0.01188936 = 273 raw
+initial_overhaul_cost=12171 # 6.0295 GBP1900 x 2018.617 = 12171 raw
+max_overhaul_cost=17387 # 8.6135 GBP1900 x 2018.617 = 17387 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.6678 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=34
@@ -136,17 +136,17 @@ rolling_resistance=20
 
 # See Hamilton Ellis p. 181
 weight=1.3
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+runningcost=1 # target 0.7634 raw; flat below five raw units; 1 raw
+fixed_cost=312 # 0.70 x 5.3013 / 0.01188936 = 312 raw
+initial_overhaul_cost=13915 # 6.8933 GBP1900 x 2018.617 = 13915 raw
+max_overhaul_cost=19878 # 9.8475 GBP1900 x 2018.617 = 19878 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
-cost=2125603
+max_running_cost=1 # target 0.7634 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
+cost=302793 # 150 GBP1900 x 2018.617 = 302793 raw
 
 comfort[0]=0
 comfort[1]=34
@@ -248,17 +248,17 @@ brake_force=0
 # See Hamilton Ellis p. 181
 weight=1.3
 axles=2
-cost=1158686
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=282606 # 140 GBP1900 x 2018.617 = 282606 raw
+runningcost=1 # target 0.6678 raw; flat below five raw units; 1 raw
+fixed_cost=273 # 0.70 x 4.6370 / 0.01188936 = 273 raw
+initial_overhaul_cost=12171 # 6.0295 GBP1900 x 2018.617 = 12171 raw
+max_overhaul_cost=17387 # 8.6135 GBP1900 x 2018.617 = 17387 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.6678 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=34
@@ -360,17 +360,17 @@ rolling_resistance=20
 
 # See Hamilton Ellis p. 181
 weight=1.3
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+runningcost=1 # target 0.7634 raw; flat below five raw units; 1 raw
+fixed_cost=312 # 0.70 x 5.3013 / 0.01188936 = 312 raw
+initial_overhaul_cost=13915 # 6.8933 GBP1900 x 2018.617 = 13915 raw
+max_overhaul_cost=19878 # 9.8475 GBP1900 x 2018.617 = 19878 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
-cost=2125603
+max_running_cost=1 # target 0.7634 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
+cost=302793 # 150 GBP1900 x 2018.617 = 302793 raw
 
 comfort[0]=0
 comfort[1]=34
@@ -472,17 +472,17 @@ brake_force=0
 # See Hamilton Ellis p. 181
 weight=1.3
 axles=2
-cost=1158686
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=282606 # 140 GBP1900 x 2018.617 = 282606 raw
+runningcost=1 # target 0.6678 raw; flat below five raw units; 1 raw
+fixed_cost=273 # 0.70 x 4.6370 / 0.01188936 = 273 raw
+initial_overhaul_cost=12171 # 6.0295 GBP1900 x 2018.617 = 12171 raw
+max_overhaul_cost=17387 # 8.6135 GBP1900 x 2018.617 = 17387 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.6678 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=34
@@ -584,17 +584,17 @@ rolling_resistance=20
 
 # See Hamilton Ellis p. 181
 weight=1.3
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+runningcost=1 # target 0.7634 raw; flat below five raw units; 1 raw
+fixed_cost=312 # 0.70 x 5.3013 / 0.01188936 = 312 raw
+initial_overhaul_cost=13915 # 6.8933 GBP1900 x 2018.617 = 13915 raw
+max_overhaul_cost=19878 # 9.8475 GBP1900 x 2018.617 = 19878 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
-cost=2125603
+max_running_cost=1 # target 0.7634 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
+cost=302793 # 150 GBP1900 x 2018.617 = 302793 raw
 
 comfort[0]=0
 comfort[1]=34

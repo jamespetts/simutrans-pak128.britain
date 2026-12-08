@@ -28,15 +28,15 @@ weight=7.9
 axle_load=5
 length=5
 cost=3064260
-runningcost=13
-fixed_cost=1046
-initial_overhaul_cost=96490
-max_overhaul_cost=192778
+runningcost=12 # old runningcost = 13, new runningcost = 12
+fixed_cost=941 # old fixed_cost = 1046, new fixed_cost = 941
+initial_overhaul_cost=86841 # old initial_overhaul_cost = 96490, new initial_overhaul_cost = 86841
+max_overhaul_cost=173500 # old max_overhaul_cost = 192778, new max_overhaul_cost = 173500
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1577
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Coach budget (W 320; D_c 19.83; D_w 15.73); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Coach budget (W 320; D_c 19.83; D_w 15.73); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=15
+max_running_cost=13 # old max_running_cost = 15, new max_running_cost = 13
 overhaul_month_tenths=5
 intro_year=1962
 intro_month=8

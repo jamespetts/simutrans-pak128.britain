@@ -21,17 +21,17 @@ rolling_resistance=17
 
 weight=32.5
 axles=6
-cost=4235058
-runningcost=2
-fixed_cost=918
-initial_overhaul_cost=75900
-max_overhaul_cost=108400
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=4314439 # MR-65ft-eliptical-dining-d1196 1917, 12w ladder, x1.18 x x1.45: 2137.324 GBP1900 -> 4314439 raw
+runningcost=5 # target_rc 5.180; wear factor 1.16; rc 5
+fixed_cost=1906 # fixed share 0.70 x H 32.375 / 0.01188936 = 1906 raw
+initial_overhaul_cost=84980 # 0.70 x 60.140 GBP1900 -> 84980 raw
+max_overhaul_cost=121399 # 2 x 10.224 x 5.0 / 1.70 GBP1900 -> 121399 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Edwardian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Edwardian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=6 # target_rc 5.180; wear factor 1.16; max rc 6
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=135

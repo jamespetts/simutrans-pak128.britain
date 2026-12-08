@@ -11,16 +11,16 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=3
-cost=391612
-runningcost=10 # family recomputation: lorry-trailer-5t
-fixed_cost=567 # family recomputation: lorry-trailer-5t
-initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
-max_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
+cost=159471 # 1907 5 t drawbar trailer: 50 x sqrt(2.5) = 79 GBP1900.
+runningcost=5 # split_rc(5.5864, 1.19) = 5/6 raw/km
+fixed_cost=204 # bulk 5 t, A_gross 13.8542 GBP1900/yr, H 9.6979, target_rc 5.5864 raw/km
+initial_overhaul_cost=52625 # general sibling(s) lorry-trailer-5t-bulk,lorry-trailer-5t-long,lorry-trailer-5t-piece: 52625/52625 raw
+max_overhaul_cost=52625 # general sibling(s) lorry-trailer-5t-bulk,lorry-trailer-5t-long,lorry-trailer-5t-piece: 52625/52625 raw
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11
+max_running_cost=6 # split_rc(5.5864, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: lorry-trailer-5t
 intro_year=1907
 intro_month=2
@@ -207,16 +207,16 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=3
-cost=391612
-runningcost=10 # family recomputation: lorry-trailer-5t
-fixed_cost=567 # family recomputation: lorry-trailer-5t
-initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
-max_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
+cost=159471 # 1907 5 t drawbar trailer: 50 x sqrt(2.5) = 79 GBP1900.
+runningcost=5 # split_rc(5.5864, 1.19) = 5/6 raw/km
+fixed_cost=204 # bulk 5 t, A_gross 13.8542 GBP1900/yr, H 9.6979, target_rc 5.5864 raw/km
+initial_overhaul_cost=52625 # general sibling(s) lorry-trailer-5t-bulk,lorry-trailer-5t-long,lorry-trailer-5t-piece: 52625/52625 raw
+max_overhaul_cost=52625 # general sibling(s) lorry-trailer-5t-bulk,lorry-trailer-5t-long,lorry-trailer-5t-piece: 52625/52625 raw
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11
+max_running_cost=6 # split_rc(5.5864, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: lorry-trailer-5t
 intro_year=1907
 intro_month=2
@@ -373,16 +373,16 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=3
-cost=391612
-runningcost=10 # family recomputation: lorry-trailer-5t
-fixed_cost=567 # family recomputation: lorry-trailer-5t
-initial_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
-max_overhaul_cost=129232 # family recomputation: lorry-trailer-5t
+cost=159471 # 1907 5 t drawbar trailer: 50 x sqrt(2.5) = 79 GBP1900.
+runningcost=5 # split_rc(5.5864, 1.19) = 5/6 raw/km
+fixed_cost=204 # bulk 5 t, A_gross 13.8542 GBP1900/yr, H 9.6979, target_rc 5.5864 raw/km
+initial_overhaul_cost=52625 # general sibling(s) lorry-trailer-5t-bulk,lorry-trailer-5t-long,lorry-trailer-5t-piece: 52625/52625 raw
+max_overhaul_cost=52625 # general sibling(s) lorry-trailer-5t-bulk,lorry-trailer-5t-long,lorry-trailer-5t-piece: 52625/52625 raw
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11
+max_running_cost=6 # split_rc(5.5864, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: lorry-trailer-5t
 intro_year=1907
 intro_month=2
@@ -528,16 +528,16 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=3
-cost=489515 # special road bodies 2026-12-07: R1 cost = 391612 x 1.25 = 489515
-runningcost=10 # family recomputation: lorry-trailer-5t-2
-fixed_cost=612 # special road bodies 2026-12-07: R1 fixed_cost = 612 (add-on 45 raw, not a proportion of purchase price)
-initial_overhaul_cost=161540 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 129232 x 1.25 = 161540
-max_overhaul_cost=161540 # special road bodies 2026-12-07: R1 max_overhaul_cost = 129232 x 1.25 = 161540
+cost=199339 # specialist body: 159471 x 1.25 = 199339 raw on the general-freight floor 159471 raw; refurbishment overhaul 0.33 x cost
+runningcost=5 # split_rc(5.5864, 1.19) = 5/6 raw/km
+fixed_cost=220 # bulk 5 t, A_gross 13.8542 GBP1900/yr, H 9.6979, target_rc 5.5864 raw/km
+initial_overhaul_cost=52625 # overhaul equal to the general sibling (52625/52625 raw)
+max_overhaul_cost=52625 # overhaul equal to the general sibling (52625/52625 raw)
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t-2
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11
+max_running_cost=6 # split_rc(5.5864, 1.19) = 5/6 raw/km
 overhaul_month_tenths=5 # family recomputation: lorry-trailer-5t-2
 intro_year=1907
 intro_month=2
@@ -682,16 +682,16 @@ weight=0.9
 axle_load=3
 way_wear_factor=740
 length=4
-cost=462102 # special road bodies 2026-12-07: L1 cost = 391612 x 1.18 = 462102
-runningcost=10 # special road bodies 2026-12-07: L1 runningcost = 10 (M=1.19 wear ramp)
-fixed_cost=668 # special road bodies 2026-12-07: L1 fixed_cost = 668 (add-on 101 raw, not a proportion of purchase price)
-initial_overhaul_cost=152494 # special road bodies 2026-12-07: L1 initial_overhaul_cost = 129232 x 1.18 = 152494
-max_overhaul_cost=152494 # special road bodies 2026-12-07: L1 max_overhaul_cost = 129232 x 1.18 = 152494
+cost=188176 # specialist body: 159471 x 1.18 = 188176 raw on the general-freight floor 159471 raw; refurbishment overhaul 0.33 x cost
+runningcost=6 # split_rc(6.4504, 1.19) = 6/7 raw/km
+fixed_cost=305 # bulk 5 t, A_gross 13.8542 GBP1900/yr, H 9.6979, target_rc 5.5864 raw/km
+initial_overhaul_cost=52625 # overhaul equal to the general sibling (52625/52625 raw)
+max_overhaul_cost=52625 # overhaul equal to the general sibling (52625/52625 raw)
 overhauls_before_max_cost=1 # family recomputation: lorry-trailer-5t-3
 max_distance_between_overhauls=5782 # family recomputation: lorry-trailer-5t-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=12 # special road bodies 2026-12-07: L1 max_running_cost = 12 (M=1.19 wear ramp)
+max_running_cost=7 # split_rc(6.4504, 1.19) = 6/7 raw/km
 overhaul_month_tenths=5 # family recomputation: lorry-trailer-5t-3
 intro_year=1907
 intro_month=2

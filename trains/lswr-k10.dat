@@ -28,16 +28,16 @@ length=5
 
 weight=47.4
 axle_load=16
-cost=5965012
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=683504
-max_overhaul_cost=1139307
+cost=5965012 # 2954.999 GBP1900 -> 5965012 raw
+runningcost=17 # target 19.478; M 1.26; 17 raw
+fixed_cost=6338 # 0.65 x 115.933 / 0.01188936 = 6338 raw
+initial_overhaul_cost=462926 # 229.328 GBP1900 -> 462926 raw
+max_overhaul_cost=1390168 # 688.674 GBP1900 -> 1390168 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=3154
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=22 # target 19.478; M 1.26; 22 raw
 overhaul_month_tenths=5
 sound=lwalker-br-4mt-tank.wav
 

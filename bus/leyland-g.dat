@@ -26,7 +26,7 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=504654
+cost=787261 # 1975 Leyland G 6-ton rigid: 390 GBP1900; equals 787261 raw.
 runningcost=9
 fixed_cost=570
 initial_overhaul_cost=50465
@@ -136,7 +136,7 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=504654
+cost=787261 # 1975 Leyland G 6-ton rigid: 390 GBP1900; equals 787261 raw.
 runningcost=9
 fixed_cost=570
 initial_overhaul_cost=50465
@@ -217,7 +217,7 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=504654 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
+cost=787261 # 1975 Leyland G 6-ton rigid: 390 GBP1900; equals 787261 raw.
 runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
 fixed_cost=570 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
 initial_overhaul_cost=50465 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
@@ -279,11 +279,11 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=706516 # special road bodies 2026-12-07: R3 cost = 504654 x 1.40 = 706516
+cost=1102165 # specialist body: 787261 x 1.40 = 1102165 raw on the general-freight floor 787261 raw
 runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
 fixed_cost=1087 # special road bodies 2026-12-07: R3 fixed_cost = 1087 (add-on 517 raw, not a proportion of purchase price)
-initial_overhaul_cost=61688 # special road bodies 2026-12-07: R3 initial_overhaul_cost = 50465 x 1.222392 = 61688
-max_overhaul_cost=185065 # special road bodies 2026-12-07: R3 max_overhaul_cost = 151396 x 1.222392 = 185065
+initial_overhaul_cost=50465 # general sibling(s) LeylandGBulk,LeylandGLong,LeylandGPiece,LeylandGPost: 50465/151396 raw
+max_overhaul_cost=151396 # general sibling(s) LeylandGBulk,LeylandGLong,LeylandGPiece,LeylandGPost: 50465/151396 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2103
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -340,11 +340,11 @@ weight=6
 axle_load=5
 length=4
 way_wear_factor=3052
-cost=716609 # special road bodies 2026-12-07: L3 cost = 504654 x 1.42 = 716609
+cost=1117911 # specialist body: 787261 x 1.42 = 1117911 raw on the general-freight floor 787261 raw
 runningcost=13 # special road bodies 2026-12-07: L3 runningcost = 13 (M=1.15 wear ramp)
 fixed_cost=974 # special road bodies 2026-12-07: L3 fixed_cost = 974 (add-on 404 raw, not a proportion of purchase price)
-initial_overhaul_cost=72399 # special road bodies 2026-12-07: L3 initial_overhaul_cost = 50465 x 1.434642 = 72399
-max_overhaul_cost=217199 # special road bodies 2026-12-07: L3 max_overhaul_cost = 151396 x 1.434642 = 217199
+initial_overhaul_cost=50465 # general sibling(s) LeylandGBulk,LeylandGLong,LeylandGPiece,LeylandGPost: 50465/151396 raw
+max_overhaul_cost=151396 # general sibling(s) LeylandGBulk,LeylandGLong,LeylandGPiece,LeylandGPost: 50465/151396 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2103
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -401,7 +401,7 @@ speed=95
 weight=6
 axles=2
 length=4
-cost=504654 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
+cost=787261 # 1975 Leyland G 6-ton rigid: 390 GBP1900; equals 787261 raw.
 runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
 fixed_cost=570 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk
 initial_overhaul_cost=50465 # A47 road asset-family unification 2026-12-07: aligned to LeylandGBulk

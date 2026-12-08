@@ -27,15 +27,15 @@ air_resistance=417
 weight=84
 axles=4
 cost=103922425
-runningcost=41
-fixed_cost=32852
-initial_overhaul_cost=5881038
-max_overhaul_cost=5881038
+runningcost=42 # target 44.861; M 1.15; 42 raw
+fixed_cost=33308 # 0.60 x 660.020 / 0.01188936 = 33308 raw
+initial_overhaul_cost=4910469 # 2432.591 GBP1900 -> 4910469 raw
+max_overhaul_cost=7014955 # 3475.129 GBP1900 -> 7014955 raw
 overhauls_before_max_cost=0
-max_distance_between_overhauls=10395
+max_distance_between_overhauls=10395 # 10395 tiles
 starting_availability=92 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=47
+max_running_cost=48 # target 44.861; M 1.15; 48 raw
 overhaul_month_tenths=8
 sound=stuart-class-91.wav
 

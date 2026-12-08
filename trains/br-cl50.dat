@@ -31,16 +31,16 @@ rolling_resistance=13
 weight=117.0
 axles=6
 cost=48838412
-runningcost=35 # runningcost: re-based for the 5,198 km decay start; life-average 37 per km preserved
-fixed_cost=27394
-initial_overhaul_cost=6331189
-max_overhaul_cost=6331189
+runningcost=37 # target 40.756; M 1.23; 37 raw
+fixed_cost=30261 # 0.60 x 599.631 / 0.01188936 = 30261 raw
+initial_overhaul_cost=4461180 # 2210.018 GBP1900 -> 4461180 raw
+max_overhaul_cost=6373115 # 3157.169 GBP1900 -> 6373115 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=10395
 availability_decay_start_km=5198 # availability: decay begins at 5,198 km, 50% of the 10,395 km overhaul cycle
 starting_availability=84 # availability: derived 84%; D4b Type 4 diesel, main-line express and mixed; low confidence
 minimum_availability=50 # availability: 84/50; decay from 5,198 km (50% of the 10,395 km cycle); 50% is anecdotal [RECOLLECTION:2026-12-01]
-max_running_cost=43 # max_running_cost: end-of-cycle 43 = 35 x 1.23
+max_running_cost=45 # target 40.756; M 1.23; 45 raw
 overhaul_month_tenths=8
 sound=video47-class-50.wav
 increase_maintenance_after_years=20

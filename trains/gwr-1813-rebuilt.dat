@@ -37,16 +37,16 @@ length=5
 # Guessed to be similar to the 5700 class
 weight=48.1
 axle_load=17
-cost=5583494
-runningcost=13
-fixed_cost=4983
-initial_overhaul_cost=271504
-max_overhaul_cost=814512
+cost=4801805 # 2378.760 GBP1900 -> 4801805 raw
+runningcost=18 # target 20.094; M 1.26; 18 raw
+fixed_cost=6539 # 0.65 x 119.600 / 0.01188936 = 6539 raw
+initial_overhaul_cost=278607 # 138.019 GBP1900 -> 278607 raw
+max_overhaul_cost=836657 # 414.470 GBP1900 -> 836657 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=17
+max_running_cost=22 # target 20.094; M 1.26; 22 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 

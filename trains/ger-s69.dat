@@ -38,18 +38,18 @@ weight=64.0
 # https://en.wikipedia.org/wiki/GER_Class_S69
 axle_load=16
 # Weight-proportioned from GWR Saint (1910 4-6-0); see open questions.
-cost=7884717
+cost=7884717 # 3906.000 GBP1900 -> 7884717 raw
 # Fuel-proportioned from Belpaire Claud (12.37 vs 10.81 kg/km)
-runningcost=16
+runningcost=21 # target 23.673; M 1.26; 21 raw
 # Weight-proportioned from Belpaire Claud; see open questions.
-fixed_cost=5780
-initial_overhaul_cost=430773
-max_overhaul_cost=1292924
+fixed_cost=7703 # 0.65 x 140.903 / 0.01188936 = 7703 raw
+initial_overhaul_cost=492346 # 243.903 GBP1900 -> 492346 raw
+max_overhaul_cost=1478516 # 732.440 GBP1900 -> 1478516 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=26 # target 23.673; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=27

@@ -36,16 +36,16 @@ bidirectional=0
 # Weight not available. Guessed from contemporaneous types
 weight=25.7
 axles=3
-cost=3700124
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797354
+cost=3700124 # 1833.000 GBP1900 -> 3700124 raw
+runningcost=13 # target 15.136; M 1.26; 13 raw
+fixed_cost=4925 # 0.65 x 90.090 / 0.01188936 = 4925 raw
+initial_overhaul_cost=209864 # 103.964 GBP1900 -> 209864 raw
+max_overhaul_cost=630223 # 312.205 GBP1900 -> 630223 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=17 # target 15.136; M 1.26; 17 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

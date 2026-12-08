@@ -24,16 +24,16 @@ payload=0
 
 weight=101
 axles=6
-cost=15543349
-runningcost=15
-fixed_cost=4094
-initial_overhaul_cost=791298
-max_overhaul_cost=791298
+cost=20844239 # 10326.000 GBP1900 -> 20844239 raw
+runningcost=34 # target 36.666; M 1.15; 34 raw
+fixed_cost=9637 # 0.60 x 190.957 / 0.01188936 = 9637 raw
+initial_overhaul_cost=1420693 # 703.795 GBP1900 -> 1420693 raw
+max_overhaul_cost=2029562 # 1005.422 GBP1900 -> 2029562 raw
 overhauls_before_max_cost=0
-max_distance_between_overhauls=3680
+max_distance_between_overhauls=3680 # 3680 tiles
 starting_availability=92 # availability: 92/90; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=90 # availability: 92/90; reconstructed budget for a no-curve class; very low confidence
-max_running_cost=17
+max_running_cost=39 # target 36.666; M 1.15; 39 raw
 overhaul_month_tenths=8
 sound=x24tohayes-epb.wav
 increase_maintenance_after_years=18

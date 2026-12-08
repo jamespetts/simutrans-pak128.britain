@@ -29,17 +29,17 @@ length=4
 weight=50
 axle_load=19
 way_wear_factor=118125
-cost=8262198
+cost=19984308 # 9900.000 GBP1900 -> 19984308 raw
 # These were "heavy on coal and maintenance": http://en.wikipedia.org/wiki/LMS_Garratt
-runningcost=20
-fixed_cost=7609
-initial_overhaul_cost=321768
-max_overhaul_cost=964899
+runningcost=30 # target 33.454; M 1.26; 30 raw
+fixed_cost=10886 # 0.65 x 199.115 / 0.01188936 = 10886 raw
+initial_overhaul_cost=431286 # 213.654 GBP1900 -> 431286 raw
+max_overhaul_cost=1295153 # 641.604 GBP1900 -> 1295153 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=69 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=64 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=26
+max_running_cost=37 # target 33.454; M 1.26; 37 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=14

@@ -28,17 +28,17 @@ length=7
 
 weight=86
 axle_load=20
-runningcost=27
-fixed_cost=9793
-initial_overhaul_cost=291892
-max_overhaul_cost=875474
+runningcost=29 # target 32.297; M 1.26; 29 raw
+fixed_cost=10509 # 0.65 x 192.232 / 0.01188936 = 10509 raw
+initial_overhaul_cost=337401 # 167.144 GBP1900 -> 337401 raw
+max_overhaul_cost=1013215 # 501.935 GBP1900 -> 1013215 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1491
 starting_availability=63 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=33
+max_running_cost=36 # target 32.297; M 1.26; 36 raw
 overhaul_month_tenths=15
-cost=11879559
+cost=11879559 # 5884.999 GBP1900 -> 11879559 raw
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=5
 years_before_maintenance_max_reached=15

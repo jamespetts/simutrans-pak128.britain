@@ -21,17 +21,17 @@ rolling_resistance=13
 
 weight=35.2
 axles=4
-cost=7559720
-runningcost=8
-fixed_cost=7275
-initial_overhaul_cost=81350
-max_overhaul_cost=116272
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=7840561 # BR-Mk2-PFP 1966, bogie ladder, x1.15 x x1.05: 3884.125 GBP1900 -> 7840561 raw
+runningcost=11 # target_rc 11.745; wear factor 1.05; rc 11
+fixed_cost=10564 # fixed share 0.70 x H 179.423 / 0.01188936 = 10564 raw
+initial_overhaul_cost=81347 # 0.70 x 57.569 GBP1900 -> 81347 raw
+max_overhaul_cost=116210 # 2 x 24.467 x 2.0 / 1.70 GBP1900 -> 116210 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=8
-overhaul_month_tenths=5
+max_running_cost=12 # target_rc 11.745; wear factor 1.05; max rc 12
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -134,17 +134,17 @@ rolling_resistance=13
 
 weight=40.7
 axles=4
-cost=11181118
-runningcost=8
-fixed_cost=7275
-initial_overhaul_cost=81350
-max_overhaul_cost=116272
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=9885924 # BR-Mk2-PFK 1966, bogie ladder, x1.45 x x1.05: 4897.375 GBP1900 -> 9885924 raw
+runningcost=11 # target_rc 11.745; wear factor 1.05; rc 11
+fixed_cost=10564 # fixed share 0.70 x H 179.423 / 0.01188936 = 10564 raw
+initial_overhaul_cost=81347 # 0.70 x 57.569 GBP1900 -> 81347 raw
+max_overhaul_cost=116210 # 2 x 24.467 x 2.0 / 1.70 GBP1900 -> 116210 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=8
-overhaul_month_tenths=5
+max_running_cost=12 # target_rc 11.745; wear factor 1.05; max rc 12
+overhaul_month_tenths=5 # 5 tenths of a month
 catering_level=5
 
 can_lead_from_rear=0
@@ -248,17 +248,17 @@ rolling_resistance=13
 
 weight=36.2
 axles=4
-cost=7559720
-runningcost=8
-fixed_cost=7275
-initial_overhaul_cost=81350
-max_overhaul_cost=116272
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=7840561 # BR-Mk2-PFB 1966, bogie ladder, x1.15 x x1.05: 3884.125 GBP1900 -> 7840561 raw
+runningcost=11 # target_rc 11.745; wear factor 1.05; rc 11
+fixed_cost=10564 # fixed share 0.70 x H 179.423 / 0.01188936 = 10564 raw
+initial_overhaul_cost=81347 # 0.70 x 57.569 GBP1900 -> 81347 raw
+max_overhaul_cost=116210 # 2 x 24.467 x 2.0 / 1.70 GBP1900 -> 116210 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=8
-overhaul_month_tenths=5
+max_running_cost=12 # target_rc 11.745; wear factor 1.05; max rc 12
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

@@ -25,17 +25,17 @@ length=11
 # Hamilton Ellis p. 102
 weight=27.4
 axles=4
-cost=3643603
-runningcost=2
-fixed_cost=797
-initial_overhaul_cost=65807
-max_overhaul_cost=94068
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=3141022 # pullman-vestibule-12-wheel-parlour 1899, 12w ladder, x1.18 x x1.15: 1556.027 GBP1900 -> 3141022 raw
+runningcost=4 # target_rc 4.495; wear factor 1.16; rc 4
+fixed_cost=1654 # fixed share 0.70 x H 28.090 / 0.01188936 = 1654 raw
+initial_overhaul_cost=73730 # 0.70 x 52.179 GBP1900 -> 73730 raw
+max_overhaul_cost=105329 # 2 x 8.870 x 5.0 / 1.70 GBP1900 -> 105329 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.495; wear factor 1.16; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -121,17 +121,17 @@ length=11
 # Hamilton Ellis p. 102
 weight=31.5
 axles=4
-cost=5282720
-runningcost=2
-fixed_cost=797
-initial_overhaul_cost=65807
-max_overhaul_cost=94068
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=3960419 # pullman-vestibule-12-wheel-kitchen 1899, 12w ladder, x1.18 x x1.45: 1961.947 GBP1900 -> 3960419 raw
+runningcost=4 # target_rc 4.495; wear factor 1.16; rc 4
+fixed_cost=1654 # fixed share 0.70 x H 28.090 / 0.01188936 = 1654 raw
+initial_overhaul_cost=73730 # 0.70 x 52.179 GBP1900 -> 73730 raw
+max_overhaul_cost=105329 # 2 x 8.870 x 5.0 / 1.70 GBP1900 -> 105329 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.495; wear factor 1.16; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

@@ -31,16 +31,16 @@ length=6
 weight=69
 # Ahrons p. 334
 axle_load=18
-cost=9546038
-runningcost=15
-fixed_cost=5677
-initial_overhaul_cost=427745
-max_overhaul_cost=1283840
+cost=9546038 # 4728.999 GBP1900 -> 9546038 raw
+runningcost=21 # target 23.880; M 1.26; 21 raw
+fixed_cost=7771 # 0.65 x 142.135 / 0.01188936 = 7771 raw
+initial_overhaul_cost=496653 # 246.036 GBP1900 -> 496653 raw
+max_overhaul_cost=1491451 # 738.848 GBP1900 -> 1491451 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=49 # availability: 49/45 within-cycle pair; defect-ramp on the steam.saint budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 49/45 within-cycle pair; defect-ramp on the steam.saint budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=27 # target 23.880; M 1.26; 27 raw
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 increase_maintenance_after_years=27

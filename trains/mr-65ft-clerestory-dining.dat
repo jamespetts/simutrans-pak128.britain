@@ -22,17 +22,17 @@ rolling_resistance=17
 
 weight=33
 axles=6
-cost=4325896
-runningcost=2
-fixed_cost=859
-initial_overhaul_cost=71055
-max_overhaul_cost=101335
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=4190676 # MR-65ft-clerestory-dining-d575 1909, 12w ladder, x1.18 x x1.45: 2076.013 GBP1900 -> 4190676 raw
+runningcost=5 # target_rc 4.846; wear factor 1.16; rc 5
+fixed_cost=1783 # fixed share 0.70 x H 30.283 / 0.01188936 = 1783 raw
+initial_overhaul_cost=79487 # 0.70 x 56.253 GBP1900 -> 79487 raw
+max_overhaul_cost=113552 # 2 x 9.563 x 5.0 / 1.70 GBP1900 -> 113552 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Edwardian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Edwardian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=5 # target_rc 4.846; wear factor 1.16; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=145

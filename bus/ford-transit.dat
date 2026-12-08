@@ -29,13 +29,13 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=96
 weight=2
 axles=2
-cost=290681
+cost=496580 # 1991 Transit 150 TD: 13280 / 53.91 = 246 GBP1900; equals 496580 raw.
 runningcost=5
 fixed_cost=165
-initial_overhaul_cost=54301
-max_overhaul_cost=162701
+initial_overhaul_cost=18241 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
+max_overhaul_cost=54724 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=2103 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=5
@@ -89,13 +89,13 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=96
 weight=2
 axles=2
-cost=450556 # special road bodies 2026-12-07: R2 cost = 290681 x 1.55 = 450556
+cost=769699 # specialist body: 496580 x 1.55 = 769699 raw on the general-freight floor 496580 raw
 runningcost=5 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
 fixed_cost=659 # special road bodies 2026-12-07: R2 fixed_cost = 659 (add-on 494 raw, not a proportion of purchase price)
-initial_overhaul_cost=91926 # special road bodies 2026-12-07: R2 initial_overhaul_cost = 54301 x 1.692892 = 91926
-max_overhaul_cost=275435 # special road bodies 2026-12-07: R2 max_overhaul_cost = 162701 x 1.692892 = 275435
+initial_overhaul_cost=18241 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
+max_overhaul_cost=54724 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=2103 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=5 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
@@ -148,13 +148,13 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=96
 weight=2
 axles=2
-cost=290681 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
+cost=496580 # 1991 Transit 150 TD: 13280 / 53.91 = 246 GBP1900; equals 496580 raw.
 runningcost=5 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
 fixed_cost=165 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
-initial_overhaul_cost=54301 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
-max_overhaul_cost=162701 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece
+initial_overhaul_cost=18241 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
+max_overhaul_cost=54724 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=2103 # H_gen 8.4717, A_gross 11.2957, mean overhaul 18.0731 GBP1900
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=5 # A47 road asset-family unification 2026-12-07: aligned to FordTransitPiece

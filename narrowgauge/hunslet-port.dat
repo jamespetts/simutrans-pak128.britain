@@ -34,17 +34,17 @@ rolling_resistance=20
 # http://orion.math.iastate.edu/jdhsmith/term/slgbpqr.htm
 weight=8
 axles=2
-cost=1291915
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=284827
-max_overhaul_cost=854480
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=1513963 # 750 GBP1900 x 2018.617 = 1513963 raw
+runningcost=5 # target 5.8435 raw; wear ramp M=1.26; 5 raw
+fixed_cost=1901 # 0.65 x 34.7805 / 0.01188936 = 1901 raw
+initial_overhaul_cost=83730 # 41.4787 GBP1900 x 2018.617 = 83730 raw
+max_overhaul_cost=251189 # 124.4361 GBP1900 x 2018.617 = 251189 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=58 # availability: 58/51 within-cycle pair; defect-ramp on the steam.hunslet budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 58/51 within-cycle pair; defect-ramp on the steam.hunslet budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
-overhaul_month_tenths=10
+max_running_cost=7 # target 5.8435 raw; wear ramp M=1.26; 7 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=laurie-barclay-0-4-0.wav
 
 can_lead_from_rear=0

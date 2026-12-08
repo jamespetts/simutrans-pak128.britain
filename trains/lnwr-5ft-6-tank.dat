@@ -33,16 +33,16 @@ length=5
 # http://www.steamlocomotive.com/locobase.php?country=Great_Britain&wheel=2-4-2&railroad=lnw
 weight=51.3
 axle_load=15
-cost=6384885
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=246877
-max_overhaul_cost=740429
+cost=5491001 # 2720.180 GBP1900 -> 5491001 raw
+runningcost=18 # target 19.857; M 1.26; 18 raw
+fixed_cost=6461 # 0.65 x 118.188 / 0.01188936 = 6461 raw
+initial_overhaul_cost=255565 # 126.604 GBP1900 -> 255565 raw
+max_overhaul_cost=767463 # 380.193 GBP1900 -> 767463 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=22 # target 19.857; M 1.26; 22 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

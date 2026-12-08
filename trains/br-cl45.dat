@@ -31,15 +31,15 @@ rolling_resistance=13
 weight=136
 axles=8
 cost=45671203
-runningcost=32
-fixed_cost=15168
-initial_overhaul_cost=4039858
-max_overhaul_cost=4039858
+runningcost=32 # target 35.709; M 1.23; 32 raw
+fixed_cost=15251 # 0.60 x 302.205 / 0.01188936 = 15251 raw
+initial_overhaul_cost=2248369 # 1113.816 GBP1900 -> 2248369 raw
+max_overhaul_cost=3211955 # 1591.166 GBP1900 -> 3211955 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=5980
 starting_availability=84 # availability: 84/78; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=78 # availability: 84/78; reconstructed defect-ramp plus qualitative class note; very low confidence
-max_running_cost=40
+max_running_cost=39 # target 35.709; M 1.23; 39 raw
 overhaul_month_tenths=8
 sound=russell-thewils-class-46.wav
 

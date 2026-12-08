@@ -34,17 +34,17 @@ way_wear_factor=147125
 weight=107
 # http://en.wikipedia.org/wiki/LNER_Class_P2
 axle_load=20
-cost=15410120
+cost=15410120 # 7633.999 GBP1900 -> 15410120 raw
 # These were noted as unreliable: http://www.lner.info/locos/P/p2.shtml
-runningcost=23
-fixed_cost=8517
-initial_overhaul_cost=337916
-max_overhaul_cost=1013749
+runningcost=30 # target 33.542; M 1.26; 30 raw
+fixed_cost=10915 # 0.65 x 199.644 / 0.01188936 = 10915 raw
+initial_overhaul_cost=432432 # 214.222 GBP1900 -> 432432 raw
+max_overhaul_cost=1298594 # 643.309 GBP1900 -> 1298594 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=59 # availability: 59/54 within-cycle pair; defect-ramp on the steam.new.mixed.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=54 # availability: 59/54 within-cycle pair; defect-ramp on the steam.new.mixed.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=29
+max_running_cost=37 # target 33.542; M 1.26; 37 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=13

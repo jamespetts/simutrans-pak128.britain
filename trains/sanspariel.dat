@@ -35,16 +35,16 @@ way_wear_factor=10614
 weight=4.8
 axle_load=2
 # Actual cost: £500 in 1829: see Ahrons p. 16
-cost=831670
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=118695
-max_overhaul_cost=356084
+cost=831670 # 412.000 GBP1900 -> 831670 raw
+runningcost=7 # target 8.169; M 1.26; 7 raw
+fixed_cost=2658 # 0.65 x 48.624 / 0.01188936 = 2658 raw
+initial_overhaul_cost=50540 # 25.037 GBP1900 -> 50540 raw
+max_overhaul_cost=151772 # 75.186 GBP1900 -> 151772 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=821
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=9 # target 8.169; M 1.26; 9 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

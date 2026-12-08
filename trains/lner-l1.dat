@@ -31,16 +31,16 @@ length=7
 weight=90.8
 # https://www.lner.info/locos/L/l1thompson.php
 axle_load=20
-cost=12232817
-runningcost=27
-fixed_cost=10093
-initial_overhaul_cost=282001
-max_overhaul_cost=846608
+cost=10520223 # 5211.599 GBP1900 -> 10520223 raw
+runningcost=29 # target 32.698; M 1.26; 29 raw
+fixed_cost=10640 # 0.65 x 194.618 / 0.01188936 = 10640 raw
+initial_overhaul_cost=325781 # 161.388 GBP1900 -> 325781 raw
+max_overhaul_cost=978320 # 484.649 GBP1900 -> 978320 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1422
 starting_availability=65 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=61 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=35
+max_running_cost=36 # target 32.698; M 1.26; 36 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

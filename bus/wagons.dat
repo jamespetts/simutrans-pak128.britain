@@ -291,8 +291,8 @@ length=3
 cost=141606 # special road bodies 2026-12-07: R0 cost = 123136 x 1.15 = 141606
 runningcost=0
 fixed_cost=715 # special road bodies 2026-12-07: R0 fixed_cost = 715 (add-on 42 raw, not a proportion of purchase price)
-initial_overhaul_cost=21357 # special road bodies 2026-12-07: R0 initial_overhaul_cost = 18571 x 1.15 = 21357
-max_overhaul_cost=42482 # special road bodies 2026-12-07: R0 max_overhaul_cost = 36941 x 1.15 = 42482
+initial_overhaul_cost=18571 # general sibling(s) WagonBulk,WagonLong,WagonPiece: 18571/36941 raw
+max_overhaul_cost=36941 # general sibling(s) WagonBulk,WagonLong,WagonPiece: 18571/36941 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0

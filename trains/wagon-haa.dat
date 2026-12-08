@@ -16,17 +16,17 @@ length=5
 weight=13
 axle_load=22
 way_wear_factor=56250
-cost=456207
-runningcost=0
-fixed_cost=1353
-initial_overhaul_cost=36537
-max_overhaul_cost=48649
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=1136481 # 563 GBP1900 x 2018.617 = 1136481 raw
+runningcost=3 # target 2.7031 raw, wear multiple 1.11, runningcost 3 and max_running_cost 3; implied duty 36058 km/yr
+fixed_cost=880 # H = 0.80 x A = 16.0891 GBP1900/year; 0.65 x H / 0.01188936 = 880 raw
+initial_overhaul_cost=41757 # 0.75 x max 27.5813 GBP1900 x 2018.617 = 41757 raw
+max_overhaul_cost=55676 # 1.20 x A / 0.875 = 27.5813 GBP1900 x 2018.617 = 55676 raw
+overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
+max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
 starting_availability=97 # availability: 97/91; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=91 # availability: 97/91; reconstructed budget for a no-curve class; very low confidence
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=5
+max_running_cost=3 # target 2.7031 raw, wear multiple 1.11, runningcost 3 and max_running_cost 3; implied duty 36058 km/yr
+overhaul_month_tenths=2 # overhaul_month_tenths = 2
 
 
 bidirectional=1

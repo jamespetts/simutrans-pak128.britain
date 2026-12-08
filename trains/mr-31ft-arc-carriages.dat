@@ -31,17 +31,17 @@ length=6
 # Otherwise, the tons per passenger is higher than for bogie stock of this era.
 weight=12.5
 axles=3
-cost=1675452
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=1137995 # MR-6Wheel-non-lav 1875, 6w ladder, : 563.750 GBP1900 -> 1137995 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=MR-6Wheel-lav
 
@@ -244,17 +244,17 @@ length=6
 
 weight=12.5
 axles=3
-cost=1675452
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=1137995 # MR-6Wheel-non-lav-composite 1875, 6w ladder, : 563.750 GBP1900 -> 1137995 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=MR-6Wheel-lav-composite
 
@@ -455,17 +455,17 @@ length=6
 
 axles=3
 weight=12.5
-cost=2167994
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=1279018 # MR-6Wheel-lav-composite 1887, 6w ladder, : 633.611 GBP1900 -> 1279018 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -654,17 +654,17 @@ length=6
 
 axles=3
 weight=12.5
-cost=2167994
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=1279018 # MR-6Wheel-lav 1887, 6w ladder, : 633.611 GBP1900 -> 1279018 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -853,17 +853,17 @@ length=6
 
 weight=12.5
 axles=3
-cost=1675452
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=1137995 # MR-6Wheel-brake-front 1875, 6w ladder, : 563.750 GBP1900 -> 1137995 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -993,17 +993,17 @@ length=6
 
 weight=12.5
 axles=3
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+cost=1137995 # MR-6Wheel-brake-front 1875, 6w ladder, : 563.750 GBP1900 -> 1137995 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -1130,17 +1130,17 @@ length=6
 # See Lacy & Dow vol. 2. p. 385
 weight=11
 axles=3
-cost=1352473
-runningcost=2
-fixed_cost=539
-initial_overhaul_cost=69037
-max_overhaul_cost=98710
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=762003 # MR-6Wheel-Mail 1879, 6w ladder, x0.65: 377.488 GBP1900 -> 762003 raw
+runningcost=3 # target_rc 2.581; wear factor 1.19; rc 3
+fixed_cost=923 # fixed share 0.70 x H 15.682 / 0.01188936 = 923 raw
+initial_overhaul_cost=60828 # 0.70 x 43.048 GBP1900 -> 60828 raw
+max_overhaul_cost=86896 # 2 x 6.098 x 6.0 / 1.70 GBP1900 -> 86896 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.581; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -1332,17 +1332,17 @@ length=5
 # See Lacy & Dow vol. 2. p. 385
 weight=11
 axles=3
-cost=1352473
-runningcost=2
-fixed_cost=539
-initial_overhaul_cost=69037
-max_overhaul_cost=98710
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=996465 # MR-6Wheel-tpo 1879, 6w ladder, x0.85: 493.637 GBP1900 -> 996465 raw
+runningcost=3 # target_rc 2.925; wear factor 1.19; rc 3
+fixed_cost=1046 # fixed share 0.70 x H 17.772 / 0.01188936 = 1046 raw
+initial_overhaul_cost=68938 # 0.70 x 48.787 GBP1900 -> 68938 raw
+max_overhaul_cost=98483 # 2 x 6.912 x 6.0 / 1.70 GBP1900 -> 98483 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.925; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

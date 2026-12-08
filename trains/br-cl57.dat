@@ -29,16 +29,17 @@ rolling_resistance=13
 
 weight=121
 axles=6
-cost=15977653
-runningcost=29
-fixed_cost=30422
-initial_overhaul_cost=5446026
-max_overhaul_cost=5446026
+cost=15977653 # 7915.148 GBP1900 -> 15977653 raw
+upgrade_price=14453298 # 14453298 raw upgrade price
+runningcost=29 # target 30.920; M 1.15; 29 raw
+fixed_cost=30474 # 0.60 x 603.870 / 0.01188936 = 30474 raw
+initial_overhaul_cost=4492720 # 2225.643 GBP1900 -> 4492720 raw
+max_overhaul_cost=6418172 # 3179.490 GBP1900 -> 6418172 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=13799
 starting_availability=86 # availability: 86/82; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=82 # availability: 86/82; reconstructed defect-ramp plus qualitative class note; very low confidence
-max_running_cost=33
+max_running_cost=33 # target 30.920; M 1.15; 33 raw
 overhaul_month_tenths=8
 sound=video47-class-57.wav
 

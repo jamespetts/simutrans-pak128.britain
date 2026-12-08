@@ -36,16 +36,16 @@ available_only_as_upgrade=0
 # https://en.wikipedia.org/wiki/GWR_2021_Class
 weight=41.3
 axle_load=14
-cost=4887071
-runningcost=15
-fixed_cost=5677
-initial_overhaul_cost=285432
-max_overhaul_cost=855692
+cost=4202881 # 2082.060 GBP1900 -> 4202881 raw
+runningcost=18 # target 20.151; M 1.26; 18 raw
+fixed_cost=6557 # 0.65 x 119.940 / 0.01188936 = 6557 raw
+initial_overhaul_cost=279397 # 138.410 GBP1900 -> 279397 raw
+max_overhaul_cost=839031 # 415.646 GBP1900 -> 839031 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=22 # target 20.151; M 1.26; 22 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 

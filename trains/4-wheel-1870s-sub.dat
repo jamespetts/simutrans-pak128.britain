@@ -33,17 +33,17 @@ rolling_resistance=18
 
 weight=9
 axles=2
-cost=1441292
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=703152 # 4-wheel-sub-1870s-unfitted 1870, 4w ladder, : 348.333 GBP1900 -> 703152 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=4-wheel-sub-1870s-fitted
 
@@ -208,17 +208,17 @@ rolling_resistance=18
 
 weight=9
 axles=2
-cost=1441292
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=703152 # 4-wheel-sub-1870s-unfitted-composite 1870, 4w ladder, : 348.333 GBP1900 -> 703152 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=4-wheel-sub-1870s-fitted-composite
 
@@ -382,17 +382,17 @@ rolling_resistance=18
 
 weight=9
 axles=2
-cost=1441292
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=703152 # 4-wheel-sub-1870s-brake-front-unfitted 1870, 4w ladder, : 348.333 GBP1900 -> 703152 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=4-wheel-sub-1870s-brake-front-fitted
 
@@ -558,17 +558,17 @@ rolling_resistance=18
 
 weight=9
 axles=2
-cost=1441292
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=703152 # 4-wheel-sub-1870s-brake-rear-unfitted 1870, 4w ladder, : 348.333 GBP1900 -> 703152 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=4-wheel-sub-1870s-brake-rear-fitted
 
@@ -734,17 +734,17 @@ rolling_resistance=18
 
 weight=10
 axles=2
-cost=1715824
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=797657 # 4-wheel-sub-1870s-fitted 1876, 4w ladder, x1.05: 395.150 GBP1900 -> 797657 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=52
@@ -1137,17 +1137,17 @@ rolling_resistance=18
 
 weight=9
 axles=2
-cost=1715824
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=797657 # 4-wheel-sub-1870s-fitted-composite 1876, 4w ladder, x1.05: 395.150 GBP1900 -> 797657 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=52
@@ -1539,17 +1539,17 @@ rolling_resistance=18
 
 weight=10
 axles=2
-cost=1715824
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=797657 # 4-wheel-sub-1870s-brake-front-fitted 1876, 4w ladder, x1.05: 395.150 GBP1900 -> 797657 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=52
@@ -1826,17 +1826,17 @@ rolling_resistance=18
 
 weight=10
 axles=2
-cost=1715824
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=797657 # 4-wheel-sub-1870s-brake-rear-fitted 1876, 4w ladder, x1.05: 395.150 GBP1900 -> 797657 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=99 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
 minimum_availability=97 # availability: 99/97 pair for interp:Victorian suburban carriage; mean unchanged at 98; donor slope capped by the fresh bound (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=52

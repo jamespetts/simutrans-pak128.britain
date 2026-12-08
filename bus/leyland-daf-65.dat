@@ -26,7 +26,7 @@ weight=7
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=583380
+cost=1090053 # 1986 Leyland DAF 65: 540 GBP1900; equals 1090053 raw.
 runningcost=10
 fixed_cost=648
 initial_overhaul_cost=133229
@@ -138,7 +138,7 @@ weight=7
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=583380
+cost=1090053 # 1986 Leyland DAF 65: 540 GBP1900; equals 1090053 raw.
 runningcost=10
 fixed_cost=648
 initial_overhaul_cost=133229
@@ -221,7 +221,7 @@ weight=7
 axle_load=7
 length=4
 way_wear_factor=11724
-cost=583380 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
+cost=1090053 # 1986 Leyland DAF 65: 540 GBP1900; equals 1090053 raw.
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
 fixed_cost=648 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
 initial_overhaul_cost=133229 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
@@ -285,11 +285,11 @@ weight=7
 axle_load=7
 length=4
 way_wear_factor=11724
-cost=816732 # special road bodies 2026-12-07: R3 cost = 583380 x 1.40 = 816732
+cost=1526074 # specialist body: 1090053 x 1.40 = 1526074 raw on the general-freight floor 1090053 raw
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
 fixed_cost=1165 # special road bodies 2026-12-07: R3 fixed_cost = 1165 (add-on 517 raw, not a proportion of purchase price)
-initial_overhaul_cost=159945 # special road bodies 2026-12-07: R3 initial_overhaul_cost = 133229 x 1.200526 = 159945
-max_overhaul_cost=479833 # special road bodies 2026-12-07: R3 max_overhaul_cost = 399686 x 1.200526 = 479833
+initial_overhaul_cost=133229 # general sibling(s) LeylandDAF65Bulk,LeylandDAF65Long,LeylandDAF65Piece,LeylandDAF65Post: 133229/399686 raw
+max_overhaul_cost=399686 # general sibling(s) LeylandDAF65Bulk,LeylandDAF65Long,LeylandDAF65Piece,LeylandDAF65Post: 133229/399686 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=5257
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -348,11 +348,11 @@ weight=7
 axle_load=5
 length=4
 way_wear_factor=3052
-cost=828400 # special road bodies 2026-12-07: L3 cost = 583380 x 1.42 = 828400
+cost=1547875 # specialist body: 1090053 x 1.42 = 1547875 raw on the general-freight floor 1090053 raw
 runningcost=13 # special road bodies 2026-12-07: L3 runningcost = 13 (M=1.15 wear ramp)
 fixed_cost=1052 # special road bodies 2026-12-07: L3 fixed_cost = 1052 (add-on 404 raw, not a proportion of purchase price)
-initial_overhaul_cost=185442 # special road bodies 2026-12-07: L3 initial_overhaul_cost = 133229 x 1.391907 = 185442
-max_overhaul_cost=556326 # special road bodies 2026-12-07: L3 max_overhaul_cost = 399686 x 1.391907 = 556326
+initial_overhaul_cost=133229 # general sibling(s) LeylandDAF65Bulk,LeylandDAF65Long,LeylandDAF65Piece,LeylandDAF65Post: 133229/399686 raw
+max_overhaul_cost=399686 # general sibling(s) LeylandDAF65Bulk,LeylandDAF65Long,LeylandDAF65Piece,LeylandDAF65Post: 133229/399686 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=5257
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -410,7 +410,7 @@ speed=100
 weight=7
 axles=2
 length=4
-cost=583380 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
+cost=1090053 # 1986 Leyland DAF 65: 540 GBP1900; equals 1090053 raw.
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
 fixed_cost=648 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk
 initial_overhaul_cost=133229 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF65Bulk

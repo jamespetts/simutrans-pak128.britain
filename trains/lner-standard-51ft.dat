@@ -26,17 +26,17 @@ comfort[3]=98
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-t 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -184,17 +184,17 @@ comfort[3]=98
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-s 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -343,17 +343,17 @@ comfort[3]=98
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-bt4-for 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -463,17 +463,17 @@ comfort[3]=98
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-bt4-rev 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Prev][0]=4-wheel-1870s-fitted
 Constraint[Prev][1]=4-wheel-1870s-brake-fitted
@@ -582,17 +582,17 @@ comfort[3]=110
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-cl 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -741,17 +741,17 @@ comfort[3]=98
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-f 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -899,17 +899,17 @@ comfort[3]=94
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-f2 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted
@@ -1057,17 +1057,17 @@ comfort[3]=98
 #29T
 weight=32.5
 axles=3
-cost=2529327
-runningcost=2
-fixed_cost=1276
-initial_overhaul_cost=44611
-max_overhaul_cost=63788
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1493777 # LNER-standard-51ft-com 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
+runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
+fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
+initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
+max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 Constraint[Next][0]=4-wheel-1870s-fitted
 Constraint[Next][1]=4-wheel-1870s-brake-fitted

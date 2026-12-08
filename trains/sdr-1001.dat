@@ -34,17 +34,17 @@ way_wear_factor=66421
 # Weight taken from "The Locomotive", 14th of January 1928, p. 14
 weight=32
 axles=3
-cost=4255244
+cost=4255244 # 2108.000 GBP1900 -> 4255244 raw
 # These were economical to run: see above website.
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797555
+runningcost=14 # target 16.233; M 1.26; 14 raw
+fixed_cost=5282 # 0.65 x 96.617 / 0.01188936 = 5282 raw
+initial_overhaul_cost=225068 # 111.496 GBP1900 -> 225068 raw
+max_overhaul_cost=675880 # 334.823 GBP1900 -> 675880 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=18 # target 16.233; M 1.26; 18 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

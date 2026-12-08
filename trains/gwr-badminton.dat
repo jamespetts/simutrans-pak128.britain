@@ -35,16 +35,16 @@ upgrade[1]=gwr-city-superheated
 # http://orion.math.iastate.edu/jdhsmith/term/slgbgw.htm
 weight=53
 axle_load=17
-cost=6566560
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1480857
+cost=6566560 # 3252.999 GBP1900 -> 6566560 raw
+runningcost=18 # target 20.217; M 1.26; 18 raw
+fixed_cost=6579 # 0.65 x 120.330 / 0.01188936 = 6579 raw
+initial_overhaul_cost=520547 # 257.873 GBP1900 -> 520547 raw
+max_overhaul_cost=1563203 # 774.393 GBP1900 -> 1563203 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=23 # target 20.217; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

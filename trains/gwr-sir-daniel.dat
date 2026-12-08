@@ -34,16 +34,16 @@ brake_force=0
 weight=30.1
 # https://en.wikipedia.org/wiki/GWR_378_Class
 axle_load=13
-cost=4037233
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1481059
+cost=4037233 # 2000.000 GBP1900 -> 4037233 raw
+runningcost=14 # target 16.105; M 1.26; 14 raw
+fixed_cost=5241 # 0.65 x 95.858 / 0.01188936 = 5241 raw
+initial_overhaul_cost=414684 # 205.430 GBP1900 -> 414684 raw
+max_overhaul_cost=1245297 # 616.906 GBP1900 -> 1245297 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=18 # target 16.105; M 1.26; 18 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

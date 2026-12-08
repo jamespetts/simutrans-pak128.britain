@@ -303,8 +303,8 @@ length=3
 cost=81250 # special road bodies 2026-12-07: R0 cost = 70652 x 1.15 = 81250
 runningcost=0
 fixed_cost=715 # special road bodies 2026-12-07: R0 fixed_cost = 715 (add-on 42 raw, not a proportion of purchase price)
-initial_overhaul_cost=12072 # special road bodies 2026-12-07: R0 initial_overhaul_cost = 10497 x 1.15 = 12072
-max_overhaul_cost=24374 # special road bodies 2026-12-07: R0 max_overhaul_cost = 21195 x 1.15 = 24374
+initial_overhaul_cost=10497 # general sibling(s) CartBulk,CartLong,CartMail,CartPiece: 10497/21195 raw
+max_overhaul_cost=21195 # general sibling(s) CartBulk,CartLong,CartMail,CartPiece: 10497/21195 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=657
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0

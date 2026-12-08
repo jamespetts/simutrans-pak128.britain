@@ -33,16 +33,16 @@ bidirectional=0
 # http://en.wikipedia.org/wiki/LB%26SCR_C2_class
 weight=45.7
 axles=3
-cost=5833802
-runningcost=15
-fixed_cost=5472
-initial_overhaul_cost=281193
-max_overhaul_cost=843782
+cost=5833802 # 2889.999 GBP1900 -> 5833802 raw
+runningcost=18 # target 20.552; M 1.26; 18 raw
+fixed_cost=6688 # 0.65 x 122.326 / 0.01188936 = 6688 raw
+initial_overhaul_cost=284956 # 141.164 GBP1900 -> 284956 raw
+max_overhaul_cost=855724 # 423.916 GBP1900 -> 855724 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=23 # target 20.552; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 available_only_as_upgrade=1

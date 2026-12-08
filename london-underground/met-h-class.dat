@@ -32,16 +32,16 @@ length=8
 weight=79.5
 # https://orion.math.iastate.edu/jdhsmith/term/slgbmet.htm
 axle_load=20
-cost=9107999
-runningcost=19
-fixed_cost=6768
-initial_overhaul_cost=284423
-max_overhaul_cost=852664
+cost=7832879 # 3880.320 GBP1900 -> 7832879 raw
+runningcost=23 # target 25.744; M 1.26; 23 raw
+fixed_cost=8377 # 0.65 x 153.228 / 0.01188936 = 8377 raw
+initial_overhaul_cost=331336 # 164.140 GBP1900 -> 331336 raw
+max_overhaul_cost=995003 # 492.913 GBP1900 -> 995003 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=23
+max_running_cost=29 # target 25.744; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

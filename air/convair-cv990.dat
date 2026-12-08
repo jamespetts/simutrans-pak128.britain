@@ -24,19 +24,20 @@ payload[3]=0
 payload[4]=12
 weight=60.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
-cost=651540835 # convair-cv990; unified capital; user direction 2026-12-07
+cost=651540835 # convair-cv990: unified capital 651540835 raw
 # Turbofans
-runningcost=324 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-fixed_cost=425481 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-initial_overhaul_cost=7041258 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-max_overhaul_cost=35206291 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-overhauls_before_max_cost=4 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-max_distance_between_overhauls=55197 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+runningcost=324 # target_rc 361.76; start of the wear ramp M=1.23
+fixed_cost=425481 # DMC 50587.0 x 0.1000 calendar share
+initial_overhaul_cost=20423156 # initial heavy check 10117.4 GBP1900
+max_overhaul_cost=61269467 # maximum heavy check 30352.2 GBP1900
+overhauls_before_max_cost=6 # 6 rungs
+max_distance_between_overhauls=112916 # 112916 game km heavy-check distance
+max_months_between_overhauls=48 # 48 game months
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
-max_running_cost=399 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+max_running_cost=399 # end of the wear ramp; mean equals target_rc 361.76
 max_takeoffs=3500
-overhaul_month_tenths=8 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+overhaul_month_tenths=8 # unchanged heavy-check duration
 intro_year=1961
 intro_month=9
 # Should be 1963, but this makes the production run too short
@@ -100,19 +101,20 @@ payload[1]=0
 payload[2]=121
 weight=60.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
-cost=651540835 # convair-cv990; unified capital; user direction 2026-12-07
+cost=651540835 # convair-cv990: unified capital 651540835 raw
 # Turbofans
-runningcost=324 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-fixed_cost=425481 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-initial_overhaul_cost=7041258 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-max_overhaul_cost=35206291 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-overhauls_before_max_cost=4 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
-max_distance_between_overhauls=55197 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+runningcost=324 # target_rc 361.76; start of the wear ramp M=1.23
+fixed_cost=425481 # DMC 50587.0 x 0.1000 calendar share
+initial_overhaul_cost=20423156 # initial heavy check 10117.4 GBP1900
+max_overhaul_cost=61269467 # maximum heavy check 30352.2 GBP1900
+overhauls_before_max_cost=6 # 6 rungs
+max_distance_between_overhauls=112916 # 112916 game km heavy-check distance
+max_months_between_overhauls=48 # 48 game months
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
-max_running_cost=399 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+max_running_cost=399 # end of the wear ramp; mean equals target_rc 361.76
 max_takeoffs=3500
-overhaul_month_tenths=8 # 5. Early/First-Gen Jet (1952-1979); absolute DMC, not a share of capital; user direction 2026-12-07
+overhaul_month_tenths=8 # unchanged heavy-check duration
 intro_year=1961
 intro_month=9
 # Should be 1963, but this makes the production run too short

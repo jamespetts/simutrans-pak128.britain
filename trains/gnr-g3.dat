@@ -30,16 +30,16 @@ length=5
 # Also, Ahrons p. 302
 weight=50.3
 axle_load=20
-cost=5973087
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1480857
+cost=5973087 # 2959.000 GBP1900 -> 5973087 raw
+runningcost=18 # target 19.906; M 1.26; 18 raw
+fixed_cost=6477 # 0.65 x 118.478 / 0.01188936 = 6477 raw
+initial_overhaul_cost=512537 # 253.905 GBP1900 -> 512537 raw
+max_overhaul_cost=1539151 # 762.478 GBP1900 -> 1539151 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=22 # target 19.906; M 1.26; 22 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

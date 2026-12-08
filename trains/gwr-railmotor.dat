@@ -39,16 +39,16 @@ length=11
 weight=39.4
 # Guessed - but the weight would not sit evenly on all axles (which would give 9.85t). 
 axle_load=11
-cost=4388473
-runningcost=5
-fixed_cost=2549
-initial_overhaul_cost=142111
-max_overhaul_cost=203073
+cost=3067208 # 1519.460 GBP1900 -> 3067208 raw
+runningcost=5 # target 5.910; M 1.22; 5 raw
+fixed_cost=2589 # 0.50 x 61.554 / 0.01188936 = 2589 raw
+initial_overhaul_cost=144461 # 71.564 GBP1900 -> 144461 raw
+max_overhaul_cost=206373 # 102.235 GBP1900 -> 206373 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=6 # target 5.910; M 1.22; 6 raw
 overhaul_month_tenths=10
 sound=laurie-gwr-railmotor.wav
 

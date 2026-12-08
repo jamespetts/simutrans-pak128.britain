@@ -14,17 +14,17 @@ length=10
 
 weight=25
 axles=4
-cost=1867220
-runningcost=2
-fixed_cost=597
-initial_overhaul_cost=49456
-max_overhaul_cost=70450
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=1478301 # Teak-Clerestory-Mail 1896, bogie ladder, x0.65: 732.333 GBP1900 -> 1478301 raw
+runningcost=3 # target_rc 3.010; wear factor 1.16; rc 3
+fixed_cost=1107 # fixed share 0.70 x H 18.810 / 0.01188936 = 1107 raw
+initial_overhaul_cost=49373 # 0.70 x 34.941 GBP1900 -> 49373 raw
+max_overhaul_cost=70533 # 2 x 5.940 x 5.0 / 1.70 GBP1900 -> 70533 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.010; wear factor 1.16; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

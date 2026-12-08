@@ -36,16 +36,16 @@ weight=39.3
 axle_load=14
 # These should be expensive to construct and run by comparison to equivalents:
 # see: http://www.semgonline.com/steam/gladstone.html
-cost=5837839
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=239408
-max_overhaul_cost=718829
+cost=5837839 # 2891.999 GBP1900 -> 5837839 raw
+runningcost=17 # target 19.748; M 1.26; 17 raw
+fixed_cost=6426 # 0.65 x 117.540 / 0.01188936 = 6426 raw
+initial_overhaul_cost=246725 # 122.225 GBP1900 -> 246725 raw
+max_overhaul_cost=740915 # 367.041 GBP1900 -> 740915 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1658
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=22 # target 19.748; M 1.26; 22 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=42

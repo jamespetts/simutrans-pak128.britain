@@ -22,17 +22,17 @@ rolling_resistance=17
 
 weight=8
 axles=4
-cost=4562074
-runningcost=17
-fixed_cost=7099
-initial_overhaul_cost=83571
-max_overhaul_cost=119300
-overhauls_before_max_cost=3
-max_distance_between_overhauls=1051
+cost=1513963 # 750 GBP1900 x 2018.617 = 1513963 raw
+runningcost=3 # target 3.2560 raw; flat below five raw units; 3 raw
+fixed_cost=1331 # 0.70 x 22.6100 / 0.01188936 = 1331 raw
+initial_overhaul_cost=19899 # 9.8576 GBP1900 x 2018.617 = 19899 raw
+max_overhaul_cost=28427 # 14.0824 GBP1900 x 2018.617 = 28427 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=1577 # 1577 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=17
-overhaul_month_tenths=5
+max_running_cost=3 # target 3.2560 raw; flat below five raw units; 3 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=65

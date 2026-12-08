@@ -38,16 +38,16 @@ upgrade[0]=LBSCR-A1X
 
 weight=27
 axles=3
-cost=3859595
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=285231
-max_overhaul_cost=855893
+cost=3319252 # 1644.320 GBP1900 -> 3319252 raw
+runningcost=14 # target 15.593; M 1.26; 14 raw
+fixed_cost=5074 # 0.65 x 92.812 / 0.01188936 = 5074 raw
+initial_overhaul_cost=232068 # 114.964 GBP1900 -> 232068 raw
+max_overhaul_cost=696899 # 345.236 GBP1900 -> 696899 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1975
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=17 # target 15.593; M 1.26; 17 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
@@ -154,16 +154,16 @@ years_before_maintenance_max_reached=26
 # http://en.wikipedia.org/wiki/LB%26SCR_A1_class
 weight=29
 axles=3
-cost=3556803
-runningcost=16
-fixed_cost=5780
-initial_overhaul_cost=308243
-max_overhaul_cost=925132
+cost=3058851 # 1515.320 GBP1900 -> 3058851 raw
+runningcost=16 # target 17.945; M 1.26; 16 raw
+fixed_cost=5839 # 0.65 x 106.806 / 0.01188936 = 5839 raw
+initial_overhaul_cost=267057 # 132.297 GBP1900 -> 267057 raw
+max_overhaul_cost=801974 # 397.289 GBP1900 -> 801974 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1975
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=20 # target 17.945; M 1.26; 20 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

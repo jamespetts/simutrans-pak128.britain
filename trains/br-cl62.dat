@@ -31,15 +31,15 @@ length=11
 weight=126
 axles=6
 cost=69723021
-runningcost=47
-fixed_cost=38928
-initial_overhaul_cost=8058722
-max_overhaul_cost=8058722
+runningcost=47 # target 52.258; M 1.23; 47 raw
+fixed_cost=38800 # 0.60 x 768.851 / 0.01188936 = 38800 raw
+initial_overhaul_cost=5720159 # 2833.702 GBP1900 -> 5720159 raw
+max_overhaul_cost=8171655 # 4048.146 GBP1900 -> 8171655 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=10395
 starting_availability=89 # availability: 89/87; donor slope -0.274 pts/yr (Class 47) over the 5-year works cycle, centred on the class level 88; interpolated, low confidence
 minimum_availability=87 # availability: 89/87; donor slope -0.274 pts/yr (Class 47) over the 5-year works cycle, centred on the class level 88; interpolated, low confidence
-max_running_cost=57
+max_running_cost=58 # target 52.258; M 1.23; 58 raw
 overhaul_month_tenths=8
 
 increase_maintenance_after_years=30

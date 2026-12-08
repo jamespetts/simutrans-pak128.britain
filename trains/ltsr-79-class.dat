@@ -29,16 +29,16 @@ length=6
 axle_load=20
 # https://en.wikipedia.org/wiki/LT%26SR_79_Class
 weight=72.7
-cost=8371203
-runningcost=15
-fixed_cost=5574
-initial_overhaul_cost=425121
-max_overhaul_cost=1274555
+cost=7199235 # 3566.419 GBP1900 -> 7199235 raw
+runningcost=21 # target 23.694; M 1.26; 21 raw
+fixed_cost=7710 # 0.65 x 141.026 / 0.01188936 = 7710 raw
+initial_overhaul_cost=492777 # 244.116 GBP1900 -> 492777 raw
+max_overhaul_cost=1479811 # 733.081 GBP1900 -> 1479811 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=26 # target 23.694; M 1.26; 26 raw
 overhaul_month_tenths=15
 
 

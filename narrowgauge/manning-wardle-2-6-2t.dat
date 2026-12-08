@@ -34,17 +34,17 @@ rolling_resistance=19
 weight=27.7
 # http://orion.math.iastate.edu/jdhsmith/term/slgblb.htm
 axle_load=6
-cost=3758664
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=284827
-max_overhaul_cost=854480
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=2523271 # 1250 GBP1900 x 2018.617 = 2523271 raw
+runningcost=8 # target 9.6035 raw; wear ramp M=1.26; 8 raw
+fixed_cost=3125 # 0.65 x 57.1599 / 0.01188936 = 3125 raw
+initial_overhaul_cost=137605 # 68.1681 GBP1900 x 2018.617 = 137605 raw
+max_overhaul_cost=412816 # 204.5042 GBP1900 x 2018.617 = 412816 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=62 # availability: 62/56 within-cycle pair; defect-ramp on the steam.manning budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=56 # availability: 62/56 within-cycle pair; defect-ramp on the steam.manning budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
-overhaul_month_tenths=10
+max_running_cost=11 # target 9.6035 raw; wear ramp M=1.26; 11 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=the-mart-ban-wllr-tank.wav
 
 upgrade[0]=manning-wardle-2-6-2t-superheated

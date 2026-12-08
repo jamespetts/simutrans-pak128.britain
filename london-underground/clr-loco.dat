@@ -25,16 +25,16 @@ length=6
 
 weight=33
 axles=4
-cost=1532130
-runningcost=7
-fixed_cost=1953
-initial_overhaul_cost=592464
-max_overhaul_cost=592464
+cost=3330718 # 1650.000 GBP1900 -> 3330718 raw
+runningcost=21 # target 22.254; M 1.15; 21 raw
+fixed_cost=5849 # 0.60 x 115.900 / 0.01188936 = 5849 raw
+initial_overhaul_cost=862282 # 427.165 GBP1900 -> 862282 raw
+max_overhaul_cost=1231831 # 610.235 GBP1900 -> 1231831 raw
 overhauls_before_max_cost=0
-max_distance_between_overhauls=3680
+max_distance_between_overhauls=3680 # 3680 tiles
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=7
+max_running_cost=24 # target 22.254; M 1.15; 24 raw
 overhaul_month_tenths=8
 sound=lul-1938-stock-ff3170.wav
 

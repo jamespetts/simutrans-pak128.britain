@@ -36,16 +36,16 @@ upgrade[0]=gwr-850-rebuilt
 # Data not available, so guessed
 weight=38.7
 axle_load=13
-cost=5010207
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797555
+cost=4308778 # 2134.520 GBP1900 -> 4308778 raw
+runningcost=16 # target 17.721; M 1.26; 16 raw
+fixed_cost=5766 # 0.65 x 105.477 / 0.01188936 = 5766 raw
+initial_overhaul_cost=245706 # 121.720 GBP1900 -> 245706 raw
+max_overhaul_cost=737855 # 365.525 GBP1900 -> 737855 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=59 # availability: 59/54 within-cycle pair; defect-ramp on the steam.850 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=54 # availability: 59/54 within-cycle pair; defect-ramp on the steam.850 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=20 # target 17.721; M 1.26; 20 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 

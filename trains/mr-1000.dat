@@ -32,16 +32,16 @@ way_wear_factor=83738
 weight=60.9
 # Ahrons p. 328
 axle_load=20
-cost=8021983
-runningcost=14
-fixed_cost=5175
-initial_overhaul_cost=511517
-max_overhaul_cost=1534149
+cost=8021983 # 3974.000 GBP1900 -> 8021983 raw
+runningcost=20 # target 22.184; M 1.26; 20 raw
+fixed_cost=7219 # 0.65 x 132.041 / 0.01188936 = 7219 raw
+initial_overhaul_cost=571210 # 282.971 GBP1900 -> 571210 raw
+max_overhaul_cost=1715347 # 849.763 GBP1900 -> 1715347 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=18
+max_running_cost=25 # target 22.184; M 1.26; 25 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

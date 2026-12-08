@@ -20,16 +20,16 @@ length=11
 
 weight=32.5
 axles=4
-cost=7200406
-runningcost=21 # runningcost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
-fixed_cost=12401
-initial_overhaul_cost=691982
-max_overhaul_cost=988517
+cost=7216556 # 3575.000 GBP1900 -> 7216556 raw
+runningcost=18 # runningcost 21 x 0.850257 = 17.855 -> 18
+fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
+initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
+max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=23 # max_running_cost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
+max_running_cost=20 # max_running_cost 23 x 0.850257 = 19.556 -> 20
 overhaul_month_tenths=5
 sound=x24tohayes-epb.wav
 
@@ -85,16 +85,16 @@ length=11
 
 weight=33.6
 axles=4
-cost=7200406
-runningcost=23
-fixed_cost=12401
-initial_overhaul_cost=691982
-max_overhaul_cost=988517
+cost=6560505 # 3250.000 GBP1900 -> 6560505 raw
+runningcost=20 # runningcost 23 x 0.850257 = 19.556 -> 20
+fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
+initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
+max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=25
+max_running_cost=21 # max_running_cost 25 x 0.850257 = 21.256 -> 21
 overhaul_month_tenths=5
 
 can_lead_from_rear=0
@@ -145,16 +145,16 @@ length=11
 
 weight=35.4
 axles=4
-cost=7200406
-runningcost=23
-fixed_cost=12401
-initial_overhaul_cost=691982
-max_overhaul_cost=988517
+cost=6560505 # 3250.000 GBP1900 -> 6560505 raw
+runningcost=20 # runningcost 23 x 0.850257 = 19.556 -> 20
+fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
+initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
+max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=25
+max_running_cost=21 # max_running_cost 25 x 0.850257 = 21.256 -> 21
 overhaul_month_tenths=5
 
 can_lead_from_rear=0
@@ -201,16 +201,16 @@ overcrowded_capacity=6
 length=11
 
 weight=34.6
-cost=6958172
-runningcost=23
-fixed_cost=12401
-initial_overhaul_cost=691982
-max_overhaul_cost=988517
+cost=7544581 # 3737.500 GBP1900 -> 7544581 raw
+runningcost=20 # runningcost 23 x 0.850257 = 19.556 -> 20
+fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
+initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
+max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=25
+max_running_cost=21 # max_running_cost 25 x 0.850257 = 21.256 -> 21
 overhaul_month_tenths=5
 
 
@@ -262,16 +262,16 @@ length=11
 
 weight=35.8
 axles=4
-cost=7200406
-runningcost=21 # runningcost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
-fixed_cost=12401
-initial_overhaul_cost=691982
-max_overhaul_cost=988517
+cost=7216556 # 3575.000 GBP1900 -> 7216556 raw
+runningcost=18 # runningcost 21 x 0.850257 = 17.855 -> 18
+fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
+initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
+max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=23 # max_running_cost 2026-12-05 APPLIED: duty rebase factor 0.9004; derived; applied
+max_running_cost=20 # max_running_cost 23 x 0.850257 = 19.556 -> 20
 overhaul_month_tenths=5
 sound=x24tohayes-epb.wav
 

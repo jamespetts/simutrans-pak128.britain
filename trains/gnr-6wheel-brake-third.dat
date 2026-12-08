@@ -18,17 +18,17 @@ length=6
 
 weight=14
 axles=3
-cost=1715824
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=1146574 # GNR-6Wheel-brake-third-front 1876, 6w ladder, : 568.000 GBP1900 -> 1146574 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -126,17 +126,17 @@ length=6
 
 weight=14
 axles=3
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+cost=1146574 # GNR-6Wheel-brake-third-front 1876, 6w ladder, : 568.000 GBP1900 -> 1146574 raw
+runningcost=3 # target_rc 3.441; wear factor 1.19; rc 3
+fixed_cost=1231 # fixed share 0.70 x H 20.909 / 0.01188936 = 1231 raw
+initial_overhaul_cost=81103 # 0.70 x 57.397 GBP1900 -> 81103 raw
+max_overhaul_cost=115862 # 2 x 8.131 x 6.0 / 1.70 GBP1900 -> 115862 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=3 # target_rc 3.441; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

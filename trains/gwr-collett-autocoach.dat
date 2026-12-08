@@ -19,17 +19,17 @@ length=11
 # https://www.svrwiki.com/GWR_178_Autotrailer_Third
 weight=30.5
 axles=4
-cost=2920938
-runningcost=3
-fixed_cost=1484
-initial_overhaul_cost=51878
-max_overhaul_cost=74083
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2884772 # gwr-collett-autotrailer 1929, bogie ladder, x1.10: 1429.083 GBP1900 -> 2884772 raw
+runningcost=5 # target_rc 4.647; wear factor 1.09; rc 5
+fixed_cost=2612 # fixed share 0.70 x H 44.368 / 0.01188936 = 2612 raw
+initial_overhaul_cost=51903 # 0.70 x 36.731 GBP1900 -> 51903 raw
+max_overhaul_cost=74147 # 2 x 10.407 x 3.0 / 1.70 GBP1900 -> 74147 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=3
-overhaul_month_tenths=5
+max_running_cost=5 # target_rc 4.647; wear factor 1.09; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=1
 bidirectional=1
@@ -112,17 +112,17 @@ length=11
 # https://www.svrwiki.com/GWR_178_Autotrailer_Third
 weight=30.5
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=1708
+cost=2884772 # gwr-collett-autotrailer-rear 1929, bogie ladder, x1.10: 1429.083 GBP1900 -> 2884772 raw
+runningcost=5 # target_rc 4.647; wear factor 1.09; rc 5
+fixed_cost=2612 # fixed share 0.70 x H 44.368 / 0.01188936 = 2612 raw
+initial_overhaul_cost=51903 # 0.70 x 36.731 GBP1900 -> 51903 raw
+max_overhaul_cost=74147 # 2 x 10.407 x 3.0 / 1.70 GBP1900 -> 74147 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=5 # target_rc 4.647; wear factor 1.09; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=1
 bidirectional=1

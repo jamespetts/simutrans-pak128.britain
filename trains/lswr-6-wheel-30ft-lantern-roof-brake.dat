@@ -16,17 +16,17 @@ length=5
 # Estimated
 weight=13.1
 axles=3
-cost=962880
-runningcost=1
-fixed_cost=359
-initial_overhaul_cost=46024
-max_overhaul_cost=65807
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=785803 # lswr-6-wheel-30ft-lantern-roof-brake 1882, 6w ladder, x0.65: 389.278 GBP1900 -> 785803 raw
+runningcost=3 # target_rc 2.581; wear factor 1.19; rc 3
+fixed_cost=923 # fixed share 0.70 x H 15.682 / 0.01188936 = 923 raw
+initial_overhaul_cost=60828 # 0.70 x 43.048 GBP1900 -> 60828 raw
+max_overhaul_cost=86896 # 2 x 6.098 x 6.0 / 1.70 GBP1900 -> 86896 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.581; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

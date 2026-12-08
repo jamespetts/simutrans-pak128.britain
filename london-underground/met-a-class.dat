@@ -34,16 +34,16 @@ way_wear_factor=66150
 weight=42
 # This should be 15.5, but no tracks that can take this available contemporaneously.
 axle_load=14
-cost=5479102
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=246877
-max_overhaul_cost=740429
+cost=4712028 # 2334.285 GBP1900 -> 4712028 raw
+runningcost=16 # target 18.062; M 1.26; 16 raw
+fixed_cost=5877 # 0.65 x 107.506 / 0.01188936 = 5877 raw
+initial_overhaul_cost=232468 # 115.162 GBP1900 -> 232468 raw
+max_overhaul_cost=698103 # 345.832 GBP1900 -> 698103 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=20 # target 18.062; M 1.26; 20 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

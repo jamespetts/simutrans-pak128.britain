@@ -30,16 +30,16 @@ way_wear_factor=111375
 
 weight=81
 axle_load=20
-cost=11397110
-runningcost=22
-fixed_cost=7990
-initial_overhaul_cost=266256
-max_overhaul_cost=798767
+cost=11397110 # 5645.999 GBP1900 -> 11397110 raw
+runningcost=26 # target 29.691; M 1.26; 26 raw
+fixed_cost=9662 # 0.65 x 176.723 / 0.01188936 = 9662 raw
+initial_overhaul_cost=310179 # 153.659 GBP1900 -> 310179 raw
+max_overhaul_cost=931470 # 461.440 GBP1900 -> 931470 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1491
 starting_availability=63 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=28
+max_running_cost=33 # target 29.691; M 1.26; 33 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=24

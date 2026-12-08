@@ -30,15 +30,15 @@ rolling_resistance=13
 weight=130
 axles=6
 cost=58445009
-runningcost=65
-fixed_cost=53254
-initial_overhaul_cost=9533321
-max_overhaul_cost=9533321
+runningcost=64 # target 71.835; M 1.23; 64 raw
+fixed_cost=53336 # 0.60 x 1056.879 / 0.01188936 = 53336 raw
+initial_overhaul_cost=7863050 # 3895.266 GBP1900 -> 7863050 raw
+max_overhaul_cost=11232929 # 5564.666 GBP1900 -> 11232929 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=10395
 starting_availability=89 # availability: 89/87; donor slope -0.274 pts/yr (Class 47) over the 5-year works cycle, centred on the class level 88; interpolated, low confidence
 minimum_availability=87 # availability: 89/87; donor slope -0.274 pts/yr (Class 47) over the 5-year works cycle, centred on the class level 88; interpolated, low confidence
-max_running_cost=79
+max_running_cost=79 # target 71.835; M 1.23; 79 raw
 overhaul_month_tenths=8
 # Sound for this is very hard to find, so use a class 56 for now.
 sound=video47-class-56.wav

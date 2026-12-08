@@ -32,15 +32,15 @@ weight=70.9
 brake_force=45
 axles=4
 cost=17091628
-runningcost=20
-fixed_cost=9420
-initial_overhaul_cost=1686352
-max_overhaul_cost=1686352
+runningcost=20 # target 22.034; M 1.22; 20 raw
+fixed_cost=9410 # 0.60 x 186.472 / 0.01188936 = 9410 raw
+initial_overhaul_cost=1387330 # 687.268 GBP1900 -> 1387330 raw
+max_overhaul_cost=1981900 # 981.811 GBP1900 -> 1981900 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=5980
 starting_availability=65 # availability: 65/55; qualitative reliability revision; level 60.0; low confidence
 minimum_availability=55 # availability: 65/55; qualitative reliability revision; level 60.0; low confidence
-max_running_cost=24
+max_running_cost=24 # target 22.034; M 1.22; 24 raw
 overhaul_month_tenths=8
 
 increase_maintenance_after_years=15

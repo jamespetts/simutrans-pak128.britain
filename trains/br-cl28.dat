@@ -28,15 +28,15 @@ length=10
 weight=98
 axle_load=20
 cost=23789398
-runningcost=30
-fixed_cost=13979
-initial_overhaul_cost=3392083
-max_overhaul_cost=3392083
+runningcost=33 # target 36.122; M 1.22; 33 raw
+fixed_cost=15427 # 0.60 x 305.704 / 0.01188936 = 15427 raw
+initial_overhaul_cost=2274403 # 1126.713 GBP1900 -> 2274403 raw
+max_overhaul_cost=3249147 # 1609.590 GBP1900 -> 3249147 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=5980
 starting_availability=77 # availability: 77/68; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=68 # availability: 77/68; reconstructed defect-ramp plus qualitative class note; very low confidence
-max_running_cost=36
+max_running_cost=40 # target 36.122; M 1.22; 40 raw
 overhaul_month_tenths=8
 
 increase_maintenance_after_years=12
@@ -113,15 +113,15 @@ length=10
 weight=98
 axle_load=20
 cost=31559053
-runningcost=36
-fixed_cost=29944
-initial_overhaul_cost=6724820
-max_overhaul_cost=6724820
+runningcost=40 # target 44.218; M 1.23; 40 raw
+fixed_cost=32831 # 0.60 x 650.558 / 0.01188936 = 32831 raw
+initial_overhaul_cost=4840074 # 2397.718 GBP1900 -> 4840074 raw
+max_overhaul_cost=6914392 # 3425.312 GBP1900 -> 6914392 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=10395
 starting_availability=83 # availability: 83/82; donor slope -0.274 pts/yr (Class 47) over the 2.75-year works cycle, centred on the class level 83; interpolated, low confidence
 minimum_availability=82 # availability: 83/82; donor slope -0.274 pts/yr (Class 47) over the 2.75-year works cycle, centred on the class level 83; interpolated, low confidence
-max_running_cost=44
+max_running_cost=49 # target 44.218; M 1.23; 49 raw
 overhaul_month_tenths=8
 
 # This is a guess, as I can find no recordings of this locomotive anywhere.

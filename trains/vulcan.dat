@@ -34,16 +34,16 @@ rolling_resistance=19
 # http://www.steamlocomotive.com/locobase.php?country=Great_Britain&wheel=0-6-0&railroad=ls
 weight=17.2
 axle_load=6
-cost=34266641
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797555
+cost=2492992 # 1235.000 GBP1900 -> 2492992 raw
+runningcost=11 # target 12.833; M 1.26; 11 raw
+fixed_cost=4176 # 0.65 x 76.385 / 0.01188936 = 4176 raw
+initial_overhaul_cost=177937 # 88.148 GBP1900 -> 177937 raw
+max_overhaul_cost=534347 # 264.709 GBP1900 -> 534347 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=14 # target 12.833; M 1.26; 14 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

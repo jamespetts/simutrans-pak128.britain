@@ -19,17 +19,17 @@ rolling_resistance=19
 weight=5
 axle_load=5
 way_wear_factor=11375
-cost=406098
-fixed_cost=283
-initial_overhaul_cost=7671
-max_overhaul_cost=10093
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=426433 # milk-van 1865, 4w ladder, x0.65: 211.250 GBP1900 -> 426433 raw
+fixed_cost=731 # fixed share 0.65 x H 13.365 / 0.01188936 = 731 raw
+initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
+max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=5
-runningcost=0
+max_running_cost=2 # target_rc 2.245; wear factor 1.19; max rc 2
+overhaul_month_tenths=5 # 5 tenths of a month
+runningcost=2 # target_rc 2.245; wear factor 1.19; rc 2
 
 
 

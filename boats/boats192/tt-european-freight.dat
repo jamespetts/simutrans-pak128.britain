@@ -16,17 +16,17 @@ fuel_per_km=41020
 calibration_speed=35
 weight=7500
 length=10
-cost=308917471
-runningcost=381 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=223165 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=6178349 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=6178349 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=6 # family recomputation: tteuropean
-max_distance_between_overhauls=1511 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
+cost=445193868 # ferry rate 121.2 x 4190^0.90
+runningcost=381 # fixed=223165, running=381/419 raw
+fixed_cost=223165 # fixed=223165, running=381/419 raw
+initial_overhaul_cost=8903877 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8903877/8903877 raw events
+max_overhaul_cost=8903877 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8903877/8903877 raw events
+overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8903877/8903877 raw events
+max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8903877/8903877 raw events
 starting_availability=95 # availability: 95/94 within-cycle pair; defect-ramp on the Motor cargo ship, 1945-1976 budget (H 350; D_c 14; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=94 # availability: 95/94 within-cycle pair; defect-ramp on the Motor cargo ship, 1945-1976 budget (H 350; D_c 14; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=419 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: tteuropean
+max_running_cost=419 # fixed=223165, running=381/419 raw
+overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8903877/8903877 raw events
 intro_year=1975
 intro_month=11
 retire_year=1991

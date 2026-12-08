@@ -35,17 +35,17 @@ rolling_resistance=19
 # Weight not given for either old or new "Taliesin".
 weight=14.2
 axle_load=5
-cost=2608213
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=284827
-max_overhaul_cost=854480
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=2688798 # 1332 GBP1900 x 2018.617 = 2688798 raw
+runningcost=7 # target 7.3511 raw; wear ramp M=1.26; 7 raw
+fixed_cost=2392 # 0.65 x 43.7537 / 0.01188936 = 2392 raw
+initial_overhaul_cost=105332 # 52.1800 GBP1900 x 2018.617 = 105332 raw
+max_overhaul_cost=315995 # 156.5401 GBP1900 x 2018.617 = 315995 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=57 # availability: 57/51 within-cycle pair; defect-ramp on the steam.fairlie budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 57/51 within-cycle pair; defect-ramp on the steam.fairlie budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
-overhaul_month_tenths=10
+max_running_cost=8 # target 7.3511 raw; wear ramp M=1.26; 8 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=the-mart-ban-wllr-tank.wav
 upgrade[0]=SingleFairlie-superheated
 

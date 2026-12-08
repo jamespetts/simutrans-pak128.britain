@@ -29,16 +29,16 @@ length=6
 # https://en.wikipedia.org/wiki/GWR_9400_Class
 weight=56.2
 axle_load=19
-cost=6661435
-runningcost=28
-fixed_cost=10400
-initial_overhaul_cost=370416
-max_overhaul_cost=1111248
+cost=5728834 # 2838.000 GBP1900 -> 5728834 raw
+runningcost=28 # target 31.110; M 1.26; 28 raw
+fixed_cost=10123 # 0.65 x 185.166 / 0.01188936 = 10123 raw
+initial_overhaul_cost=401071 # 198.686 GBP1900 -> 401071 raw
+max_overhaul_cost=1204417 # 596.655 GBP1900 -> 1204417 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=65 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=61 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=36
+max_running_cost=35 # target 31.110; M 1.26; 35 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 increase_maintenance_after_years=6

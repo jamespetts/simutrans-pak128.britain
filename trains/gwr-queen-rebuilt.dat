@@ -36,16 +36,16 @@ available_only_as_upgrade=1
 weight=35.1
 # Ahrons p. 186: 14.5 tons
 axle_load=15
-cost=4606483
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1481059
+cost=4606483 # 2282.000 GBP1900 -> 4606483 raw
+runningcost=15 # target 17.289; M 1.26; 15 raw
+fixed_cost=5626 # 0.65 x 102.905 / 0.01188936 = 5626 raw
+initial_overhaul_cost=445166 # 220.530 GBP1900 -> 445166 raw
+max_overhaul_cost=1336834 # 662.252 GBP1900 -> 1336834 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=19 # target 17.289; M 1.26; 19 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

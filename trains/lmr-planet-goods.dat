@@ -33,16 +33,16 @@ way_wear_factor=20958
 
 # Weight given by Ahrons, p. 20
 weight=10.1
-cost=1574521
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=118695
-max_overhaul_cost=356084
+cost=1574521 # 780.000 GBP1900 -> 1574521 raw
+runningcost=9 # target 10.610; M 1.26; 9 raw
+fixed_cost=3452 # 0.65 x 63.148 / 0.01188936 = 3452 raw
+initial_overhaul_cost=65636 # 32.516 GBP1900 -> 65636 raw
+max_overhaul_cost=197106 # 97.644 GBP1900 -> 197106 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=821
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=12 # target 10.610; M 1.26; 12 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 years_before_maintenance_max_reached=70

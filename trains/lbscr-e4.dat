@@ -29,16 +29,16 @@ length=6
 # http://en.wikipedia.org/wiki/LB%26SCR_E4_class
 weight=57
 axle_load=16
-cost=7339690
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1481059
+cost=6312133 # 3126.959 GBP1900 -> 6312133 raw
+runningcost=18 # target 20.738; M 1.26; 18 raw
+fixed_cost=6748 # 0.65 x 123.433 / 0.01188936 = 6748 raw
+initial_overhaul_cost=533973 # 264.524 GBP1900 -> 533973 raw
+max_overhaul_cost=1603522 # 794.367 GBP1900 -> 1603522 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=23 # target 20.738; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

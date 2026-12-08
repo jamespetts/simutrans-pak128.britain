@@ -36,17 +36,17 @@ weight=45
 # Should be 15, but this is too heavy for all tracks of this era.
 axle_load=14
 #axles=3
-cost=5704611
+cost=4905965 # 2430.360 GBP1900 -> 4905965 raw
 # These were uneconomical: Ahrons, p. 174
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=246877
-max_overhaul_cost=740429
+runningcost=16 # target 18.575; M 1.26; 16 raw
+fixed_cost=6044 # 0.65 x 110.558 / 0.01188936 = 6044 raw
+initial_overhaul_cost=239067 # 118.431 GBP1900 -> 239067 raw
+max_overhaul_cost=717919 # 355.649 GBP1900 -> 717919 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=21 # target 18.575; M 1.26; 21 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

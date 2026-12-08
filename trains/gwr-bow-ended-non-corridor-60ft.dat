@@ -23,17 +23,17 @@ length=10
 # Guessed
 weight=31.1
 axles=4
-cost=3017832
-runningcost=3
-fixed_cost=1725
-initial_overhaul_cost=60357
-max_overhaul_cost=86195
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2443670 # gwr-bow-ended-non-corridor-60ft-third 1933, bogie ladder, x0.92: 1210.567 GBP1900 -> 2443670 raw
+runningcost=5 # target_rc 5.404; wear factor 1.09; rc 5
+fixed_cost=3038 # fixed share 0.70 x H 51.597 / 0.01188936 = 3038 raw
+initial_overhaul_cost=60360 # 0.70 x 42.717 GBP1900 -> 60360 raw
+max_overhaul_cost=86229 # 2 x 12.103 x 3.0 / 1.70 GBP1900 -> 86229 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=3
-overhaul_month_tenths=5
+max_running_cost=6 # target_rc 5.404; wear factor 1.09; max rc 6
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -131,17 +131,17 @@ length=10
 # Guessed
 weight=30.9
 axles=4
-cost=3017832
-runningcost=3
-fixed_cost=1725
-initial_overhaul_cost=60357
-max_overhaul_cost=86195
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2443670 # gwr-bow-ended-non-corridor-60ft-brake-composite-front 1933, bogie ladder, x0.92: 1210.567 GBP1900 -> 2443670 raw
+runningcost=5 # target_rc 5.404; wear factor 1.09; rc 5
+fixed_cost=3038 # fixed share 0.70 x H 51.597 / 0.01188936 = 3038 raw
+initial_overhaul_cost=60360 # 0.70 x 42.717 GBP1900 -> 60360 raw
+max_overhaul_cost=86229 # 2 x 12.103 x 3.0 / 1.70 GBP1900 -> 86229 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=3
-overhaul_month_tenths=5
+max_running_cost=6 # target_rc 5.404; wear factor 1.09; max rc 6
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -231,17 +231,17 @@ length=10
 # Guessed
 weight=30.9
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=1708
+cost=2443670 # gwr-bow-ended-non-corridor-60ft-brake-composite-front 1933, bogie ladder, x0.92: 1210.567 GBP1900 -> 2443670 raw
+runningcost=5 # target_rc 5.404; wear factor 1.09; rc 5
+fixed_cost=3038 # fixed share 0.70 x H 51.597 / 0.01188936 = 3038 raw
+initial_overhaul_cost=60360 # 0.70 x 42.717 GBP1900 -> 60360 raw
+max_overhaul_cost=86229 # 2 x 12.103 x 3.0 / 1.70 GBP1900 -> 86229 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=6 # target_rc 5.404; wear factor 1.09; max rc 6
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

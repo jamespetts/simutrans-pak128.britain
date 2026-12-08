@@ -33,17 +33,17 @@ weight=81.1
 axle_load=20
 # Four cylinder
 way_wear_factor=106444
-cost=11976453
+cost=11976453 # 5932.999 GBP1900 -> 11976453 raw
 # These were especially economical: see http://www.greatwestern.org.uk/m_in_cas.htm
-runningcost=19
-fixed_cost=7121
-initial_overhaul_cost=314299
-max_overhaul_cost=942694
+runningcost=25 # target 28.288; M 1.26; 25 raw
+fixed_cost=9205 # 0.65 x 168.372 / 0.01188936 = 9205 raw
+initial_overhaul_cost=366479 # 181.549 GBP1900 -> 366479 raw
+max_overhaul_cost=1100537 # 545.194 GBP1900 -> 1100537 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1849
 starting_availability=64 # availability: 64/59 within-cycle pair; defect-ramp on the steam.castle budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=59 # availability: 64/59 within-cycle pair; defect-ramp on the steam.castle budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=25
+max_running_cost=32 # target 28.288; M 1.26; 32 raw
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 increase_maintenance_after_years=8

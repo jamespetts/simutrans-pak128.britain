@@ -36,16 +36,16 @@ years_before_maintenance_max_reached=26
 # Not available; guessed from contemporaneous types
 weight=25
 axles=3
-cost=3613324
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1481059
+cost=3107459 # 1539.400 GBP1900 -> 3107459 raw
+runningcost=13 # target 15.136; M 1.26; 13 raw
+fixed_cost=4925 # 0.65 x 90.087 / 0.01188936 = 4925 raw
+initial_overhaul_cost=389716 # 193.061 GBP1900 -> 389716 raw
+max_overhaul_cost=1170317 # 579.762 GBP1900 -> 1170317 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=17 # target 15.136; M 1.26; 17 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

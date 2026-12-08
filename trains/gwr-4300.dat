@@ -29,16 +29,16 @@ length=5
 # https://en.wikipedia.org/wiki/GWR_4300_Class
 weight=63.0
 axle_load=17
-cost=8425706
-runningcost=16
-fixed_cost=5780
-initial_overhaul_cost=287249
-max_overhaul_cost=861949
+cost=8425706 # 4173.999 GBP1900 -> 8425706 raw
+runningcost=21 # target 23.543; M 1.26; 21 raw
+fixed_cost=7661 # 0.65 x 140.128 / 0.01188936 = 7661 raw
+initial_overhaul_cost=326426 # 161.708 GBP1900 -> 326426 raw
+max_overhaul_cost=980259 # 485.609 GBP1900 -> 980259 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.4300 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.4300 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=26 # target 23.543; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

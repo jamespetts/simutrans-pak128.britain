@@ -34,17 +34,17 @@ rolling_resistance=19
 # http://en.wikipedia.org/wiki/TGR_K_class
 weight=34.0
 axles=4
-cost=3786925
-runningcost=15
-fixed_cost=5574
-initial_overhaul_cost=303398
-max_overhaul_cost=910598
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=7941239 # 3934 GBP1900 x 2018.617 = 7941239 raw
+runningcost=10 # target 10.9725 raw; wear ramp M=1.26; 10 raw
+fixed_cost=3570 # 0.65 x 65.3082 / 0.01188936 = 3570 raw
+initial_overhaul_cost=157221 # 77.8856 GBP1900 x 2018.617 = 157221 raw
+max_overhaul_cost=471663 # 233.6568 GBP1900 x 2018.617 = 471663 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=57 # availability: 57/51 within-cycle pair; defect-ramp on the steam.new.ng.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 57/51 within-cycle pair; defect-ramp on the steam.new.ng.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
-overhaul_month_tenths=10
+max_running_cost=12 # target 10.9725 raw; wear ramp M=1.26; 12 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=the-mart-ban-ngg16.wav
 
 bidirectional=1

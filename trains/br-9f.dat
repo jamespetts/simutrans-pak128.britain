@@ -33,16 +33,16 @@ way_wear_factor=122188
 # http://en.wikipedia.org/wiki/BR_Standard_Class_9F
 weight=85
 axle_load=16
-cost=15995735
-runningcost=23
-fixed_cost=13525
-initial_overhaul_cost=536548
-max_overhaul_cost=1609847
+cost=15995735 # 7924.106 GBP1900 -> 15995735 raw
+runningcost=19 # target 21.118; M 1.26; 19 raw
+fixed_cost=11167 # 0.65 x 204.254 / 0.01188936 = 11167 raw
+initial_overhaul_cost=442416 # 219.168 GBP1900 -> 442416 raw
+max_overhaul_cost=1328576 # 658.162 GBP1900 -> 1328576 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2990
 starting_availability=70 # availability: 70/66 within-cycle pair; defect-ramp on the steam.9f budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=66 # availability: 70/66 within-cycle pair; defect-ramp on the steam.9f budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=29
+max_running_cost=24 # target 21.118; M 1.26; 24 raw
 overhaul_month_tenths=15
 sound=the-mart-ban-br-9f.wav
 increase_maintenance_after_years=4

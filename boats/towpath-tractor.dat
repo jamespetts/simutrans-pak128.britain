@@ -21,17 +21,17 @@ waytype=water
 length=8
 
 weight=10
-cost=6459573
-runningcost=20
-fixed_cost=2027
-initial_overhaul_cost=129191
-max_overhaul_cost=322979
-overhauls_before_max_cost=6
-max_distance_between_overhauls=7557
+cost=807447 # direct measured anchor 400 GBP1900
+runningcost=27 # fixed=631, running=27/31 raw
+fixed_cost=631 # fixed=631, running=27/31 raw
+initial_overhaul_cost=80745 # class towpath tractor, ref 80000 km, 1950 yr, mdo 1051, 80745/242234 raw events
+max_overhaul_cost=242234 # class towpath tractor, ref 80000 km, 1950 yr, mdo 1051, 80745/242234 raw events
+overhauls_before_max_cost=2 # class towpath tractor, ref 80000 km, 1950 yr, mdo 1051, 80745/242234 raw events
+max_distance_between_overhauls=1051 # class towpath tractor, ref 80000 km, 1950 yr, mdo 1051, 80745/242234 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Dumb barge, wide budget (H 320; D_c 11.3; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Dumb barge, wide budget (H 320; D_c 11.3; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=21 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4
+max_running_cost=31 # fixed=631, running=27/31 raw
+overhaul_month_tenths=3 # class towpath tractor, ref 80000 km, 1950 yr, mdo 1051, 80745/242234 raw events
 sound=tractor.wav
 
 way_constraint_permissive[4]=4  # Waterway

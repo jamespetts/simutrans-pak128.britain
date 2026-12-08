@@ -18,17 +18,17 @@ payload[0]=0
 payload[1]=1500
 weight=1000
 length=12
-cost=1240616021
-runningcost=1409 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=822534 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=24812320 # family recomputation: hss-1500
-max_overhaul_cost=24812320 # family recomputation: hss-1500
-overhauls_before_max_cost=6 # family recomputation: hss-1500
-max_distance_between_overhauls=1511 # family recomputation: hss-1500
+cost=1787903207 # ferry rate 121.2 x 19638^0.90
+runningcost=1409 # fixed=822534, running=1409/1536 raw
+fixed_cost=822534 # fixed=822534, running=1409/1536 raw
+initial_overhaul_cost=35758064 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 35758064/35758064 raw events
+max_overhaul_cost=35758064 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 35758064/35758064 raw events
+overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 35758064/35758064 raw events
+max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 35758064/35758064 raw events
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
-max_running_cost=1536 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: hss-1500
+max_running_cost=1536 # fixed=822534, running=1409/1536 raw
+overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 35758064/35758064 raw events
 intro_year=1995
 intro_month=10
 

@@ -30,16 +30,16 @@ rolling_resistance=13
 weight=67
 # http://en.wikipedia.org/wiki/BR_Standard_Class_2_2-6-2T
 axle_load=14
-cost=8451948
-runningcost=21
-fixed_cost=12828
-initial_overhaul_cost=421487
-max_overhaul_cost=1264260
+cost=7268675 # 3600.819 GBP1900 -> 7268675 raw
+runningcost=19 # target 21.014; M 1.26; 19 raw
+fixed_cost=11112 # 0.65 x 203.244 / 0.01188936 = 11112 raw
+initial_overhaul_cost=377361 # 186.940 GBP1900 -> 377361 raw
+max_overhaul_cost=1133215 # 561.382 GBP1900 -> 1133215 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2563
 starting_availability=73 # availability: 73/69 within-cycle pair; defect-ramp on the steam.new.shunt.1948-68 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=69 # availability: 73/69 within-cycle pair; defect-ramp on the steam.new.shunt.1948-68 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=27
+max_running_cost=23 # target 21.014; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=6
@@ -93,16 +93,16 @@ rolling_resistance=13
 
 weight=67
 axle_load=14
-cost=8451948
-runningcost=21
-fixed_cost=12828
-initial_overhaul_cost=421487
-max_overhaul_cost=1264260
+cost=7268675 # 3600.819 GBP1900 -> 7268675 raw
+runningcost=19 # target 21.014; M 1.26; 19 raw
+fixed_cost=11112 # 0.65 x 203.244 / 0.01188936 = 11112 raw
+initial_overhaul_cost=377361 # 186.940 GBP1900 -> 377361 raw
+max_overhaul_cost=1133215 # 561.382 GBP1900 -> 1133215 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2563
 starting_availability=73 # availability: 73/69 within-cycle pair; defect-ramp on the steam.new.shunt.1948-68 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=69 # availability: 73/69 within-cycle pair; defect-ramp on the steam.new.shunt.1948-68 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=27
+max_running_cost=23 # target 21.014; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=6

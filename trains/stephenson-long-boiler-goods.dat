@@ -37,16 +37,16 @@ sound=lwalker-br-4mt-tank.wav
 # Weight not given - guessed.
 weight=21.5
 axle_load=8
-cost=3021869
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=266054
-max_overhaul_cost=797152
+cost=3021869 # 1497.000 GBP1900 -> 3021869 raw
+runningcost=12 # target 14.000; M 1.26; 12 raw
+fixed_cost=4556 # 0.65 x 83.326 / 0.01188936 = 4556 raw
+initial_overhaul_cost=194108 # 96.159 GBP1900 -> 194108 raw
+max_overhaul_cost=582905 # 288.765 GBP1900 -> 582905 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=16 # target 14.000; M 1.26; 16 raw
 overhaul_month_tenths=15
 Constraint[Next][0]=stephenson-long-boiler-goods-tender
 

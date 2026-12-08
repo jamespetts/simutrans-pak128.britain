@@ -33,16 +33,16 @@ brake_force=0
 weight=21.1
 # Guessed
 axle_load=12
-cost=2973422
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=266054
-max_overhaul_cost=797152
+cost=2973422 # 1473.000 GBP1900 -> 2973422 raw
+runningcost=13 # target 14.168; M 1.26; 13 raw
+fixed_cost=4610 # 0.65 x 84.326 / 0.01188936 = 4610 raw
+initial_overhaul_cost=196435 # 97.312 GBP1900 -> 196435 raw
+max_overhaul_cost=589895 # 292.227 GBP1900 -> 589895 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=16 # target 14.168; M 1.26; 16 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

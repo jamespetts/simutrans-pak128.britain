@@ -29,16 +29,16 @@ way_wear_factor=66150
 # http://en.wikipedia.org/wiki/GWR_1400_Class
 weight=42
 axle_load=14
-cost=4897164
-runningcost=22
-fixed_cost=7990
-initial_overhaul_cost=610228
-max_overhaul_cost=1830280
+cost=4211561 # 2086.360 GBP1900 -> 4211561 raw
+runningcost=22 # target 25.203; M 1.26; 22 raw
+fixed_cost=8201 # 0.65 x 150.006 / 0.01188936 = 8201 raw
+initial_overhaul_cost=603386 # 298.911 GBP1900 -> 603386 raw
+max_overhaul_cost=1811971 # 897.630 GBP1900 -> 1811971 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=69 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=64 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=28
+max_running_cost=28 # target 25.203; M 1.26; 28 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 increase_maintenance_after_years=13

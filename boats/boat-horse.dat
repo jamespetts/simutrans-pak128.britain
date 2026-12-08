@@ -16,18 +16,18 @@ waytype=water
 length=8
 
 weight=0.7
-cost=141303
-runningcost=0
-fixed_cost=2607
-initial_overhaul_cost=141303
-max_overhaul_cost=141303
-overhauls_before_max_cost=1
-max_distance_between_overhauls=0 # overhaul: distance trigger 0; a horse's overhaul is its death and replacement, time-based at 84 months; DERIVED, user direction 2026-12-01
+cost=141303 # retained 141303 raw
+runningcost=0 # fixed=3785, running=0/0 raw
+fixed_cost=3785 # fixed=3785, running=0/0 raw
+initial_overhaul_cost=141303 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 141303/141303 raw events
+max_overhaul_cost=141303 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 141303/141303 raw events
+overhauls_before_max_cost=1 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 141303/141303 raw events
+max_distance_between_overhauls=0 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 141303/141303 raw events
 starting_availability=96 # availability: flat 96%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
 minimum_availability=96 # availability: flat 96%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
-max_running_cost=0 # running cost: cap 0 = runningcost; the animal rule has no distance-based maintenance; DERIVED, very low confidence
+max_running_cost=0 # fixed=3785, running=0/0 raw
 max_months_between_overhauls=84
-overhaul_month_tenths=1
+overhaul_month_tenths=1 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 141303/141303 raw events
 
 sound=arnaud-coutancier-canal-horses.wav
 
@@ -109,18 +109,18 @@ waytype=water
 length=8
 
 weight=1.4
-cost=282606
-runningcost=0
-fixed_cost=5215
-initial_overhaul_cost=282606
-max_overhaul_cost=282606
-overhauls_before_max_cost=1
-max_distance_between_overhauls=0 # overhaul: distance trigger 0; a horse's overhaul is its death and replacement, time-based at 84 months; DERIVED, user direction 2026-12-01
+cost=282606 # retained 282606 raw
+runningcost=0 # fixed=7570, running=0/0 raw
+fixed_cost=7570 # fixed=7570, running=0/0 raw
+initial_overhaul_cost=282606 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 282606/282606 raw events
+max_overhaul_cost=282606 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 282606/282606 raw events
+overhauls_before_max_cost=1 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 282606/282606 raw events
+max_distance_between_overhauls=0 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 282606/282606 raw events
 starting_availability=96 # availability: flat 96%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
 minimum_availability=96 # availability: flat 96%; horse: farriery plus sick days, sleep outside the 16-hour day; no overhaul ramp; ESTIMATE, very low confidence
-max_running_cost=0 # running cost: cap 0 = runningcost; the animal rule has no distance-based maintenance; DERIVED, very low confidence
+max_running_cost=0 # fixed=7570, running=0/0 raw
 max_months_between_overhauls=84
-overhaul_month_tenths=1
+overhaul_month_tenths=1 # class towpath horse replacement, ref 0 km,  yr, mdo 0, 282606/282606 raw events
 
 sound=arnaud-coutancier-canal-horses.wav
 range=24

@@ -34,16 +34,16 @@ way_wear_factor=114795
 # http://en.wikipedia.org/wiki/Midland_Railway_2000_Class
 weight=73.6
 axle_load=18
-cost=8355054
-runningcost=15
-fixed_cost=5372
-initial_overhaul_cost=259392
-max_overhaul_cost=777975
+cost=7185346 # 3559.539 GBP1900 -> 7185346 raw
+runningcost=21 # target 23.321; M 1.26; 21 raw
+fixed_cost=7589 # 0.65 x 138.808 / 0.01188936 = 7589 raw
+initial_overhaul_cost=300153 # 148.692 GBP1900 -> 300153 raw
+max_overhaul_cost=901360 # 446.524 GBP1900 -> 901360 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=26 # target 23.321; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 upgrade[0]=MR-2000-superheated
@@ -111,16 +111,16 @@ way_wear_factor=119700
 # See addendum diagram between pp. 342-3 Ahrons
 weight=76
 axle_load=18
-cost=9768086
-runningcost=19
-fixed_cost=6768
-initial_overhaul_cost=284423
-max_overhaul_cost=852664
+cost=8400554 # 4161.539 GBP1900 -> 8400554 raw
+runningcost=23 # target 25.744; M 1.26; 23 raw
+fixed_cost=8377 # 0.65 x 153.228 / 0.01188936 = 8377 raw
+initial_overhaul_cost=331336 # 164.140 GBP1900 -> 331336 raw
+max_overhaul_cost=995003 # 492.913 GBP1900 -> 995003 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=23
+max_running_cost=29 # target 25.744; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 available_only_as_upgrade=1

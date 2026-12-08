@@ -20,17 +20,17 @@ freight=vegetables
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961
@@ -77,17 +77,17 @@ freight=fish
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961
@@ -134,17 +134,17 @@ freight=Oel
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961
@@ -191,17 +191,17 @@ freight=livestock
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961
@@ -248,17 +248,17 @@ freight=Autos
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961
@@ -306,17 +306,17 @@ freight=Kohle
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961
@@ -414,17 +414,17 @@ freight=Bretter
 payload=5000
 weight=320
 length=16
-cost=506430556
-runningcost=336 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=266457 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25321528 # family recomputation: clanlinesteamer
-max_overhaul_cost=75964583 # family recomputation: clanlinesteamer
-overhauls_before_max_cost=6 # family recomputation: clanlinesteamer
-max_distance_between_overhauls=7557 # family recomputation: clanlinesteamer
+cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
+runningcost=336 # fixed=266457, running=336/369 raw
+fixed_cost=266457 # fixed=266457, running=336/369 raw
+initial_overhaul_cost=15721090 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_overhaul_cost=47163270 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 starting_availability=96 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=95 # availability: 96/95 within-cycle pair; defect-ramp on the Deep-sea cargo steamer, 1914-1945 budget (H 350; D_c 12; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=369 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: clanlinesteamer
+max_running_cost=369 # fixed=266457, running=336/369 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km,  yr, mdo 7557, 15721090/47163270 raw events
 intro_year=1912
 intro_month=2
 retire_year=1961

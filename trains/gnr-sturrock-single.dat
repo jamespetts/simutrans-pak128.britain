@@ -32,16 +32,16 @@ rolling_resistance=19
 # Recorded here as the "229"
 weight=35
 axle_load=13
-cost=4596390
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1480857
+cost=4596390 # 2277.000 GBP1900 -> 4596390 raw
+runningcost=15 # target 16.880; M 1.26; 15 raw
+fixed_cost=5493 # 0.65 x 100.472 / 0.01188936 = 5493 raw
+initial_overhaul_cost=434643 # 215.317 GBP1900 -> 434643 raw
+max_overhaul_cost=1305233 # 646.598 GBP1900 -> 1305233 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=19 # target 16.880; M 1.26; 19 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

@@ -30,15 +30,15 @@ rolling_resistance=13
 weight=73.2
 axles=4
 cost=20234614
-runningcost=28
-fixed_cost=13378
-initial_overhaul_cost=3108468
-max_overhaul_cost=3108468
+runningcost=28 # target 31.194; M 1.22; 28 raw
+fixed_cost=13323 # 0.60 x 263.997 / 0.01188936 = 13323 raw
+initial_overhaul_cost=1964106 # 972.996 GBP1900 -> 1964106 raw
+max_overhaul_cost=2805866 # 1389.994 GBP1900 -> 2805866 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=5980
 starting_availability=91 # availability: 91/89; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the differentiated level 90 (uncapped budget 96.1 bounded to the class band); interpolated, low confidence
 minimum_availability=89 # availability: 91/89; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the differentiated level 90; interpolated, low confidence
-max_running_cost=34
+max_running_cost=34 # target 31.194; M 1.22; 34 raw
 overhaul_month_tenths=8
 sound=laurie-class-20.wav
 

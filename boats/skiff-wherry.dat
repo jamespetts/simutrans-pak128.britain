@@ -11,22 +11,22 @@ payload[0]=0
 payload[1]=12
 weight=0.3
 length=6
-cost=60559
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
+cost=60559 # canal hull class 30 GBP1900
+runningcost=0 # fixed=252, running=0/0 raw
 # Calibrated (approximately) to the cost of "messenger" here:
 # https://www.pascalbonenfant.com/18c/wages.html
 # (�34/annum, assuming 8 hours/day 6 days/week)
 # Figures for 1737-1781
 # Calibrated against goods prices in goods128.dat
-fixed_cost=252 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=3028 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=9084 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=3 # family recomputation: skiff-wherry
-max_distance_between_overhauls=2300 # family recomputation: skiff-wherry
+fixed_cost=252 # fixed=252, running=0/0 raw
+initial_overhaul_cost=3028 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_overhaul_cost=9084 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+overhauls_before_max_cost=3 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_distance_between_overhauls=230 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 starting_availability=97 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: skiff-wherry
+max_running_cost=0 # fixed=252, running=0/0 raw
+overhaul_month_tenths=2 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 intro_year=1750
 intro_month=1
 # These still run:
@@ -83,17 +83,17 @@ freight=livestock
 payload=5
 weight=0.3
 length=6
-cost=60559
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=252 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=3028 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=9084 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=3 # family recomputation: skiff-wherry-2
-max_distance_between_overhauls=2300 # family recomputation: skiff-wherry-2
+cost=60559 # canal hull class 30 GBP1900
+runningcost=0 # fixed=252, running=0/0 raw
+fixed_cost=252 # fixed=252, running=0/0 raw
+initial_overhaul_cost=3028 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_overhaul_cost=9084 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+overhauls_before_max_cost=3 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_distance_between_overhauls=230 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 starting_availability=97 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: skiff-wherry-2
+max_running_cost=0 # fixed=252, running=0/0 raw
+overhaul_month_tenths=2 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 intro_year=1750
 intro_month=1
 # These still run:
@@ -148,17 +148,17 @@ freight=vegetables
 payload=5
 weight=0.3
 length=6
-cost=60559
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=252 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=3028 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=9084 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=3 # family recomputation: skiff-wherry-3
-max_distance_between_overhauls=2300 # family recomputation: skiff-wherry-3
+cost=60559 # canal hull class 30 GBP1900
+runningcost=0 # fixed=252, running=0/0 raw
+fixed_cost=252 # fixed=252, running=0/0 raw
+initial_overhaul_cost=3028 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_overhaul_cost=9084 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+overhauls_before_max_cost=3 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_distance_between_overhauls=230 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 starting_availability=97 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: skiff-wherry-3
+max_running_cost=0 # fixed=252, running=0/0 raw
+overhaul_month_tenths=2 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 intro_year=1750
 intro_month=1
 # These still run:
@@ -213,17 +213,17 @@ freight=meat
 payload=5
 weight=0.3
 length=6
-cost=60559
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=252 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=3028 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=9084 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=3 # family recomputation: skiff-wherry-2
-max_distance_between_overhauls=2300 # family recomputation: skiff-wherry-2
+cost=60559 # canal hull class 30 GBP1900
+runningcost=0 # fixed=252, running=0/0 raw
+fixed_cost=252 # fixed=252, running=0/0 raw
+initial_overhaul_cost=3028 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_overhaul_cost=9084 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+overhauls_before_max_cost=3 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_distance_between_overhauls=230 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 starting_availability=97 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: skiff-wherry-2
+max_running_cost=0 # fixed=252, running=0/0 raw
+overhaul_month_tenths=2 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 intro_year=1750
 intro_month=1
 # These still run:
@@ -278,17 +278,17 @@ freight=Kohle
 payload=2
 weight=0.3
 length=6
-cost=60559
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=252 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=3028 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=9084 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=3 # family recomputation: skiff-wherry-2
-max_distance_between_overhauls=2300 # family recomputation: skiff-wherry-2
+cost=60559 # canal hull class 30 GBP1900
+runningcost=0 # fixed=252, running=0/0 raw
+fixed_cost=252 # fixed=252, running=0/0 raw
+initial_overhaul_cost=3028 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_overhaul_cost=9084 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+overhauls_before_max_cost=3 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_distance_between_overhauls=230 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 starting_availability=97 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: skiff-wherry-2
+max_running_cost=0 # fixed=252, running=0/0 raw
+overhaul_month_tenths=2 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 intro_year=1750
 intro_month=1
 # These still run:
@@ -343,17 +343,17 @@ freight=Bretter
 payload=2
 weight=0.3
 length=6
-cost=60559
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=252 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=3028 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-max_overhaul_cost=9084 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhauls_before_max_cost=3 # family recomputation: skiff-wherry-2
-max_distance_between_overhauls=2300 # family recomputation: skiff-wherry-2
+cost=60559 # canal hull class 30 GBP1900
+runningcost=0 # fixed=252, running=0/0 raw
+fixed_cost=252 # fixed=252, running=0/0 raw
+initial_overhaul_cost=3028 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_overhaul_cost=9084 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+overhauls_before_max_cost=3 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
+max_distance_between_overhauls=230 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 starting_availability=97 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 97/93 within-cycle pair; defect-ramp on the Skiff wherry budget (H 270; D_c 1.17; D_w 13.04); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: skiff-wherry-2
+max_running_cost=0 # fixed=252, running=0/0 raw
+overhaul_month_tenths=2 # class rowed skiff, ref 3500 km,  yr, mdo 230, 3028/9084 raw events
 intro_year=1750
 intro_month=1
 # These still run:

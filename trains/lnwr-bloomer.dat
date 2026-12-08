@@ -40,16 +40,16 @@ rolling_resistance=19
 # Weight given by Ahrons, p. 94
 weight=30
 axle_load=12
-cost=4025122
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1481059
+cost=4025122 # 1994.000 GBP1900 -> 4025122 raw
+runningcost=14 # target 15.855; M 1.26; 14 raw
+fixed_cost=5159 # 0.65 x 94.367 / 0.01188936 = 5159 raw
+initial_overhaul_cost=408233 # 202.234 GBP1900 -> 408233 raw
+max_overhaul_cost=1225925 # 607.309 GBP1900 -> 1225925 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=18 # target 15.855; M 1.26; 18 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

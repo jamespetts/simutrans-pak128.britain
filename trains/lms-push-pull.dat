@@ -19,17 +19,17 @@ length=10
 
 weight=27
 axles=4
-cost=3033981
-runningcost=2
-fixed_cost=1228
-initial_overhaul_cost=42997
-max_overhaul_cost=61366
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2838512 # LMS-push-pull-brake 1924, bogie ladder, x1.10: 1406.167 GBP1900 -> 2838512 raw
+runningcost=4 # target_rc 3.848; wear factor 1.09; rc 4
+fixed_cost=2163 # fixed share 0.70 x H 36.738 / 0.01188936 = 2163 raw
+initial_overhaul_cost=42977 # 0.70 x 30.415 GBP1900 -> 42977 raw
+max_overhaul_cost=61396 # 2 x 8.617 x 3.0 / 1.70 GBP1900 -> 61396 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.848; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=1
 bidirectional=0
@@ -113,17 +113,17 @@ length=10
 
 weight=27
 axles=4
-cost=3033981
-runningcost=2
-fixed_cost=1228
-initial_overhaul_cost=42997
-max_overhaul_cost=61366
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2838512 # LMS-push-pull-centre-1 1924, bogie ladder, x1.10: 1406.167 GBP1900 -> 2838512 raw
+runningcost=4 # target_rc 3.848; wear factor 1.09; rc 4
+fixed_cost=2163 # fixed share 0.70 x H 36.738 / 0.01188936 = 2163 raw
+initial_overhaul_cost=42977 # 0.70 x 30.415 GBP1900 -> 42977 raw
+max_overhaul_cost=61396 # 2 x 8.617 x 3.0 / 1.70 GBP1900 -> 61396 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.848; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -207,17 +207,17 @@ length=10
 
 weight=27
 axles=4
-cost=3033981
-runningcost=2
-fixed_cost=1228
-initial_overhaul_cost=42997
-max_overhaul_cost=61366
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2838512 # LMS-push-pull-centre-2 1924, bogie ladder, x1.10: 1406.167 GBP1900 -> 2838512 raw
+runningcost=4 # target_rc 3.848; wear factor 1.09; rc 4
+fixed_cost=2163 # fixed share 0.70 x H 36.738 / 0.01188936 = 2163 raw
+initial_overhaul_cost=42977 # 0.70 x 30.415 GBP1900 -> 42977 raw
+max_overhaul_cost=61396 # 2 x 8.617 x 3.0 / 1.70 GBP1900 -> 61396 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.848; wear factor 1.09; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

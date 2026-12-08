@@ -21,16 +21,16 @@ payload=128
 length=16
 weight=20
 axles=1
-cost=135477441
-runningcost=97
-fixed_cost=1250
-initial_overhaul_cost=3788338
-max_overhaul_cost=5411709
+cost=95207818 # S_eq 43.37 x 1087.5 GBP1900/seat = 47164.875 GBP1900; equals 95207818 raw.
+runningcost=68 # target_rc 72.6035 x 2 / (1 + 1.13) = 68 raw.
+fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
+initial_overhaul_cost=2662228 # initial 1318.8378 GBP1900; equals 2662228 raw.
+max_overhaul_cost=3803183 # max 1884.0540 GBP1900; equals 3803183 raw.
 overhauls_before_max_cost=3
 max_distance_between_overhauls=31541
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
-max_running_cost=109
+max_running_cost=77 # wear multiple 1.13: equals 77 raw.
 overhaul_month_tenths=4
 
 can_lead_from_rear=0
@@ -89,16 +89,16 @@ payload=128
 length=16
 weight=20
 axles=1
-cost=135477441
-runningcost=97
-fixed_cost=1250
-initial_overhaul_cost=3788338
-max_overhaul_cost=5411709
+cost=82782726 # S_eq 37.71 x 1087.5 GBP1900/seat = 41009.625 GBP1900; equals 82782726 raw.
+runningcost=59 # target_rc 63.1284 x 2 / (1 + 1.13) = 59 raw.
+fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
+initial_overhaul_cost=2314794 # initial 1146.7229 GBP1900; equals 2314794 raw.
+max_overhaul_cost=3306849 # max 1638.1756 GBP1900; equals 3306849 raw.
 overhauls_before_max_cost=3
 max_distance_between_overhauls=31541
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
-max_running_cost=109
+max_running_cost=67 # wear multiple 1.13: equals 67 raw.
 overhaul_month_tenths=4
 
 can_lead_from_rear=0

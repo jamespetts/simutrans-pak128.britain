@@ -33,16 +33,16 @@ way_wear_factor=66250
 # Weight given by the LNWR Soceity: http://www.lnwrs.org.uk/GoodsLocos/Loco11.php
 weight=53
 axles=4
-cost=7285188
-runningcost=13
-fixed_cost=4794
-initial_overhaul_cost=497185
-max_overhaul_cost=1491556
+cost=7285188 # 3609.000 GBP1900 -> 7285188 raw
+runningcost=18 # target 20.445; M 1.26; 18 raw
+fixed_cost=6653 # 0.65 x 121.688 / 0.01188936 = 6653 raw
+initial_overhaul_cost=526422 # 260.784 GBP1900 -> 526422 raw
+max_overhaul_cost=1580847 # 783.134 GBP1900 -> 1580847 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=17
+max_running_cost=23 # target 20.445; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=20

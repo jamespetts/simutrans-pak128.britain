@@ -36,15 +36,15 @@ cost=57599209
 # share) would alias-override it on this object if anything read it here.
 upgrade[0]=BR-Class69
 auto_upgrade_index=255 # 255 = no automatic upgrade; the player rebuilds when chosen
-runningcost=72
-fixed_cost=59490
-initial_overhaul_cost=10895282
-max_overhaul_cost=10895282
+runningcost=72 # target 80.074; M 1.23; 72 raw
+fixed_cost=59453 # 0.60 x 1178.101 / 0.01188936 = 59453 raw
+initial_overhaul_cost=8764930 # 4342.047 GBP1900 -> 8764930 raw
+max_overhaul_cost=12521329 # 6202.924 GBP1900 -> 12521329 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=10395
 starting_availability=89 # availability: 89/87; donor slope -0.274 pts/yr (Class 47) over the 5-year works cycle, centred on the class level 88; interpolated, low confidence
 minimum_availability=87 # availability: 89/87; donor slope -0.274 pts/yr (Class 47) over the 5-year works cycle, centred on the class level 88; interpolated, low confidence
-max_running_cost=88
+max_running_cost=88 # target 80.074; M 1.23; 88 raw
 overhaul_month_tenths=8
 sound=video47-class-56.wav
 

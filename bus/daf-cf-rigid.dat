@@ -220,8 +220,8 @@ length=5
 cost=2185153 # special road bodies 2026-12-07: T3 cost = 1748122 x 1.25 = 2185153
 runningcost=18
 fixed_cost=1446 # special road bodies 2026-12-07: T3 fixed_cost = 1446 (add-on 310 raw, not a proportion of purchase price)
-initial_overhaul_cost=250004 # special road bodies 2026-12-07: T3 initial_overhaul_cost = 233756 x 1.069508 = 250004
-max_overhaul_cost=750011 # special road bodies 2026-12-07: T3 max_overhaul_cost = 701267 x 1.069508 = 750011
+initial_overhaul_cost=233756 # general sibling(s) DAFCFRigidBulk,DAFCFRigidLong: 233756/701267 raw
+max_overhaul_cost=701267 # general sibling(s) DAFCFRigidBulk,DAFCFRigidLong: 233756/701267 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=5257
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)

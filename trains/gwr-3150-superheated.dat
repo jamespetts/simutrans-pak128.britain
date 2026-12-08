@@ -29,16 +29,16 @@ length=7
 # http://www.gwr.org.uk/no-prairies.html
 weight=80.0
 axle_load=18
-cost=10347429
-runningcost=16
-fixed_cost=5885
-initial_overhaul_cost=238600
-max_overhaul_cost=715600
+cost=8898789 # 4408.359 GBP1900 -> 8898789 raw
+runningcost=21 # target 24.253; M 1.26; 21 raw
+fixed_cost=7892 # 0.65 x 144.354 / 0.01188936 = 7892 raw
+initial_overhaul_cost=277240 # 137.342 GBP1900 -> 277240 raw
+max_overhaul_cost=832553 # 412.437 GBP1900 -> 832553 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1517
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=27 # target 24.253; M 1.26; 27 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

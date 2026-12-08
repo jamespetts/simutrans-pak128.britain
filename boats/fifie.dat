@@ -10,17 +10,17 @@ freight=FreshFish
 payload=15
 weight=15
 length=8
-cost=857912
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=1808 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=25737 # family recomputation: fifie
-max_overhaul_cost=85791 # family recomputation: fifie
-overhauls_before_max_cost=6 # family recomputation: fifie
-max_distance_between_overhauls=7557 # family recomputation: fifie
+cost=954806 # sailing rate 18.9 x 25 GT
+runningcost=0 # fixed=1808, running=0/0 raw
+fixed_cost=1808 # fixed=1808, running=0/0 raw
+initial_overhaul_cost=28644 # class sailing inshore and fishing craft, ref 12000 km, 1906 yr, mdo 789, 28644/95481 raw events
+max_overhaul_cost=95481 # class sailing inshore and fishing craft, ref 12000 km, 1906 yr, mdo 789, 28644/95481 raw events
+overhauls_before_max_cost=3 # class sailing inshore and fishing craft, ref 12000 km, 1906 yr, mdo 789, 28644/95481 raw events
+max_distance_between_overhauls=789 # class sailing inshore and fishing craft, ref 12000 km, 1906 yr, mdo 789, 28644/95481 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Sailing vessel, deep-sea budget (H 340; D_c 14; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Sailing vessel, deep-sea budget (H 340; D_c 14; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=4 # family recomputation: fifie
+max_running_cost=0 # fixed=1808, running=0/0 raw
+overhaul_month_tenths=8 # class sailing inshore and fishing craft, ref 12000 km, 1906 yr, mdo 789, 28644/95481 raw events
 intro_year=1852
 intro_month=1
 retire_year=1945

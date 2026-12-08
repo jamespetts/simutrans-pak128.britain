@@ -23,17 +23,17 @@ length=10
 # https://en.wikipedia.org/wiki/GWR_Super_Saloons
 weight=35.5
 axles=4
-cost=2969385
-runningcost=3
-fixed_cost=1600
-initial_overhaul_cost=55916
-max_overhaul_cost=79937
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2639342 # gwr-super-saloon 1931, bogie ladder, : 1307.500 GBP1900 -> 2639342 raw
+runningcost=5 # target_rc 5.011; wear factor 1.09; rc 5
+fixed_cost=2817 # fixed share 0.70 x H 47.846 / 0.01188936 = 2817 raw
+initial_overhaul_cost=55972 # 0.70 x 39.611 GBP1900 -> 55972 raw
+max_overhaul_cost=79960 # 2 x 11.223 x 3.0 / 1.70 GBP1900 -> 79960 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=3
-overhaul_month_tenths=5
+max_running_cost=5 # target_rc 5.011; wear factor 1.09; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -182,17 +182,17 @@ length=10
 # https://en.wikipedia.org/wiki/GWR_Super_Saloons
 weight=35.5
 axles=4
-cost=4305709
-runningcost=3
-fixed_cost=1600
-initial_overhaul_cost=55916
-max_overhaul_cost=79937
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=3827046 # gwr-super-saloon-kitchen 1931, bogie ladder, x1.45: 1895.875 GBP1900 -> 3827046 raw
+runningcost=5 # target_rc 5.011; wear factor 1.09; rc 5
+fixed_cost=2817 # fixed share 0.70 x H 47.846 / 0.01188936 = 2817 raw
+initial_overhaul_cost=55972 # 0.70 x 39.611 GBP1900 -> 55972 raw
+max_overhaul_cost=79960 # 2 x 11.223 x 3.0 / 1.70 GBP1900 -> 79960 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=3
-overhaul_month_tenths=5
+max_running_cost=5 # target_rc 5.011; wear factor 1.09; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

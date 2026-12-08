@@ -20,17 +20,17 @@ waytype=water
 length=2
 
 weight=10
-cost=1023439
-runningcost=39 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=6603 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=204688 # family recomputation: bantampusher
-max_overhaul_cost=266094 # family recomputation: bantampusher
-overhauls_before_max_cost=6 # family recomputation: bantampusher
-max_distance_between_overhauls=26450 # family recomputation: bantampusher
+cost=1235394 # tug rate 47.1 x 13 GT
+runningcost=7 # fixed=727, running=7/8 raw
+fixed_cost=727 # fixed=727, running=7/8 raw
+initial_overhaul_cost=61770 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
+max_overhaul_cost=185309 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
+overhauls_before_max_cost=6 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
+max_distance_between_overhauls=986 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
 starting_availability=95 # availability: 95/92 within-cycle pair; defect-ramp on the Tug budget (H 340; D_c 15.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 95/92 within-cycle pair; defect-ramp on the Tug budget (H 340; D_c 15.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=42 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: bantampusher
+max_running_cost=8 # fixed=727, running=7/8 raw
+overhaul_month_tenths=4 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
 
 way_constraint_permissive[4]=4  # Waterway
 way_constraint_prohibitive[2]=2 # Barge

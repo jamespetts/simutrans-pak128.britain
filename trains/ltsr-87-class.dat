@@ -30,16 +30,16 @@ length=8
 axle_load=18
 # https://en.wikipedia.org/wiki/LT%26SR_2100_Class
 weight=96.1
-cost=11150839
-runningcost=16
-fixed_cost=5885
-initial_overhaul_cost=537356
-max_overhaul_cost=1611865
+cost=9589722 # 4750.639 GBP1900 -> 9589722 raw
+runningcost=21 # target 24.253; M 1.26; 21 raw
+fixed_cost=7892 # 0.65 x 144.354 / 0.01188936 = 7892 raw
+initial_overhaul_cost=624476 # 309.358 GBP1900 -> 624476 raw
+max_overhaul_cost=1875302 # 929.004 GBP1900 -> 1875302 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=27 # target 24.253; M 1.26; 27 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

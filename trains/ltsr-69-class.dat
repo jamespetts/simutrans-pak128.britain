@@ -30,16 +30,16 @@ length=6
 axle_load=17
 # https://en.wikipedia.org/wiki/LT%26SR_69_Class
 weight=65.7
-cost=7676799
-runningcost=13
-fixed_cost=4983
-initial_overhaul_cost=504452
-max_overhaul_cost=1512549
+cost=6602047 # 3270.579 GBP1900 -> 6602047 raw
+runningcost=20 # target 22.411; M 1.26; 20 raw
+fixed_cost=7293 # 0.65 x 133.392 / 0.01188936 = 7293 raw
+initial_overhaul_cost=577053 # 285.866 GBP1900 -> 577053 raw
+max_overhaul_cost=1732893 # 858.456 GBP1900 -> 1732893 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=17
+max_running_cost=25 # target 22.411; M 1.26; 25 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

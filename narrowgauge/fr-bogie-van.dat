@@ -18,17 +18,17 @@ brake_force=1
 
 weight=4
 axles=4
-cost=1140518
-runningcost=1
-fixed_cost=539
-initial_overhaul_cost=69037
-max_overhaul_cost=98710
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=484468 # 240 GBP1900 x 2018.617 = 484468 raw
+runningcost=1 # target 0.6553 raw; flat below five raw units; 1 raw
+fixed_cost=268 # 0.70 x 4.5507 / 0.01188936 = 268 raw
+initial_overhaul_cost=11945 # 5.9173 GBP1900 x 2018.617 = 11945 raw
+max_overhaul_cost=17064 # 8.4532 GBP1900 x 2018.617 = 17064 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.6553 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 upgrade[0]=FR-bogie-van-fitted
 
@@ -118,17 +118,17 @@ brake_force=2
 rolling_resistance=19
 
 weight=4
-cost=1564428
-runningcost=1
-fixed_cost=539
-initial_overhaul_cost=69037
-max_overhaul_cost=98710
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=514747 # 255 GBP1900 x 2018.617 = 514747 raw
+runningcost=1 # target 0.7086 raw; flat below five raw units; 1 raw
+fixed_cost=290 # 0.70 x 4.9203 / 0.01188936 = 290 raw
+initial_overhaul_cost=12915 # 6.3979 GBP1900 x 2018.617 = 12915 raw
+max_overhaul_cost=18450 # 9.1399 GBP1900 x 2018.617 = 18450 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.7086 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 available_only_as_upgrade=0
 

@@ -19,17 +19,17 @@ length=11
 
 weight=37
 axles=4
-cost=5389707
-runningcost=4
-fixed_cost=3676
-initial_overhaul_cost=47034
-max_overhaul_cost=67220
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=5191029 # BR-Mk1-FO 1952, bogie ladder, x0.95: 2571.577 GBP1900 -> 5191029 raw
+runningcost=8 # target_rc 8.292; wear factor 1.05; rc 8
+fixed_cost=7458 # fixed share 0.70 x H 126.680 / 0.01188936 = 7458 raw
+initial_overhaul_cost=57434 # 0.70 x 40.646 GBP1900 -> 57434 raw
+max_overhaul_cost=82048 # 2 x 17.274 x 2.0 / 1.70 GBP1900 -> 82048 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=8 # target_rc 8.292; wear factor 1.05; max rc 8
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

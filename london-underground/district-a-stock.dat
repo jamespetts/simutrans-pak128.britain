@@ -32,16 +32,16 @@ overcrowded_capacity=74
 # prompting their early withdrawal. 
 weight=34
 axles=4
-cost=2486936
-runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
-fixed_cost=2167 # fixed_cost 2026-12-05: 2549 -> 2167 at MU traction premium 0.8503 (electric); derived; applied
-initial_overhaul_cost=120831 # initial_overhaul_cost 2026-12-05: 142111 -> 120831 at MU traction premium 0.8503 (electric); derived; applied
-max_overhaul_cost=172664 # max_overhaul_cost 2026-12-05: 203073 -> 172664 at MU traction premium 0.8503 (electric); derived; applied
+cost=4149752 # 2055.740 GBP1900 -> 4149752 raw
+runningcost=4 # target 4.264; M 1.22; 4 raw
+fixed_cost=2242 # 0.50 x 53.301 / 0.01188936 = 2242 raw
+initial_overhaul_cost=125092 # 61.969 GBP1900 -> 125092 raw
+max_overhaul_cost=178703 # 88.527 GBP1900 -> 178703 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=5 # max_running_cost 2026-12-05: 6 -> 5 at MU traction premium 0.8503 (electric); derived; applied
+max_running_cost=4 # target 4.264; M 1.22; 4 raw
 overhaul_month_tenths=10
 sound=lul-1938-stock-ff3170.wav
 
@@ -102,16 +102,16 @@ overcrowded_capacity=82
 
 weight=29
 axles=4
-cost=2771561
-runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
-fixed_cost=2167 # fixed_cost 2026-12-05: 2549 -> 2167 at MU traction premium 0.8503 (electric); derived; applied
-initial_overhaul_cost=120831 # initial_overhaul_cost 2026-12-05: 142111 -> 120831 at MU traction premium 0.8503 (electric); derived; applied
-max_overhaul_cost=172664 # max_overhaul_cost 2026-12-05: 203073 -> 172664 at MU traction premium 0.8503 (electric); derived; applied
+cost=3067208 # 1519.460 GBP1900 -> 3067208 raw
+runningcost=4 # target 4.264; M 1.22; 4 raw
+fixed_cost=2242 # 0.50 x 53.301 / 0.01188936 = 2242 raw
+initial_overhaul_cost=125092 # 61.969 GBP1900 -> 125092 raw
+max_overhaul_cost=178703 # 88.527 GBP1900 -> 178703 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=5 # max_running_cost 2026-12-05: 6 -> 5 at MU traction premium 0.8503 (electric); derived; applied
+max_running_cost=4 # target 4.264; M 1.22; 4 raw
 overhaul_month_tenths=10
 
 way_constraint_permissive[3]=3
@@ -169,16 +169,16 @@ overcrowded_capacity=82
 
 weight=29
 axles=4
-cost=2771561
-runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
-fixed_cost=2167 # fixed_cost 2026-12-05: 2549 -> 2167 at MU traction premium 0.8503 (electric); derived; applied
-initial_overhaul_cost=120831 # initial_overhaul_cost 2026-12-05: 142111 -> 120831 at MU traction premium 0.8503 (electric); derived; applied
-max_overhaul_cost=172664 # max_overhaul_cost 2026-12-05: 203073 -> 172664 at MU traction premium 0.8503 (electric); derived; applied
+cost=3067208 # 1519.460 GBP1900 -> 3067208 raw
+runningcost=4 # target 4.264; M 1.22; 4 raw
+fixed_cost=2242 # 0.50 x 53.301 / 0.01188936 = 2242 raw
+initial_overhaul_cost=125092 # 61.969 GBP1900 -> 125092 raw
+max_overhaul_cost=178703 # 88.527 GBP1900 -> 178703 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=5 # max_running_cost 2026-12-05: 6 -> 5 at MU traction premium 0.8503 (electric); derived; applied
+max_running_cost=4 # target 4.264; M 1.22; 4 raw
 overhaul_month_tenths=10
 
 way_constraint_permissive[3]=3
@@ -241,16 +241,16 @@ overcrowded_capacity=74
 
 weight=34
 axles=4
-cost=2486936
-runningcost=3 # runningcost 2026-12-05: 4 -> 3 at MU traction premium 0.8503 (electric); derived; applied
-fixed_cost=2167 # fixed_cost 2026-12-05: 2549 -> 2167 at MU traction premium 0.8503 (electric); derived; applied
-initial_overhaul_cost=120831 # initial_overhaul_cost 2026-12-05: 142111 -> 120831 at MU traction premium 0.8503 (electric); derived; applied
-max_overhaul_cost=172664 # max_overhaul_cost 2026-12-05: 203073 -> 172664 at MU traction premium 0.8503 (electric); derived; applied
+cost=4149752 # 2055.740 GBP1900 -> 4149752 raw
+runningcost=4 # target 4.264; M 1.22; 4 raw
+fixed_cost=2242 # 0.50 x 53.301 / 0.01188936 = 2242 raw
+initial_overhaul_cost=125092 # 61.969 GBP1900 -> 125092 raw
+max_overhaul_cost=178703 # 88.527 GBP1900 -> 178703 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
-max_running_cost=5 # max_running_cost 2026-12-05: 6 -> 5 at MU traction premium 0.8503 (electric); derived; applied
+max_running_cost=4 # target 4.264; M 1.22; 4 raw
 overhaul_month_tenths=5
 sound=lul-1938-stock-ff3170.wav
 

@@ -31,16 +31,16 @@ length=6
 weight=62.9
 # See Ahrons p. 343
 axle_load=18
-cost=8554898
-runningcost=16
-fixed_cost=5885
-initial_overhaul_cost=289268
-max_overhaul_cost=868005
+cost=8554898 # 4238.000 GBP1900 -> 8554898 raw
+runningcost=21 # target 23.712; M 1.26; 21 raw
+fixed_cost=7716 # 0.65 x 141.135 / 0.01188936 = 7716 raw
+initial_overhaul_cost=328771 # 162.870 GBP1900 -> 328771 raw
+max_overhaul_cost=987301 # 489.098 GBP1900 -> 987301 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=26 # target 23.712; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

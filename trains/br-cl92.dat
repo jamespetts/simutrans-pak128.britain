@@ -28,15 +28,15 @@ rolling_resistance=13
 weight=126
 axles=6
 cost=110579822
-runningcost=25
-fixed_cost=26721
-initial_overhaul_cost=4783314
-max_overhaul_cost=4783314
+runningcost=25 # target 27.111; M 1.15; 25 raw
+fixed_cost=26720 # 0.60 x 529.480 / 0.01188936 = 26720 raw
+initial_overhaul_cost=3939267 # 1951.468 GBP1900 -> 3939267 raw
+max_overhaul_cost=5627524 # 2787.812 GBP1900 -> 5627524 raw
 overhauls_before_max_cost=0
-max_distance_between_overhauls=13799
+max_distance_between_overhauls=13799 # 13799 tiles
 starting_availability=92 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=29
+max_running_cost=29 # target 27.111; M 1.15; 29 raw
 overhaul_month_tenths=8
 sound=video47-class-92.wav
 

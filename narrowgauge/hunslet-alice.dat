@@ -34,17 +34,17 @@ rolling_resistance=19
 # http://welshhighland.freeforums.org/hugh-napier-t1364.html
 weight=6.1
 axles=2
-cost=1023439
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=285432
-max_overhaul_cost=853875
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=1261636 # 625 GBP1900 x 2018.617 = 1261636 raw
+runningcost=5 # target 5.2429 raw; wear ramp M=1.26; 5 raw
+fixed_cost=1706 # 0.65 x 31.2055 / 0.01188936 = 1706 raw
+initial_overhaul_cost=75123 # 37.2153 GBP1900 x 2018.617 = 75123 raw
+max_overhaul_cost=225370 # 111.6458 GBP1900 x 2018.617 = 225370 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=58 # availability: 58/51 within-cycle pair; defect-ramp on the steam.hunslet budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 58/51 within-cycle pair; defect-ramp on the steam.hunslet budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
-overhaul_month_tenths=10
+max_running_cost=6 # target 5.2429 raw; wear ramp M=1.26; 6 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=laurie-barclay-0-4-0.wav
 
 can_lead_from_rear=0

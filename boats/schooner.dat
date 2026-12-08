@@ -9,17 +9,17 @@ power=500
 #gear=1200
 weight=80
 length=6
-cost=27624769
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=14298 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=828743 # family recomputation: schoonerhull
-max_overhaul_cost=2762477 # family recomputation: schoonerhull
-overhauls_before_max_cost=3 # family recomputation: schoonerhull
-max_distance_between_overhauls=2300 # family recomputation: schoonerhull
+cost=14917580 # sailing rate 18.9 x 391 GT
+runningcost=0 # fixed=14298, running=0/0 raw
+fixed_cost=14298 # fixed=14298, running=0/0 raw
+initial_overhaul_cost=447527 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 447527/1491758 raw events
+max_overhaul_cost=1491758 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 447527/1491758 raw events
+overhauls_before_max_cost=3 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 447527/1491758 raw events
+max_distance_between_overhauls=3286 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 447527/1491758 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Sailing vessel, deep-sea budget (H 340; D_c 14; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Sailing vessel, deep-sea budget (H 340; D_c 14; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=8 # family recomputation: schoonerhull
+max_running_cost=0 # fixed=14298, running=0/0 raw
+overhaul_month_tenths=8 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 447527/1491758 raw events
 intro_year=1820
 intro_month=1
 retire_year=1925

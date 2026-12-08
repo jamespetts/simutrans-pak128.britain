@@ -19,17 +19,17 @@ rolling_resistance=19
 
 #?
 weight=25
-cost=1243468
-runningcost=1
-fixed_cost=591
-initial_overhaul_cost=20792
-max_overhaul_cost=29472
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=1671835 # BrakeSR 1923, bogie ladder, x0.65: 828.208 GBP1900 -> 1671835 raw
+runningcost=3 # target_rc 2.779; wear factor 1.09; rc 3
+fixed_cost=1562 # fixed share 0.70 x H 26.533 / 0.01188936 = 1562 raw
+initial_overhaul_cost=31039 # 0.70 x 21.966 GBP1900 -> 31039 raw
+max_overhaul_cost=44341 # 2 x 6.224 x 3.0 / 1.70 GBP1900 -> 44341 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=97 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.779; wear factor 1.09; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 min_loading_time=15
 max_loading_time=30

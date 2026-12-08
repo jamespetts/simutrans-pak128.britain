@@ -16,17 +16,17 @@ rolling_resistance=19
 
 weight=8.0
 axles=2
-cost=316923
-runningcost=1
-fixed_cost=359
-initial_overhaul_cost=46024
-max_overhaul_cost=65807
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=321465 # 4-wheel-1850s-brake 1850, 4w ladder, x0.65: 159.250 GBP1900 -> 321465 raw
+runningcost=2 # target_rc 2.200; wear factor 1.19; rc 2
+fixed_cost=787 # fixed share 0.70 x H 13.365 / 0.01188936 = 787 raw
+initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
+max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=2 # target_rc 2.200; wear factor 1.19; max rc 2
+overhaul_month_tenths=5 # 5 tenths of a month
 
 min_loading_time=35
 max_loading_time=55

@@ -30,16 +30,16 @@ length=7
 # http://en.wikipedia.org/wiki/Metropolitan_Railway_G_Class
 weight=72.2
 axle_load=19
-cost=8405520
-runningcost=17
-fixed_cost=6207
-initial_overhaul_cost=274532
-max_overhaul_cost=823192
+cost=7228747 # 3581.039 GBP1900 -> 7228747 raw
+runningcost=22 # target 24.812; M 1.26; 22 raw
+fixed_cost=8074 # 0.65 x 147.682 / 0.01188936 = 8074 raw
+initial_overhaul_cost=319343 # 158.199 GBP1900 -> 319343 raw
+max_overhaul_cost=958987 # 475.071 GBP1900 -> 958987 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=21
+max_running_cost=28 # target 24.812; M 1.26; 28 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

@@ -30,15 +30,15 @@ rolling_resistance=10
 weight=49
 axles=3
 cost=8948528
-runningcost=31
-fixed_cost=14577
-initial_overhaul_cost=3701941
-max_overhaul_cost=3701941
+runningcost=28 # target 30.633; M 1.22; 28 raw
+fixed_cost=13083 # 0.60 x 259.250 / 0.01188936 = 13083 raw
+initial_overhaul_cost=1928789 # 955.500 GBP1900 -> 1928789 raw
+max_overhaul_cost=2755412 # 1365.000 GBP1900 -> 2755412 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=5980
 starting_availability=84 # availability: 84/82; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the class level 83; interpolated, low confidence
 minimum_availability=82 # availability: 84/82; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the class level 83; interpolated, low confidence
-max_running_cost=37
+max_running_cost=34 # target 30.633; M 1.22; 34 raw
 overhaul_month_tenths=8
 sound=spompeytransportvideo-class-08.wav
 

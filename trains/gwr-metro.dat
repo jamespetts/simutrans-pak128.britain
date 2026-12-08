@@ -32,16 +32,16 @@ length=5
 weight=37.3
 # Ibid
 axle_load=13
-cost=4854773
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=246675
-max_overhaul_cost=740630
+cost=4175105 # 2068.300 GBP1900 -> 4175105 raw
+runningcost=15 # target 17.394; M 1.26; 15 raw
+fixed_cost=5660 # 0.65 x 103.529 / 0.01188936 = 5660 raw
+initial_overhaul_cost=223869 # 110.902 GBP1900 -> 223869 raw
+max_overhaul_cost=672279 # 333.039 GBP1900 -> 672279 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=19 # target 17.394; M 1.26; 19 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 

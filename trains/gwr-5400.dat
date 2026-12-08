@@ -30,16 +30,16 @@ length=5
 # https://en.wikipedia.org/wiki/GWR_5400_Class
 weight=47.3
 axles=3
-cost=5557252
-runningcost=22
-fixed_cost=7990
-initial_overhaul_cost=328631
-max_overhaul_cost=985489
+cost=4779237 # 2367.580 GBP1900 -> 4779237 raw
+runningcost=23 # target 26.273; M 1.26; 23 raw
+fixed_cost=8549 # 0.65 x 156.377 / 0.01188936 = 8549 raw
+initial_overhaul_cost=338713 # 167.795 GBP1900 -> 338713 raw
+max_overhaul_cost=1017157 # 503.888 GBP1900 -> 1017157 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=59 # availability: 59/54 within-cycle pair; defect-ramp on the steam.new.mixed.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=54 # availability: 59/54 within-cycle pair; defect-ramp on the steam.new.mixed.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=28
+max_running_cost=29 # target 26.273; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 

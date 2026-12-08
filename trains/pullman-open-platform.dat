@@ -23,17 +23,17 @@ brake_force=0
 # See Hamilton Ellis p. 91
 weight=21.8
 axles=4
-cost=2192218
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2151482 # pullman-open-platform-parlour-unfitted 1874, bogie ladder, x1.15: 1065.820 GBP1900 -> 2151482 raw
+runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
+fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
+initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
+max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -130,17 +130,17 @@ length=10
 # See Hamilton Ellis p. 91
 weight=21.8
 axles=4
-cost=2349670
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2194196 # pullman-open-platform-parlour 1876, bogie ladder, x1.15: 1086.980 GBP1900 -> 2194196 raw
+runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
+fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
+initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
+max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -236,17 +236,17 @@ length=10
 # Only parlour version given, so estimated
 weight=23.9
 axles=4
-cost=3649659
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2847380 # pullman-open-platform-kitchen 1879, bogie ladder, x1.45: 1410.560 GBP1900 -> 2847380 raw
+runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
+fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
+initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
+max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

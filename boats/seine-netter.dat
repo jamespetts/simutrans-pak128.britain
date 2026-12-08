@@ -18,17 +18,17 @@ freight=FreshFish
 payload=50
 weight=40
 length=12
-cost=720646
-runningcost=30 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=9238 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=144129 # family recomputation: seinenetterdiesel
-max_overhaul_cost=187368 # family recomputation: seinenetterdiesel
-overhauls_before_max_cost=6 # family recomputation: seinenetterdiesel
-max_distance_between_overhauls=26450 # family recomputation: seinenetterdiesel
+cost=4521702 # direct measured anchor 2240 GBP1900
+runningcost=30 # fixed=9238, running=30/32 raw
+fixed_cost=9238 # fixed=9238, running=30/32 raw
+initial_overhaul_cost=226085 # class powered coastal steamer, coaster or tug, ref 45000 km, 1930 yr, mdo 2957, 226085/678255 raw events
+max_overhaul_cost=678255 # class powered coastal steamer, coaster or tug, ref 45000 km, 1930 yr, mdo 2957, 226085/678255 raw events
+overhauls_before_max_cost=6 # class powered coastal steamer, coaster or tug, ref 45000 km, 1930 yr, mdo 2957, 226085/678255 raw events
+max_distance_between_overhauls=2957 # class powered coastal steamer, coaster or tug, ref 45000 km, 1930 yr, mdo 2957, 226085/678255 raw events
 starting_availability=96 # availability: 96/93 within-cycle pair; defect-ramp on the Coastal cargo steamer, 1914-1945 budget (H 330; D_c 10.7; D_w 9); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 96/93 within-cycle pair; defect-ramp on the Coastal cargo steamer, 1914-1945 budget (H 330; D_c 10.7; D_w 9); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=32 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: seinenetterdiesel
+max_running_cost=32 # fixed=9238, running=30/32 raw
+overhaul_month_tenths=4 # class powered coastal steamer, coaster or tug, ref 45000 km, 1930 yr, mdo 2957, 226085/678255 raw events
 intro_year=1927
 intro_month=1
 # 1-2 hours
@@ -75,17 +75,17 @@ freight=FreshFish
 payload=55
 weight=40
 length=12
-cost=4735675
-runningcost=197 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=34509 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=947135 # family recomputation: seinenettersteam
-max_overhaul_cost=1231275 # family recomputation: seinenettersteam
-overhauls_before_max_cost=6 # family recomputation: seinenettersteam
-max_distance_between_overhauls=26450 # family recomputation: seinenettersteam
+cost=9083777 # direct measured anchor 4500 GBP1900
+runningcost=123 # fixed=21448, running=123/139 raw
+fixed_cost=21448 # fixed=21448, running=123/139 raw
+initial_overhaul_cost=454189 # class powered coastal steamer, coaster or tug, ref 25000 km, 1864-1938 yr, mdo 1643, 454189/1362567 raw events
+max_overhaul_cost=1362567 # class powered coastal steamer, coaster or tug, ref 25000 km, 1864-1938 yr, mdo 1643, 454189/1362567 raw events
+overhauls_before_max_cost=6 # class powered coastal steamer, coaster or tug, ref 25000 km, 1864-1938 yr, mdo 1643, 454189/1362567 raw events
+max_distance_between_overhauls=1643 # class powered coastal steamer, coaster or tug, ref 25000 km, 1864-1938 yr, mdo 1643, 454189/1362567 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Coastal cargo steamer, 1850-1914 budget (H 330; D_c 10.7; D_w 10); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Coastal cargo steamer, 1850-1914 budget (H 330; D_c 10.7; D_w 10); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=223 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: seinenettersteam
+max_running_cost=139 # fixed=21448, running=123/139 raw
+overhaul_month_tenths=4 # class powered coastal steamer, coaster or tug, ref 25000 km, 1864-1938 yr, mdo 1643, 454189/1362567 raw events
 intro_year=1864
 intro_month=1
 retire_year=1927

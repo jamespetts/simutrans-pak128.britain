@@ -31,16 +31,16 @@ length=6
 weight=70.7
 # Ahrons p. 334
 axle_load=18
-cost=8458004
-runningcost=13
-fixed_cost=4888
-initial_overhaul_cost=404329
-max_overhaul_cost=1213189
+cost=8458004 # 4189.999 GBP1900 -> 8458004 raw
+runningcost=20 # target 22.389; M 1.26; 20 raw
+fixed_cost=7285 # 0.65 x 133.261 / 0.01188936 = 7285 raw
+initial_overhaul_cost=465644 # 230.675 GBP1900 -> 465644 raw
+max_overhaul_cost=1398331 # 692.717 GBP1900 -> 1398331 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=17
+max_running_cost=25 # target 22.389; M 1.26; 25 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=28
@@ -110,16 +110,16 @@ length=6
 weight=70.7
 # Ahrons p. 334
 axle_load=20
-cost=9711565
-runningcost=15
-fixed_cost=5677
-initial_overhaul_cost=427947
-max_overhaul_cost=1283638
+cost=9711565 # 4810.999 GBP1900 -> 9711565 raw
+runningcost=21 # target 23.880; M 1.26; 21 raw
+fixed_cost=7771 # 0.65 x 142.135 / 0.01188936 = 7771 raw
+initial_overhaul_cost=496653 # 246.036 GBP1900 -> 496653 raw
+max_overhaul_cost=1491451 # 738.848 GBP1900 -> 1491451 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=27 # target 23.880; M 1.26; 27 raw
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=28

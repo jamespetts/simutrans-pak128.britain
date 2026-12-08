@@ -19,17 +19,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=2188180
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2317179 # MR-clayton-12wheel-arc-roof-third 1879, 12w ladder, x1.18: 1147.904 GBP1900 -> 2317179 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=MR-clayton-12wheel-arc-roof-third-lav
 
@@ -255,17 +255,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=2188180
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2317179 # MR-clayton-12wheel-arc-roof-composite 1879, 12w ladder, x1.18: 1147.904 GBP1900 -> 2317179 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=MR-clayton-12wheel-arc-roof-composite-lav
 
@@ -491,17 +491,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=2531345
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2470577 # MR-clayton-12wheel-arc-roof-third-lav 1886, 12w ladder, x1.18: 1223.896 GBP1900 -> 2470577 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -728,17 +728,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=2531345
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2470577 # MR-clayton-12wheel-arc-roof-composite-lav 1886, 12w ladder, x1.18: 1223.896 GBP1900 -> 2470577 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -964,17 +964,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=2188180
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2317179 # MR-clayton-12wheel-arc-roof-brake-front 1879, 12w ladder, x1.18: 1147.904 GBP1900 -> 2317179 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=MR-clayton-12wheel-arc-roof-brake-lav-front
 
@@ -1116,17 +1116,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+cost=2317179 # MR-clayton-12wheel-arc-roof-brake-front 1879, 12w ladder, x1.18: 1147.904 GBP1900 -> 2317179 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=MR-clayton-12wheel-arc-roof-brake-lav-rear
 
@@ -1267,17 +1267,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=2531345
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2470577 # MR-clayton-12wheel-arc-roof-brake-lav-front 1886, 12w ladder, x1.18: 1223.896 GBP1900 -> 2470577 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -1408,17 +1408,17 @@ rolling_resistance=17
 # See Hamilton Ellis p. 74/5
 weight=23
 axles=6
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+cost=2470577 # MR-clayton-12wheel-arc-roof-brake-lav-front 1886, 12w ladder, x1.18: 1223.896 GBP1900 -> 2470577 raw
+runningcost=4 # target_rc 4.380; wear factor 1.19; rc 4
+fixed_cost=1567 # fixed share 0.70 x H 26.611 / 0.01188936 = 1567 raw
+initial_overhaul_cost=103222 # 0.70 x 73.050 GBP1900 -> 103222 raw
+max_overhaul_cost=147461 # 2 x 10.349 x 6.0 / 1.70 GBP1900 -> 147461 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=4 # target_rc 4.380; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0

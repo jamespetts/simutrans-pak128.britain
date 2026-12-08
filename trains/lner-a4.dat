@@ -37,16 +37,16 @@ weight=104.6
 axle_load=22
 # Three cylinders
 way_wear_factor=143825
-cost=13404876
-runningcost=24
-fixed_cost=8653
-initial_overhaul_cost=338926
-max_overhaul_cost=1016575
+cost=13404876 # 6640.624 GBP1900 -> 13404876 raw
+runningcost=27 # target 30.694; M 1.26; 27 raw
+fixed_cost=9988 # 0.65 x 182.688 / 0.01188936 = 9988 raw
+initial_overhaul_cost=393983 # 195.175 GBP1900 -> 393983 raw
+max_overhaul_cost=1183133 # 586.111 GBP1900 -> 1183133 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1832
 starting_availability=69 # availability: 69/64 within-cycle pair; defect-ramp on the steam.A4 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=64 # availability: 69/64 within-cycle pair; defect-ramp on the steam.A4 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=30
+max_running_cost=34 # target 30.694; M 1.26; 34 raw
 overhaul_month_tenths=15
 sound=the-mart-ban-lner-a4.wav
 air_resistance=511

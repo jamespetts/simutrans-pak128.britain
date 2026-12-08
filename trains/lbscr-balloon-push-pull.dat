@@ -16,17 +16,17 @@ length=9
 
 weight=27
 axles=4
-cost=3502300
-runningcost=2
-fixed_cost=844
-initial_overhaul_cost=69844
-max_overhaul_cost=99720
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=2797803 # LBSCR-balloon-push-pull 1907, bogie ladder, x1.10 x x1.05: 1386.000 GBP1900 -> 2797803 raw
+runningcost=4 # target_rc 4.255; wear factor 1.16; rc 4
+fixed_cost=1566 # fixed share 0.70 x H 26.590 / 0.01188936 = 1566 raw
+initial_overhaul_cost=69794 # 0.70 x 49.393 GBP1900 -> 69794 raw
+max_overhaul_cost=99706 # 2 x 8.397 x 5.0 / 1.70 GBP1900 -> 99706 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.255; wear factor 1.16; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=1
 bidirectional=1

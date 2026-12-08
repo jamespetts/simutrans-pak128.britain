@@ -13,17 +13,17 @@ payload=300
 length=11
 weight=43
 axles=4
-cost=4346082
-runningcost=12
-fixed_cost=16005
-initial_overhaul_cost=100527
-max_overhaul_cost=143524
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=7872606 # BR-Mk4-DVT 1989, bogie ladder, x1.00 x x1.00: 3900.000 GBP1900 -> 7872606 raw
+runningcost=20 # target_rc 21.266; wear factor 1.09; rc 20
+fixed_cost=26083 # fixed share 0.70 x H 443.014 / 0.01188936 = 26083 raw
+initial_overhaul_cost=163658 # 0.70 x 115.821 GBP1900 -> 163658 raw
+max_overhaul_cost=233798 # 2 x 49.224 x 2.0 / 1.70 GBP1900 -> 233798 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=97 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=14
-overhaul_month_tenths=5
+max_running_cost=22 # target_rc 21.266; wear factor 1.09; max rc 22
+overhaul_month_tenths=5 # 5 tenths of a month
 
 brake_force=32
 rolling_resistance=13

@@ -18,17 +18,17 @@ payload[0]=0
 payload[1]=710
 weight=1000
 length=12
-cost=294347096
-runningcost=460 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=268668 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=5886942 # family recomputation: mdv-1200
-max_overhaul_cost=5886942 # family recomputation: mdv-1200
-overhauls_before_max_cost=6 # family recomputation: mdv-1200
-max_distance_between_overhauls=1511 # family recomputation: mdv-1200
+cost=424196214 # ferry rate 121.2 x 3971^0.90
+runningcost=460 # fixed=268668, running=460/502 raw
+fixed_cost=268668 # fixed=268668, running=460/502 raw
+initial_overhaul_cost=8483924 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8483924/8483924 raw events
+max_overhaul_cost=8483924 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8483924/8483924 raw events
+overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8483924/8483924 raw events
+max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8483924/8483924 raw events
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the Fast craft budget (H 365; D_c 28.08; D_w 3.66); rung 5; very low confidence; decay start 0 (no flat period measured); integer rounding outward
-max_running_cost=502 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: mdv-1200
+max_running_cost=502 # fixed=268668, running=460/502 raw
+overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 8483924/8483924 raw events
 intro_year=1996
 intro_month=6
 

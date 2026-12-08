@@ -30,16 +30,16 @@ way_wear_factor=88000
 weight=64
 # http://orion.math.iastate.edu/jdhsmith/term/slgbsr.htm
 axle_load=18
-cost=9065608
-runningcost=19
-fixed_cost=7002
-initial_overhaul_cost=310463
-max_overhaul_cost=931390
+cost=9065608 # 4491.000 GBP1900 -> 9065608 raw
+runningcost=23 # target 25.690; M 1.26; 23 raw
+fixed_cost=8359 # 0.65 x 152.905 / 0.01188936 = 8359 raw
+initial_overhaul_cost=356191 # 176.453 GBP1900 -> 356191 raw
+max_overhaul_cost=1069641 # 529.888 GBP1900 -> 1069641 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=25
+max_running_cost=29 # target 25.690; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

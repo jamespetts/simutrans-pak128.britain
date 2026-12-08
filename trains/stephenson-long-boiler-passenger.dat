@@ -36,16 +36,16 @@ sound=lwalker-br-4mt-tank.wav
 # See Ahrons p. 54
 weight=21.7
 axles=3
-cost=3046093
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493956
-max_overhaul_cost=1480655
+cost=3046093 # 1509.000 GBP1900 -> 3046093 raw
+runningcost=12 # target 14.073; M 1.26; 12 raw
+fixed_cost=4579 # 0.65 x 83.761 / 0.01188936 = 4579 raw
+initial_overhaul_cost=362351 # 179.505 GBP1900 -> 362351 raw
+max_overhaul_cost=1088141 # 539.053 GBP1900 -> 1088141 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=16 # target 14.073; M 1.26; 16 raw
 overhaul_month_tenths=15
 Constraint[Next][0]=stephenson-long-boiler-passenger-tender
 

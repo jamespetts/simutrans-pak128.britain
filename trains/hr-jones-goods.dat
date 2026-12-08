@@ -30,16 +30,16 @@ length=6
 # http://en.wikipedia.org/wiki/Highland_Railway_Jones_Goods_Class
 weight=57
 axle_load=14
-cost=6990470
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797354
+cost=6990470 # 3463.000 GBP1900 -> 6990470 raw
+runningcost=18 # target 20.680; M 1.26; 18 raw
+fixed_cost=6729 # 0.65 x 123.088 / 0.01188936 = 6729 raw
+initial_overhaul_cost=286731 # 142.043 GBP1900 -> 286731 raw
+max_overhaul_cost=861055 # 426.557 GBP1900 -> 861055 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=23 # target 20.680; M 1.26; 23 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=27

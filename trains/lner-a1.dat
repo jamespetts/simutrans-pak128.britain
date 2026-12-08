@@ -29,18 +29,18 @@ weight=92.8
 axle_load=20
 # Three cylinder
 way_wear_factor=127600
-cost=9488693
+cost=9488693 # 4700.591 GBP1900 -> 9488693 raw
 # See here: http://www.lner.info/locos/A/a1a3a10.shtml for
 # information on coal consumption
-runningcost=19
-fixed_cost=7002
-initial_overhaul_cost=333274
-max_overhaul_cost=999619
+runningcost=23 # target 26.117; M 1.26; 23 raw
+fixed_cost=8498 # 0.65 x 155.447 / 0.01188936 = 8498 raw
+initial_overhaul_cost=388679 # 192.547 GBP1900 -> 388679 raw
+max_overhaul_cost=1167204 # 578.220 GBP1900 -> 1167204 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1975
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=25
+max_running_cost=29 # target 26.117; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=the-mart-ban-lner-a4.wav
 increase_maintenance_after_years=25

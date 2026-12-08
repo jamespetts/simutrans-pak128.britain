@@ -17,17 +17,17 @@ length=9
 
 weight=31
 axles=4
-cost=4115959
-runningcost=4
-fixed_cost=2006
-initial_overhaul_cost=70248
-max_overhaul_cost=100325
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=3145480 # LNER-Coronation-Observation 1937, bogie ladder, : 1558.235 GBP1900 -> 3145480 raw
+runningcost=6 # target_rc 6.285; wear factor 1.09; rc 6
+fixed_cost=3533 # fixed share 0.70 x H 60.006 / 0.01188936 = 3533 raw
+initial_overhaul_cost=70196 # 0.70 x 49.678 GBP1900 -> 70196 raw
+max_overhaul_cost=100280 # 2 x 14.075 x 3.0 / 1.70 GBP1900 -> 100280 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 6.285; wear factor 1.09; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=0

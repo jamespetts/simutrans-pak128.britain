@@ -21,17 +21,17 @@ payload[2]=0
 payload[3]=150
 weight=150
 length=12
-cost=17633727
-runningcost=129 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=40588 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=881686 # family recomputation: steelriversteamer
-max_overhaul_cost=2645059 # family recomputation: steelriversteamer
-overhauls_before_max_cost=6 # family recomputation: steelriversteamer
-max_distance_between_overhauls=7557 # family recomputation: steelriversteamer
+cost=25412369 # ferry rate 121.2 x 174^0.90
+runningcost=129 # fixed=40588, running=129/146 raw
+fixed_cost=40588 # fixed=40588, running=129/146 raw
+initial_overhaul_cost=1270618 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1270618/3811855 raw events
+max_overhaul_cost=3811855 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1270618/3811855 raw events
+overhauls_before_max_cost=6 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1270618/3811855 raw events
+max_distance_between_overhauls=2957 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1270618/3811855 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the River steamer budget (H 300; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the River steamer budget (H 300; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=146 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: steelriversteamer
+max_running_cost=146 # fixed=40588, running=129/146 raw
+overhaul_month_tenths=4 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1270618/3811855 raw events
 intro_year=1886
 intro_month=4
 retire_year=1912

@@ -20,17 +20,17 @@ rolling_resistance=13
 
 # https://www.rmweb.co.uk/community/uploads/monthly_10_2012/post-6880-0-53890900-1350212618.jpg
 weight=35.8
-cost=11611083
-runningcost=11
-fixed_cost=12895
-initial_overhaul_cost=93664
-max_overhaul_cost=133632
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=10756705 # BR-Mk3-TRFB 1976, bogie ladder, x1.45 x x1.05: 5328.750 GBP1900 -> 10756705 raw
+runningcost=14 # target_rc 14.859; wear factor 1.09; rc 14
+fixed_cost=18225 # fixed share 0.70 x H 309.553 / 0.01188936 = 18225 raw
+initial_overhaul_cost=114355 # 0.70 x 80.929 GBP1900 -> 114355 raw
+max_overhaul_cost=163364 # 2 x 34.395 x 2.0 / 1.70 GBP1900 -> 163364 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=99 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=97 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=11
-overhaul_month_tenths=5
+max_running_cost=15 # target_rc 14.859; wear factor 1.09; max rc 15
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -204,17 +204,17 @@ rolling_resistance=13
 
 # https://www.rmweb.co.uk/community/uploads/monthly_10_2012/post-6880-0-53890900-1350212618.jpg
 weight=35.8
-cost=11461706
-runningcost=10
-fixed_cost=12298
-initial_overhaul_cost=91040
-max_overhaul_cost=129999
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=10705483 # BR-Mk3a-TRFB 1975, bogie ladder, x1.45 x x1.05: 5303.375 GBP1900 -> 10705483 raw
+runningcost=14 # target_rc 14.455; wear factor 1.09; rc 14
+fixed_cost=17730 # fixed share 0.70 x H 301.133 / 0.01188936 = 17730 raw
+initial_overhaul_cost=111245 # 0.70 x 78.728 GBP1900 -> 111245 raw
+max_overhaul_cost=158921 # 2 x 33.459 x 2.0 / 1.70 GBP1900 -> 158921 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=10
-overhaul_month_tenths=5
+max_running_cost=15 # target_rc 14.455; wear factor 1.09; max rc 15
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

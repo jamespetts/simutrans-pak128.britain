@@ -34,17 +34,17 @@ rolling_resistance=18
 # No information - guessed
 weight=19
 axles=2
-cost=4396547
-runningcost=24
-fixed_cost=11608
-initial_overhaul_cost=2391657
-max_overhaul_cost=2391657
-overhauls_before_max_cost=0
-max_distance_between_overhauls=5980
+cost=4396548 # 2178 GBP1900 x 2018.617 = 4396548 raw
+runningcost=10 # target 11.1722 raw; wear ramp M=1.22; 10 raw
+fixed_cost=4771 # 0.60 x 94.5500 / 0.01188936 = 4771 raw
+initial_overhaul_cost=854178 # 423.1500 GBP1900 x 2018.617 = 854178 raw
+max_overhaul_cost=854178 # 423.1500 GBP1900 x 2018.617 = 854178 raw
+overhauls_before_max_cost=0 # 0 events
+max_distance_between_overhauls=5980 # 5980 tiles
 starting_availability=84 # availability: 84/82; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the class level 83; interpolated, low confidence
 minimum_availability=82 # availability: 84/82; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the class level 83; interpolated, low confidence
-max_running_cost=30
-overhaul_month_tenths=8
+max_running_cost=12 # target 11.1722 raw; wear ramp M=1.22; 12 raw
+overhaul_month_tenths=8 # 8 tenths of a month
 sound=video47-ng-diesel.wav
 
 can_lead_from_rear=0

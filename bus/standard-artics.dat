@@ -22,16 +22,16 @@ speed=86
 weight=10
 axles=2
 length=2
-cost=1691601
-runningcost=10
-fixed_cost=629
-initial_overhaul_cost=64999
-max_overhaul_cost=194998
+cost=2032747 # 1980 T45 Roadtrain: 25,495 / 25.31 = 1007 GBP1900; equals 2032747 raw.
+runningcost=11 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
+fixed_cost=678 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
+initial_overhaul_cost=55804 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
+max_overhaul_cost=167412 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+max_distance_between_overhauls=2103 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=12
+max_running_cost=13 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
 overhaul_month_tenths=5
 intro_year=1978
 intro_month=1
@@ -83,16 +83,16 @@ speed=86
 weight=10
 axles=2
 length=2
-cost=1691601 # A47 road asset-family unification 2026-12-07: aligned to LeylandT45Roadtrain
-runningcost=10
-fixed_cost=629 # A47 road asset-family unification 2026-12-07: aligned to LeylandT45Roadtrain
-initial_overhaul_cost=64999 # A47 road asset-family unification 2026-12-07: aligned to LeylandT45Roadtrain
-max_overhaul_cost=194998 # A47 road asset-family unification 2026-12-07: aligned to LeylandT45Roadtrain
+cost=2032747 # 1980 T45 Roadtrain: 25,495 / 25.31 = 1007 GBP1900; equals 2032747 raw.
+runningcost=11 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
+fixed_cost=678 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
+initial_overhaul_cost=55804 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
+max_overhaul_cost=167412 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+max_distance_between_overhauls=2103 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=12 # A47 road asset-family unification 2026-12-07: aligned to LeylandT45Roadtrain
+max_running_cost=13 # GCW 32.5 t, cap_eq 22.4138 t, H 32.2520 GBP1900/yr, mean_rc 11.6115 raw/km, mean overhaul 55.2892 GBP1900, mdo 2103
 overhaul_month_tenths=5
 intro_year=1978
 intro_month=1
@@ -140,16 +140,16 @@ speed=88
 weight=10
 axles=2
 length=2
-cost=1691601
-runningcost=10
-fixed_cost=665
-initial_overhaul_cost=136862
-max_overhaul_cost=410587
+cost=2155883 # 1993 FT85.360: 61,080 / 57.21 = 1068 GBP1900; equals 2155883 raw.
+runningcost=12 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
+fixed_cost=764 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
+initial_overhaul_cost=122227 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
+max_overhaul_cost=366682 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=5257 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=12
+max_running_cost=14 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
 overhaul_month_tenths=5
 intro_year=1988
 intro_month=4
@@ -201,16 +201,16 @@ speed=88
 weight=10
 axles=2
 length=2
-cost=1691601 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF85Artic
-runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF85Artic
-fixed_cost=665 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF85Artic
-initial_overhaul_cost=136862 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF85Artic
-max_overhaul_cost=410587 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF85Artic
+cost=2155883 # 1993 FT85.360: 61,080 / 57.21 = 1068 GBP1900; equals 2155883 raw.
+runningcost=12 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
+fixed_cost=764 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
+initial_overhaul_cost=122227 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
+max_overhaul_cost=366682 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=5257 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
 starting_availability=96 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
 minimum_availability=90 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
-max_running_cost=12 # A47 road asset-family unification 2026-12-07: aligned to LeylandDAF85Artic
+max_running_cost=14 # GCW 38 t, cap_eq 26.2069 t, H 36.3300 GBP1900/yr, mean_rc 13.0797 raw/km, mean overhaul 121.1001 GBP1900, mdo 5257
 overhaul_month_tenths=5
 intro_year=1988
 intro_month=4
@@ -258,16 +258,16 @@ speed=90
 weight=10
 axles=2
 length=2
-cost=2038803
-runningcost=11
-fixed_cost=712
-initial_overhaul_cost=146552
-max_overhaul_cost=439655
+cost=1962096 # 1999 FT 85CF 340: 62,360 / 64.14 = 972 GBP1900; equals 1962096 raw.
+runningcost=12 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
+fixed_cost=745 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
+initial_overhaul_cost=119222 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
+max_overhaul_cost=357665 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=5257 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=13
+max_running_cost=14 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
 overhaul_month_tenths=5
 intro_year=2000
 intro_month=4
@@ -318,16 +318,16 @@ speed=90
 weight=10
 axles=2
 length=2
-cost=2038803 # A47 road asset-family unification 2026-12-07: aligned to DAFCFArtic
-runningcost=11 # A47 road asset-family unification 2026-12-07: aligned to DAFCFArtic
-fixed_cost=712 # A47 road asset-family unification 2026-12-07: aligned to DAFCFArtic
-initial_overhaul_cost=146552 # A47 road asset-family unification 2026-12-07: aligned to DAFCFArtic
-max_overhaul_cost=439655 # A47 road asset-family unification 2026-12-07: aligned to DAFCFArtic
+cost=1962096 # 1999 FT 85CF 340: 62,360 / 64.14 = 972 GBP1900; equals 1962096 raw.
+runningcost=12 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
+fixed_cost=745 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
+initial_overhaul_cost=119222 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
+max_overhaul_cost=357665 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
 overhauls_before_max_cost=2
-max_distance_between_overhauls=5257
+max_distance_between_overhauls=5257 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
 starting_availability=96 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
 minimum_availability=90 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
-max_running_cost=13 # A47 road asset-family unification 2026-12-07: aligned to DAFCFArtic
+max_running_cost=14 # GCW 38 t, cap_eq 26.2069 t, H 35.4367 GBP1900/yr, mean_rc 12.7580 raw/km, mean overhaul 118.1223 GBP1900, mdo 5257
 overhaul_month_tenths=5
 intro_year=2000
 intro_month=4
@@ -366,16 +366,16 @@ weight=7
 axle_load=14
 way_wear_factor=187578
 length=6
-cost=724683
-runningcost=6 # family recomputation: standardartictrailer
-fixed_cost=371 # family recomputation: standardartictrailer
-initial_overhaul_cost=239146 # family recomputation: standardartictrailer
-max_overhaul_cost=239146 # family recomputation: standardartictrailer
+cost=504654 # 40 t two-axle semi-trailer: 313 x 0.80 = 250 GBP1900.
+runningcost=7 # split_rc(8.1140, 1.19) = 7/9 raw/km
+fixed_cost=474 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
+max_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=9 # split_rc(8.1140, 1.19) = 7/9 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer
 intro_year=1978
 intro_month=1
@@ -459,16 +459,16 @@ weight=5
 axle_load=14
 way_wear_factor=187578
 length=5
-cost=724683
-runningcost=6 # family recomputation: standardartictrailer-2
-fixed_cost=371 # family recomputation: standardartictrailer-2
-initial_overhaul_cost=239146 # family recomputation: standardartictrailer-2
-max_overhaul_cost=239146 # family recomputation: standardartictrailer-2
+cost=504654 # 40 t two-axle semi-trailer: 313 x 0.80 = 250 GBP1900.
+runningcost=7 # split_rc(8.1140, 1.19) = 7/9 raw/km
+fixed_cost=474 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
+max_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-2
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=9 # split_rc(8.1140, 1.19) = 7/9 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-2
 intro_year=1978
 intro_month=1
@@ -523,16 +523,16 @@ weight=5
 axle_load=10
 way_wear_factor=48828
 length=6
-cost=724683
-runningcost=6 # family recomputation: standardartictrailer-3
-fixed_cost=371 # family recomputation: standardartictrailer-3
-initial_overhaul_cost=239146 # family recomputation: standardartictrailer-3
-max_overhaul_cost=239146 # family recomputation: standardartictrailer-3
+cost=504654 # 40 t two-axle semi-trailer: 313 x 0.80 = 250 GBP1900.
+runningcost=7 # split_rc(8.1140, 1.19) = 7/9 raw/km
+fixed_cost=474 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
+max_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-3
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=9 # split_rc(8.1140, 1.19) = 7/9 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-3
 intro_year=1978
 intro_month=1
@@ -567,16 +567,16 @@ weight=5
 length=6
 axle_load=10
 way_wear_factor=48828
-cost=1449366 # special road bodies 2026-12-07: R4 cost = 724683 x 2.00 = 1449366
-runningcost=6 # family recomputation: standardartictrailer-4
-fixed_cost=916 # special road bodies 2026-12-07: R4 fixed_cost = 916 (add-on 545 raw, not a proportion of purchase price)
-initial_overhaul_cost=478412 # special road bodies 2026-12-07: R4 initial_overhaul_cost = 239206 x 2.00 = 478412
-max_overhaul_cost=478412 # special road bodies 2026-12-07: R4 max_overhaul_cost = 239206 x 2.00 = 478412
+cost=1009308 # specialist body: 504654 x 2.00 = 1009308 raw on the general-freight floor 504654 raw; refurbishment overhaul 0.33 x cost
+runningcost=7 # split_rc(8.1140, 1.19) = 7/9 raw/km
+fixed_cost=1019 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
+max_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-4
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-4
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=9 # split_rc(8.1140, 1.19) = 7/9 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-4
 intro_year=1978
 intro_month=2
@@ -611,16 +611,16 @@ weight=5
 axle_load=9
 way_wear_factor=32026
 length=6
-cost=1159493 # special road bodies 2026-12-07: L4 cost = 724683 x 1.60 = 1159493
-runningcost=13 # special road bodies 2026-12-07: L4 runningcost = 13 (M=1.19 wear ramp)
-fixed_cost=1212 # special road bodies 2026-12-07: L4 fixed_cost = 1212 (add-on 841 raw, not a proportion of purchase price)
-initial_overhaul_cost=382730 # special road bodies 2026-12-07: L4 initial_overhaul_cost = 239206 x 1.60 = 382730
-max_overhaul_cost=382730 # special road bodies 2026-12-07: L4 max_overhaul_cost = 239206 x 1.60 = 382730
+cost=807446 # specialist body: 504654 x 1.60 = 807446 raw on the general-freight floor 504654 raw; refurbishment overhaul 0.33 x cost
+runningcost=14 # split_rc(15.3140, 1.19) = 14/17 raw/km
+fixed_cost=1315 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
+max_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-5
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-5
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=15 # special road bodies 2026-12-07: L4 max_running_cost = 15 (M=1.19 wear ramp)
+max_running_cost=17 # split_rc(15.3140, 1.19) = 14/17 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-5
 intro_year=1978
 intro_month=1
@@ -657,16 +657,16 @@ weight=5
 axle_load=14
 way_wear_factor=187578
 length=5
-cost=1449366 # special road bodies 2026-12-07: T4 cost = 724683 x 2.00 = 1449366
-runningcost=6 # family recomputation: standardartictrailer-6
-fixed_cost=784 # special road bodies 2026-12-07: T4 fixed_cost = 784 (add-on 413 raw, not a proportion of purchase price)
-initial_overhaul_cost=478412 # special road bodies 2026-12-07: T4 initial_overhaul_cost = 239206 x 2.00 = 478412
-max_overhaul_cost=478412 # special road bodies 2026-12-07: T4 max_overhaul_cost = 239206 x 2.00 = 478412
+cost=1009308 # specialist body: 504654 x 2.00 = 1009308 raw on the general-freight floor 504654 raw; refurbishment overhaul 0.33 x cost
+runningcost=7 # split_rc(8.1140, 1.19) = 7/9 raw/km
+fixed_cost=887 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
+max_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-6
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-6
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=9 # split_rc(8.1140, 1.19) = 7/9 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-6
 intro_year=1978
 intro_month=1
@@ -701,16 +701,16 @@ weight=5
 axle_load=9
 way_wear_factor=32026
 length=6
-cost=1340664 # special road bodies 2026-12-07: C2 cost = 724683 x 1.85 = 1340664
-runningcost=8 # special road bodies 2026-12-07: C2 runningcost = 8 (M=1.19 wear ramp)
-fixed_cost=1078 # special road bodies 2026-12-07: C2 fixed_cost = 1078 (add-on 707 raw, not a proportion of purchase price)
-initial_overhaul_cost=442531 # special road bodies 2026-12-07: C2 initial_overhaul_cost = 239206 x 1.85 = 442531
-max_overhaul_cost=442531 # special road bodies 2026-12-07: C2 max_overhaul_cost = 239206 x 1.85 = 442531
+cost=933610 # specialist body: 504654 x 1.85 = 933610 raw on the general-freight floor 504654 raw; refurbishment overhaul 0.33 x cost
+runningcost=10 # split_rc(10.8020, 1.19) = 10/12 raw/km
+fixed_cost=1181 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
+max_overhaul_cost=166536 # overhaul equal to the general sibling (166536/166536 raw)
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-7
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-7
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10 # special road bodies 2026-12-07: C2 max_running_cost = 10 (M=1.19 wear ramp)
+max_running_cost=12 # split_rc(10.8020, 1.19) = 10/12 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-7
 intro_year=1978
 intro_month=1
@@ -754,16 +754,16 @@ axles=2
 speed=86
 weight=5
 length=6
-cost=724683
-runningcost=6 # family recomputation: standardartictrailer-3
-fixed_cost=371 # family recomputation: standardartictrailer-3
-initial_overhaul_cost=239146 # family recomputation: standardartictrailer-3
-max_overhaul_cost=239146 # family recomputation: standardartictrailer-3
+cost=504654 # 40 t two-axle semi-trailer: 313 x 0.80 = 250 GBP1900.
+runningcost=7 # split_rc(8.1140, 1.19) = 7/9 raw/km
+fixed_cost=474 # bulk 40 t, A_gross 32.1965 GBP1900/yr, H 22.5376, target_rc 8.1140 raw/km
+initial_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
+max_overhaul_cost=166536 # general sibling(s) StandardArticTrailerBulk,StandardArticTrailerLong,StandardArticTrailerMail,StandardArticTrailerPiece: 166536/166536 raw
 overhauls_before_max_cost=1 # family recomputation: standardartictrailer-3
 max_distance_between_overhauls=5782 # family recomputation: standardartictrailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=7
+max_running_cost=9 # split_rc(8.1140, 1.19) = 7/9 raw/km
 overhaul_month_tenths=5 # family recomputation: standardartictrailer-3
 intro_year=1978
 intro_month=1

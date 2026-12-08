@@ -21,17 +21,17 @@ length=11
 # https://www.kentrail.org.uk/phoenix_pullman.htm
 weight=38.6
 axles=4
-cost=6407089
-runningcost=4
-fixed_cost=3927
-initial_overhaul_cost=50264
-max_overhaul_cost=71661
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=6198163 # pullman-1951-parlour-first 1951, bogie ladder, x1.15: 3070.500 GBP1900 -> 6198163 raw
+runningcost=7 # target_rc 7.249; wear factor 1.05; rc 7
+fixed_cost=6520 # fixed share 0.70 x H 110.737 / 0.01188936 = 6520 raw
+initial_overhaul_cost=50206 # 0.70 x 35.530 GBP1900 -> 50206 raw
+max_overhaul_cost=71722 # 2 x 15.100 x 2.0 / 1.70 GBP1900 -> 71722 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 7.249; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -144,17 +144,17 @@ length=11
 # https://www.kentrail.org.uk/phoenix_pullman.htm
 weight=38.6
 axles=4
-cost=6407089
-runningcost=4
-fixed_cost=3927
-initial_overhaul_cost=50264
-max_overhaul_cost=71661
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=6198163 # pullman-1951-parlour-third 1951, bogie ladder, x1.15: 3070.500 GBP1900 -> 6198163 raw
+runningcost=7 # target_rc 7.249; wear factor 1.05; rc 7
+fixed_cost=6520 # fixed share 0.70 x H 110.737 / 0.01188936 = 6520 raw
+initial_overhaul_cost=50206 # 0.70 x 35.530 GBP1900 -> 50206 raw
+max_overhaul_cost=71722 # 2 x 15.100 x 2.0 / 1.70 GBP1900 -> 71722 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 7.249; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -267,17 +267,17 @@ length=11
 # https://www.kentrail.org.uk/phoenix_pullman.htm
 weight=38.6
 axles=4
-cost=9289674
-runningcost=4
-fixed_cost=3927
-initial_overhaul_cost=50264
-max_overhaul_cost=71661
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=7815076 # pullman-1951-kitchen-third 1951, bogie ladder, x1.45: 3871.500 GBP1900 -> 7815076 raw
+runningcost=7 # target_rc 7.249; wear factor 1.05; rc 7
+fixed_cost=6520 # fixed share 0.70 x H 110.737 / 0.01188936 = 6520 raw
+initial_overhaul_cost=50206 # 0.70 x 35.530 GBP1900 -> 50206 raw
+max_overhaul_cost=71722 # 2 x 15.100 x 2.0 / 1.70 GBP1900 -> 71722 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 7.249; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -392,17 +392,17 @@ length=11
 # https://www.kentrail.org.uk/phoenix_pullman.htm
 weight=38.6
 axles=4
-cost=9289674
-runningcost=4
-fixed_cost=3927
-initial_overhaul_cost=50264
-max_overhaul_cost=71661
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=7815076 # pullman-1951-kitchen-first 1951, bogie ladder, x1.45: 3871.500 GBP1900 -> 7815076 raw
+runningcost=7 # target_rc 7.249; wear factor 1.05; rc 7
+fixed_cost=6520 # fixed share 0.70 x H 110.737 / 0.01188936 = 6520 raw
+initial_overhaul_cost=50206 # 0.70 x 35.530 GBP1900 -> 50206 raw
+max_overhaul_cost=71722 # 2 x 15.100 x 2.0 / 1.70 GBP1900 -> 71722 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 7.249; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -463,17 +463,17 @@ length=11
 # https://www.kentrail.org.uk/phoenix_pullman.htm
 weight=38.6
 axles=4
-cost=6407089
-runningcost=4
-fixed_cost=3927
-initial_overhaul_cost=50264
-max_overhaul_cost=71661
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=6198163 # pullman-1951-brake-third-front 1951, bogie ladder, x1.15: 3070.500 GBP1900 -> 6198163 raw
+runningcost=7 # target_rc 7.249; wear factor 1.05; rc 7
+fixed_cost=6520 # fixed share 0.70 x H 110.737 / 0.01188936 = 6520 raw
+initial_overhaul_cost=50206 # 0.70 x 35.530 GBP1900 -> 50206 raw
+max_overhaul_cost=71722 # 2 x 15.100 x 2.0 / 1.70 GBP1900 -> 71722 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 7.249; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -557,17 +557,17 @@ length=11
 # https://www.kentrail.org.uk/phoenix_pullman.htm
 weight=38.6
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=5
-max_distance_between_overhauls=1577
+cost=6198163 # pullman-1951-brake-third-front 1951, bogie ladder, x1.15: 3070.500 GBP1900 -> 6198163 raw
+runningcost=7 # target_rc 7.249; wear factor 1.05; rc 7
+fixed_cost=6520 # fixed share 0.70 x H 110.737 / 0.01188936 = 6520 raw
+initial_overhaul_cost=50206 # 0.70 x 35.530 GBP1900 -> 50206 raw
+max_overhaul_cost=71722 # 2 x 15.100 x 2.0 / 1.70 GBP1900 -> 71722 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=7
+max_running_cost=7 # target_rc 7.249; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

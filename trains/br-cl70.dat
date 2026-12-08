@@ -35,15 +35,15 @@ rolling_resistance=13
 weight=129
 axles=6
 cost=64533157
-runningcost=20
-fixed_cost=21762
-initial_overhaul_cost=3895728
-max_overhaul_cost=3895728
+runningcost=21 # target 22.048; M 1.15; 21 raw
+fixed_cost=21730 # 0.60 x 430.600 / 0.01188936 = 21730 raw
+initial_overhaul_cost=3203614 # 1587.034 GBP1900 -> 3203614 raw
+max_overhaul_cost=4576591 # 2267.191 GBP1900 -> 4576591 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=13799
 starting_availability=93 # availability: 93/91; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=91 # availability: 93/91; reconstructed defect-ramp plus qualitative class note; very low confidence
-max_running_cost=24
+max_running_cost=24 # target 22.048; M 1.15; 24 raw
 overhaul_month_tenths=8
 sound=treacher-rail-class-70.wav
 

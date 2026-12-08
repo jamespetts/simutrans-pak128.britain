@@ -14,17 +14,17 @@ length=10
 
 weight=30
 axles=4
-cost=2858361
-runningcost=4
-fixed_cost=3225
-initial_overhaul_cost=41180
-max_overhaul_cost=58944
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=3558267 # BR-Mk1-GUV 1956, bogie ladder, x0.65 x x0.95: 1762.725 GBP1900 -> 3558267 raw
+runningcost=7 # target_rc 7.275; wear factor 1.05; rc 7
+fixed_cost=6543 # fixed share 0.70 x H 111.137 / 0.01188936 = 6543 raw
+initial_overhaul_cost=50387 # 0.70 x 35.659 GBP1900 -> 50387 raw
+max_overhaul_cost=71982 # 2 x 15.155 x 2.0 / 1.70 GBP1900 -> 71982 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=97 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=4
-overhaul_month_tenths=5
+max_running_cost=7 # target_rc 7.275; wear factor 1.05; max rc 7
+overhaul_month_tenths=5 # 5 tenths of a month
 
 
 min_loading_time=30

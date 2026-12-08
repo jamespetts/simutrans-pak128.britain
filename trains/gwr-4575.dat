@@ -33,16 +33,16 @@ length=6
 weight=62.0
 # https://en.wikipedia.org/wiki/GWR_4575_Class
 axle_load=16
-cost=8019964
-runningcost=20
-fixed_cost=7609
-initial_overhaul_cost=298755
-max_overhaul_cost=895862
+cost=6897169 # 3416.779 GBP1900 -> 6897169 raw
+runningcost=25 # target 28.298; M 1.26; 25 raw
+fixed_cost=9208 # 0.65 x 168.431 / 0.01188936 = 9208 raw
+initial_overhaul_cost=338651 # 167.764 GBP1900 -> 338651 raw
+max_overhaul_cost=1016970 # 503.795 GBP1900 -> 1016970 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=65 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=61 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=26
+max_running_cost=32 # target 28.298; M 1.26; 32 raw
 overhaul_month_tenths=15
 sound=konakaboom-gwr-pannier.wav
 increase_maintenance_after_years=12

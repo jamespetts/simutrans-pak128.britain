@@ -22,17 +22,17 @@ payload[0]=0
 payload[1]=550
 payload[2]=0
 payload[3]=150
-cost=251421051
-runningcost=324 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=190134 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=5028421 # family recomputation: btclordwarden
-max_overhaul_cost=5028421 # family recomputation: btclordwarden
-overhauls_before_max_cost=6 # family recomputation: btclordwarden
-max_distance_between_overhauls=1511 # family recomputation: btclordwarden
+cost=362333677 # ferry rate 121.2 x 3333^0.90
+runningcost=324 # fixed=190134, running=324/357 raw
+fixed_cost=190134 # fixed=190134, running=324/357 raw
+initial_overhaul_cost=7246674 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 7246674/7246674 raw events
+max_overhaul_cost=7246674 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 7246674/7246674 raw events
+overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 7246674/7246674 raw events
+max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 7246674/7246674 raw events
 starting_availability=91 # availability: 91/90 within-cycle pair; defect-ramp on the Diesel ferry, 1945-1976 budget (H 340; D_c 30; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=90 # availability: 91/90 within-cycle pair; defect-ramp on the Diesel ferry, 1945-1976 budget (H 340; D_c 30; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=357 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: btclordwarden
+max_running_cost=357 # fixed=190134, running=324/357 raw
+overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 7246674/7246674 raw events
 intro_year=1951
 intro_month=12
 retire_year=1972

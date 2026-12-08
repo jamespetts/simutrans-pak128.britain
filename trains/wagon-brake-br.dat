@@ -17,17 +17,17 @@ length=3
 
 # http://rail.wikia.com/wiki/British_Railways_Standard_Brake_Van
 weight=20.5
-cost=1800606
-runningcost=2
-fixed_cost=1888
-initial_overhaul_cost=24223
-max_overhaul_cost=34518
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=585399 # 290 GBP1900 x 2018.617 = 585399 raw
+runningcost=2 # target 1.7141 raw, wear multiple 1.13, runningcost 2 and max_running_cost 2; implied duty 34296 km/yr
+fixed_cost=558 # H = 0.80 x A = 10.2024 GBP1900/year; 0.65 x H / 0.01188936 = 558 raw
+initial_overhaul_cost=26479 # 0.75 x max 17.4899 GBP1900 x 2018.617 = 26479 raw
+max_overhaul_cost=35305 # 1.20 x A / 0.875 = 17.4899 GBP1900 x 2018.617 = 35305 raw
+overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
+max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
 starting_availability=97 # availability: 97/91 pair for interp:Brake van; mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Brake van; mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=2 # target 1.7141 raw, wear multiple 1.13, runningcost 2 and max_running_cost 2; implied duty 34296 km/yr
+overhaul_month_tenths=2 # overhaul_month_tenths = 2
 
 bidirectional=1
 

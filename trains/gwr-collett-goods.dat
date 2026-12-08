@@ -30,16 +30,16 @@ length=5
 # https://en.wikipedia.org/wiki/GWR_2251_Class
 weight=44.1
 axles=3
-cost=6059887
-runningcost=22
-fixed_cost=7990
-initial_overhaul_cost=328429
-max_overhaul_cost=985691
+cost=6059887 # 3001.999 GBP1900 -> 6059887 raw
+runningcost=23 # target 25.637; M 1.26; 23 raw
+fixed_cost=8342 # 0.65 x 152.589 / 0.01188936 = 8342 raw
+initial_overhaul_cost=330510 # 163.731 GBP1900 -> 330510 raw
+max_overhaul_cost=992522 # 491.684 GBP1900 -> 992522 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=65 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=61 # availability: 65/61 within-cycle pair; defect-ramp on the steam.new.freight.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=28
+max_running_cost=29 # target 25.637; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

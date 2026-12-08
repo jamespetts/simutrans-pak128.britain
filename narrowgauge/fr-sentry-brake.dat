@@ -18,17 +18,17 @@ brake_force=1
 
 weight=1.4
 axles=2
-cost=579343
-runningcost=1
-fixed_cost=359
-initial_overhaul_cost=46024
-max_overhaul_cost=65807
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=179657 # 89 GBP1900 x 2018.617 = 179657 raw
+runningcost=1 # target 0.6232 raw; flat below five raw units; 1 raw
+fixed_cost=255 # 0.70 x 4.3278 / 0.01188936 = 255 raw
+initial_overhaul_cost=11360 # 5.6275 GBP1900 x 2018.617 = 11360 raw
+max_overhaul_cost=16228 # 8.0393 GBP1900 x 2018.617 = 16228 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.6232 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 #upgrade[0]=fr-sentry-brake
 

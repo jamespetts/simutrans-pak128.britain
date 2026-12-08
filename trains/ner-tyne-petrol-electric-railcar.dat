@@ -35,16 +35,16 @@ length=10
 weight=36.3
 # Note: 70 gallon tanks (relevant for range)
 axles=4
-cost=2840194
-runningcost=4 # runningcost 2026-12-05 APPLIED: duty rebase factor 0.8082; derived; applied
-fixed_cost=2549
-initial_overhaul_cost=142111
-max_overhaul_cost=203073
+cost=3608480 # 1787.600 GBP1900 -> 3608480 raw
+runningcost=5 # target 4.925; M 1.22; 5 raw
+fixed_cost=2589 # 0.50 x 61.554 / 0.01188936 = 2589 raw
+initial_overhaul_cost=144461 # 71.564 GBP1900 -> 144461 raw
+max_overhaul_cost=206373 # 102.235 GBP1900 -> 206373 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=89 # availability: 89/88 within-cycle pair; inherited from traction.MU1 (self-propelled railcars); ESTIMATE, very low confidence; decay start 0
 minimum_availability=88 # availability: 89/88 within-cycle pair; inherited from traction.MU1 (self-propelled railcars); ESTIMATE, very low confidence; decay start 0
-max_running_cost=6 # max_running_cost 2026-12-05 APPLIED: duty rebase factor 0.8082; derived; applied
+max_running_cost=5 # target 4.925; M 1.22; 5 raw
 overhaul_month_tenths=5
 # TODO: Find a suitable sound for this
 #sound=

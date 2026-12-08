@@ -20,17 +20,17 @@ rolling_resistance=13
 
 # https://www.rmweb.co.uk/community/uploads/monthly_10_2012/post-6880-0-53890900-1350212618.jpg
 weight=35.8
-cost=12717285
-runningcost=11
-fixed_cost=14327
-initial_overhaul_cost=103959
-max_overhaul_cost=148570
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=10756705 # BR-Mk3-TRFB-pullman 1976, bogie ladder, x1.45 x x1.05: 5328.750 GBP1900 -> 10756705 raw
+runningcost=13 # target_rc 13.509; wear factor 1.09; rc 13
+fixed_cost=16568 # fixed share 0.70 x H 281.412 / 0.01188936 = 16568 raw
+initial_overhaul_cost=103959 # 0.70 x 73.572 GBP1900 -> 103959 raw
+max_overhaul_cost=148513 # 2 x 31.268 x 2.0 / 1.70 GBP1900 -> 148513 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Mk 3/4 catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Mk 3/4 catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=13
-overhaul_month_tenths=5
+max_running_cost=14 # target_rc 13.509; wear factor 1.09; max rc 14
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -204,17 +204,17 @@ rolling_resistance=13
 
 # https://www.rmweb.co.uk/community/uploads/monthly_10_2012/post-6880-0-53890900-1350212618.jpg
 weight=35.8
-cost=12553777
-runningcost=11
-fixed_cost=13665
-initial_overhaul_cost=101133
-max_overhaul_cost=144533
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=10705483 # BR-Mk3a-TRFB-pullman 1975, bogie ladder, x1.45 x x1.05: 5303.375 GBP1900 -> 10705483 raw
+runningcost=13 # target_rc 13.141; wear factor 1.09; rc 13
+fixed_cost=16118 # fixed share 0.70 x H 273.758 / 0.01188936 = 16118 raw
+initial_overhaul_cost=101132 # 0.70 x 71.571 GBP1900 -> 101132 raw
+max_overhaul_cost=144474 # 2 x 30.418 x 2.0 / 1.70 GBP1900 -> 144474 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=99 # availability: 99/95 pair for the single mk12-cat section currently at 97; mean unchanged at 97; parent expands per object
 minimum_availability=95 # availability: 99/95 pair for the single mk12-cat section currently at 97; mean unchanged at 97
-max_running_cost=11
-overhaul_month_tenths=5
+max_running_cost=14 # target_rc 13.141; wear factor 1.09; max rc 14
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

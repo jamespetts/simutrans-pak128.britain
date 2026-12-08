@@ -32,17 +32,17 @@ rolling_resistance=19
 
 weight=16
 axle_load=6
-cost=1931816
-runningcost=15
-fixed_cost=5677
-initial_overhaul_cost=305820
-max_overhaul_cost=916654
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=3003702 # 1488 GBP1900 x 2018.617 = 3003702 raw
+runningcost=7 # target 8.1164 raw; wear ramp M=1.26; 7 raw
+fixed_cost=2641 # 0.65 x 48.3085 / 0.01188936 = 2641 raw
+initial_overhaul_cost=116297 # 57.6121 GBP1900 x 2018.617 = 116297 raw
+max_overhaul_cost=348890 # 172.8362 GBP1900 x 2018.617 = 348890 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=57 # availability: 57/51 within-cycle pair; defect-ramp on the steam.fairlie budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 57/51 within-cycle pair; defect-ramp on the steam.fairlie budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
-overhaul_month_tenths=10
+max_running_cost=9 # target 8.1164 raw; wear ramp M=1.26; 9 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=the-mart-ban-wllr-tank.wav
 #upgrade[0]=SingleFairlie-superheated
 

@@ -28,15 +28,15 @@ payload=0
 length=9
 weight=74
 axles=4
-runningcost=23
-fixed_cost=19016
-initial_overhaul_cost=4973872
-max_overhaul_cost=4973872
+runningcost=23 # target 25.767; M 1.23; 23 raw
+fixed_cost=19131 # 0.60 x 379.099 / 0.01188936 = 19131 raw
+initial_overhaul_cost=2820451 # 1397.220 GBP1900 -> 2820451 raw
+max_overhaul_cost=4029216 # 1996.028 GBP1900 -> 4029216 raw
 overhauls_before_max_cost=0
 max_distance_between_overhauls=10395
 starting_availability=80 # availability: 80/72; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=72 # availability: 80/72; reconstructed defect-ramp plus qualitative class note; very low confidence
-max_running_cost=29
+max_running_cost=28 # target 25.767; M 1.23; 28 raw
 overhaul_month_tenths=8
 
 increase_maintenance_after_years=25

@@ -27,16 +27,16 @@ length=6
 
 weight=81
 axle_load=19
-cost=10902549
-runningcost=19
-fixed_cost=7002
-initial_overhaul_cost=253336
-max_overhaul_cost=760211
+cost=10902549 # 5400.999 GBP1900 -> 10902549 raw
+runningcost=23 # target 26.117; M 1.26; 23 raw
+fixed_cost=8498 # 0.65 x 155.447 / 0.01188936 = 8498 raw
+initial_overhaul_cost=295593 # 146.433 GBP1900 -> 295593 raw
+max_overhaul_cost=887666 # 439.740 GBP1900 -> 887666 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1502
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=25
+max_running_cost=29 # target 26.117; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=27

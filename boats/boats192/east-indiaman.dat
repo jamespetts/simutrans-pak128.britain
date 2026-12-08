@@ -8,17 +8,17 @@ speed=15
 power=1270
 weight=300
 length=12
-cost=84781901
-runningcost=0 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=33307 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=2543457 # family recomputation: eastindiamanhull
-max_overhaul_cost=8478190 # family recomputation: eastindiamanhull
-overhauls_before_max_cost=6 # family recomputation: eastindiamanhull
-max_distance_between_overhauls=7557 # family recomputation: eastindiamanhull
+cost=45782234 # sailing rate 18.9 x 1200 GT
+runningcost=0 # fixed=33307, running=0/0 raw
+fixed_cost=33307 # fixed=33307, running=0/0 raw
+initial_overhaul_cost=1373467 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 1373467/4578223 raw events
+max_overhaul_cost=4578223 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 1373467/4578223 raw events
+overhauls_before_max_cost=3 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 1373467/4578223 raw events
+max_distance_between_overhauls=3286 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 1373467/4578223 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Sailing vessel, deep-sea budget (H 340; D_c 14; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Sailing vessel, deep-sea budget (H 340; D_c 14; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=4 # family recomputation: eastindiamanhull
+max_running_cost=0 # fixed=33307, running=0/0 raw
+overhaul_month_tenths=8 # class deep-sea sailing hull, ref 50000 km, 1906 yr, mdo 3286, 1373467/4578223 raw events
 intro_year=1700
 intro_month=1
 retire_year=1830

@@ -28,17 +28,18 @@ payload[1]=12000
 # and is arguably not the correct figure to use anyway.
 #weight=68
 weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
-cost=52025808 # zeppelin-lz127; unified capital; user direction 2026-12-07
-runningcost=405 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
-fixed_cost=110038 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
-initial_overhaul_cost=1061651 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
-max_overhaul_cost=2107455 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
-overhauls_before_max_cost=4 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
-max_distance_between_overhauls=55197 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+cost=545404071 # zeppelin-lz127: unified capital 545404071 raw
+runningcost=511 # target_rc 541.99; start of the wear ramp M=1.12
+fixed_cost=606004 # DMC 13100.0 x 0.5500 calendar share
+initial_overhaul_cost=7933165 # initial heavy check 3930.0 GBP1900
+max_overhaul_cost=23799494 # maximum heavy check 11790.0 GBP1900
+overhauls_before_max_cost=6 # 6 rungs
+max_distance_between_overhauls=7319 # 7319 game km heavy-check distance
+max_months_between_overhauls=48 # 48 game months
 starting_availability=60 # availability: 60/56; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=56 # availability: 60/56; reconstructed budget for a no-curve class; very low confidence
-max_running_cost=454 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
-overhaul_month_tenths=8 # 1. Airship; absolute DMC, not a share of capital; user direction 2026-12-07
+max_running_cost=573 # end of the wear ramp; mean equals target_rc 541.99
+overhaul_month_tenths=8 # unchanged heavy-check duration
 intro_year=1928
 intro_month=9
 retire_year=1937

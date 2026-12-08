@@ -28,16 +28,16 @@ length=11
 
 weight=33.1
 axles=4
-cost=4830550
-runningcost=21 # runningcost 2026-12-05: 14 -> 21 at MU traction premium 1.5305 (diesel); derived; applied
-fixed_cost=10176 # fixed_cost 2026-12-05: 6649 -> 10176 at MU traction premium 1.5305 (diesel); derived; applied
-initial_overhaul_cost=567835 # initial_overhaul_cost 2026-12-05: 371022 -> 567835 at MU traction premium 1.5305 (diesel); derived; applied
-max_overhaul_cost=811281 # max_overhaul_cost 2026-12-05: 530089 -> 811281 at MU traction premium 1.5305 (diesel); derived; applied
+cost=5884269 # 2915.000 GBP1900 -> 5884269 raw
+runningcost=21 # target 22.865; M 1.22; 21 raw
+fixed_cost=10016 # 0.50 x 238.166 / 0.01188936 = 10016 raw
+initial_overhaul_cost=558953 # 276.899 GBP1900 -> 558953 raw
+max_overhaul_cost=798504 # 395.570 GBP1900 -> 798504 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=89 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 minimum_availability=88 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
-max_running_cost=24 # max_running_cost 2026-12-05: 16 -> 24 at MU traction premium 1.5305 (diesel); derived; applied
+max_running_cost=25 # target 22.865; M 1.22; 25 raw
 overhaul_month_tenths=5
 sound=laurie-gwr-railcar.wav
 

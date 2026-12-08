@@ -23,17 +23,17 @@ rolling_resistance=18
 
 weight=7
 axles=4
-cost=2723114
-runningcost=2
-fixed_cost=797
-initial_overhaul_cost=65807
-max_overhaul_cost=94068
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2628
+cost=882136 # 437 GBP1900 x 2018.617 = 882136 raw
+runningcost=1 # target 1.0526 raw; flat below five raw units; 1 raw
+fixed_cost=430 # 0.70 x 7.3089 / 0.01188936 = 430 raw
+initial_overhaul_cost=19185 # 9.5039 GBP1900 x 2018.617 = 19185 raw
+max_overhaul_cost=27407 # 13.5770 GBP1900 x 2018.617 = 27407 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian catering and sleeping carriage; mean unchanged at 96; donor slope from unpowered.mk12-cat (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 1.0526 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=40

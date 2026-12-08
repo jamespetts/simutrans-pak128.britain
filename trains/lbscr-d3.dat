@@ -31,16 +31,16 @@ length=6
 # http://en.wikipedia.org/wiki/LB%26SCR_D3_class
 weight=52.8
 axle_load=15
-cost=6871371
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493754
-max_overhaul_cost=1481059
+cost=5909379 # 2927.439 GBP1900 -> 5909379 raw
+runningcost=18 # target 20.096; M 1.26; 18 raw
+fixed_cost=6539 # 0.65 x 119.610 / 0.01188936 = 6539 raw
+initial_overhaul_cost=517434 # 256.331 GBP1900 -> 517434 raw
+max_overhaul_cost=1553854 # 769.762 GBP1900 -> 1553854 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=22 # target 20.096; M 1.26; 22 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

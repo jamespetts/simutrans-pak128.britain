@@ -24,17 +24,17 @@ payload[3]=0
 payload[4]=450
 weight=32160 # PHYSICS: also changes buoyancy and acceleration; separate review
 length=14
-cost=940027428
-runningcost=663 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=526353 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=47001371 # family recomputation: ssgreateastern
-max_overhaul_cost=141004114 # family recomputation: ssgreateastern
-overhauls_before_max_cost=6 # family recomputation: ssgreateastern
-max_distance_between_overhauls=7557 # family recomputation: ssgreateastern
+cost=940027546 # direct measured anchor 465679 GBP1900
+runningcost=663 # fixed=526353, running=663/730 raw
+fixed_cost=526353 # fixed=526353, running=663/730 raw
+initial_overhaul_cost=47001377 # class deep-sea cargo or passenger liner, ref 115000 km, 1858 yr, mdo 7557, 47001377/141004132 raw events
+max_overhaul_cost=141004132 # class deep-sea cargo or passenger liner, ref 115000 km, 1858 yr, mdo 7557, 47001377/141004132 raw events
+overhauls_before_max_cost=6 # class deep-sea cargo or passenger liner, ref 115000 km, 1858 yr, mdo 7557, 47001377/141004132 raw events
+max_distance_between_overhauls=7557 # class deep-sea cargo or passenger liner, ref 115000 km, 1858 yr, mdo 7557, 47001377/141004132 raw events
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the Passenger liner budget (H 340; D_c 37; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp on the Passenger liner budget (H 340; D_c 37; D_w 5); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=730 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: ssgreateastern
+max_running_cost=730 # fixed=526353, running=663/730 raw
+overhaul_month_tenths=4 # class deep-sea cargo or passenger liner, ref 115000 km, 1858 yr, mdo 7557, 47001377/141004132 raw events
 intro_year=1858
 intro_month=1
 retire_year=1889

@@ -18,17 +18,17 @@ rolling_resistance=19
 weight=2
 axle_load=4
 way_wear_factor=10000
-cost=70652
-runningcost=0
-fixed_cost=215
-initial_overhaul_cost=5854
-max_overhaul_cost=7671
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=70652 # 35 GBP1900 x 2018.617 = 70652 raw
+runningcost=0 # target 0.4278 raw, wear multiple 1.16, runningcost 0 and max_running_cost 0; implied duty 0 km/yr; all fixed: running charge below half a raw unit
+fixed_cost=214 # H = 0.80 x A = 2.5464 GBP1900/year; 0.65 x H / 0.01188936 = 214 raw; all fixed: running charge below half a raw unit
+initial_overhaul_cost=6609 # 0.75 x max 4.3653 GBP1900 x 2018.617 = 6609 raw
+max_overhaul_cost=8812 # 1.20 x A / 0.875 = 4.3653 GBP1900 x 2018.617 = 8812 raw
+overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
+max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
 starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=5
+max_running_cost=0 # target 0.4278 raw, wear multiple 1.16, runningcost 0 and max_running_cost 0; implied duty 0 km/yr; all fixed: running charge below half a raw unit
+overhaul_month_tenths=2 # overhaul_month_tenths = 2
 
 bidirectional=1
 min_loading_time=360

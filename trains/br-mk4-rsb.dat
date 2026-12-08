@@ -20,17 +20,17 @@ rolling_resistance=13
 
 weight=40
 axles=4
-cost=14162615
-runningcost=16
-fixed_cost=21341
-initial_overhaul_cost=133834
-max_overhaul_cost=191365
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=11415279 # BR-Mk4-RSB 1989, bogie ladder, x1.45 x x1.00: 5655.000 GBP1900 -> 11415279 raw
+runningcost=20 # target_rc 21.266; wear factor 1.09; rc 20
+fixed_cost=26083 # fixed share 0.70 x H 443.014 / 0.01188936 = 26083 raw
+initial_overhaul_cost=163658 # 0.70 x 115.821 GBP1900 -> 163658 raw
+max_overhaul_cost=233798 # 2 x 49.224 x 2.0 / 1.70 GBP1900 -> 233798 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=99 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=97 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
-max_running_cost=18
-overhaul_month_tenths=5
+max_running_cost=22 # target_rc 21.266; wear factor 1.09; max rc 22
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

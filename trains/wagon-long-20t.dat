@@ -19,17 +19,17 @@ rolling_resistance=17
 weight=12
 axle_load=16
 way_wear_factor=40000
-cost=284625
-runningcost=0
-fixed_cost=639
-initial_overhaul_cost=17360
-max_overhaul_cost=23012
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=345184 # 171 GBP1900 x 2018.617 = 345184 raw
+runningcost=1 # target 1.2768 raw, wear multiple 1.13, runningcost 1 and max_running_cost 1; implied duty 51014 km/yr
+fixed_cost=415 # H = 0.80 x A = 7.5996 GBP1900/year; 0.65 x H / 0.01188936 = 415 raw
+initial_overhaul_cost=19724 # 0.75 x max 13.0279 GBP1900 x 2018.617 = 19724 raw
+max_overhaul_cost=26298 # 1.20 x A / 0.875 = 13.0279 GBP1900 x 2018.617 = 26298 raw
+overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
+max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
 starting_availability=97 # availability: 97/90 pair for unpowered.wagon-steel; mean 93.5 replaces the flat 93; the level rises 0.5 within the measured band 92.9-95.0; decay start 0 (no measured flat period)
 minimum_availability=90 # availability: 97/90 pair for unpowered.wagon-steel; min is the 1948 deferred share; decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=5
+max_running_cost=1 # target 1.2768 raw, wear multiple 1.13, runningcost 1 and max_running_cost 1; implied duty 51014 km/yr
+overhaul_month_tenths=2 # overhaul_month_tenths = 2
 
 bidirectional=1
 min_loading_time=360

@@ -35,16 +35,16 @@ length=5
 # https://en.wikipedia.org/wiki/GWR_3252_Class
 weight=46.7
 axle_load=15
-cost=6296065
-runningcost=16
-fixed_cost=5780
-initial_overhaul_cost=533722
-max_overhaul_cost=1600561
+cost=6296065 # 3118.999 GBP1900 -> 6296065 raw
+runningcost=19 # target 21.201; M 1.26; 19 raw
+fixed_cost=6899 # 0.65 x 126.188 / 0.01188936 = 6899 raw
+initial_overhaul_cost=545889 # 270.427 GBP1900 -> 545889 raw
+max_overhaul_cost=1639305 # 812.093 GBP1900 -> 1639305 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=20
+max_running_cost=24 # target 21.201; M 1.26; 24 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

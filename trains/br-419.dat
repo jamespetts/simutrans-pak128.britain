@@ -27,16 +27,16 @@ length=11
 
 weight=45
 axles=4
-cost=10926772
-runningcost=19 # runningcost 2026-12-05: 22 -> 19 at MU traction premium 0.8503 (electric); derived; applied
-fixed_cost=8991 # fixed_cost 2026-12-05: 10574 -> 8991 at MU traction premium 0.8503 (electric); derived; applied
-initial_overhaul_cost=501687 # initial_overhaul_cost 2026-12-05: 590042 -> 501687 at MU traction premium 0.8503 (electric); derived; applied
-max_overhaul_cost=716745 # max_overhaul_cost 2026-12-05: 842974 -> 716745 at MU traction premium 0.8503 (electric); derived; applied
+cost=7428511 # 3680.000 GBP1900 -> 7428511 raw
+runningcost=18 # target 20.513; M 1.22; 18 raw
+fixed_cost=8985 # 0.50 x 213.661 / 0.01188936 = 8985 raw
+initial_overhaul_cost=501442 # 248.409 GBP1900 -> 501442 raw
+max_overhaul_cost=716346 # 354.870 GBP1900 -> 716346 raw
 overhauls_before_max_cost=3
 max_distance_between_overhauls=10514
 starting_availability=92 # availability: 92/90 within-cycle pair; defect-ramp on the MU4 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=90 # availability: 92/90 within-cycle pair; defect-ramp on the MU4 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=22 # max_running_cost 2026-12-05: 26 -> 22 at MU traction premium 0.8503 (electric); derived; applied
+max_running_cost=23 # target 20.513; M 1.22; 23 raw
 overhaul_month_tenths=5
 sound=x24tohayes-epb.wav
 

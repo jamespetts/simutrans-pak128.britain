@@ -36,17 +36,17 @@ rolling_resistance=20
 # 3.5t *empty* weight. Weight in working order guessed.
 weight=4.8
 axles=2
-cost=831670
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=284827
-max_overhaul_cost=854480
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=1049681 # 520 GBP1900 x 2018.617 = 1049681 raw
+runningcost=5 # target 4.7636 raw; flat below five raw units; 5 raw
+fixed_cost=1550 # 0.65 x 28.3528 / 0.01188936 = 1550 raw
+initial_overhaul_cost=68256 # 33.8131 GBP1900 x 2018.617 = 68256 raw
+max_overhaul_cost=204767 # 101.4394 GBP1900 x 2018.617 = 204767 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=58 # availability: 58/51 within-cycle pair; defect-ramp on the steam.hunslet budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 58/51 within-cycle pair; defect-ramp on the steam.hunslet budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
-overhaul_month_tenths=10
+max_running_cost=5 # target 4.7636 raw; flat below five raw units; 5 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=laurie-barclay-0-4-0.wav
 
 can_lead_from_rear=0

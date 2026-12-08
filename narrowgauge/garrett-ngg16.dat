@@ -35,17 +35,17 @@ rolling_resistance=18
 weight=62.2
 # http://en.wikipedia.org/wiki/NGG16
 axle_load=7
-cost=6923855
-runningcost=20
-fixed_cost=7609
-initial_overhaul_cost=344578
-max_overhaul_cost=1033935
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=13524734 # 6700 GBP1900 x 2018.617 = 13524734 raw
+runningcost=13 # target 14.6696 raw; wear ramp M=1.26; 13 raw
+fixed_cost=4773 # 0.65 x 87.3135 / 0.01188936 = 4773 raw
+initial_overhaul_cost=210196 # 104.1288 GBP1900 x 2018.617 = 210196 raw
+max_overhaul_cost=630589 # 312.3865 GBP1900 x 2018.617 = 630589 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=67 # availability: 67/61 within-cycle pair; defect-ramp on the steam.garrett budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=61 # availability: 67/61 within-cycle pair; defect-ramp on the steam.garrett budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=26
-overhaul_month_tenths=10
+max_running_cost=16 # target 14.6696 raw; wear ramp M=1.26; 16 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=the-mart-ban-ngg16.wav
 
 bidirectional=1

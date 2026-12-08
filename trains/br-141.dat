@@ -30,16 +30,16 @@ length=9
 
 weight=21
 axles=2
-cost=4204779
-runningcost=40 # runningcost 2026-12-05: 26 -> 40 at MU traction premium 1.5305 (diesel); derived; applied
-fixed_cost=25545 # fixed_cost 2026-12-05: 16691 -> 25545 at MU traction premium 1.5305 (diesel); derived; applied
-initial_overhaul_cost=1425457 # initial_overhaul_cost 2026-12-05: 931390 -> 1425457 at MU traction premium 1.5305 (diesel); derived; applied
-max_overhaul_cost=2036234 # max_overhaul_cost 2026-12-05: 1330470 -> 2036234 at MU traction premium 1.5305 (diesel); derived; applied
+cost=10795967 # 5348.200 GBP1900 -> 10795967 raw
+runningcost=41 # target 44.508; M 1.17; 41 raw
+fixed_cost=25540 # 0.50 x 607.314 / 0.01188936 = 25540 raw
+initial_overhaul_cost=1425308 # 706.081 GBP1900 -> 1425308 raw
+max_overhaul_cost=2036154 # 1008.688 GBP1900 -> 2036154 raw
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles
 starting_availability=80 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
 minimum_availability=70 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
-max_running_cost=49 # max_running_cost 2026-12-05: 32 -> 49 at MU traction premium 1.5305 (diesel); derived; applied
+max_running_cost=48 # target 44.508; M 1.17; 48 raw
 overhaul_month_tenths=5
 sound=video47-class-142.wav
 
@@ -107,16 +107,16 @@ length=9
 
 weight=21.5
 axles=2
-cost=0
-runningcost=40 # runningcost 2026-12-05: 26 -> 40 at MU traction premium 1.5305 (diesel); derived; applied
-fixed_cost=25545 # fixed_cost 2026-12-05: 16691 -> 25545 at MU traction premium 1.5305 (diesel); derived; applied
-initial_overhaul_cost=1425457 # initial_overhaul_cost 2026-12-05: 931390 -> 1425457 at MU traction premium 1.5305 (diesel); derived; applied
-max_overhaul_cost=2036234 # max_overhaul_cost 2026-12-05: 1330470 -> 2036234 at MU traction premium 1.5305 (diesel); derived; applied
+cost=10795967 # 5348.200 GBP1900 -> 10795967 raw
+runningcost=41 # target 44.508; M 1.17; 41 raw
+fixed_cost=25540 # 0.50 x 607.314 / 0.01188936 = 25540 raw
+initial_overhaul_cost=1425308 # 706.081 GBP1900 -> 1425308 raw
+max_overhaul_cost=2036154 # 1008.688 GBP1900 -> 2036154 raw
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles
 starting_availability=80 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
 minimum_availability=70 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
-max_running_cost=49 # max_running_cost 2026-12-05: 32 -> 49 at MU traction premium 1.5305 (diesel); derived; applied
+max_running_cost=48 # target 44.508; M 1.17; 48 raw
 overhaul_month_tenths=5
 sound=video47-class-142.wav
 
@@ -159,7 +159,7 @@ air_resistance=553
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=252 # fuel recalibration 2026-12-03: D210-mechanical; fuel 2026-12-04: output boundary x0.50 (286 -> 143); fuel 2026-12-04: reconverted for the literal gear
-cost=4667042
+cost=13105265 # 6492.200 GBP1900 -> 13105265 raw
 engine_type=diesel
 smoke=Diesel-light
 speed=121
@@ -185,15 +185,15 @@ length=9
 
 weight=21
 axles=2
-runningcost=44 # runningcost 2026-12-05: 29 -> 44 at MU traction premium 1.5305 (diesel); derived; applied
-fixed_cost=27496 # fixed_cost 2026-12-05: 17966 -> 27496 at MU traction premium 1.5305 (diesel); derived; applied
-initial_overhaul_cost=1534513 # initial_overhaul_cost 2026-12-05: 1002647 -> 1534513 at MU traction premium 1.5305 (diesel); derived; applied
-max_overhaul_cost=2192249 # max_overhaul_cost 2026-12-05: 1432410 -> 2192249 at MU traction premium 1.5305 (diesel); derived; applied
+runningcost=44 # target 47.958; M 1.17; 44 raw
+fixed_cost=27520 # 0.50 x 654.389 / 0.01188936 = 27520 raw
+initial_overhaul_cost=1535788 # 760.812 GBP1900 -> 1535788 raw
+max_overhaul_cost=2193983 # 1086.874 GBP1900 -> 2193983 raw
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles
 starting_availability=80 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
 minimum_availability=70 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
-max_running_cost=52 # max_running_cost 2026-12-05: 34 -> 52 at MU traction premium 1.5305 (diesel); derived; applied
+max_running_cost=52 # target 47.958; M 1.17; 52 raw
 overhaul_month_tenths=5
 sound=video47-class-142.wav
 
@@ -249,7 +249,7 @@ air_resistance=553
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0
 fuel_per_kwh=252 # fuel recalibration 2026-12-03: D210-mechanical; fuel 2026-12-04: output boundary x0.50 (286 -> 143); fuel 2026-12-04: reconverted for the literal gear
-cost=0
+cost=13105265 # 6492.200 GBP1900 -> 13105265 raw
 engine_type=diesel
 smoke=Diesel-light
 speed=121
@@ -275,15 +275,15 @@ length=9
 
 weight=21.5
 axles=2
-runningcost=44 # runningcost 2026-12-05: 29 -> 44 at MU traction premium 1.5305 (diesel); derived; applied
-fixed_cost=27496 # fixed_cost 2026-12-05: 17966 -> 27496 at MU traction premium 1.5305 (diesel); derived; applied
-initial_overhaul_cost=1534513 # initial_overhaul_cost 2026-12-05: 1002647 -> 1534513 at MU traction premium 1.5305 (diesel); derived; applied
-max_overhaul_cost=2192249 # max_overhaul_cost 2026-12-05: 1432410 -> 2192249 at MU traction premium 1.5305 (diesel); derived; applied
+runningcost=44 # target 47.958; M 1.17; 44 raw
+fixed_cost=27520 # 0.50 x 654.389 / 0.01188936 = 27520 raw
+initial_overhaul_cost=1535788 # 760.812 GBP1900 -> 1535788 raw
+max_overhaul_cost=2193983 # 1086.874 GBP1900 -> 2193983 raw
 overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+max_distance_between_overhauls=13773 # 13773 tiles
 starting_availability=80 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
 minimum_availability=70 # availability: 80/70; Pacer reliability revision; level 75.0; low confidence
-max_running_cost=52 # max_running_cost 2026-12-05: 34 -> 52 at MU traction premium 1.5305 (diesel); derived; applied
+max_running_cost=52 # target 47.958; M 1.17; 52 raw
 overhaul_month_tenths=5
 sound=video47-class-142.wav
 

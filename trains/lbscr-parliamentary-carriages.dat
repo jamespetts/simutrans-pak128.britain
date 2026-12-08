@@ -23,17 +23,17 @@ rolling_resistance=19
 
 weight=4
 axles=2
-cost=708534
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=530593 # LBSCR-4wheel-parliamentary-second 1851, 4w ladder, x1.05: 262.850 GBP1900 -> 530593 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=0
@@ -83,17 +83,17 @@ rolling_resistance=19
 
 weight=5
 axles=2
-cost=666144
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=519289 # LBSCR-4wheel-parliamentary-third 1850, 4w ladder, x1.05: 257.250 GBP1900 -> 519289 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=31
@@ -140,17 +140,17 @@ rolling_resistance=19
 
 weight=4
 axles=2
-cost=666144
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=519289 # LBSCR-4wheel-parliamentary-third-brake 1850, 4w ladder, x1.05: 257.250 GBP1900 -> 519289 raw
+runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
+fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
+initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
+max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 comfort[0]=0
 comfort[1]=31

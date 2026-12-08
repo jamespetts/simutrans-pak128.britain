@@ -22,17 +22,17 @@ length=9
 
 weight=24.3
 axles=4
-cost=3231805
-runningcost=2
-fixed_cost=797
-initial_overhaul_cost=65807
-max_overhaul_cost=94068
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=2499855 # MR-48ft-clerestory-cor-d575 1899, bogie ladder, x1.08: 1238.400 GBP1900 -> 2499855 raw
+runningcost=4 # target_rc 4.013; wear factor 1.16; rc 4
+fixed_cost=1477 # fixed share 0.70 x H 25.080 / 0.01188936 = 1477 raw
+initial_overhaul_cost=65831 # 0.70 x 46.588 GBP1900 -> 65831 raw
+max_overhaul_cost=94044 # 2 x 7.920 x 5.0 / 1.70 GBP1900 -> 94044 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.013; wear factor 1.16; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -210,17 +210,17 @@ length=9
 
 weight=24.3
 axles=4
-cost=3231805
-runningcost=2
-fixed_cost=797
-initial_overhaul_cost=65807
-max_overhaul_cost=94068
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=2499855 # MR-48ft-clerestory-cor-lav-brake-front 1899, bogie ladder, x1.08: 1238.400 GBP1900 -> 2499855 raw
+runningcost=4 # target_rc 4.013; wear factor 1.16; rc 4
+fixed_cost=1477 # fixed share 0.70 x H 25.080 / 0.01188936 = 1477 raw
+initial_overhaul_cost=65831 # 0.70 x 46.588 GBP1900 -> 65831 raw
+max_overhaul_cost=94044 # 2 x 7.920 x 5.0 / 1.70 GBP1900 -> 94044 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 4.013; wear factor 1.16; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -334,17 +334,17 @@ length=9
 
 weight=24.3
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=2499855 # MR-48ft-clerestory-cor-lav-brake-front 1899, bogie ladder, x1.08: 1238.400 GBP1900 -> 2499855 raw
+runningcost=4 # target_rc 4.013; wear factor 1.16; rc 4
+fixed_cost=1477 # fixed share 0.70 x H 25.080 / 0.01188936 = 1477 raw
+initial_overhaul_cost=65831 # 0.70 x 46.588 GBP1900 -> 65831 raw
+max_overhaul_cost=94044 # 2 x 7.920 x 5.0 / 1.70 GBP1900 -> 94044 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=4 # target_rc 4.013; wear factor 1.16; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -454,17 +454,17 @@ length=9
 
 weight=24
 axles=4
-cost=1182909
-runningcost=1
-fixed_cost=447
-initial_overhaul_cost=36941
-max_overhaul_cost=52888
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=1752442 # MR-48ft-clerestory-full-brake-d1067 1914, bogie ladder, x0.65 x x1.08: 868.140 GBP1900 -> 1752442 raw
+runningcost=3 # target_rc 3.383; wear factor 1.16; rc 3
+fixed_cost=1245 # fixed share 0.70 x H 21.143 / 0.01188936 = 1245 raw
+initial_overhaul_cost=55498 # 0.70 x 39.276 GBP1900 -> 55498 raw
+max_overhaul_cost=79282 # 2 x 6.677 x 5.0 / 1.70 GBP1900 -> 79282 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 3.383; wear factor 1.16; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

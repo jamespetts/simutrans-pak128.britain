@@ -19,17 +19,17 @@ length=5
 
 weight=15.0
 axles=3
-cost=983066
-runningcost=1
-fixed_cost=359
-initial_overhaul_cost=46024
-max_overhaul_cost=65807
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=312886 # 155 GBP1900 x 2018.617 = 312886 raw
+runningcost=1 # target 0.7303 raw, wear multiple 1.16, runningcost 1 and max_running_cost 1; implied duty 29256 km/yr
+fixed_cost=238 # H = 0.80 x A = 4.3468 GBP1900/year; 0.65 x H / 0.01188936 = 238 raw
+initial_overhaul_cost=11282 # 0.75 x max 7.4516 GBP1900 x 2018.617 = 11282 raw
+max_overhaul_cost=15042 # 1.20 x A / 0.875 = 7.4516 GBP1900 x 2018.617 = 15042 raw
+overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
+max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
 starting_availability=97 # availability: 97/91 pair for interp:Brake van; mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Brake van; mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=1
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.7303 raw, wear multiple 1.16, runningcost 1 and max_running_cost 1; implied duty 29256 km/yr
+overhaul_month_tenths=2 # overhaul_month_tenths = 2
 
 bidirectional=1
 

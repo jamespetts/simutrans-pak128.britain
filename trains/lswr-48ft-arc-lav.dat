@@ -22,17 +22,17 @@ length=8
 # Estimated
 weight=19.6
 axles=4
-cost=2678704
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2149423 # lswr-48ft-arc-lav-brake 1889, bogie ladder, : 1064.800 GBP1900 -> 2149423 raw
+runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
+fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
+initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
+max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -111,17 +111,17 @@ length=8
 # Estimated
 weight=20.0
 axles=4
-cost=2678704
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2149423 # lswr-48ft-arc-lav 1889, bogie ladder, : 1064.800 GBP1900 -> 2149423 raw
+runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
+fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
+initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
+max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -297,17 +297,17 @@ length=8
 # Estimated
 weight=20.0
 axles=4
-cost=2678704
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2760
+cost=2149423 # lswr-48ft-arc-lav-composite 1889, bogie ladder, : 1064.800 GBP1900 -> 2149423 raw
+runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
+fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
+initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
+max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2760 # 2760 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

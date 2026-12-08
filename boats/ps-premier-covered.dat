@@ -26,17 +26,18 @@ payload[2]=0
 payload[3]=60
 weight=200
 length=8
-cost=13470411
-runningcost=105
-fixed_cost=32917
-initial_overhaul_cost=2694082
-max_overhaul_cost=3502307
-overhauls_before_max_cost=6
-max_distance_between_overhauls=26450
+cost=19413040 # ferry rate 121.2 x 129^0.90
+upgrade_price=2911956 # conversion upgrade 0.15 x 19413040 = 2911956 raw
+runningcost=105 # fixed=32917, running=105/118 raw
+fixed_cost=32917 # fixed=32917, running=105/118 raw
+initial_overhaul_cost=970652 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 970652/2911956 raw events
+max_overhaul_cost=2911956 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 970652/2911956 raw events
+overhauls_before_max_cost=6 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 970652/2911956 raw events
+max_distance_between_overhauls=2957 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 970652/2911956 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Coastal passenger steamer, 1850-1914 budget (H 280; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Coastal passenger steamer, 1850-1914 budget (H 280; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=118 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4
+max_running_cost=118 # fixed=32917, running=105/118 raw
+overhaul_month_tenths=4 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 970652/2911956 raw events
 intro_year=1852
 intro_month=11
 retire_year=1864

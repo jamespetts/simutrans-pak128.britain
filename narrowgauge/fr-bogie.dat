@@ -22,17 +22,17 @@ brake_force=0
 # https://www.festipedia.org.uk/wiki/Carriage_16
 weight=6.1
 axles=4
-cost=1810699
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=686330 # 340 GBP1900 x 2018.617 = 686330 raw
+runningcost=1 # target 0.9362 raw; flat below five raw units; 1 raw
+fixed_cost=383 # 0.70 x 6.5009 / 0.01188936 = 383 raw
+initial_overhaul_cost=17064 # 8.4532 GBP1900 x 2018.617 = 17064 raw
+max_overhaul_cost=24377 # 12.0761 GBP1900 x 2018.617 = 24377 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.9362 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=37
@@ -134,17 +134,17 @@ rolling_resistance=19
 
 # https://www.festipedia.org.uk/wiki/Carriage_16
 weight=6.1
-cost=2482899
-runningcost=2
-fixed_cost=719
-initial_overhaul_cost=92251
-max_overhaul_cost=131614
-overhauls_before_max_cost=3
-max_distance_between_overhauls=3154
+cost=728721 # 361 GBP1900 x 2018.617 = 728721 raw
+runningcost=1 # target 1.0122 raw; flat below five raw units; 1 raw
+fixed_cost=414 # 0.70 x 7.0290 / 0.01188936 = 414 raw
+initial_overhaul_cost=18450 # 9.1399 GBP1900 x 2018.617 = 18450 raw
+max_overhaul_cost=26357 # 13.0570 GBP1900 x 2018.617 = 26357 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 1.0122 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=37

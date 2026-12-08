@@ -22,17 +22,17 @@ length=10
 
 weight=32
 axles=4
-cost=2993609
-runningcost=3
-fixed_cost=1661
-initial_overhaul_cost=58136
-max_overhaul_cost=82965
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2647753 # LNER-Gresley-Express-Brake-front 1932, bogie ladder, : 1311.667 GBP1900 -> 2647753 raw
+runningcost=5 # target_rc 5.204; wear factor 1.09; rc 5
+fixed_cost=2925 # fixed share 0.70 x H 49.686 / 0.01188936 = 2925 raw
+initial_overhaul_cost=58125 # 0.70 x 41.135 GBP1900 -> 58125 raw
+max_overhaul_cost=83035 # 2 x 11.655 x 3.0 / 1.70 GBP1900 -> 83035 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=3
-overhaul_month_tenths=5
+max_running_cost=5 # target_rc 5.204; wear factor 1.09; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -132,17 +132,17 @@ length=10
 
 weight=32
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=1708
+cost=2647753 # LNER-Gresley-Express-Brake-front 1932, bogie ladder, : 1311.667 GBP1900 -> 2647753 raw
+runningcost=5 # target_rc 5.204; wear factor 1.09; rc 5
+fixed_cost=2925 # fixed share 0.70 x H 49.686 / 0.01188936 = 2925 raw
+initial_overhaul_cost=58125 # 0.70 x 41.135 GBP1900 -> 58125 raw
+max_overhaul_cost=83035 # 2 x 11.655 x 3.0 / 1.70 GBP1900 -> 83035 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=5 # target_rc 5.204; wear factor 1.09; max rc 5
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

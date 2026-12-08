@@ -22,16 +22,16 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=50
 weight=2
 length=2
-cost=797354
-runningcost=6
-fixed_cost=326
-initial_overhaul_cost=39767
-max_overhaul_cost=119300
+cost=446114 # 1948 Scarab interpolated between the 1933 and 1965 mechanical horses at 221 GBP1900.
+runningcost=5 # GCW 6 t, cap_eq 4.13793 t, H 9.2168 GBP1900/yr, mean_rc 5.3092 raw/km, mean overhaul 24.1312 GBP1900, mdo 1051
+fixed_cost=194 # GCW 6 t, cap_eq 4.13793 t, H 9.2168 GBP1900/yr, mean_rc 5.3092 raw/km, mean overhaul 24.1312 GBP1900, mdo 1051
+initial_overhaul_cost=24356 # GCW 6 t, cap_eq 4.13793 t, H 9.2168 GBP1900/yr, mean_rc 5.3092 raw/km, mean overhaul 24.1312 GBP1900, mdo 1051
+max_overhaul_cost=73068 # GCW 6 t, cap_eq 4.13793 t, H 9.2168 GBP1900/yr, mean_rc 5.3092 raw/km, mean overhaul 24.1312 GBP1900, mdo 1051
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1051
+max_distance_between_overhauls=1051 # GCW 6 t, cap_eq 4.13793 t, H 9.2168 GBP1900/yr, mean_rc 5.3092 raw/km, mean overhaul 24.1312 GBP1900, mdo 1051
 starting_availability=89 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
 minimum_availability=84 # availability: 89/84 within-cycle pair; defect-ramp on the road.brs-lorry budget (W 300; D_c 27.95; D_w 18.25); rung 2; very low confidence; decay start 0 (no flat period measured); pair mean 86.5 against the applied level 87
-max_running_cost=6
+max_running_cost=6 # GCW 6 t, cap_eq 4.13793 t, H 9.2168 GBP1900/yr, mean_rc 5.3092 raw/km, mean overhaul 24.1312 GBP1900, mdo 1051
 overhaul_month_tenths=5
 intro_year=1948
 intro_month=7
@@ -79,17 +79,17 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=32
 weight=2
 length=2
-cost=597511
+cost=484468 # Measured 1933 list: 300 / 1.25 = 240 GBP1900; equals 484468 raw.
 # 10-20 mpg
-runningcost=8
-fixed_cost=509
-initial_overhaul_cost=38354
-max_overhaul_cost=115061
+runningcost=7 # GCW 6 t, cap_eq 4.13793 t, H 12.9958 GBP1900/yr, mean_rc 7.4861 raw/km, mean overhaul 34.0255 GBP1900, mdo 1051
+fixed_cost=273 # GCW 6 t, cap_eq 4.13793 t, H 12.9958 GBP1900/yr, mean_rc 7.4861 raw/km, mean overhaul 34.0255 GBP1900, mdo 1051
+initial_overhaul_cost=34342 # GCW 6 t, cap_eq 4.13793 t, H 12.9958 GBP1900/yr, mean_rc 7.4861 raw/km, mean overhaul 34.0255 GBP1900, mdo 1051
+max_overhaul_cost=103027 # GCW 6 t, cap_eq 4.13793 t, H 12.9958 GBP1900/yr, mean_rc 7.4861 raw/km, mean overhaul 34.0255 GBP1900, mdo 1051
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1051
+max_distance_between_overhauls=1051 # GCW 6 t, cap_eq 4.13793 t, H 12.9958 GBP1900/yr, mean_rc 7.4861 raw/km, mean overhaul 34.0255 GBP1900, mdo 1051
 starting_availability=97 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
 minimum_availability=92 # availability: 97/92 within-cycle pair; defect-ramp on the road.rigid-pre45 budget (W 300; D_c 0.00; D_w 18.25); rung 3; very low confidence; decay start 0 (no flat period measured); pair mean 94.5 against the applied level 94
-max_running_cost=10
+max_running_cost=8 # GCW 6 t, cap_eq 4.13793 t, H 12.9958 GBP1900/yr, mean_rc 7.4861 raw/km, mean overhaul 34.0255 GBP1900, mdo 1051
 overhaul_month_tenths=5
 intro_year=1934
 intro_month=2
@@ -137,16 +137,16 @@ gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=80
 weight=2
 length=2
-cost=1364585
-runningcost=8
-fixed_cost=509
-initial_overhaul_cost=52484
-max_overhaul_cost=157654
+cost=407761 # 1967 Townsman: 337.3 x 0.60 = 202 GBP1900; equals 407761 raw.
+runningcost=5 # GCW 6 t, cap_eq 4.13793 t, H 9.4888 GBP1900/yr, mean_rc 5.4659 raw/km, mean overhaul 26.0265 GBP1900, mdo 2103
+fixed_cost=200 # GCW 6 t, cap_eq 4.13793 t, H 9.4888 GBP1900/yr, mean_rc 5.4659 raw/km, mean overhaul 26.0265 GBP1900, mdo 2103
+initial_overhaul_cost=26269 # GCW 6 t, cap_eq 4.13793 t, H 9.4888 GBP1900/yr, mean_rc 5.4659 raw/km, mean overhaul 26.0265 GBP1900, mdo 2103
+max_overhaul_cost=78806 # GCW 6 t, cap_eq 4.13793 t, H 9.4888 GBP1900/yr, mean_rc 5.4659 raw/km, mean overhaul 26.0265 GBP1900, mdo 2103
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+max_distance_between_overhauls=2103 # GCW 6 t, cap_eq 4.13793 t, H 9.4888 GBP1900/yr, mean_rc 5.4659 raw/km, mean overhaul 26.0265 GBP1900, mdo 2103
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10
+max_running_cost=6 # GCW 6 t, cap_eq 4.13793 t, H 9.4888 GBP1900/yr, mean_rc 5.4659 raw/km, mean overhaul 26.0265 GBP1900, mdo 2103
 overhaul_month_tenths=5
 intro_year=1967
 intro_month=1
@@ -186,16 +186,16 @@ weight=2
 axle_load=5
 way_wear_factor=1526 
 length=5
-cost=488505
-runningcost=9 # family recomputation: scammellmechhorsetrailer
-fixed_cost=537 # family recomputation: scammellmechhorsetrailer
-initial_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer
-max_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer
+cost=298755 # 3-6 t mechanical-horse trailer: 221 x 0.40/0.60 = 148 GBP1900.
+runningcost=6 # split_rc(6.0640, 1.19) = 6/7 raw/km
+fixed_cost=221 # bulk 6 t, A_gross 15.0388 GBP1900/yr, H 10.5271, target_rc 6.0640 raw/km
+initial_overhaul_cost=98589 # general sibling(s) ScammellMechHorseTrailerLong,ScammellMechHorseTrailerMail,ScammellMechHorseTrailerPiece: 98589/98589 raw
+max_overhaul_cost=98589 # general sibling(s) ScammellMechHorseTrailerLong,ScammellMechHorseTrailerMail,ScammellMechHorseTrailerPiece: 98589/98589 raw
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10
+max_running_cost=7 # split_rc(6.0640, 1.19) = 6/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer
 intro_year=1934
 intro_month=2
@@ -252,16 +252,16 @@ weight=2
 axle_load=4
 way_wear_factor=625
 length=5
-cost=488505
-runningcost=9 # family recomputation: scammellmechhorsetrailer
-fixed_cost=537 # family recomputation: scammellmechhorsetrailer
-initial_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer
-max_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer
+cost=298755 # 3-6 t mechanical-horse trailer: 221 x 0.40/0.60 = 148 GBP1900.
+runningcost=6 # split_rc(6.0640, 1.19) = 6/7 raw/km
+fixed_cost=221 # bulk 6 t, A_gross 15.0388 GBP1900/yr, H 10.5271, target_rc 6.0640 raw/km
+initial_overhaul_cost=98589 # general sibling(s) ScammellMechHorseTrailerLong,ScammellMechHorseTrailerMail,ScammellMechHorseTrailerPiece: 98589/98589 raw
+max_overhaul_cost=98589 # general sibling(s) ScammellMechHorseTrailerLong,ScammellMechHorseTrailerMail,ScammellMechHorseTrailerPiece: 98589/98589 raw
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to ScammellMechHorseTrailerLong
+max_running_cost=7 # split_rc(6.0640, 1.19) = 6/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer
 intro_year=1934
 intro_month=2
@@ -299,16 +299,16 @@ weight=2
 axle_load=4
 way_wear_factor=625
 length=4
-cost=610631 # special road bodies 2026-12-07: R1 cost = 488505 x 1.25 = 610631
-runningcost=9 # family recomputation: scammellmechhorsetrailer-2
-fixed_cost=580 # special road bodies 2026-12-07: R1 fixed_cost = 580 (add-on 43 raw, not a proportion of purchase price)
-initial_overhaul_cost=201609 # special road bodies 2026-12-07: R1 initial_overhaul_cost = 161287 x 1.25 = 201609
-max_overhaul_cost=201609 # special road bodies 2026-12-07: R1 max_overhaul_cost = 161287 x 1.25 = 201609
+cost=373444 # specialist body: 298755 x 1.25 = 373444 raw on the general-freight floor 298755 raw; refurbishment overhaul 0.33 x cost
+runningcost=6 # split_rc(6.0640, 1.19) = 6/7 raw/km
+fixed_cost=239 # bulk 6 t, A_gross 15.0388 GBP1900/yr, H 10.5271, target_rc 6.0640 raw/km
+initial_overhaul_cost=98589 # overhaul equal to the general sibling (98589/98589 raw)
+max_overhaul_cost=98589 # overhaul equal to the general sibling (98589/98589 raw)
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer-2
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer-2
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10
+max_running_cost=7 # split_rc(6.0640, 1.19) = 6/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer-2
 intro_year=1934
 intro_month=2
@@ -346,16 +346,16 @@ weight=2
 axle_load=4
 way_wear_factor=625
 length=4
-cost=576436 # special road bodies 2026-12-07: L1 cost = 488505 x 1.18 = 576436
-runningcost=9 # special road bodies 2026-12-07: L1 runningcost = 9 (M=1.19 wear ramp)
-fixed_cost=638 # special road bodies 2026-12-07: L1 fixed_cost = 638 (add-on 101 raw, not a proportion of purchase price)
-initial_overhaul_cost=190319 # special road bodies 2026-12-07: L1 initial_overhaul_cost = 161287 x 1.18 = 190319
-max_overhaul_cost=190319 # special road bodies 2026-12-07: L1 max_overhaul_cost = 161287 x 1.18 = 190319
+cost=352531 # specialist body: 298755 x 1.18 = 352531 raw on the general-freight floor 298755 raw; refurbishment overhaul 0.33 x cost
+runningcost=6 # split_rc(6.9280, 1.19) = 6/8 raw/km
+fixed_cost=322 # bulk 6 t, A_gross 15.0388 GBP1900/yr, H 10.5271, target_rc 6.0640 raw/km
+initial_overhaul_cost=98589 # overhaul equal to the general sibling (98589/98589 raw)
+max_overhaul_cost=98589 # overhaul equal to the general sibling (98589/98589 raw)
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer-3
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer-3
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=11 # special road bodies 2026-12-07: L1 max_running_cost = 11 (M=1.19 wear ramp)
+max_running_cost=8 # split_rc(6.9280, 1.19) = 6/8 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer-3
 intro_year=1934
 intro_month=2
@@ -393,16 +393,16 @@ weight=2
 axle_load=3
 way_wear_factor=198
 length=4
-cost=488505
-runningcost=9 # family recomputation: scammellmechhorsetrailer-4
-fixed_cost=537 # family recomputation: scammellmechhorsetrailer-4
-initial_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer-4
-max_overhaul_cost=161207 # family recomputation: scammellmechhorsetrailer-4
+cost=298755 # 3-6 t mechanical-horse trailer: 221 x 0.40/0.60 = 148 GBP1900.
+runningcost=6 # split_rc(6.0640, 1.19) = 6/7 raw/km
+fixed_cost=221 # bulk 6 t, A_gross 15.0388 GBP1900/yr, H 10.5271, target_rc 6.0640 raw/km
+initial_overhaul_cost=98589 # general sibling(s) ScammellMechHorseTrailerLong,ScammellMechHorseTrailerMail,ScammellMechHorseTrailerPiece: 98589/98589 raw
+max_overhaul_cost=98589 # general sibling(s) ScammellMechHorseTrailerLong,ScammellMechHorseTrailerMail,ScammellMechHorseTrailerPiece: 98589/98589 raw
 overhauls_before_max_cost=1 # family recomputation: scammellmechhorsetrailer-4
 max_distance_between_overhauls=5782 # family recomputation: scammellmechhorsetrailer-4
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=10
+max_running_cost=7 # split_rc(6.0640, 1.19) = 6/7 raw/km
 overhaul_month_tenths=5 # family recomputation: scammellmechhorsetrailer-4
 intro_year=1934
 intro_month=2

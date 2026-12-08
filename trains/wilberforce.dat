@@ -32,16 +32,16 @@ rolling_resistance=20
 # Given in "The Evolution of the Steam Locomotive", p. 54
 weight=11.9
 axles=3
-cost=1816755
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797555
+cost=1816755 # 900.000 GBP1900 -> 1816755 raw
+runningcost=10 # target 11.248; M 1.26; 10 raw
+fixed_cost=3660 # 0.65 x 66.945 / 0.01188936 = 3660 raw
+initial_overhaul_cost=155948 # 77.255 GBP1900 -> 155948 raw
+max_overhaul_cost=468313 # 231.997 GBP1900 -> 468313 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=13 # target 11.248; M 1.26; 13 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

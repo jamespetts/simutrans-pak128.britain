@@ -20,17 +20,17 @@ length=11
 
 weight=32.9
 axles=4
-cost=4939555
-runningcost=5
-fixed_cost=2613
-initial_overhaul_cost=91443
-max_overhaul_cost=130605
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=4609001 # gwr-hawksworth-corridor-third 1944, bogie ladder, x1.08: 2283.247 GBP1900 -> 4609001 raw
+runningcost=8 # target_rc 8.185; wear factor 1.09; rc 8
+fixed_cost=4601 # fixed share 0.70 x H 78.150 / 0.01188936 = 4601 raw
+initial_overhaul_cost=91422 # 0.70 x 64.699 GBP1900 -> 91422 raw
+max_overhaul_cost=130602 # 2 x 18.331 x 3.0 / 1.70 GBP1900 -> 130602 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=5
-overhaul_month_tenths=5
+max_running_cost=9 # target_rc 8.185; wear factor 1.09; max rc 9
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -166,17 +166,17 @@ length=11
 
 weight=32.9
 axles=4
-cost=4939555
-runningcost=5
-fixed_cost=2613
-initial_overhaul_cost=91443
-max_overhaul_cost=130605
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=4609001 # gwr-hawksworth-corridor-composite 1944, bogie ladder, x1.08: 2283.247 GBP1900 -> 4609001 raw
+runningcost=8 # target_rc 8.185; wear factor 1.09; rc 8
+fixed_cost=4601 # fixed share 0.70 x H 78.150 / 0.01188936 = 4601 raw
+initial_overhaul_cost=91422 # 0.70 x 64.699 GBP1900 -> 91422 raw
+max_overhaul_cost=130602 # 2 x 18.331 x 3.0 / 1.70 GBP1900 -> 130602 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=5
-overhaul_month_tenths=5
+max_running_cost=9 # target_rc 8.185; wear factor 1.09; max rc 9
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -312,17 +312,17 @@ length=11
 
 weight=32.9
 axles=4
-cost=4939555
-runningcost=5
-fixed_cost=2613
-initial_overhaul_cost=91443
-max_overhaul_cost=130605
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=4609001 # gwr-hawksworth-corridor-first 1944, bogie ladder, x1.08: 2283.247 GBP1900 -> 4609001 raw
+runningcost=8 # target_rc 8.185; wear factor 1.09; rc 8
+fixed_cost=4601 # fixed share 0.70 x H 78.150 / 0.01188936 = 4601 raw
+initial_overhaul_cost=91422 # 0.70 x 64.699 GBP1900 -> 91422 raw
+max_overhaul_cost=130602 # 2 x 18.331 x 3.0 / 1.70 GBP1900 -> 130602 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=5
-overhaul_month_tenths=5
+max_running_cost=9 # target_rc 8.185; wear factor 1.09; max rc 9
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -459,17 +459,17 @@ length=11
 # https://svrwiki.com/GWR_2242_Corridor_Brake_Third
 weight=31.6
 axles=4
-cost=4939555
-runningcost=5
-fixed_cost=2613
-initial_overhaul_cost=91443
-max_overhaul_cost=130605
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=4609001 # gwr-hawksworth-corridor-brake-front 1944, bogie ladder, x1.08: 2283.247 GBP1900 -> 4609001 raw
+runningcost=8 # target_rc 8.185; wear factor 1.09; rc 8
+fixed_cost=4601 # fixed share 0.70 x H 78.150 / 0.01188936 = 4601 raw
+initial_overhaul_cost=91422 # 0.70 x 64.699 GBP1900 -> 91422 raw
+max_overhaul_cost=130602 # 2 x 18.331 x 3.0 / 1.70 GBP1900 -> 130602 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=5
-overhaul_month_tenths=5
+max_running_cost=9 # target_rc 8.185; wear factor 1.09; max rc 9
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -571,17 +571,17 @@ length=11
 # https://svrwiki.com/GWR_2242_Corridor_Brake_Third
 weight=31.6
 axles=4
-cost=0
-runningcost=0
-fixed_cost=0
-initial_overhaul_cost=0
-max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=1708
+cost=4609001 # gwr-hawksworth-corridor-brake-front 1944, bogie ladder, x1.08: 2283.247 GBP1900 -> 4609001 raw
+runningcost=8 # target_rc 8.185; wear factor 1.09; rc 8
+fixed_cost=4601 # fixed share 0.70 x H 78.150 / 0.01188936 = 4601 raw
+initial_overhaul_cost=91422 # 0.70 x 64.699 GBP1900 -> 91422 raw
+max_overhaul_cost=130602 # 2 x 18.331 x 3.0 / 1.70 GBP1900 -> 130602 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=98 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; examinations-only fresh bound (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=96 # availability: 98/96 pair for unpowered.gwr-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=10
+max_running_cost=9 # target_rc 8.185; wear factor 1.09; max rc 9
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
@@ -677,17 +677,17 @@ length=11
 # Guessed
 weight=30.8
 axles=4
-cost=1596726
-runningcost=2
-fixed_cost=1306
-initial_overhaul_cost=45621
-max_overhaul_cost=65201
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2168
+cost=2995851 # gwr-hawksworth-corridor-full-brake 1944, bogie ladder, x0.65 x x1.08: 1484.111 GBP1900 -> 2995851 raw
+runningcost=6 # target_rc 6.139; wear factor 1.09; rc 6
+fixed_cost=3451 # fixed share 0.70 x H 58.612 / 0.01188936 = 3451 raw
+initial_overhaul_cost=68566 # 0.70 x 48.524 GBP1900 -> 68566 raw
+max_overhaul_cost=97952 # 2 x 13.749 x 3.0 / 1.70 GBP1900 -> 97952 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2168 # 2168 tiles
 starting_availability=97 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=91 # availability: 97/91 pair for interp:Parcel and milk wagon (94 group); mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=6 # target_rc 6.139; wear factor 1.09; max rc 6
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1

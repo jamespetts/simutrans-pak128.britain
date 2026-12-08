@@ -27,7 +27,7 @@ weight=7.5
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=662106
+cost=1130426 # 2002 DAF LF: 560 GBP1900; equals 1130426 raw.
 runningcost=10
 fixed_cost=624
 initial_overhaul_cost=128384
@@ -137,7 +137,7 @@ weight=7.5
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=662106
+cost=1130426 # 2002 DAF LF: 560 GBP1900; equals 1130426 raw.
 runningcost=10
 fixed_cost=624
 initial_overhaul_cost=128384
@@ -218,7 +218,7 @@ weight=7.5
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=662106 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
+cost=1130426 # 2002 DAF LF: 560 GBP1900; equals 1130426 raw.
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
 fixed_cost=624 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
 initial_overhaul_cost=128384 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
@@ -280,11 +280,11 @@ weight=7.5
 axle_load=8
 length=4
 way_wear_factor=20000
-cost=926948 # special road bodies 2026-12-07: R3 cost = 662106 x 1.40 = 926948
+cost=1582596 # specialist body: 1130426 x 1.40 = 1582596 raw on the general-freight floor 1130426 raw
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
 fixed_cost=1141 # special road bodies 2026-12-07: R3 fixed_cost = 1141 (add-on 517 raw, not a proportion of purchase price)
-initial_overhaul_cost=154370 # special road bodies 2026-12-07: R3 initial_overhaul_cost = 128384 x 1.202412 = 154370
-max_overhaul_cost=463111 # special road bodies 2026-12-07: R3 max_overhaul_cost = 385152 x 1.202412 = 463111
+initial_overhaul_cost=128384 # general sibling(s) DAFLFBulk,DAFLFLong,DAFLFPiece,DAFLFPost: 128384/385152 raw
+max_overhaul_cost=385152 # general sibling(s) DAFLFBulk,DAFLFLong,DAFLFPiece,DAFLFPost: 128384/385152 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=5257
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -340,11 +340,11 @@ speed=100
 weight=7.5
 axles=2
 length=4
-cost=940191 # special road bodies 2026-12-07: L3 cost = 662106 x 1.42 = 940191
+cost=1605205 # specialist body: 1130426 x 1.42 = 1605205 raw on the general-freight floor 1130426 raw
 runningcost=13 # special road bodies 2026-12-07: L3 runningcost = 13 (M=1.15 wear ramp)
 fixed_cost=1028 # special road bodies 2026-12-07: L3 fixed_cost = 1028 (add-on 404 raw, not a proportion of purchase price)
-initial_overhaul_cost=179172 # special road bodies 2026-12-07: L3 initial_overhaul_cost = 128384 x 1.395594 = 179172
-max_overhaul_cost=537516 # special road bodies 2026-12-07: L3 max_overhaul_cost = 385152 x 1.395594 = 537516
+initial_overhaul_cost=128384 # general sibling(s) DAFLFBulk,DAFLFLong,DAFLFPiece,DAFLFPost: 128384/385152 raw
+max_overhaul_cost=385152 # general sibling(s) DAFLFBulk,DAFLFLong,DAFLFPiece,DAFLFPost: 128384/385152 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=5257
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -400,7 +400,7 @@ speed=100
 weight=7.5
 axles=2
 length=4
-cost=662106 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
+cost=1130426 # 2002 DAF LF: 560 GBP1900; equals 1130426 raw.
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
 fixed_cost=624 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk
 initial_overhaul_cost=128384 # A47 road asset-family unification 2026-12-07: aligned to DAFLFBulk

@@ -31,17 +31,17 @@ length=7
 
 weight=72
 axle_load=16
-cost=9140296	
+cost=7860655 # 3894.079 GBP1900 -> 7860655 raw
 # Should be uneconomical compared to Fowler 3P
-runningcost=24
-fixed_cost=8653
-initial_overhaul_cost=316115
-max_overhaul_cost=947942
+runningcost=27 # target 30.694; M 1.26; 27 raw
+fixed_cost=9988 # 0.65 x 182.688 / 0.01188936 = 9988 raw
+initial_overhaul_cost=367316 # 181.964 GBP1900 -> 367316 raw
+max_overhaul_cost=1103052 # 546.440 GBP1900 -> 1103052 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=69 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=64 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=30
+max_running_cost=34 # target 30.694; M 1.26; 34 raw
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=12
@@ -107,16 +107,16 @@ length=7
 
 weight=72
 axle_load=16
-cost=8421669
-runningcost=24
-fixed_cost=8653
-initial_overhaul_cost=316115
-max_overhaul_cost=947942
+cost=7242635 # 3587.920 GBP1900 -> 7242635 raw
+runningcost=27 # target 30.694; M 1.26; 27 raw
+fixed_cost=9988 # 0.65 x 182.688 / 0.01188936 = 9988 raw
+initial_overhaul_cost=367316 # 181.964 GBP1900 -> 367316 raw
+max_overhaul_cost=1103052 # 546.440 GBP1900 -> 1103052 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1708
 starting_availability=69 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=64 # availability: 69/64 within-cycle pair; defect-ramp on the steam.new.shunt.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=30
+max_running_cost=34 # target 30.694; M 1.26; 34 raw
 overhaul_month_tenths=15
 
 increase_maintenance_after_years=12

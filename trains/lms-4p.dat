@@ -32,16 +32,16 @@ way_wear_factor=88625
 # http://en.wikipedia.org/wiki/LMS_Compound_4-4-0
 weight=63
 axle_load=17
-cost=8665921
-runningcost=19
-fixed_cost=7241
-initial_overhaul_cost=584995
-max_overhaul_cost=1754380
+cost=8665921 # 4292.999 GBP1900 -> 8665921 raw
+runningcost=25 # target 27.869; M 1.26; 25 raw
+fixed_cost=9069 # 0.65 x 165.876 / 0.01188936 = 9069 raw
+initial_overhaul_cost=667222 # 330.534 GBP1900 -> 667222 raw
+max_overhaul_cost=2003669 # 992.595 GBP1900 -> 2003669 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=59 # availability: 59/54 within-cycle pair; defect-ramp on the steam.new.mixed.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=54 # availability: 59/54 within-cycle pair; defect-ramp on the steam.new.mixed.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=25
+max_running_cost=31 # target 27.869; M 1.26; 31 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 increase_maintenance_after_years=24

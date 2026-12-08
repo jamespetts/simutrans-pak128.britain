@@ -85,8 +85,8 @@ axle_load=2
 cost=319143 # special road bodies 2026-12-07: R2 cost = 205899 x 1.55 = 319143
 runningcost=3 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
 fixed_cost=614 # special road bodies 2026-12-07: R2 fixed_cost = 614 (add-on 494 raw, not a proportion of purchase price)
-initial_overhaul_cost=41981 # special road bodies 2026-12-07: R2 initial_overhaul_cost = 19984 x 2.100751 = 41981
-max_overhaul_cost=125522 # special road bodies 2026-12-07: R2 max_overhaul_cost = 59751 x 2.100751 = 125522
+initial_overhaul_cost=19984 # general sibling(s) MorrisMarinaPiece,MorrisMarinaPost: 19984/59751 raw
+max_overhaul_cost=59751 # general sibling(s) MorrisMarinaPiece,MorrisMarinaPost: 19984/59751 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2103
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)

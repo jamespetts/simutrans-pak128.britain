@@ -31,16 +31,16 @@ length=5
 weight=71.4
 # https://www.lner.info/locos/N/n2.php
 axle_load=19
-cost=9225078
-runningcost=19
-fixed_cost=6768
-initial_overhaul_cost=568644
-max_overhaul_cost=1705529
+cost=7933567 # 3930.199 GBP1900 -> 7933567 raw
+runningcost=23 # target 25.744; M 1.26; 23 raw
+fixed_cost=8377 # 0.65 x 153.228 / 0.01188936 = 8377 raw
+initial_overhaul_cost=662866 # 328.376 GBP1900 -> 662866 raw
+max_overhaul_cost=1990589 # 986.115 GBP1900 -> 1990589 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=23
+max_running_cost=29 # target 25.744; M 1.26; 29 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

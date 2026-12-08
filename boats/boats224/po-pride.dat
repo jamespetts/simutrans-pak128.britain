@@ -18,17 +18,17 @@ payload[0]=0
 payload[1]=2290
 weight=11000
 length=14
-cost=1620994966
-runningcost=1382 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=810174 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=32419899 # family recomputation: popride
-max_overhaul_cost=32419899 # family recomputation: popride
-overhauls_before_max_cost=6 # family recomputation: popride
-max_distance_between_overhauls=1511 # family recomputation: popride
+cost=2142039281 # direct measured anchor 1061142 GBP1900
+runningcost=1382 # fixed=810174, running=1382/1520 raw
+fixed_cost=810174 # fixed=810174, running=1382/1520 raw
+initial_overhaul_cost=42840786 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km, 1987 yr, mdo 1117, 42840786/42840786 raw events
+max_overhaul_cost=42840786 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km, 1987 yr, mdo 1117, 42840786/42840786 raw events
+overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km, 1987 yr, mdo 1117, 42840786/42840786 raw events
+max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km, 1987 yr, mdo 1117, 42840786/42840786 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Dumb barge, wide budget (H 320; D_c 11.3; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Dumb barge, wide budget (H 320; D_c 11.3; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=1520 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: popride
+max_running_cost=1520 # fixed=810174, running=1382/1520 raw
+overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km, 1987 yr, mdo 1117, 42840786/42840786 raw events
 intro_year=1987
 intro_month=1
 retire_year=2003

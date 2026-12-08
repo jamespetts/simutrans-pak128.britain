@@ -32,16 +32,16 @@ brake_force=8
 # Weight not given in Ahrons, but guessed based on contemporaneous types.
 weight=25
 axles=3
-cost=3441741
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493350
-max_overhaul_cost=1481463
+cost=2959897 # 1466.300 GBP1900 -> 2959897 raw
+runningcost=13 # target 15.034; M 1.26; 13 raw
+fixed_cost=4892 # 0.65 x 89.483 / 0.01188936 = 4892 raw
+initial_overhaul_cost=387103 # 191.766 GBP1900 -> 387103 raw
+max_overhaul_cost=1162470 # 575.875 GBP1900 -> 1162470 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=17 # target 15.034; M 1.26; 17 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

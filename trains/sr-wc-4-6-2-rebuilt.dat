@@ -33,16 +33,16 @@ axle_load=20
 way_wear_factor=127325
 # See here for pricing details: http://www.semgonline.com/steam/blp51.html
 # Each rebuild was estimated to cost approx. £5,428 in 1954
-cost=13256256
-runningcost=27
-fixed_cost=15727
-initial_overhaul_cost=598520
-max_overhaul_cost=1795156
+cost=13256256 # 6566.999 GBP1900 -> 13256256 raw
+runningcost=17 # target 19.262; M 1.26; 17 raw
+fixed_cost=10185 # 0.65 x 186.306 / 0.01188936 = 10185 raw
+initial_overhaul_cost=346317 # 171.561 GBP1900 -> 346317 raw
+max_overhaul_cost=1039990 # 515.199 GBP1900 -> 1039990 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2566
 starting_availability=68 # availability: 68/63 within-cycle pair; defect-ramp on the steam.new.express.1948-68 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=63 # availability: 68/63 within-cycle pair; defect-ramp on the steam.new.express.1948-68 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=33
+max_running_cost=21 # target 19.262; M 1.26; 21 raw
 overhaul_month_tenths=15
 sound=the-mart-ban-rebuilt-wc.wav
 

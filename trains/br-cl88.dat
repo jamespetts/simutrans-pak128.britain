@@ -38,16 +38,16 @@ rolling_resistance=13
 
 weight=86
 axles=4
-cost=103922425
-runningcost=30 # runningcost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
-fixed_cost=31214 # fixed_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
-initial_overhaul_cost=5588163 # initial_overhaul_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
-max_overhaul_cost=5588163 # max_overhaul_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
+cost=63586436 # 31500.000 GBP1900 -> 63586436 raw
+runningcost=29 # target 31.671; M 1.15; 29 raw
+fixed_cost=31215 # 0.60 x 618.540 / 0.01188936 = 31215 raw
+initial_overhaul_cost=4601863 # 2279.711 GBP1900 -> 4601863 raw
+max_overhaul_cost=6574089 # 3256.729 GBP1900 -> 6574089 raw
 overhauls_before_max_cost=0
-max_distance_between_overhauls=13799
+max_distance_between_overhauls=13799 # 13799 tiles
 starting_availability=92 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=33 # max_running_cost 2026-12-05: A 614.81 -> 1,014, k 1.649278; Class 88 on the Class 99 bi-mode level [USER-DIRECTION:2026-12-05]
+max_running_cost=34 # target 31.671; M 1.15; 34 raw
 overhaul_month_tenths=8
 sound=video47-class-92.wav
 

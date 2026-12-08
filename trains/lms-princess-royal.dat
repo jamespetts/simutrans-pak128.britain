@@ -29,16 +29,16 @@ weight=106.2
 axle_load=21
 # Four cylinder
 way_wear_factor=139388
-cost=15749247
-runningcost=23
-fixed_cost=8383
-initial_overhaul_cost=655041
-max_overhaul_cost=1964921
+cost=15749247 # 7801.999 GBP1900 -> 15749247 raw
+runningcost=27 # target 30.293; M 1.26; 27 raw
+fixed_cost=9857 # 0.65 x 180.302 / 0.01188936 = 9857 raw
+initial_overhaul_cost=762181 # 377.576 GBP1900 -> 762181 raw
+max_overhaul_cost=2288833 # 1133.862 GBP1900 -> 2288833 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3591
 starting_availability=64 # availability: 64/59 within-cycle pair; defect-ramp on the steam.princess budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=59 # availability: 64/59 within-cycle pair; defect-ramp on the steam.princess budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=29
+max_running_cost=34 # target 30.293; M 1.26; 34 raw
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=6

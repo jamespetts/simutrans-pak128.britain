@@ -24,15 +24,15 @@ weight=6.0
 axles=2
 length=5
 cost=1949984
-runningcost=32
-fixed_cost=2392
-initial_overhaul_cost=220433
-max_overhaul_cost=440866
+runningcost=24 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1932
+fixed_cost=1794 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1932
+initial_overhaul_cost=165325 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1932
+max_overhaul_cost=330650 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1932
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1577
 starting_availability=94 # availability: 94/86 within-cycle pair; defect-ramp on the 90 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=86 # availability: 94/86 within-cycle pair; defect-ramp on the 90 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
-max_running_cost=34
+max_running_cost=25 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1932
 overhaul_month_tenths=5
 intro_year=1932
 intro_month=1

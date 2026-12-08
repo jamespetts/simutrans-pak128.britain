@@ -16,17 +16,17 @@ rolling_resistance=17
 weight=3
 axle_load=2
 way_wear_factor=12150
-cost=115061
-runningcost=0
-fixed_cost=363
-initial_overhaul_cost=9891
-max_overhaul_cost=13121
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3154
+cost=115061 # 57 GBP1900 x 2018.617 = 115061 raw
+runningcost=0 # target 0.4731 raw; all fixed: running charge below half a raw unit; 0 raw
+fixed_cost=237 # 1.00 x 2.8160 / 0.01188936 = 237 raw
+initial_overhaul_cost=6395 # 3.1680 GBP1900 x 2018.617 = 6395 raw
+max_overhaul_cost=8527 # 4.2240 GBP1900 x 2018.617 = 8527 raw
+overhauls_before_max_cost=2 # 2 events
+max_distance_between_overhauls=3154 # 3154 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Tank wagon; mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; very low: private-owner regime not measured); decay start 0
 minimum_availability=93 # availability: interpolated 93%; Tank wagon; low confidence
-max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=2
+max_running_cost=0 # target 0.4731 raw; all fixed: running charge below half a raw unit; 0 raw
+overhaul_month_tenths=2 # 2 tenths of a month
 
 bidirectional=1
 

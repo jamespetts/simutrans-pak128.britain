@@ -20,17 +20,17 @@ rolling_resistance=19
 weight=4.8
 # These were very cheap: £155 in 1923: 
 # https://www.festipedia.org.uk/wiki/Hudson_Toastracks#Carriage_37
-cost=2379949
-runningcost=2
-fixed_cost=903
-initial_overhaul_cost=74689
-max_overhaul_cost=106583
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2628
+cost=524840 # 260 GBP1900 x 2018.617 = 524840 raw
+runningcost=1 # target 0.8764 raw; flat below five raw units; 1 raw
+fixed_cost=358 # 0.70 x 6.0859 / 0.01188936 = 358 raw
+initial_overhaul_cost=15975 # 7.9136 GBP1900 x 2018.617 = 15975 raw
+max_overhaul_cost=22821 # 11.3051 GBP1900 x 2018.617 = 22821 raw
+overhauls_before_max_cost=3 # 3 events
+max_distance_between_overhauls=2628 # 2628 tiles
 starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=1 # target 0.8764 raw; flat below five raw units; 1 raw
+overhaul_month_tenths=4 # 4 tenths of a month
 
 comfort[0]=0
 comfort[1]=23

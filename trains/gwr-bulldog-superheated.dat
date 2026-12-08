@@ -30,16 +30,16 @@ available_only_as_upgrade=1
 # http://en.wikipedia.org/wiki/GWR_3300_Class
 weight=52.6
 axle_load=18
-cost=7212517
-runningcost=15
-fixed_cost=5677
-initial_overhaul_cost=529887
-max_overhaul_cost=1589257
+cost=7212517 # 3572.999 GBP1900 -> 7212517 raw
+runningcost=19 # target 21.931; M 1.26; 19 raw
+fixed_cost=7136 # 0.65 x 130.534 / 0.01188936 = 7136 raw
+initial_overhaul_cost=564692 # 279.742 GBP1900 -> 564692 raw
+max_overhaul_cost=1695772 # 840.066 GBP1900 -> 1695772 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=24 # target 21.931; M 1.26; 24 raw
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 increase_maintenance_after_years=36

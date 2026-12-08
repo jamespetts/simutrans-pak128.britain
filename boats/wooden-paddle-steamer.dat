@@ -17,17 +17,17 @@ payload[0]=0
 payload[1]=300
 weight=45
 length=8
-cost=13845752
-runningcost=192 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=33628 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=2769150 # family recomputation: woodenpaddlesteamer-2
-max_overhaul_cost=3599896 # family recomputation: woodenpaddlesteamer-2
-overhauls_before_max_cost=6 # family recomputation: woodenpaddlesteamer-2
-max_distance_between_overhauls=26450 # family recomputation: woodenpaddlesteamer-2
+cost=19954029 # ferry rate 121.2 x 133^0.90
+runningcost=192 # fixed=33628, running=192/217 raw
+fixed_cost=33628 # fixed=33628, running=192/217 raw
+initial_overhaul_cost=997701 # class powered coastal steamer, coaster or tug, ref 25000 km,  yr, mdo 1643, 997701/2993104 raw events
+max_overhaul_cost=2993104 # class powered coastal steamer, coaster or tug, ref 25000 km,  yr, mdo 1643, 997701/2993104 raw events
+overhauls_before_max_cost=6 # class powered coastal steamer, coaster or tug, ref 25000 km,  yr, mdo 1643, 997701/2993104 raw events
+max_distance_between_overhauls=1643 # class powered coastal steamer, coaster or tug, ref 25000 km,  yr, mdo 1643, 997701/2993104 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the Coastal passenger steamer, 1850-1914 budget (H 280; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the Coastal passenger steamer, 1850-1914 budget (H 280; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=217 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: woodenpaddlesteamer-2
+max_running_cost=217 # fixed=33628, running=192/217 raw
+overhaul_month_tenths=4 # class powered coastal steamer, coaster or tug, ref 25000 km,  yr, mdo 1643, 997701/2993104 raw events
 intro_year=1820
 intro_month=5
 retire_year=1860

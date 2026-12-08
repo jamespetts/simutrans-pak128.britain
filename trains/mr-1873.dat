@@ -32,16 +32,16 @@ way_wear_factor=63000
 # http://en.wikipedia.org/wiki/Midland_Railway_Johnson_0-6-0
 weight=40
 axles=3
-cost=5155547
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=265852
-max_overhaul_cost=797555
+cost=5155547 # 2554.000 GBP1900 -> 5155547 raw
+runningcost=16 # target 18.201; M 1.26; 16 raw
+fixed_cost=5923 # 0.65 x 108.331 / 0.01188936 = 5923 raw
+initial_overhaul_cost=252355 # 125.014 GBP1900 -> 252355 raw
+max_overhaul_cost=757822 # 375.417 GBP1900 -> 757822 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=20 # target 18.201; M 1.26; 20 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

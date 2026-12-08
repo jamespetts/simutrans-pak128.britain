@@ -34,16 +34,16 @@ way_wear_factor=41500
 # Weight not given in Ahrons, but taken from a similar type mentioned at p. 91.
 weight=20
 axles=3
-cost=2840194
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493956
-max_overhaul_cost=1480655
+cost=2442567 # 1210.020 GBP1900 -> 2442567 raw
+runningcost=12 # target 13.797; M 1.26; 12 raw
+fixed_cost=4490 # 0.65 x 82.122 / 0.01188936 = 4490 raw
+initial_overhaul_cost=355258 # 175.991 GBP1900 -> 355258 raw
+max_overhaul_cost=1066841 # 528.501 GBP1900 -> 1066841 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=15 # target 13.797; M 1.26; 15 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

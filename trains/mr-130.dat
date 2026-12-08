@@ -39,18 +39,18 @@ weight=22.2
 sound=lwalker-br-4mt-tank.wav
 # Cannot be greater than 10 to go with contemporary track
 axle_load=10
-cost=3106651
+cost=3106651 # 1539.000 GBP1900 -> 3106651 raw
 # These were, according to Ahrons, very fuel inefficient,
 # as they had no brick arch, so much heat energy was wasted.
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=493956
-max_overhaul_cost=1480655
+runningcost=13 # target 14.227; M 1.26; 13 raw
+fixed_cost=4630 # 0.65 x 84.680 / 0.01188936 = 4630 raw
+initial_overhaul_cost=366326 # 181.474 GBP1900 -> 366326 raw
+max_overhaul_cost=1100077 # 544.966 GBP1900 -> 1100077 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=3417
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=16 # target 14.227; M 1.26; 16 raw
 overhaul_month_tenths=15
 
 Constraint[Next][0]=MR-130-tender

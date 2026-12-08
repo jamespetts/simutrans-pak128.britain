@@ -36,17 +36,17 @@ rolling_resistance=19
 # http://web.archive.org/web/20110716180029/http://www.ffestiniograilway.co.uk/locos/merddinemrys.htm
 weight=24.3
 axle_load=5
-cost=4689591
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=285029
-max_overhaul_cost=854279
-overhauls_before_max_cost=4
-max_distance_between_overhauls=1971
+cost=4180556 # 2071 GBP1900 x 2018.617 = 4180556 raw
+runningcost=8 # target 9.1134 raw; wear ramp M=1.26; 8 raw
+fixed_cost=2965 # 0.65 x 54.2428 / 0.01188936 = 2965 raw
+initial_overhaul_cost=130583 # 64.6892 GBP1900 x 2018.617 = 130583 raw
+max_overhaul_cost=391748 # 194.0675 GBP1900 x 2018.617 = 391748 raw
+overhauls_before_max_cost=4 # 4 events
+max_distance_between_overhauls=1971 # 1971 tiles
 starting_availability=57 # availability: 57/51 within-cycle pair; defect-ramp on the steam.fairlie budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 57/51 within-cycle pair; defect-ramp on the steam.fairlie budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
-overhaul_month_tenths=10
+max_running_cost=10 # target 9.1134 raw; wear ramp M=1.26; 10 raw
+overhaul_month_tenths=10 # 10 tenths of a month
 sound=the-mart-ban-double-fairlie.wav
 
 upgrade[0]=DoubleFairlie-superheated

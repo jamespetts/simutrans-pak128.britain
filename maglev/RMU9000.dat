@@ -19,16 +19,16 @@ payload=0
 length=8
 weight=15
 axles=1
-cost=67738720
-runningcost=49
-fixed_cost=25625
-initial_overhaul_cost=1894068
-max_overhaul_cost=2705956
+cost=52685904 # S_eq 24.00 x 1087.5 GBP1900/seat = 26100.000 GBP1900; equals 52685904 raw.
+runningcost=38 # target_rc 40.1772 x 2 / (1 + 1.13) = 38 raw.
+fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
+initial_overhaul_cost=1473218 # initial 729.8157 GBP1900; equals 1473218 raw.
+max_overhaul_cost=2104598 # max 1042.5939 GBP1900; equals 2104598 raw.
 overhauls_before_max_cost=3
 max_distance_between_overhauls=31541
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
-max_running_cost=55
+max_running_cost=43 # wear multiple 1.13: equals 43 raw.
 overhaul_month_tenths=4
 
 

@@ -30,16 +30,16 @@ length=6
 weight=76.7
 # https://en.wikipedia.org/wiki/GWR_2800_Class
 axle_load=17
-cost=10446341
-runningcost=15
-fixed_cost=5574
-initial_overhaul_cost=283414
-max_overhaul_cost=849636
+cost=10446341 # 5174.999 GBP1900 -> 10446341 raw
+runningcost=21 # target 23.694; M 1.26; 21 raw
+fixed_cost=7710 # 0.65 x 141.026 / 0.01188936 = 7710 raw
+initial_overhaul_cost=328518 # 162.744 GBP1900 -> 328518 raw
+max_overhaul_cost=986540 # 488.721 GBP1900 -> 986540 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=1840
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.28xx budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.28xx budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=19
+max_running_cost=26 # target 23.694; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 

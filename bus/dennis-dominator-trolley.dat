@@ -26,15 +26,15 @@ axles=2
 length=6
 # Actual cost circa £100,000 (Trolleybus Database CD-ROM)
 cost=3548728 
-runningcost=14
-fixed_cost=1067
-initial_overhaul_cost=208119
-max_overhaul_cost=332870
+runningcost=11 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.09 for introduction 1977
+fixed_cost=800 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.09 for introduction 1977
+initial_overhaul_cost=156089 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.09 for introduction 1977
+max_overhaul_cost=249653 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.09 for introduction 1977
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2891
 starting_availability=95 # availability: 95/89 within-cycle pair; defect-ramp on the 92 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=89 # availability: 95/89 within-cycle pair; defect-ramp on the 92 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
-max_running_cost=16
+max_running_cost=12 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.09 for introduction 1977
 overhaul_month_tenths=5
 intro_year=1977
 intro_month=10

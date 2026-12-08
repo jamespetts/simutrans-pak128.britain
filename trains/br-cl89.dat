@@ -29,15 +29,15 @@ rolling_resistance=14
 weight=105
 axle_load=17
 cost=95742990
-runningcost=42
-fixed_cost=33050
-initial_overhaul_cost=5916566
-max_overhaul_cost=5916566
+runningcost=42 # target 44.861; M 1.15; 42 raw
+fixed_cost=33308 # 0.60 x 660.020 / 0.01188936 = 33308 raw
+initial_overhaul_cost=4910469 # 2432.591 GBP1900 -> 4910469 raw
+max_overhaul_cost=7014955 # 3475.129 GBP1900 -> 7014955 raw
 overhauls_before_max_cost=0
-max_distance_between_overhauls=10395
+max_distance_between_overhauls=10395 # 10395 tiles
 starting_availability=92 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 92/91 within-cycle pair; defect-ramp on the EL4 class time budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=48
+max_running_cost=48 # target 44.861; M 1.15; 48 raw
 overhaul_month_tenths=8
 # Likley to be difficult to find a sound effect for this.
 sound=treacher-rail-class-87.wav

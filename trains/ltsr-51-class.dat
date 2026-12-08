@@ -30,16 +30,16 @@ length=6
 axle_load=18
 # https://en.wikipedia.org/wiki/LT%26SR_51_Class
 weight=68.9
-cost=7971517
-runningcost=12
-fixed_cost=4702
-initial_overhaul_cost=398879
-max_overhaul_cost=1196030
+cost=6855505 # 3396.139 GBP1900 -> 6855505 raw
+runningcost=19 # target 22.017; M 1.26; 19 raw
+fixed_cost=7164 # 0.65 x 131.042 / 0.01188936 = 7164 raw
+initial_overhaul_cost=457892 # 226.835 GBP1900 -> 457892 raw
+max_overhaul_cost=1375051 # 681.185 GBP1900 -> 1375051 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=16
+max_running_cost=25 # target 22.017; M 1.26; 25 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

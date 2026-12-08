@@ -19,16 +19,16 @@ payload=0
 length=10
 weight=14
 axles=1
-cost=84672896
-runningcost=61
-fixed_cost=6250
-initial_overhaul_cost=2367636
-max_overhaul_cost=3382394
+cost=74638364 # S_eq 34.00 x 1087.5 GBP1900/seat = 36975.000 GBP1900; equals 74638364 raw.
+runningcost=53 # target_rc 56.9177 x 2 / (1 + 1.13) = 53 raw.
+fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
+initial_overhaul_cost=2087059 # initial 1033.9056 GBP1900; equals 2087059 raw.
+max_overhaul_cost=2981513 # max 1477.0080 GBP1900; equals 2981513 raw.
 overhauls_before_max_cost=3
 max_distance_between_overhauls=31541
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
-max_running_cost=69
+max_running_cost=60 # wear multiple 1.13: equals 60 raw.
 overhaul_month_tenths=4
 
 
@@ -71,16 +71,16 @@ payload=0
 length=10
 weight=14
 axles=1
-cost=84672896
-runningcost=61
-fixed_cost=6250
-initial_overhaul_cost=2367636
-max_overhaul_cost=3382394
+cost=74638364 # S_eq 34.00 x 1087.5 GBP1900/seat = 36975.000 GBP1900; equals 74638364 raw.
+runningcost=53 # target_rc 56.9177 x 2 / (1 + 1.13) = 53 raw.
+fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
+initial_overhaul_cost=2087059 # initial 1033.9056 GBP1900; equals 2087059 raw.
+max_overhaul_cost=2981513 # max 1477.0080 GBP1900; equals 2981513 raw.
 overhauls_before_max_cost=3
 max_distance_between_overhauls=31541
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
-max_running_cost=69
+max_running_cost=60 # wear multiple 1.13: equals 60 raw.
 overhaul_month_tenths=4
 
 

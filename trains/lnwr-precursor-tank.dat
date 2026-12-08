@@ -30,16 +30,16 @@ length=7
 # http://en.wikipedia.org/wiki/LNWR_Precursor_Tank_Class
 weight=76
 axle_load=17
-cost=9231134
-runningcost=14
-fixed_cost=5273
-initial_overhaul_cost=416037
-max_overhaul_cost=1247909
+cost=7938775 # 3932.779 GBP1900 -> 7938775 raw
+runningcost=20 # target 23.135; M 1.26; 20 raw
+fixed_cost=7528 # 0.65 x 137.698 / 0.01188936 = 7528 raw
+initial_overhaul_cost=481149 # 238.356 GBP1900 -> 481149 raw
+max_overhaul_cost=1444891 # 715.783 GBP1900 -> 1444891 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2760
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=18
+max_running_cost=26 # target 23.135; M 1.26; 26 raw
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 

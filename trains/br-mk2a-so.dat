@@ -17,17 +17,17 @@ rolling_resistance=13
 
 weight=31
 axles=4
-cost=7339690
-runningcost=7
-fixed_cost=6389
-initial_overhaul_cost=75294
-max_overhaul_cost=107390
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2313
+cost=6676576 # BR-Mk2a-SO 1964, bogie ladder, x1.05: 3307.500 GBP1900 -> 6676576 raw
+runningcost=11 # target_rc 10.859; wear factor 1.05; rc 11
+fixed_cost=9767 # fixed share 0.70 x H 165.895 / 0.01188936 = 9767 raw
+initial_overhaul_cost=75213 # 0.70 x 53.228 GBP1900 -> 75213 raw
+max_overhaul_cost=107448 # 2 x 22.622 x 2.0 / 1.70 GBP1900 -> 107448 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2313 # 2313 tiles
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
-max_running_cost=7
-overhaul_month_tenths=5
+max_running_cost=11 # target_rc 10.859; wear factor 1.05; max rc 11
+overhaul_month_tenths=5 # 5 tenths of a month
 
 upgrade[0]=BR-Mk2a-RMB
 

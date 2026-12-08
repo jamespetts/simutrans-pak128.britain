@@ -26,7 +26,7 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=504654
+cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8
 fixed_cost=553
 initial_overhaul_cost=50465
@@ -136,7 +136,7 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=504654
+cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8
 fixed_cost=553
 initial_overhaul_cost=50465
@@ -217,7 +217,7 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=504654 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
+cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 fixed_cost=553 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 initial_overhaul_cost=50465 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
@@ -279,11 +279,11 @@ weight=6
 axle_load=6
 length=4
 way_wear_factor=6238
-cost=706516 # special road bodies 2026-12-07: R3 cost = 504654 x 1.40 = 706516
+cost=1201077 # specialist body: 857912 x 1.40 = 1201077 raw on the general-freight floor 857912 raw
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 fixed_cost=1070 # special road bodies 2026-12-07: R3 fixed_cost = 1070 (add-on 517 raw, not a proportion of purchase price)
-initial_overhaul_cost=62701 # special road bodies 2026-12-07: R3 initial_overhaul_cost = 50465 x 1.242461 = 62701
-max_overhaul_cost=188104 # special road bodies 2026-12-07: R3 max_overhaul_cost = 151396 x 1.242461 = 188104
+initial_overhaul_cost=50465 # general sibling(s) LeylandRoadrunnerBulk,LeylandRoadrunnerLong,LeylandRoadrunnerPiece,LeylandRoadrunnerPost: 50465/151396 raw
+max_overhaul_cost=151396 # general sibling(s) LeylandRoadrunnerBulk,LeylandRoadrunnerLong,LeylandRoadrunnerPiece,LeylandRoadrunnerPost: 50465/151396 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2103
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -341,11 +341,11 @@ weight=6
 axle_load=5
 length=4
 way_wear_factor=3052
-cost=716609 # special road bodies 2026-12-07: L3 cost = 504654 x 1.42 = 716609
+cost=1218235 # specialist body: 857912 x 1.42 = 1218235 raw on the general-freight floor 857912 raw
 runningcost=12 # special road bodies 2026-12-07: L3 runningcost = 12 (M=1.15 wear ramp)
 fixed_cost=957 # special road bodies 2026-12-07: L3 fixed_cost = 957 (add-on 404 raw, not a proportion of purchase price)
-initial_overhaul_cost=74379 # special road bodies 2026-12-07: L3 initial_overhaul_cost = 50465 x 1.473866 = 74379
-max_overhaul_cost=223137 # special road bodies 2026-12-07: L3 max_overhaul_cost = 151396 x 1.473866 = 223137
+initial_overhaul_cost=50465 # general sibling(s) LeylandRoadrunnerBulk,LeylandRoadrunnerLong,LeylandRoadrunnerPiece,LeylandRoadrunnerPost: 50465/151396 raw
+max_overhaul_cost=151396 # general sibling(s) LeylandRoadrunnerBulk,LeylandRoadrunnerLong,LeylandRoadrunnerPiece,LeylandRoadrunnerPost: 50465/151396 raw
 overhauls_before_max_cost=2
 max_distance_between_overhauls=2103
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
@@ -401,7 +401,7 @@ speed=100
 weight=6
 axles=2
 length=4
-cost=504654 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
+cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 fixed_cost=553 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 initial_overhaul_cost=50465 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk

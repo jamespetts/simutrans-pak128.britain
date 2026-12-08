@@ -21,17 +21,17 @@ payload[2]=0
 payload[3]=100
 weight=120
 length=12
-cost=15613818
-runningcost=117 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-fixed_cost=36923 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-initial_overhaul_cost=780691 # family recomputation: ironriversteamer
-max_overhaul_cost=2342073 # family recomputation: ironriversteamer
-overhauls_before_max_cost=6 # family recomputation: ironriversteamer
-max_distance_between_overhauls=7557 # family recomputation: ironriversteamer
+cost=22501524 # ferry rate 121.2 x 152^0.90
+runningcost=117 # fixed=36923, running=117/132 raw
+fixed_cost=36923 # fixed=36923, running=117/132 raw
+initial_overhaul_cost=1125076 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1125076/3375229 raw events
+max_overhaul_cost=3375229 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1125076/3375229 raw events
+overhauls_before_max_cost=6 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1125076/3375229 raw events
+max_distance_between_overhauls=2957 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1125076/3375229 raw events
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the River steamer budget (H 300; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the River steamer budget (H 300; D_c 10.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
-max_running_cost=132 # 2026-12-07 water maintenance rebase; water-rebalance-targets-2026-12-07.csv
-overhaul_month_tenths=4 # family recomputation: ironriversteamer
+max_running_cost=132 # fixed=36923, running=117/132 raw
+overhaul_month_tenths=4 # class powered coastal steamer, coaster or tug, ref 45000 km,  yr, mdo 2957, 1125076/3375229 raw events
 intro_year=1866
 intro_month=8
 retire_year=1886

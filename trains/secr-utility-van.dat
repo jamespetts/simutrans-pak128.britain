@@ -15,17 +15,17 @@ length=5
 # See Plate 186 at King p. 177
 weight=10.9
 axles=2
-cost=1824829
-runningcost=2
-fixed_cost=700
-initial_overhaul_cost=57934
-max_overhaul_cost=82763
-overhauls_before_max_cost=3
-max_distance_between_overhauls=2366
+cost=577324 # secr-utility-van 1919, 4w ladder, x0.65: 286.000 GBP1900 -> 577324 raw
+runningcost=3 # target_rc 2.646; wear factor 1.16; rc 3
+fixed_cost=973 # fixed share 0.70 x H 16.534 / 0.01188936 = 973 raw
+initial_overhaul_cost=43398 # 0.70 x 30.713 GBP1900 -> 43398 raw
+max_overhaul_cost=61998 # 2 x 5.221 x 5.0 / 1.70 GBP1900 -> 61998 raw
+overhauls_before_max_cost=3 # three overhauls before the maximum cost
+max_distance_between_overhauls=2366 # 2366 tiles
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
-max_running_cost=2
-overhaul_month_tenths=5
+max_running_cost=3 # target_rc 2.646; wear factor 1.16; max rc 3
+overhaul_month_tenths=5 # 5 tenths of a month
 
 can_lead_from_rear=0
 bidirectional=1
