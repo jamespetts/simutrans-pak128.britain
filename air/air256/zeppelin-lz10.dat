@@ -29,7 +29,8 @@ payload[4]=20
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
 #weight=21
-weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
+# gameplay compromise 5.0 t: realistic empty weight exceeds grass airfield limits (air-reaudit.md section 2.2)
+weight=5.0
 # For landing pads
 axle_load=1
 cost=70576906 # zeppelin-lz10: unified capital 70576906 raw

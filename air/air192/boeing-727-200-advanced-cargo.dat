@@ -1,22 +1,26 @@
 obj=vehicle
 name=boeing-727-200-advanced-cool
-air_resistance=85
+# published freighter OEW and structural payload coupled to fuel and drag
+air_resistance=84
 ground_fuel_km=34.0
 aux_fuel_per_hour=165317
-fuel_ref_weight=82 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_ref_weight=81
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=851
 power=34920
-fuel_per_km=7917 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_per_km=7821
 calibration_speed=851
 tractive_effort=194
 #gear=1
 freight=fish
 #payload=17.4t
 payload=69 # Boeing 727-200F 28.23 t net structural payload; 69 crates
-weight=45.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+# published 727-200F operating empty weight, replacing the passenger value
+weight=42.1
 #length=8
 cost=892496327 # boeing-727-200-advanced: unified capital 892496327 raw
 runningcost=315 # target_rc 350.77; start of the wear ramp M=1.23
@@ -64,23 +68,27 @@ EmptyImage[NE]=../images/Boeing_727_200_TNT.0.3,-31,-46
 --
 obj=vehicle
 name=boeing-727-200-advanced-piece
-air_resistance=85
+# published freighter OEW and structural payload coupled to fuel and drag
+air_resistance=84
 ground_fuel_km=34.0
 aux_fuel_per_hour=165317
-fuel_ref_weight=82 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_ref_weight=81
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=851
 power=34920
-fuel_per_km=7917 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_per_km=7821
 calibration_speed=851
 tractive_effort=194
 #gear=1
 freight=Bucher
 #payload=17.4t
 payload=35 # Boeing 727-200F 28.23 t net structural payload; 35 crates
-weight=45.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+# published 727-200F operating empty weight, replacing the passenger value
+weight=42.1
 #length=8
 cost=892496327 # boeing-727-200-advanced: unified capital 892496327 raw
 runningcost=315 # target_rc 350.77; start of the wear ramp M=1.23

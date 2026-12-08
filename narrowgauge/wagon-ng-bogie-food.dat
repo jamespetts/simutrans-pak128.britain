@@ -9,13 +9,16 @@ retire_year=1966
 retire_month=3
 waytype=narrowgauge_track
 freight=meat
-payload=8
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 5 t rated chassis
+payload=12
 length=4
 rolling_resistance=17
 
 weight=3
-axle_load=3
-way_wear_factor=12150
+# re-derived axle_load from the migrated cargo mass
+axle_load=2
+# re-derived way_wear_factor from the migrated cargo mass
+way_wear_factor=9900
 cost=123136 # 61 GBP1900 x 2018.617 = 123136 raw
 runningcost=1 # target 0.5161 raw; flat below five raw units; 1 raw
 fixed_cost=168 # 0.65 x 3.0720 / 0.01188936 = 168 raw

@@ -8,15 +8,19 @@ copyright=Milko
 waytype=air
 engine_type=turbine
 speed=851
-power=38520
+# 727-200F installed power matched to its sibling sections
+power=34920
 fuel_per_km=7145 # see New/ai/fuel/air-reaudit.md
 calibration_speed=851
-tractive_effort=214
+# 727-200F tractive effort matched to its sibling sections
+tractive_effort=194
 freight=Post
 #capacity: 19.2t
 payload[0]=0
-payload[1]=19200
-weight=45.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=21607
+# published 727-200F operating empty weight, replacing the passenger value
+weight=42.1
 #length=8
 cost=892496327 # boeing-727-200-advanced-2: unified capital 892496327 raw
 runningcost=315 # target_rc 350.77; start of the wear ramp M=1.23

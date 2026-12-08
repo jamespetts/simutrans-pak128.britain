@@ -99,6 +99,12 @@ def num(v):
         return None
 
 
+STRING_XREF_KEYS = frozenset({
+    "name", "freight", "engine_type", "waytype", "smoke", "sound",
+    "constraint", "upgrade", "freightimagetype",
+})
+
+
 def parse(path):
     cur = None
     for line in open(path, "rb"):
@@ -108,13 +114,17 @@ def parse(path):
         if OBJ.match(text):
             if cur:
                 yield cur
-            cur = {"_file": os.path.relpath(path, ROOT).replace("\\", "/"), "_vals": {}, "_indexed": {}}
+            cur = {"_file": os.path.relpath(path, ROOT).replace("\\", "/"),
+                   "_vals": {}, "_indexed": {}, "_inline_hash": []}
             continue
         m = KEY.match(text)
         if m and cur is not None:
             key_name = m.group(1).lower()
             sub1 = (m.group(2) or "").lower()
-            val = clean(m.group(4))
+            raw_val = m.group(4)
+            if "#" in raw_val and key_name in STRING_XREF_KEYS:
+                cur["_inline_hash"].append((key_name, raw_val.strip()))
+            val = clean(raw_val)
             if key_name == "constraint" and sub1 == "next":
                 cur["_vals"].setdefault("constraint_next", []).append(val)
             else:
@@ -191,6 +201,10 @@ def main():
                        if ".git" not in dp for f in fs if f.lower().endswith(".dat")):
         for o in parse(path):
             name = one(o, "name", "(unnamed)")
+            for bad_key, bad_raw in o.get("_inline_hash", ()):
+                add_error(o, "%s: %s string/xref key '%s' has inline '#' comment (%r); "
+                              "makeobj preserves '#' in string values"
+                              % (o["_file"], name, bad_key, bad_raw))
             wt = (one(o, "waytype", "") or "").lower()
             ets = comma(one(o, "engine_type", ""))
             modes = len(ets)

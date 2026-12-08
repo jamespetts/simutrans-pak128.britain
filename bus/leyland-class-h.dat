@@ -23,8 +23,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.9
-axle_load=4
-way_wear_factor=5862
+# chassis-matched axle_load on 2 axles
+axle_load=5
+# road-wear factor re-derived on 2 axles at 5 t
+way_wear_factor=3052
 length=2
 cost=1277784
 runningcost=10
@@ -131,8 +133,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.9
-axle_load=4
-way_wear_factor=5862
+# chassis-matched axle_load on 2 axles
+axle_load=5
+# road-wear factor re-derived on 2 axles at 5 t
+way_wear_factor=3052
 length=2
 cost=1277784
 runningcost=10
@@ -209,8 +213,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.9
-axle_load=4
-way_wear_factor=5862
+# chassis-matched axle_load on 2 axles
+axle_load=5
+# road-wear factor re-derived on 2 axles at 5 t
+way_wear_factor=3052
 length=2
 cost=1277784 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-h-bulk
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-h-bulk
@@ -277,8 +283,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.9
-axle_load=4
-way_wear_factor=5862
+# chassis-matched axle_load on 2 axles
+axle_load=5
+# road-wear factor re-derived on 2 axles at 5 t
+way_wear_factor=3052
 length=2
 cost=1597230 # special road bodies 2026-12-07: R1 cost = 1277784 x 1.25 = 1597230
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-h-bulk
@@ -344,8 +352,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.9
-axle_load=4
-way_wear_factor=5862
+# integer axle_load for the volume-limited body: the livestock section is 5.98 t gross on two axles
+axle_load=3
+# road-wear factor re-derived at 3 t on 2 axles
+way_wear_factor=396
 length=2
 cost=1610008 # special road bodies 2026-12-07: L2 cost = 1277784 x 1.26 = 1610008
 runningcost=12 # special road bodies 2026-12-07: L2 runningcost = 12 (M=1.15 wear ramp)
@@ -413,8 +423,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.9
-axle_load=4
-way_wear_factor=5862
+# chassis-matched axle_load on 2 axles
+axle_load=5
+# road-wear factor re-derived on 2 axles at 5 t
+way_wear_factor=3052
 length=2
 cost=1597230 # special road bodies 2026-12-07: T1 cost = 1277784 x 1.25 = 1597230
 runningcost=10

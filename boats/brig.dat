@@ -1,7 +1,9 @@
 obj=vehicle
 name=BrigHull
-fuel_ref_weight=325 # whole-vessel laden displacement (80 t hull + 245 t holds); Option-A vessel-grouped water drag reference
-water_resistance=3638 # three-term hull model at laden 325 t and 15 km/h -> 3638 hundredths
+# whole-vessel laden displacement: BrigAddPax 25 x 70 kg = 1.75 t; BrigAddBulk 75 x 1000 kg = 75.00 t; BrigAddMail 250 x 1 kg = 0.25 t; BrigAddPiece 93 x 810 kg = 75.33 t; BrigAddCool 183 x 410 kg = 75.03 t; BrigAddLong 75 x 1000 kg = 75.00 t; BrigAddLivestock 75 x 120 kg = 9.00 t; BrigAddPax-first-class 5 x 70 kg = 0.35 t
+fuel_ref_weight=392
+# three-term hull model at the migrated whole-vessel displacement
+water_resistance=685
 copyright=Druid/James
 waytype=water
 engine_type=sail

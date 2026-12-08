@@ -11,7 +11,8 @@ copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
 mixed_load_prohibition=1
-payload=4
+# [USER-DIRECTION:2026-12-08] the 2-ton lorry rating of 2,032 kg published in The Commercial Motor on 28 October 1919 and 27 September 1921
+payload=2
 engine_type=petrol
 power=18
 fuel_per_km=0 # fuel_per_km retired
@@ -21,10 +22,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTBulk
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for ThornycroftBTBulk
+axle_load=2
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 cost=783223
 runningcost=12
 fixed_cost=782
@@ -38,8 +42,8 @@ max_running_cost=14
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360
@@ -120,7 +124,8 @@ fuel_per_kwh=574 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
-payload=4 # 4 t bulk payload declared in thornycroft-bt.dat; 4 units
+# [USER-DIRECTION:2026-12-08] the 2-ton lorry rating of 2,032 kg published in The Commercial Motor on 28 October 1919 and 27 September 1921
+payload=2
 engine_type=petrol
 power=18
 fuel_per_km=0 # fuel_per_km retired
@@ -130,10 +135,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTLong
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for ThornycroftBTLong
+axle_load=2
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 cost=783223 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 runningcost=12 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 fixed_cost=782 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
@@ -147,8 +155,8 @@ max_running_cost=14 # A47 road asset-family unification 2026-12-07: aligned to T
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360
@@ -200,7 +208,8 @@ fuel_per_kwh=574 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
-payload=5 # 4 t bulk payload declared in thornycroft-bt.dat; 5 units
+# [USER-DIRECTION:2026-12-08] the 35-cwt van rating of 1,778 kg quoted from the July 1916 catalogue at https://hmvf.co.uk/topic/38412-another-thornycroft/page/2/
+payload=2
 engine_type=petrol
 power=18
 fuel_per_km=0 # fuel_per_km retired
@@ -210,10 +219,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTPiece
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for ThornycroftBTPiece
+axle_load=2
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 cost=783223 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 runningcost=12 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 fixed_cost=782 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
@@ -227,8 +239,8 @@ max_running_cost=14 # A47 road asset-family unification 2026-12-07: aligned to T
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360
@@ -261,7 +273,8 @@ fuel_per_kwh=574 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
-payload=10 # 4 t bulk payload declared in thornycroft-bt.dat; 10 units
+# [USER-DIRECTION:2026-12-08] the 2-ton lorry rating of 2,032 kg published in The Commercial Motor on 28 October 1919 and 27 September 1921
+payload=5
 engine_type=petrol
 power=18
 fuel_per_km=0 # fuel_per_km retired
@@ -271,10 +284,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTCool
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for ThornycroftBTCool
+axle_load=2
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 cost=979029 # special road bodies 2026-12-07: R1 cost = 783223 x 1.25 = 979029
 runningcost=12 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 fixed_cost=845 # special road bodies 2026-12-07: R1 fixed_cost = 845 (add-on 63 raw, not a proportion of purchase price)
@@ -288,8 +304,8 @@ max_running_cost=14 # A47 road asset-family unification 2026-12-07: aligned to T
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360
@@ -321,7 +337,8 @@ fuel_per_kwh=574 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
-payload=7
+# [USER-DIRECTION:2026-12-08] four head on the volume-limited body of a 2-ton lorry
+payload=4
 engine_type=petrol
 power=18
 fuel_per_km=0 # fuel_per_km retired
@@ -331,10 +348,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTLivestock
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for ThornycroftBTLivestock
+axle_load=2
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 cost=986861 # special road bodies 2026-12-07: L2 cost = 783223 x 1.26 = 986861
 runningcost=14 # special road bodies 2026-12-07: L2 runningcost = 14 (M=1.15 wear ramp)
 fixed_cost=1051 # special road bodies 2026-12-07: L2 fixed_cost = 1051 (add-on 269 raw, not a proportion of purchase price)
@@ -348,8 +368,8 @@ max_running_cost=16 # special road bodies 2026-12-07: L2 max_running_cost = 16 (
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360
@@ -392,10 +412,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTPost
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for the mail section
+axle_load=1
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 1 t on 2 axles
+way_wear_factor=5
 cost=783223 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 runningcost=12 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 fixed_cost=782 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
@@ -409,8 +432,8 @@ max_running_cost=14 # A47 road asset-family unification 2026-12-07: aligned to T
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360
@@ -452,10 +475,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=10
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
-weight=2
-axle_load=3
+# [USER-DIRECTION:2026-12-08] running-order tare of the two-axle 24 hp B.T. for ThornycroftBTCars
+weight=1.9
+# [USER-DIRECTION:2026-12-08] two-axle axle_load for ThornycroftBTCars
+axle_load=2
 length=4
-way_wear_factor=792
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 cost=838049 # special road bodies 2026-12-07: C1 cost = 783223 x 1.07 = 838049
 runningcost=12 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftBTBulk
 fixed_cost=950 # special road bodies 2026-12-07: C1 fixed_cost = 950 (add-on 168 raw, not a proportion of purchase price)
@@ -469,8 +495,8 @@ max_running_cost=14 # A47 road asset-family unification 2026-12-07: aligned to T
 overhaul_month_tenths=5
 intro_year=1913
 intro_month=1
-retire_year=1927
-retire_month=8
+retire_year=1920
+retire_month=1
 
 min_loading_time=90
 max_loading_time=360

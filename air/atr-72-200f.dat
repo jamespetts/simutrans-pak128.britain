@@ -1,23 +1,27 @@
 obj=vehicle
 name=atr-72-200f-post
-air_resistance=66
+# drag coefficient restated at the new reference mass
+air_resistance=78
 ground_fuel_km=18.0
 cruise_altitude_meters=7600
 aux_fuel_per_hour=0
-fuel_ref_weight=18 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=21
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=3220
-fuel_per_km=1790 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=2088
 calibration_speed=450
 tractive_effort=25
 #gear=1
 freight=Post
 #payload 4.8t
 payload[0]=0
-payload[1]=4800
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=7300
 weight=12.4 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=224304650 # atr-72-200f: unified capital 224304650 raw
@@ -40,8 +44,6 @@ max_loading_time=2700
 retire_year=1998
 retire_month=6
 
-comfort[0]=0
-comfort[1]=0
 sound=bigpickle51-turboprop.wav
 range=1528
 replenishment_seconds=1800

@@ -42,7 +42,8 @@ intro_month=1
 # http://www.sentinelwaggons.co.uk/sentinelpage1.htm
 retire_year=1923
 retire_month=12
-way_wear_factor=11052
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 
 constraint[prev][0]=none
 
@@ -150,7 +151,8 @@ intro_year=1906
 intro_month=1
 retire_year=1923
 retire_month=12
-way_wear_factor=11052
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 
 constraint[prev][0]=none
 
@@ -228,7 +230,8 @@ intro_year=1906
 intro_month=1
 retire_year=1923
 retire_month=12
-way_wear_factor=11052
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 
 constraint[prev][0]=none
 
@@ -296,7 +299,8 @@ intro_year=1906
 intro_month=1
 retire_year=1923
 retire_month=12
-way_wear_factor=11052
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 
 constraint[prev][0]=none
 
@@ -346,7 +350,8 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=3
 speed=18
 weight=5.6
-axle_load=6
+# integer axle_load for the volume-limited body: the livestock section is 7.04 t gross on two axles
+axle_load=4
 length=4
 cost=1752442 # special road bodies 2026-12-07: L2 cost = 1390827 x 1.26 = 1752442
 runningcost=13 # special road bodies 2026-12-07: L2 runningcost = 13 (M=1.15 wear ramp)
@@ -363,7 +368,8 @@ intro_year=1906
 intro_month=1
 retire_year=1923
 retire_month=12
-way_wear_factor=11052
+# road-wear factor re-derived at 4 t on 2 axles
+way_wear_factor=1250
 
 constraint[prev][0]=none
 
@@ -432,7 +438,8 @@ intro_year=1906
 intro_month=1
 retire_year=1923
 retire_month=12
-way_wear_factor=11052
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 
 constraint[prev][0]=none
 

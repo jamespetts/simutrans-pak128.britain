@@ -5,7 +5,8 @@ ground_fuel_km=2.8
 cruise_altitude_meters=198
 aux_fuel_per_hour=0
 fuel_model=5 # engine fuel_model 5 = lighter than air
-fuel_ref_weight=17 # see New/ai/fuel/air-reaudit.md
+# airship engine-mass reference restated at the new mail payload
+fuel_ref_weight=14
 copyright=Milko
 waytype=air
 engine_type=petrol
@@ -20,14 +21,16 @@ freight=Post
 
 # payload 15t
 payload[0]=0
-payload[1]=12000
+# published disposable load less petrol and crew; the field held 12,000 kg
+payload[1]=9200
 
 # dead-weight = 150.000lb
 # The realistic weight does not work with contemporary grass runways/taxiways.
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
 #weight=68
-weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
+# gameplay compromise 5.0 t: realistic 67.1 t empty weight exceeds grass airfield limits (air-reaudit.md section 2.2)
+weight=5.0
 cost=545404071 # zeppelin-lz127: unified capital 545404071 raw
 runningcost=511 # target_rc 541.99; start of the wear ramp M=1.12
 fixed_cost=606004 # DMC 13100.0 x 0.5500 calendar share

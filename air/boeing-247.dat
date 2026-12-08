@@ -82,7 +82,8 @@ name=boeing-247-mail
 ground_fuel_km=7.3
 cruise_altitude_meters=7742
 aux_fuel_per_hour=0
-fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=5
 copyright=Emmanuel Baranger
 # CC-BY-SA
 # https://www.blendswap.com/blends/view/69994
@@ -90,15 +91,18 @@ waytype=air
 engine_type=petrol
 speed=304
 power=738
-fuel_per_km=797 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=664
 calibration_speed=304
 tractive_effort=7
 freight=Post
 # Payload: 1750kg
 payload[0]=0
-payload[1]=1600
+# published useful load less crew and full fuel; the field held 1,600 kg
+payload[1]=1160
 weight=4.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
-air_resistance=59
+# drag coefficient restated at the new reference mass
+air_resistance=49
 #length=8
 cost=14913540 # boeing-247: unified capital 14913540 raw
 runningcost=95 # target_rc 100.21; start of the wear ramp M=1.12

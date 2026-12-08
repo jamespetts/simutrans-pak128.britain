@@ -17,7 +17,8 @@ range=9815 # range: ClanLineSteamer; measured; medium confidence; Full-bunker dw
 replenishment_seconds=27960 # replenishment: 27960 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=vegetables
-payload=5000
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 5000 t rated hull
+payload=6173
 weight=320
 length=16
 cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
@@ -74,7 +75,8 @@ range=9815 # range: ClanLineSteamer; measured; medium confidence; Full-bunker dw
 replenishment_seconds=27960 # replenishment: 27960 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=fish
-payload=5000
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 5000 t rated hull
+payload=12195
 weight=320
 length=16
 cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
@@ -131,7 +133,8 @@ range=9815 # range: ClanLineSteamer; measured; medium confidence; Full-bunker dw
 replenishment_seconds=27960 # replenishment: 27960 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=Oel
-payload=5000
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 5000 t rated hull
+payload=5828
 weight=320
 length=16
 cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
@@ -188,7 +191,8 @@ range=9815 # range: ClanLineSteamer; measured; medium confidence; Full-bunker dw
 replenishment_seconds=27960 # replenishment: 27960 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=livestock
-payload=5000
+# [USER-DIRECTION:2026-12-08] volume-limited head count fixed as a fraction of bulk tonnage
+payload=1000
 weight=320
 length=16
 cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758
@@ -245,7 +249,8 @@ range=9815 # range: ClanLineSteamer; measured; medium confidence; Full-bunker dw
 replenishment_seconds=27960 # replenishment: 27960 s full bunker; wear-report-bunkering.md
 calibration_speed=20
 freight=Autos
-payload=5000
+# [USER-DIRECTION:2026-12-08] volume-limited cars count fixed as a fraction of bulk tonnage
+payload=500
 weight=320
 length=16
 cost=314421803 # cargo curve 35,000 x (7168/1000)^0.758

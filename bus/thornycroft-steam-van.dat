@@ -37,7 +37,8 @@ intro_year=1896
 intro_month=2
 retire_year=1902
 retire_month=12
-way_wear_factor=4
+# two-axle road wear at 1 t axle_load, rounded half up
+way_wear_factor=5
 
 constraint[next][0]=none
 constraint[prev][0]=none
@@ -96,7 +97,8 @@ intro_year=1896
 intro_month=2
 retire_year=1902
 retire_month=12
-way_wear_factor=4
+# two-axle road wear at 1 t axle_load, rounded half up
+way_wear_factor=5
 
 constraint[next][0]=none
 constraint[prev][0]=none
@@ -137,6 +139,8 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=16
 weight=1.0
+# mail section axle_load must not resolve to zero
+axle_load=1
 axles=2
 length=3
 cost=605585
@@ -155,7 +159,8 @@ intro_month=2
 # Different to the others because a replacement is not available until April 1904
 retire_year=1904
 retire_month=8
-way_wear_factor=4
+# road-wear factor re-derived at 1 t on 2 axles
+way_wear_factor=5
 
 constraint[next][0]=none
 constraint[prev][0]=none

@@ -81,22 +81,26 @@ EmptyImage[NE]=./images/dh-91-albatross_NE.0.0
 
 obj=vehicle
 name=dh-91-albatross-mail
-air_resistance=111
+# drag coefficient restated at the new reference mass
+air_resistance=103
 ground_fuel_km=8.1
 cruise_altitude_meters=6553
 aux_fuel_per_hour=0
-fuel_ref_weight=14 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=13
 copyright=Emmanuel Baranger
 waytype=air
 engine_type=petrol
 speed=338
 power=1568
-fuel_per_km=1487 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=1381
 calibration_speed=338
 tractive_effort=16
 freight=Post
 payload[0]=0
-payload[1]=3500
+# published useful load less four crew and sector fuel; the field held 3,500 kg
+payload[1]=2000
 weight=9.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=33307181 # dh-91-albatross: unified capital 33307181 raw

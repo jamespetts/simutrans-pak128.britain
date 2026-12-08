@@ -11,7 +11,8 @@ copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
 mixed_load_prohibition=1
-payload=6
+# [USER-DIRECTION:2026-12-08] mass-based payload for the 5-ton Q rigid ThornycroftQRigidBulk
+payload=5
 engine_type=petrol
 power=37
 fuel_per_km=0 # fuel_per_km retired
@@ -120,7 +121,8 @@ fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
-payload=6
+# [USER-DIRECTION:2026-12-08] mass-based payload for the 5-ton Q rigid ThornycroftQRigidLong
+payload=5
 engine_type=petrol
 power=37
 fuel_per_km=0 # fuel_per_km retired
@@ -200,7 +202,8 @@ fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
-payload=7 # 6 t bulk payload declared in thornycroft-q-rigid.dat; 7 units
+# [USER-DIRECTION:2026-12-08] mass-based payload for the 5-ton Q rigid ThornycroftQRigidPiece
+payload=6
 engine_type=petrol
 power=37
 fuel_per_km=0 # fuel_per_km retired
@@ -261,7 +264,8 @@ fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
-payload=14 # 6 t bulk payload declared in thornycroft-q-rigid.dat; 14 units
+# [USER-DIRECTION:2026-12-08] mass-based payload for the 5-ton Q rigid ThornycroftQRigidCool
+payload=12
 engine_type=petrol
 power=37
 fuel_per_km=0 # fuel_per_km retired
@@ -321,7 +325,8 @@ fuel_per_kwh=544 # fuel recalibration 2026-12-03: ROAD-PETROL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
-payload=10
+# [USER-DIRECTION:2026-12-08] volume-limited livestock count for the 5-ton Q rigid
+payload=8
 engine_type=petrol
 power=37
 fuel_per_km=0 # fuel_per_km retired
@@ -332,9 +337,11 @@ tractive_effort=13
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
 weight=4
-axle_load=5
+# two-axle axle_load at 4.96 t gross
+axle_load=3
 length=4
-way_wear_factor=3052
+# road-wear factor re-derived at 3 t on 2 axles
+way_wear_factor=396
 cost=1037731 # special road bodies 2026-12-07: L2 cost = 823596 x 1.26 = 1037731
 runningcost=17 # special road bodies 2026-12-07: L2 runningcost = 17 (M=1.15 wear ramp)
 fixed_cost=1209 # special road bodies 2026-12-07: L2 fixed_cost = 1209 (add-on 269 raw, not a proportion of purchase price)
@@ -383,7 +390,8 @@ copyright=JamesPetts&JamesHood
 waytype=road
 freight=Oel
 mixed_load_prohibition=1
-payload=7 # 6 t bulk payload declared in thornycroft-q-rigid.dat; 7 units
+# [USER-DIRECTION:2026-12-08] mass-based payload for the 5-ton Q rigid ThornycroftQRigidOil
+payload=6
 engine_type=petrol
 power=37
 fuel_per_km=0 # fuel_per_km retired
@@ -454,9 +462,11 @@ tractive_effort=13
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=34
 weight=4
-axle_load=5
+# two-axle axle_load at 5.80 t gross
+axle_load=3
 length=4
-way_wear_factor=3052
+# road-wear factor re-derived at 3 t on 2 axles
+way_wear_factor=396
 cost=881248 # special road bodies 2026-12-07: C1 cost = 823596 x 1.07 = 881248
 runningcost=15 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftQRigidBulk
 fixed_cost=1108 # special road bodies 2026-12-07: C1 fixed_cost = 1108 (add-on 168 raw, not a proportion of purchase price)

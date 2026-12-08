@@ -1,22 +1,26 @@
 obj=vehicle
 name=atr-42-300f-post
-air_resistance=48
+# drag coefficient restated at the new reference mass
+air_resistance=59
 ground_fuel_km=18.0
 cruise_altitude_meters=7600
 aux_fuel_per_hour=0
-fuel_ref_weight=13 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=16
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=450
 power=2980
-fuel_per_km=1292 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=1590
 calibration_speed=450
 tractive_effort=24
 freight=Post
 #payload 2.1t
 payload[0]=0
-payload[1]=2100
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=4920
 weight=10.3 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=158192934 # atr-42-300f: unified capital 158192934 raw

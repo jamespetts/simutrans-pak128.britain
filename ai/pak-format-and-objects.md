@@ -62,6 +62,12 @@ makeobj fails or warns in these cases, among others (engine authority):
   fatal.
 - A way without its base image; a crossing without its required images; a tree or ground object
   with a missing season image: fatal. `[CODE simutrans-extended master @ f378cf551]`
+- Comments in `.dat` files must sit on standalone `#` lines above the key they explain. `makeobj`
+  reads `#` and all trailing text as part of the value on string and cross-reference keys
+  (`freight=`, `sound=`, `smoke=`, `constraint`, `upgrade`, `engine_type=`, `waytype=`), causing
+  unresolved cross-reference fatal errors on load (`obj_reader_t::resolve_xrefs()`) or broken sound
+  filenames. Never write inline `#` comments on `key=value` lines in `.dat` files.
+  `[USER-DIRECTION:2026-12-08]` `[CODE simutrans-extended ex-15 descriptor/writer/vehicle_writer.cc]`
 
 ## Open questions
 

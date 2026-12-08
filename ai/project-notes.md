@@ -32,6 +32,13 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   other repository even where a `.git` directory exists. `[CODE base filesystem, 2026-09-19]`
 - `.dat` files are text but may be reported as binary by some readers; read them as text.
   `[CODE New master @ e36ec2321]`
+- **Comments in `.dat` files occupy their own `#` lines above the key they annotate.** `makeobj`
+  preserves trailing `#` text verbatim on string and cross-reference keys (such as `freight=`,
+  `sound=`, `smoke=`, `constraint`, and `upgrade`), which causes unresolved cross-reference fatal
+  errors or broken resource names. Place every comment on a standalone `#` line; never append an
+  inline `#` comment to any `key=value` line. Automated checks: `New/ai/validate_field_semantics.py`
+  (`STRING_XREF_KEYS`) and `New/ai/cost-balancing/dat_pass.py`. `[USER-DIRECTION:2026-12-08]`
+  `[CODE simutrans-extended ex-15 descriptor/writer/vehicle_writer.cc]`
 - Pakset `.dat` values are consumed by Simutrans-Extended. Changing capacities, constraints,
   prices or other save-relevant fields can affect existing savegames and network games; see
   [pakset-compatibility](pakset-compatibility.md) before doing so.

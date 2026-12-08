@@ -24,7 +24,8 @@ tractive_effort=2
 speed=12
 weight=4.2
 axle_load=4
-way_wear_factor=2758
+# road-wear factor re-derived on 2 axles at 4 t
+way_wear_factor=1250
 length=2
 cost=1152630
 runningcost=9
@@ -133,7 +134,8 @@ tractive_effort=2
 speed=12
 weight=4.2
 axle_load=4
-way_wear_factor=2758
+# road-wear factor re-derived on 2 axles at 4 t
+way_wear_factor=1250
 length=2
 cost=1152630
 runningcost=9
@@ -212,7 +214,8 @@ tractive_effort=2
 speed=12
 weight=4.2
 axle_load=4
-way_wear_factor=2758
+# road-wear factor re-derived on 2 axles at 4 t
+way_wear_factor=1250
 length=2
 cost=1152630 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
 runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
@@ -281,7 +284,8 @@ tractive_effort=2
 speed=12
 weight=4.2
 axle_load=4
-way_wear_factor=2758
+# road-wear factor re-derived on 2 axles at 4 t
+way_wear_factor=1250
 length=2
 cost=1440788 # special road bodies 2026-12-07: R1 cost = 1152630 x 1.25 = 1440788
 runningcost=9 # A47 road asset-family unification 2026-12-07: aligned to leyland-class-b-bulk
@@ -348,8 +352,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=2
 speed=12
 weight=4.2
-axle_load=4
-way_wear_factor=2758
+# integer axle_load for the volume-limited body: the livestock section is 5.04 t gross on two axles
+axle_load=3
+# road-wear factor re-derived at 3 t on 2 axles
+way_wear_factor=396
 length=2
 cost=1452314 # special road bodies 2026-12-07: L2 cost = 1152630 x 1.26 = 1452314
 runningcost=11 # special road bodies 2026-12-07: L2 runningcost = 11 (M=1.15 wear ramp)
@@ -419,7 +425,8 @@ tractive_effort=2
 speed=12
 weight=4.2
 axle_load=4
-way_wear_factor=2758
+# road-wear factor re-derived on 2 axles at 4 t
+way_wear_factor=1250
 length=2
 cost=1440788 # special road bodies 2026-12-07: T1 cost = 1152630 x 1.25 = 1440788
 runningcost=9

@@ -29,7 +29,8 @@ payload[4]=50
 # The realistic weight does not work with contemporary grass runways/taxiways.
 # The dead-weight would have no effect on performance of a ligter than air vehicle
 # and is arguably not the correct figure to use anyway.
-weight=5.0 # weight restored: published empty/maximum value, not a fuel reference
+# gameplay compromise 5.0 t: realistic empty weight exceeds grass airfield limits (air-reaudit.md section 2.2)
+weight=5.0
 # For landing pads
 axle_load=1
 cost=788522266 # zeppelin-lz-129: unified capital 788522266 raw

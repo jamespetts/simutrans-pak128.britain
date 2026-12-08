@@ -183,14 +183,16 @@ FreightImage[0][NE]=./images/thames-sailing-barge-steel.1.7
 ----------------------------------------
 obj=vehicle
 name=ThamesSailingBargePiece
-water_resistance=10792 # re-derived at actual laden mass 93.0 t (was 105.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=10808
 copyright=James
 waytype=water
 engine_type=sail
 speed=15
 power=175
 freight=vegetables
-payload=75
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 75 t rated hull
+payload=93
 weight=30
 length=6
 cost=4158351 # sailing rate 18.9 x 109 GT
@@ -246,14 +248,16 @@ FreightImage[NE]=./images/thames-sailing-barge-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=ThamesSailingBargeCool
-water_resistance=10383 # re-derived at actual laden mass 60.8 t (was 105.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=10808
 copyright=James
 waytype=water
 engine_type=sail
 speed=15
 power=175
 freight=meat
-payload=75
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 75 t rated hull
+payload=183
 weight=30
 length=6
 cost=4158351 # sailing rate 18.9 x 109 GT

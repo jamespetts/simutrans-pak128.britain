@@ -1,22 +1,26 @@
 obj=vehicle
 name=boeing-747-400f-mail
-air_resistance=249
+# drag coefficient restated at the new reference mass
+air_resistance=284
 ground_fuel_km=36.3
 cruise_altitude_meters=10668
 aux_fuel_per_hour=410606
-fuel_ref_weight=274 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=312
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=185580
-fuel_per_km=10982 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=12505
 calibration_speed=907
 tractive_effort=1031
 freight=Post
 #payload 49,36t
 payload[0]=0
-payload[1]=49360
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=87214
 weight=164.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=2947180820 # boeing-747-400f: unified capital 2947180820 raw

@@ -1,13 +1,15 @@
 obj=vehicle
 Name=FlyboatPiece
-water_resistance=14488 # re-derived at actual laden mass 22.6 t (was 25.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=14560
 copyright=Jamespetts
 waytype=water
 speed=18
 # Necessary to allow canal restrictions to apply to all other boats
 override_way_speed=1
 freight=vegetables
-payload=15
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 15 t rated hull
+payload=19
 weight=10
 length=8
 cost=577324 # canal hull class 286 GBP1900
@@ -55,14 +57,16 @@ EmptyImage[NE]=./images/unpowered-narrowboat-flyboat-covered.1.3
 ----------------------------------------
 obj=vehicle
 Name=FlyboatCool
-water_resistance=14755 # re-derived at actual laden mass 16.1 t (was 25.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=14560
 copyright=Jamespetts
 waytype=water
 speed=18
 # Necessary to allow canal restrictions to apply to all other boats
 override_way_speed=1
 freight=fish
-payload=15
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 15 t rated hull
+payload=37
 weight=10
 length=8
 cost=577324 # canal hull class 286 GBP1900

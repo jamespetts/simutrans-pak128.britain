@@ -76,19 +76,22 @@ name=king-air-200-mail
 ground_fuel_km=20.6
 cruise_altitude_meters=9144
 aux_fuel_per_hour=0
-fuel_ref_weight=6 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=5
 copyright=William T.
 # https://3dwarehouse.sketchup.com/model/fc924985c48e6bd722ef9202b2b5a469/Beechcraft-King-Air-B200
 waytype=air
 engine_type=turbine
 speed=515
 power=1250
-fuel_per_km=926 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=772
 calibration_speed=515
 tractive_effort=9
 freight=Post
 payload[0]=0
-payload[1]=2000
+# published useful load less pilot and sector fuel; the field held 2,000 kg
+payload[1]=1000
 weight=3.1 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=35174396 # king-air-200: unified capital 35174396 raw
@@ -106,13 +109,13 @@ overhaul_month_tenths=8 # unchanged heavy-check duration
 intro_year=1974
 intro_month=2
 
-comfort=80
 min_loading_time=1800
 max_loading_time=1800
 
 catering_level=0
 
-air_resistance=17
+# drag coefficient restated at the new reference mass
+air_resistance=14
 
 # https://books.google.co.uk/books?id=pEF4Ek-CYMMC&pg=PA48&lpg=PA48&dq=king+air+200+%22minimum+runway%22&source=bl&ots=_BiEPWqKWZ&sig=ZwUikypRPHfYo2eObaVrA7GfxSg&hl=en&sa=X&ved=0ahUKEwj3s4_BtKrUAhUNaVAKHWtUBNwQ6AEINDAC#v=onepage&q=king%20air%20200%20%22minimum%20runway%22&f=false
 minimum_runway_length=867

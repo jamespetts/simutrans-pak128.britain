@@ -181,14 +181,16 @@ FreightImage[0][NE]=./images/humber-keel-long-steel_NE.0.0
 ----------------------------------------
 obj=vehicle
 name=HumberKeelPiece
-water_resistance=4542 # re-derived at actual laden mass 62.0 t (was 70.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=4209
 copyright=James
 waytype=water
 engine_type=sail
 speed=12
 power=111
 freight=vegetables
-payload=50
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 50 t rated hull
+payload=62
 weight=20
 length=6
 cost=2632277 # sailing rate 18.9 x 69 GT
@@ -246,14 +248,16 @@ FreightImage[NE]=./images/humber-keel-piece_NE.0.0
 
 obj=vehicle
 name=HumberKeelCool
-water_resistance=5137 # re-derived at actual laden mass 40.5 t (was 70.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=4209
 copyright=James
 waytype=water
 engine_type=sail
 speed=12
 power=111
 freight=meat
-payload=50
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 50 t rated hull
+payload=122
 weight=20
 length=6
 cost=2632277 # sailing rate 18.9 x 69 GT

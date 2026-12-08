@@ -72,8 +72,15 @@ ANCHORS = {
     'staff[18]': ['staff[17]', 'staff[14]', 'employment_capacity', 'name'],
     'staff[21]': ['staff[18]', 'staff[17]', 'staff[14]', 'employment_capacity', 'name'],
     'payload': ['freight', 'waytype', 'name'],
+    'payload[1]': ['payload[0]', 'freight', 'waytype', 'name'],
+    'weight': ['payload', 'payload[0]', 'length', 'name'],
     'axle_load': ['weight', 'axles', 'speed', 'name'],
     'way_wear_factor': ['axle_load', 'axles', 'weight', 'name'],
+    'water_resistance': ['aux_fuel_per_hour', 'fuel_ref_weight', 'name'],
+    'fuel_ref_weight': ['water_resistance', 'aux_fuel_per_hour', 'name'],
+    'fuel_per_km': ['power', 'speed', 'name'],
+    'air_resistance': ['aux_fuel_per_hour', 'ground_fuel_km', 'weight', 'name'],
+    'power': ['speed', 'engine_type', 'name'],
     'comfort': ['payload', 'payload[0]', 'speed', 'name'],
     'maximum_comfortable_journey_minutes': ['comfort', 'comfort[0]', 'payload', 'payload[0]', 'name'],
     'maximum_tolerable_journey_minutes': ['maximum_comfortable_journey_minutes', 'comfort', 'comfort[0]', 'payload', 'name'],
@@ -103,6 +110,7 @@ INTEGER_FIELDS = {
     'staff[4]', 'staff[12]', 'staff[14]', 'staff[17]', 'staff[18]', 'staff[21]',
     'payload', 'payload[0]', 'payload[1]', 'payload[2]', 'payload[3]', 'payload[4]',
     'axle_load', 'way_wear_factor',
+    'water_resistance', 'fuel_ref_weight', 'fuel_per_km', 'air_resistance', 'power',
     'comfort', 'comfort[0]', 'comfort[1]', 'comfort[2]', 'comfort[3]', 'comfort[4]',
     'maximum_comfortable_journey_minutes', 'maximum_tolerable_journey_minutes',
     'maximum_comfortable_journey_minutes[0]', 'maximum_tolerable_journey_minutes[0]',
@@ -225,23 +233,37 @@ class DatFile:
         return None
 
     def set_field(self, section: Section, key: str, value: str, comment: str = '') -> bool:
-        """Replace `key` in the section, or insert it. Returns True if changed."""
+        """Replace `key` in the section, or insert it. Never emits inline `#` comments.
+
+        Makeobj does not strip inline `#` comments on string or cross-reference keys
+        (`[USER-DIRECTION:2026-12-08]`). When `comment` is provided, it is placed on a
+        standalone `#` line immediately above the `key=value` line instead.
+        """
         key_l = key.lower()
         for i in range(section.start, section.end):
             m = KEY_RE.match(self.lines[i])
             if not m or m.group('key').lower() != key_l:
                 continue
-            if not m.group('eol'):
-                # Last line of the file without a newline; keep it that way.
-                newline = ''
-            else:
-                newline = m.group('eol')
-            tail = f' # {comment}' if comment else m.group('tail')
-            new_line = f"{m.group('indent')}{m.group('key')}{m.group('sep')}{value}{tail}{newline}"
-            if new_line == self.lines[i]:
-                return False
+            newline = '' if not m.group('eol') else m.group('eol')
+            eol = newline if newline else '\n'
+            new_line = f"{m.group('indent')}{m.group('key')}{m.group('sep')}{value}{newline}"
+            comment_line = f"{m.group('indent')}# {key}: {comment}{eol}" if comment else None
+            changed = (new_line != self.lines[i])
             self.lines[i] = new_line
-            return True
+            if comment_line:
+                if i > section.start and self.lines[i - 1].lstrip().startswith(f'# {key}: '):
+                    if self.lines[i - 1] != comment_line:
+                        self.lines[i - 1] = comment_line
+                        changed = True
+                else:
+                    self.lines.insert(i, comment_line)
+                    for s in self.sections:
+                        if s.start > i:
+                            s.start += 1
+                        if s.end >= i:
+                            s.end += 1
+                    changed = True
+            return changed
 
         # Insert after the last anchor line in the section.
         anchors = ANCHORS.get(key_l, ['name'])
@@ -257,14 +279,19 @@ class DatFile:
         if insert_at is None:
             insert_at = section.start + 1
         eol = self.lines[insert_at - 1][-2:] if self.lines[insert_at - 1].endswith('\r\n') else '\n'
-        tail = f' # {comment}' if comment else ''
-        self.lines.insert(insert_at, f'{key}={value}{tail}{eol}')
+        inserted = []
+        if comment:
+            inserted.append(f'# {key}: {comment}{eol}')
+        inserted.append(f'{key}={value}{eol}')
+        for offset, ln in enumerate(inserted):
+            self.lines.insert(insert_at + offset, ln)
+        delta = len(inserted)
         # Keep section bounds consistent for any later field in the same section.
         for s in self.sections:
             if s.start >= insert_at:
-                s.start += 1
+                s.start += delta
             if s.end >= insert_at:
-                s.end += 1
+                s.end += delta
         return True
 
     def write(self) -> None:

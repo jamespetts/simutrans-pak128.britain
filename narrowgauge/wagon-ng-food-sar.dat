@@ -7,13 +7,15 @@ intro_year=1966
 intro_month=3
 waytype=narrowgauge_track
 freight=meat
-payload=10
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 7 t rated chassis
+payload=17
 length=5
 rolling_resistance=13
 
 weight=5
 axle_load=3
-way_wear_factor=12500
+# re-derived way_wear_factor from the migrated cargo mass
+way_wear_factor=14962
 cost=268476 # 133 GBP1900 x 2018.617 = 268476 raw
 runningcost=1 # target 1.0484 raw; flat below five raw units; 1 raw
 fixed_cost=341 # 0.65 x 6.2400 / 0.01188936 = 341 raw

@@ -94,7 +94,8 @@ tractive_effort=4
 freight=Post
 # 500kg
 payload[0]=0
-payload[1]=1500
+# published useful load less pilot and fuel; the field held 1,500 kg
+payload[1]=450
 weight=1.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 air_resistance=23
 #length=8

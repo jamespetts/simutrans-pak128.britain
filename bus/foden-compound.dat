@@ -20,10 +20,12 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
-weight=5.3
+# published complete-wagon tare of the five-ton Foden for FodenCompoundBulk
+weight=5.0
 axle_load=5
 length=4
-way_wear_factor=6870
+# two-axle road wear at the declared 5 t axle_load
+way_wear_factor=3052
 cost=1596726
 runningcost=10
 fixed_cost=664
@@ -128,10 +130,12 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
-weight=5.3
+# published complete-wagon tare of the five-ton Foden for FodenCompoundLong
+weight=5.0
 axle_load=5
 length=4
-way_wear_factor=6870
+# two-axle road wear at the declared 5 t axle_load
+way_wear_factor=3052
 cost=1596726
 runningcost=10
 fixed_cost=664
@@ -206,10 +210,12 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
-weight=5.3
+# published complete-wagon tare of the five-ton Foden for FodenCompoundPiece
+weight=5.0
 axle_load=5
 length=4
-way_wear_factor=6870
+# two-axle road wear at the declared 5 t axle_load
+way_wear_factor=3052
 cost=1596726 # A47 road asset-family unification 2026-12-07: aligned to FodenCompoundBulk
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to FodenCompoundBulk
 fixed_cost=664 # A47 road asset-family unification 2026-12-07: aligned to FodenCompoundBulk
@@ -273,10 +279,12 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
-weight=5.3
+# published complete-wagon tare of the five-ton Foden for FodenCompoundCool
+weight=5.0
 axle_load=5
 length=4
-way_wear_factor=6870
+# two-axle road wear at the declared 5 t axle_load
+way_wear_factor=3052
 cost=1995908 # special road bodies 2026-12-07: R1 cost = 1596726 x 1.25 = 1995908
 runningcost=10 # A47 road asset-family unification 2026-12-07: aligned to FodenCompoundBulk
 fixed_cost=717 # special road bodies 2026-12-07: R1 fixed_cost = 717 (add-on 53 raw, not a proportion of purchase price)
@@ -341,10 +349,13 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
-weight=5.3
-axle_load=5
+# published complete-wagon tare of the five-ton Foden for FodenCompoundLivestock
+weight=5.0
+# two-axle axle_load at the volume-limited gross
+axle_load=3
 length=4
-way_wear_factor=6870
+# road-wear factor re-derived at 3 t on 2 axles
+way_wear_factor=396
 cost=2011875 # special road bodies 2026-12-07: L2 cost = 1596726 x 1.26 = 2011875
 runningcost=12 # special road bodies 2026-12-07: L2 runningcost = 12 (M=1.15 wear ramp)
 fixed_cost=933 # special road bodies 2026-12-07: L2 fixed_cost = 933 (add-on 269 raw, not a proportion of purchase price)
@@ -400,10 +411,12 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=20
-weight=5.3
+# published complete-wagon tare of the five-ton Foden for FodenCompoundTanker
+weight=5.0
 axle_load=5
 length=4
-way_wear_factor=6870
+# two-axle road wear at the declared 5 t axle_load
+way_wear_factor=3052
 cost=1995908 # special road bodies 2026-12-07: T1 cost = 1596726 x 1.25 = 1995908
 runningcost=10
 fixed_cost=832 # special road bodies 2026-12-07: T1 fixed_cost = 832 (add-on 168 raw, not a proportion of purchase price)

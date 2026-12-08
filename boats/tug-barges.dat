@@ -373,12 +373,14 @@ FreightImage[0][NE]=./images/tug-barge-steel.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargePiece
-water_resistance=23301 # re-derived at actual laden mass 90.5 t (was 102.5 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
 freight=vegetables
-payload=75
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 75 t rated hull
+payload=93
 weight=27.5
 length=8
 cost=1917686 # canal hull class 950 GBP1900
@@ -443,12 +445,14 @@ FreightImage[NE]=./images/tug-barge-piece.1.7
 ----------------------------------------
 obj=vehicle
 name=TugBargeCool
-water_resistance=22007 # re-derived at actual laden mass 58.2 t (was 102.5 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=23800
 copyright=James
 waytype=water
 speed=20
 freight=meat
-payload=75
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 75 t rated hull
+payload=183
 weight=27.5
 length=8
 cost=1917686 # canal hull class 950 GBP1900
@@ -589,7 +593,8 @@ copyright=James
 waytype=water
 speed=20
 freight=Oel
-payload=75
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 75 t rated hull
+payload=87
 weight=27.5
 length=8
 cost=1917686 # canal hull class 950 GBP1900

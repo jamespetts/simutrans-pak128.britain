@@ -188,14 +188,16 @@ FreightImage[0][NE]=./images/norfolk-wherry-long-steel_NE.0.0,0,24
 
 obj=vehicle
 name=NorfolkWherryPiece
-water_resistance=1584 # re-derived at actual laden mass 38.0 t (was 42.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=1229
 copyright=James
 waytype=water
 engine_type=sail
 speed=10
 power=70
 freight=vegetables
-payload=25
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 25 t rated hull
+payload=31
 weight=17
 length=3
 cost=870024 # sailing rate 18.9 x 22.78 GT
@@ -251,14 +253,16 @@ FreightImage[NE]=./images/norfolk-wherry-piece_NE.0.0,0,24
 
 obj=vehicle
 name=NorfolkWherryCool
-water_resistance=2390 # re-derived at actual laden mass 27.2 t (was 42.0 t payload-as-tonnes bug)
+# Piece and Cool converge to the Bulk and Long hull coefficient at the same displacement
+water_resistance=1229
 copyright=James
 waytype=water
 engine_type=sail
 speed=10
 power=70
 freight=meat
-payload=25
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 25 t rated hull
+payload=61
 weight=17
 length=3
 cost=870024 # sailing rate 18.9 x 22.78 GT

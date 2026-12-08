@@ -1,6 +1,7 @@
 obj=vehicle
 name=WindjammerHull
-fuel_ref_weight=1934 # whole-vessel laden displacement (500 t hull + 1434 t holds); Option-A vessel-grouped water drag reference
+# whole-vessel laden displacement: WindjammerAddOil 408 x 858 kg = 350.06 t; WindjammerAddBulk 350 x 1000 kg = 350.00 t; WindjammerAddMail 3500 x 1 kg = 3.50 t; WindjammerAddPiece 432 x 810 kg = 349.92 t; WindjammerAddCool 854 x 410 kg = 350.14 t; WindjammerAddLong 350 x 1000 kg = 350.00 t; WindjammerAddLivestock 350 x 120 kg = 42.00 t
+fuel_ref_weight=2296
 water_resistance=1 # three-term hull model at laden 1934 t and 18 km/h: below 0.002*m*g linear residual -> 1
 copyright=James
 waytype=water

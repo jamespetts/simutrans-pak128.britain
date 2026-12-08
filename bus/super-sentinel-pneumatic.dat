@@ -27,7 +27,8 @@ tractive_effort=4
 speed=32
 weight=6.8
 axle_load=6
-way_wear_factor=8192
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 length=4
 cost=1322194
 upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
@@ -139,7 +140,8 @@ tractive_effort=4
 speed=32
 weight=6.8
 axle_load=6
-way_wear_factor=8192
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 length=4
 cost=1322194
 upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
@@ -220,7 +222,8 @@ tractive_effort=4
 speed=32
 weight=6.8
 axle_load=6
-way_wear_factor=8192
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 length=4
 cost=1322194 # A47 road asset-family unification 2026-12-07: aligned to super-sentinel-pneumatic-bulk
 upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
@@ -291,7 +294,8 @@ tractive_effort=4
 speed=32
 weight=6.8
 axle_load=6
-way_wear_factor=8192
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 length=4
 cost=1652743 # special road bodies 2026-12-07: R1 cost = 1322194 x 1.25 = 1652743
 upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
@@ -360,8 +364,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=4
 speed=32
 weight=6.8
-axle_load=6
-way_wear_factor=8192
+# integer axle_load for the volume-limited body: the livestock section is 8.24 t gross on two axles
+axle_load=4
+# road-wear factor re-derived at 4 t on 2 axles
+way_wear_factor=1250
 length=4
 cost=1665964 # special road bodies 2026-12-07: L2 cost = 1322194 x 1.26 = 1665964
 upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]
@@ -424,7 +430,8 @@ tractive_effort=4
 speed=32
 weight=6.8
 axle_load=6
-way_wear_factor=8192
+# road-wear factor re-derived on 2 axles at 6 t
+way_wear_factor=6328
 length=4
 cost=1652743 # special road bodies 2026-12-07: T1 cost = 1322194 x 1.25 = 1652743
 upgrade_price=208624 # upgrade price ESTIMATE: 103.35 GBP1900 -> 208624 raw; band 53.19-120 GBP1900; [USER-DIRECTION:2026-12-08]

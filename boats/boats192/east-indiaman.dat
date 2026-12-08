@@ -1,6 +1,7 @@
 obj=vehicle
 name=EastIndiamanHull
-fuel_ref_weight=1037 # whole-vessel laden displacement (300 t hull + 737 t holds); Option-A vessel-grouped water drag reference
+# whole-vessel laden displacement: EastIndiamanAddPax 100 x 70 kg = 7.00 t; EastIndiamanAddBulk 225 x 1000 kg = 225.00 t; EastIndiamanAddMail 1000 x 1 kg = 1.00 t; EastIndiamanAddPiece 278 x 810 kg = 225.18 t; EastIndiamanAddCool 549 x 410 kg = 225.09 t; EastIndiamanAddLong 225 x 1000 kg = 225.00 t; EastIndiamanAddLivestock 225 x 120 kg = 27.00 t; EastIndiamanAddPax-second-class 20 x 70 kg = 1.40 t; EastIndiamanAddPax-first-class 15 x 70 kg = 1.05 t
+fuel_ref_weight=1238
 water_resistance=1 # three-term hull model at laden 1037 t and 15 km/h: below 0.002*m*g linear residual -> 1
 copyright=James
 waytype=water

@@ -17,7 +17,8 @@ calibration_speed=195
 tractive_effort=3
 freight=Post
 payload[0]=0
-payload[1]=1900
+# published useful load less pilot and full fuel; the field held 1,900 kg
+payload[1]=1100
 weight=1.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=10918699 # dhc3-otter: unified capital 10918699 raw

@@ -212,7 +212,8 @@ engine_type=bio
 speed=3
 power=2
 freight=meat
-payload=2 # equal-count water convention: the same hold count is used for every cargo category and the bulk hull carries 2
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 2 t rated hull
+payload=5
 weight=0.3
 length=6
 cost=60559 # canal hull class 30 GBP1900

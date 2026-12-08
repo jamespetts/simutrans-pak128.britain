@@ -16,7 +16,8 @@ tractive_effort=17
 freight=Post
 #payload 1.2t
 payload[0]=0
-payload[1]=1200
+# published useful load less crew and full fuel; the field held 1,200 kg
+payload[1]=785
 weight=3.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=15958946 # fordtrimotormail: unified capital 15958946 raw

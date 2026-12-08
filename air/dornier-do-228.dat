@@ -87,7 +87,8 @@ calibration_speed=371
 tractive_effort=10
 freight=Post
 payload[0]=0
-payload[1]=2700
+# published useful load less crew and sector fuel; the field held 2,700 kg
+payload[1]=1900
 weight=3.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=67028167 # dornier-do-228: unified capital 67028167 raw
@@ -104,7 +105,6 @@ max_running_cost=116 # end of the wear ramp; mean equals target_rc 108.80
 overhaul_month_tenths=8 # unchanged heavy-check duration
 intro_year=1982
 intro_month=7
-comfort=80
 min_loading_time=1800
 max_loading_time=2000
 catering_level=0

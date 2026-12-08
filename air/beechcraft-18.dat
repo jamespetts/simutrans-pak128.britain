@@ -91,7 +91,8 @@ tractive_effort=5
 freight=Post
 # payload: 750kg
 payload[0]=0
-payload[1]=1250
+# published D18S useful load less crew and fuel; the field held 1,250 kg
+payload[1]=750
 weight=2.5 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=12844458 # beechcraft-18: unified capital 12844458 raw

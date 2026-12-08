@@ -90,7 +90,8 @@ calibration_speed=495
 tractive_effort=10
 freight=Post
 payload[0]=0
-payload[1]=2800
+# published useful load less crew and fuel; the field held 2,800 kg
+payload[1]=1700
 weight=4.9 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=68523962 # beechcraft-1900c: unified capital 68523962 raw

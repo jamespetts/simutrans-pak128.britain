@@ -142,24 +142,28 @@ EmptyImage[NE][6]=./images/Douglas_DC3_dan-air-white-tail.1.1
 
 obj=vehicle
 name=Douglas_DC3A_Mail
-air_resistance=98
+# drag coefficient restated at the new reference mass
+air_resistance=82
 ground_fuel_km=8.0
 cruise_altitude_meters=7071
 aux_fuel_per_hour=0
-fuel_ref_weight=12 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=10
 copyright=Milko/jamespetts
 waytype=air
 engine_type=petrol
 speed=333
 power=1611
-fuel_per_km=1346 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=1122
 calibration_speed=333
 tractive_effort=9
 #gear=1
 freight=Post
 #payload=3.3t
 payload[0]=0
-payload[1]=3300
+# published payload with full fuel; the field held 3,300 kg
+payload[1]=1563
 weight=7.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=30317604 # douglas-dc3a: unified capital 30317604 raw

@@ -9,7 +9,8 @@ retire_year=1825
 retire_month=7
 waytype=track
 freight=meat
-payload=3
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 2 t rated chassis
+payload=5
 length=2
 # At these low speeds, the train 
 # guards could run alongside the trains
@@ -21,7 +22,8 @@ rolling_resistance=66
 weight=1
 axle_load=1
 # Much lower than iron wheeled wagons as wooden wheels are soft
-way_wear_factor=929
+# re-derived way_wear_factor from the migrated cargo mass
+way_wear_factor=1271
 cost=38354 # 19 GBP1900 x 2018.617 = 38354 raw
 runningcost=0 # target 0.3024 raw, wear multiple 1.16, runningcost 0 and max_running_cost 0; implied duty 0 km/yr; all fixed: running charge below half a raw unit
 fixed_cost=151 # H = 0.80 x A = 1.7998 GBP1900/year; 0.65 x H / 0.01188936 = 151 raw; all fixed: running charge below half a raw unit

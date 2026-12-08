@@ -10,15 +10,18 @@ retire_year=1973
 retire_month=8
 waytype=track
 freight=meat
-payload=16
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 16 t rated chassis
+payload=39
 length=3
 brake_force=0
 rolling_resistance=17
 
 #?
 weight=8
-axle_load=8
-way_wear_factor=18200
+# re-derived axle_load from the migrated cargo mass
+axle_load=12
+# re-derived way_wear_factor from the migrated cargo mass
+way_wear_factor=29988
 cost=280588 # 139 GBP1900 x 2018.617 = 280588 raw
 runningcost=1 # target 1.0027 raw, wear multiple 1.13, runningcost 1 and max_running_cost 1; implied duty 40074 km/yr
 fixed_cost=326 # H = 0.80 x A = 5.9682 GBP1900/year; 0.65 x H / 0.01188936 = 326 raw

@@ -71,7 +71,8 @@ payload=10
 speed=50
 weight=4
 axle_load=7
-way_wear_factor=5862
+# road-wear factor re-derived on 2 axles at 7 t
+way_wear_factor=11724
 length=3
 cost=399686 # 1924 10 t semi-trailer: 367 x 0.35/0.65 = 198 GBP1900.
 runningcost=7 # split_rc(7.6312, 1.19) = 7/8 raw/km
@@ -164,7 +165,8 @@ payload=10
 speed=50
 weight=4
 axle_load=7
-way_wear_factor=5862
+# road-wear factor re-derived on 2 axles at 7 t
+way_wear_factor=11724
 length=5
 cost=399686 # 1924 10 t semi-trailer: 367 x 0.35/0.65 = 198 GBP1900.
 runningcost=7 # split_rc(7.6312, 1.19) = 7/8 raw/km
@@ -228,7 +230,8 @@ payload=12 # 10 t bulk payload declared in thornycroft-q-artic.dat; 12 units
 speed=50
 weight=4
 axle_load=7
-way_wear_factor=5862
+# road-wear factor re-derived on 2 axles at 7 t
+way_wear_factor=11724
 length=5
 cost=399686 # 1924 10 t semi-trailer: 367 x 0.35/0.65 = 198 GBP1900.
 runningcost=7 # split_rc(7.6312, 1.19) = 7/8 raw/km
@@ -273,7 +276,8 @@ payload=24 # 10 t bulk payload declared in thornycroft-q-artic.dat; 24 units
 speed=50
 weight=4
 axle_load=7
-way_wear_factor=5862
+# road-wear factor re-derived on 2 axles at 7 t
+way_wear_factor=11724
 length=4
 cost=499608 # specialist body: 399686 x 1.25 = 499608 raw on the general-freight floor 399686 raw; refurbishment overhaul 0.33 x cost
 runningcost=7 # split_rc(7.6312, 1.19) = 7/8 raw/km
@@ -316,8 +320,10 @@ freight=livestock
 payload=15
 speed=50
 weight=4
-axle_load=5
-way_wear_factor=1526
+# integer axle_load for the volume-limited body: the livestock body is 5.8 t gross on two trailer axles
+axle_load=3
+# road-wear factor re-derived at 3 t on 2 axles
+way_wear_factor=396
 length=4
 cost=471629 # specialist body: 399686 x 1.18 = 471629 raw on the general-freight floor 399686 raw; refurbishment overhaul 0.33 x cost
 runningcost=8 # split_rc(8.4952, 1.19) = 8/9 raw/km
@@ -363,7 +369,8 @@ payload=11 # 10 t bulk payload declared in thornycroft-q-artic.dat; 11 units
 speed=50
 weight=4
 axle_load=7
-way_wear_factor=5862
+# road-wear factor re-derived on 2 axles at 7 t
+way_wear_factor=11724
 length=3
 cost=599529 # specialist body: 399686 x 1.50 = 599529 raw on the general-freight floor 399686 raw; refurbishment overhaul 0.33 x cost
 runningcost=7 # split_rc(7.6312, 1.19) = 7/8 raw/km
@@ -406,8 +413,10 @@ freight=Autos
 payload=2
 speed=50
 weight=4
-axle_load=7
-way_wear_factor=5862
+# integer axle_load for the volume-limited body: the cars body is 7.6 t gross on two trailer axles
+axle_load=4
+# road-wear factor re-derived at 4 t on 2 axles
+way_wear_factor=1250
 length=3
 cost=427664 # specialist body: 399686 x 1.07 = 427664 raw on the general-freight floor 399686 raw; refurbishment overhaul 0.33 x cost
 runningcost=7 # split_rc(7.6312, 1.19) = 7/8 raw/km

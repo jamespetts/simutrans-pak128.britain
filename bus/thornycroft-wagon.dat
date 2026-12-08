@@ -27,7 +27,8 @@ tractive_effort=5
 speed=12
 weight=3.3
 axle_load=3
-way_wear_factor=962
+# road-wear factor re-derived on 2 axles at 3 t
+way_wear_factor=396
 length=2
 cost=1007290
 runningcost=8
@@ -135,7 +136,8 @@ tractive_effort=5
 speed=12
 weight=3.3
 axle_load=3
-way_wear_factor=962
+# road-wear factor re-derived on 2 axles at 3 t
+way_wear_factor=396
 length=2
 cost=1007290
 runningcost=8
@@ -213,7 +215,8 @@ tractive_effort=5
 speed=12
 weight=3.3
 axle_load=3
-way_wear_factor=962
+# road-wear factor re-derived on 2 axles at 3 t
+way_wear_factor=396
 length=2
 cost=1007290 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
@@ -271,7 +274,8 @@ tractive_effort=5
 speed=12
 weight=3.3
 axle_load=3
-way_wear_factor=962
+# road-wear factor re-derived on 2 axles at 3 t
+way_wear_factor=396
 length=2
 cost=1259113 # special road bodies 2026-12-07: R1 cost = 1007290 x 1.25 = 1259113
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to ThornycroftWagonBulk
@@ -327,8 +331,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=12
 weight=3.3
-axle_load=4
-way_wear_factor=2500
+# integer axle_load for the volume-limited body: the livestock section is 3.9 t gross on two axles
+axle_load=2
+# road-wear factor re-derived at 2 t on 2 axles
+way_wear_factor=78
 length=2
 cost=1269185 # special road bodies 2026-12-07: L2 cost = 1007290 x 1.26 = 1269185
 runningcost=11 # special road bodies 2026-12-07: L2 runningcost = 11 (M=1.15 wear ramp)

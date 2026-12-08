@@ -14,7 +14,8 @@ copyright=JamesPetts&JamesHood
 waytype=road
 freight=Kohle
 mixed_load_prohibition=1
-payload=12
+# [USER-DIRECTION:2026-12-08] 5.29 t residual payload / 1,000 kg per unit
+payload=5
 engine_type=diesel
 smoke=Diesel-light
 power=56
@@ -25,10 +26,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=10
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometBulk
+axle_load=5
 length=4
-way_wear_factor=48828
+# two-axle 1947 Comet at a 5 t axle_load
+way_wear_factor=3052
 cost=999215
 runningcost=13
 fixed_cost=810
@@ -126,7 +130,8 @@ fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bretter
-payload=12
+# [USER-DIRECTION:2026-12-08] 5.29 t residual payload / 1,000 kg per unit
+payload=5
 engine_type=diesel
 smoke=Diesel-light
 power=56
@@ -137,10 +142,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=8
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometLong
+axle_load=5
 length=4
-way_wear_factor=20000
+# two-axle 1947 Comet at a 5 t axle_load
+way_wear_factor=3052
 cost=999215
 runningcost=13
 fixed_cost=810
@@ -209,7 +217,8 @@ fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=Bucher
-payload=14
+# [USER-DIRECTION:2026-12-08] 5,290 kg / 810 kg per transport unit
+payload=7
 engine_type=diesel
 smoke=Diesel-light
 power=56
@@ -220,10 +229,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=8
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometPiece
+axle_load=5
 length=4
-way_wear_factor=20000
+# two-axle 1947 Comet at a 5 t axle_load
+way_wear_factor=3052
 cost=999215 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 fixed_cost=810 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
@@ -273,7 +285,8 @@ fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=meat
-payload=14
+# [USER-DIRECTION:2026-12-08] 5,290 kg / 410 kg per transport unit
+payload=13
 engine_type=diesel
 smoke=Diesel-light
 power=56
@@ -284,10 +297,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=8
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometCool
+axle_load=5
 length=4
-way_wear_factor=20000
+# two-axle 1947 Comet at a 5 t axle_load
+way_wear_factor=3052
 cost=1249019 # special road bodies 2026-12-07: R1 cost = 999215 x 1.25 = 1249019
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 fixed_cost=875 # special road bodies 2026-12-07: R1 fixed_cost = 875 (add-on 65 raw, not a proportion of purchase price)
@@ -336,7 +352,8 @@ fuel_per_kwh=310 # fuel recalibration 2026-12-03: ROAD-DIESEL; fuel 2026-12-04: 
 copyright=JamesPetts&JamesHood
 waytype=road
 freight=livestock
-payload=14
+# [USER-DIRECTION:2026-12-08] 10 head on a 5 t rigid platform where floor area, not mass, fixes the count
+payload=10
 engine_type=diesel
 smoke=Diesel-light
 power=56
@@ -347,10 +364,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=5
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometLivestock
+axle_load=3
 length=4
-way_wear_factor=3052
+# two-axle 1947 Comet at a 3 t axle_load
+way_wear_factor=396
 cost=1259011 # special road bodies 2026-12-07: L2 cost = 999215 x 1.26 = 1259011
 runningcost=15 # special road bodies 2026-12-07: L2 runningcost = 15 (M=1.15 wear ramp)
 fixed_cost=1079 # special road bodies 2026-12-07: L2 fixed_cost = 1079 (add-on 269 raw, not a proportion of purchase price)
@@ -401,7 +421,8 @@ copyright=JamesPetts&JamesHood
 waytype=road
 freight=Oel
 mixed_load_prohibition=1
-payload=14
+# [USER-DIRECTION:2026-12-08] 5,290 kg / 858 kg per transport unit
+payload=6
 engine_type=diesel
 smoke=Diesel-light
 power=56
@@ -412,10 +433,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=10
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometFluid
+axle_load=5
 length=4
-way_wear_factor=48828
+# two-axle 1947 Comet at a 5 t axle_load
+way_wear_factor=3052
 cost=1249019 # special road bodies 2026-12-07: T1 cost = 999215 x 1.25 = 1249019
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 fixed_cost=978 # special road bodies 2026-12-07: T1 fixed_cost = 978 (add-on 168 raw, not a proportion of purchase price)
@@ -475,10 +499,13 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=21
 gear=88 # gear 2026-12-04: 0.5000 -> 0.8800 (road gearbox)
 speed=61
-weight=8.9
-axle_load=5
+# [USER-DIRECTION:2026-12-08] bodied unladen weight derived from the 1947 chassis-and-cab figure
+weight=4.1
+# [USER-DIRECTION:2026-12-08] axle_load for LeylandCometCars
+axle_load=3
 length=4
-way_wear_factor=3052
+# two-axle 1947 Comet at a 3 t axle_load
+way_wear_factor=396
 cost=1069160 # special road bodies 2026-12-07: C1 cost = 999215 x 1.07 = 1069160
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to LeylandCometBulk
 fixed_cost=978 # special road bodies 2026-12-07: C1 fixed_cost = 978 (add-on 168 raw, not a proportion of purchase price)

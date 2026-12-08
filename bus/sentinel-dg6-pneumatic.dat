@@ -24,7 +24,8 @@ tractive_effort=5
 speed=50
 weight=7.4
 axle_load=5
-way_wear_factor=5086
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=5
 cost=1588651
 runningcost=13
@@ -132,7 +133,8 @@ tractive_effort=5
 speed=50
 weight=7.4
 axle_load=5
-way_wear_factor=5086
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=5
 cost=1588651
 runningcost=13
@@ -208,9 +210,11 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
-weight=6
+# unified tare for the same chassis across freight classes
+weight=7.4
 axle_load=5
-way_wear_factor=3052
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=5
 cost=1588651 # A47 road asset-family unification 2026-12-07: aligned to sentinel-dg6-pneumatic-bulk
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to sentinel-dg6-pneumatic-bulk
@@ -266,9 +270,11 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
-weight=6
+# unified tare for the same chassis across freight classes
+weight=7.4
 axle_load=5
-way_wear_factor=3052
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=5
 cost=1985814 # special road bodies 2026-12-07: R1 cost = 1588651 x 1.25 = 1985814
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to sentinel-dg6-pneumatic-bulk
@@ -324,9 +330,12 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
-weight=6
-axle_load=5
-way_wear_factor=3052
+# unified tare for the same chassis across freight classes
+weight=7.4
+# integer axle_load for the volume-limited body at 9.32 t gross
+axle_load=3
+# road-wear factor re-derived at 3 t on 3 axles
+way_wear_factor=593
 length=5
 cost=2001700 # special road bodies 2026-12-07: L2 cost = 1588651 x 1.26 = 2001700
 runningcost=15 # special road bodies 2026-12-07: L2 runningcost = 15 (M=1.15 wear ramp)
@@ -383,9 +392,11 @@ replenishment_seconds=1800 # replenishment: 1800 s steam-wagon coal and water; E
 calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=50
-weight=6
+# unified tare for the same chassis across freight classes
+weight=7.4
 axle_load=5
-way_wear_factor=3052
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=5
 cost=1985814 # special road bodies 2026-12-07: T1 cost = 1588651 x 1.25 = 1985814
 runningcost=13

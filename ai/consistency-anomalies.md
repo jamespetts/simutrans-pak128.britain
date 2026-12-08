@@ -7,7 +7,7 @@ verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c
 **Covers**: the working register for the first-order consistency rule in
 [consistency-equilibrium](consistency-equilibrium.md). It lists every currently open anomaly in
 `New/` with its exact scope, classification, live counts and next check, followed by the closed
-anomaly index (`A1`–`A81`) for traceability.
+anomaly index (`A1`–`A90`) for traceability.
 
 ## Terms
 
@@ -18,8 +18,15 @@ anomaly index (`A1`–`A81`) for traceability.
   that recovers implied annual kilometres from `fixed_cost`, the class fixed/running split and mean
   running cost `(runningcost + max_running_cost) / 2`, and tests agreement with the documented class
   duty in [vehicle-cost/mean-annual-distance](vehicle-cost/mean-annual-distance.md).
+- **Gate C appearance acceptance**: the final human visual review required by
+  [graphics/visual-asset-controls](graphics/visual-asset-controls.md) before newly authored 3D
+  models and rendered sprites are accepted for commit.
 - **GBP1900**: the pakset's real-money unit, pounds sterling deflated to the 1900 base (`100` in
   `New/config/prices.tab`); one `GBP1900` equals `2,018.617` raw capital or upgrade units.
+- **Mass-Based Payload Convention**: the payload-sizing rule defined in
+  [cost-balancing/issue179-freight-pass-2026-12-08](cost-balancing/issue179-freight-pass-2026-12-08.md)
+  that computes a vehicle's `payload` count as rated cargo mass divided by the good's
+  `weight_per_unit` in `New/goods/goods-128.dat`, rounded half up to whole units.
 - **Self-upgrade loop**: a `.dat` vehicle section whose `upgrade[n]` field names its own `name`.
 
 ## How to work an entry
@@ -29,26 +36,17 @@ only when the root cause is fixed and every connected validator passes, or when 
 proved local. When a fix reveals another anomaly, add it to the Open Anomalies table and work it
 through the same process.
 
-## Open anomalies (15 live entries)
+## Open anomalies (6 live entries)
 
-Six pre-existing entries remain open (`A9`, `A10`, `A13`, `A26`, `A27`, `A30`), plus nine research, policy and data-reconciliation entries (`A82`–`A90`) opened during the 2026-12-08 Issue #179 freight, tare-weight and player-comfort audit.
+Six external-research, asset-gap or engine-limit entries remain open (`A9`, `A10`, `A26`, `A27`, `A30`, `A89`).
 
-### Primary-research and sector-migration items (`A9`, `A10`, `A13`, `A82`–`A90`)
+### Research and asset-gap items (`A9`, `A10`, `A89`)
 
 | ID | Anomaly | Scope | Classification | Status |
 |---|---|---|---|---|
 | A9 | The `0.85` diesel-electric transmission efficiency in `fuel_per_kwh` is a component estimate (bounded `0.82`–`0.88`) awaiting British class-level dynamometer measurements | all diesel-electric vehicles | component estimate | open |
 | A10 | `BR-Class93` battery-to-wheel efficiency (`0.85`) and light-move factor (`0.60`) are estimates governing its 28 km battery range | `trains/br-cl93.dat`; future battery rail vehicles | local estimate | open |
-| A13 | Non-locomotive vehicle sectors remain to be checked against the retire-date policy in [objects/vehicle-fields](objects/vehicle-fields.md) (standard-gauge and London Underground locomotive role-continuity gaps are closed) | multiple units, carriages, road, water, air, tram and narrow-gauge sections | shared policy model, remaining sectors | open |
-| A82 | Ten modern bus families (`dennis-enviro200-*`, `dennis-enviro300`, `dennis-enviro400`, `dennis-enviro400-mmc`, `dennis-enviro400h-city`, `dennis-enviro350h`, `dennis-trident`, `dennis-dart-slf-*`, `mercedes-citaro`, `wright-streetcar`) and `bus/leyland-comet.dat` (`weight=8.9` = 1947 8.75-ton gross) store GVW in `weight` with exact unladen weights `UNAVAILABLE` | 11 vehicle families in `New/bus/` | GVW-in-tare awaiting primary unladen measurement | open |
-| A83 | `air/air256/boeing-747-200f.dat` carries 747-400F OEW (`164.0 t` vs Boeing 747-200F `156.37 t`) and `New/ai/fuel/air-values.csv` calibrates its `fuel_ref_weight=372` on `90 t` payload (vs Boeing `111.25 t`); `air/air192/boeing-727-200-advanced-cargo.dat` carries passenger OEW (`45.7 t` vs freighter `42.07 t`); `air-values.csv` retains superseded movement-mass `weight` rows for A320/ATR/727/BAe-146 freighters | `air/air256/boeing-747-200f.dat`, `air/air192/boeing-727-200-advanced-cargo.dat`, `New/ai/fuel/air-values.csv` | coupled OEW / `fuel_ref_weight` / `fuel_per_km` recalibration | open |
-| A84 | Five mail-only aircraft carry `# payload` comments contradicting `payload[1]` (`beechcraft-18.dat` 750 vs 1,250; `boeing-247.dat` 1,750 vs 1,600; `junkers-f13.dat` 500 vs 650; `lockheed-vega.dat` 600 vs 1,500; `air256/zeppelin-lz127-mail.dat` 15 t vs 12,000), and cargo-aircraft mail payloads split across two undocumented densities (~60 kg/m³ on 747/ATR vs ~110 kg/m³ on A320/727/BAe-146) | `New/air/` mail aircraft and cargo mail variants | internal comment contradiction and mail-density policy | open |
-| A85 | Watercraft car and small-hull outliers: `ClanLineSteamerCars` carries 5,000 cars (9,000 t) on a 5,000 t bulk ship while `HandysizeCars` carries 2,000 cars (3,600 t) on a 20,000 t bulk ship; `boats/box-boat.dat` carries 17 t cargo on a 1 t, length-3 hull; some `boats/holds/` mail modules carry `weight=1` instead of `0` | `boats/boats192/clan-line-steamer.dat`, `boats/boats192/handysize.dat`, `boats/box-boat.dat`, `boats/holds/` | watercraft capacity/tare policy and outlier | open |
-| A86 | Fictional maglev freight cars (`RMU_Flatcars.dat`, `RMU_Boxcars.dat`) carry `payload=128` for piece/cool goods (103.68 t on a 16 t flatcar, load/tare ratio 6.48 vs max 2.78 on conventional rail) with no stated design specification | `New/maglev/RMU_Flatcars.dat`, `New/maglev/RMU_Boxcars.dat` | fictional vehicle lacking design spec | open |
-| A87 | Cross-sector goods-unit and capacity conventions: conventional rail wagons and watercraft hold equal unit counts across Bulk/Piece/Cool whereas road vehicles and cargo aircraft convert by mass; `trains/milk-van.dat` declares `freight=meat` instead of `milk`; `goods-128.dat` `livestock` is `120 kg/head` (understating adult cattle ~500 kg); `Bucher` (`810 kg`) and `meat` (`410 kg`) unit masses force `payload=1` on sub-800 kg light vans | `New/goods/goods-128.dat`, `New/trains/`, `New/narrowgauge/`, `New/boats/` | cross-sector goods-unit design decision | open |
-| A88 | Pre-war Thornycroft rigids/artics (`thornycroft-bt`, `q-rigid`, `q-artic`, `qc`, `stag`, `amazon`), `maudslay-van`, `morris-fg` (`weight=2` vs 6 t bulk) and steam wagons (`sentinel-*`, `foden-compound`, `yorkshire-steam-wagon-wh`, `leyland-class-*`) lack primary published tare/payload specs and show implied-axle discrepancies in `way_wear_factor` | 18 pre-war and early-postwar lorry/steam-wagon files in `New/bus/` | awaiting primary archival specifications | open |
 | A89 | Overnight rail sleeper carriages are absent from `New/trains/` (domestic rail `R5` caps at 18 h day/express endurance), and ocean liners (`S4`) are capped at `6,553` minutes (4.55 days) by the engine's `uint16` tenths binary field ([engine-bugs](engine-bugs.md) section 9) | `New/trains/`, `New/boats/` (`S4`), engine `vehicle_desc.h` | asset gap and engine field-width ceiling | open |
-| A90 | `trains/lswr-30ft-full-brake-6-wheel-elliptical.dat` declares `Post` `payload=185` bundles against `245` bundles on its identical-diagram arc-roof twin `lswr-6-wheel-30ft-full-brake` | `trains/lswr-30ft-full-brake-6-wheel-elliptical.dat` | sibling mail-capacity discrepancy | open |
 
 ### Integer-field resolution and validator-coverage limits (`A26`, `A27`, `A30`)
 
@@ -56,7 +54,7 @@ Six pre-existing entries remain open (`A9`, `A10`, `A13`, `A26`, `A27`, `A30`), 
 |---|---|---|---|---|
 | A26 | Rail freight wagons carry the 65/35 split at 40,000 km where integer resolution permits, leaving 23 early/light wagons truncated to `runningcost=0` (`<0.5` raw/km) and 70 at `runningcost` 1–4 below the 5-unit duty-identity threshold (`4` wagons duty-checked, passing `0.96`–`1.05`) | 97 wagon sections in `New/trains/` and `New/narrowgauge/` | integer-field resolution limit | open |
 | A27 | Rail carriages carry the 70/30 split across all 896 real carriages (`183` duty-checked, passing `0.92`–`1.04`), leaving 713 carriages at `runningcost` 1–4 below the 5-unit duty-identity threshold | 896 carriage sections in `New/trains/` and `New/narrowgauge/` | integer-field resolution limit | open |
-| A30 | Duty-identity validator covers 1,359 of 3,669 live sections (0 failures, 0 ambiguous); the remaining 2,310 sections fall outside a single-split check due to duty-dependent band splits or zero-fixed design (1,078 sections: 703 road, 230 air, 123 powered water, 22 maglev), all-fixed design (410 sections: 249 unpowered-other including holds and tenders, 93 all-fixed water, 36 tram horses and zero-cost LRV sections, 23 early/light wagons truncated to `runningcost=0`, 9 rail horses) and integer rounding at `runningcost` 1–4 (822 sections: 713 carriages, 70 wagons, 33 multiple units, 6 trams) | 2,310 live vehicle sections across `New/` | validator coverage boundaries | open |
+| A30 | Duty-identity validator covers 1,359 of 3,682 live sections (0 failures, 0 ambiguous); the remaining 2,323 sections fall outside a single-split check due to duty-dependent band splits or zero-fixed design (1,091 sections: 716 road, 230 air, 123 powered water, 22 maglev), all-fixed design (410 sections: 249 unpowered-other including holds and tenders, 93 all-fixed water, 36 tram horses and zero-cost LRV sections, 23 early/light wagons truncated to `runningcost=0`, 9 rail horses) and integer rounding at `runningcost` 1–4 (822 sections: 713 carriages, 70 wagons, 33 multiple units, 6 trams) | 2,323 live vehicle sections across `New/` | validator coverage boundaries | open |
 
 ---
 
@@ -67,17 +65,9 @@ Six pre-existing entries remain open (`A9`, `A10`, `A13`, `A26`, `A27`, `A30`), 
 - **`A9`**: the `0.85` diesel-electric transmission efficiency in `fuel_per_kwh` is stated as an AC-AC component estimate (`0.849`, bounded `0.82`–`0.88`) in [fuel/pass-2026-12-04](fuel/pass-2026-12-04.md). The Jet Propulsion Laboratory locomotive study (JPL Publication 8M01, 1981) measures 88%–90% peak transmission efficiency on US alternator-rectifier DC-motor locomotives; British class-level dynamometer measurements sit in the unread British Transport Commission Performance and Efficiency Test Bulletins recorded in [cost-balancing/negative-findings](cost-balancing/negative-findings.md).
 - **`A10`**: `BR-Class93` battery-to-wheel efficiency (`0.85`) and light-move factor (`0.60`) govern its 28 km battery range in `New/trains/br-cl93.dat`. No public Stadler or Rail Operations Group battery trial consumption or efficiency measurement exists yet; the route is recorded in [cost-balancing/negative-findings](cost-balancing/negative-findings.md).
 
-### A13 — Fleet-wide `retire_year` role-continuity pass
-
-The retire-date policy in [objects/vehicle-fields](objects/vehicle-fields.md) (`[USER-DIRECTION:2026-12-02]`, clarified `[USER-DIRECTION:2026-12-08]`) sets each vehicle's retire date to its out-of-production date unless that would leave a multi-year gap with no purchasable vehicle of that type, in which case retirement extends by a random 1–4 months past the replacement class's introduction. Shunting is abstracted in the game, so trip-freight classes such as `BR-Class09` do not create a shunting gap, and a donor retiring before a later conversion introduces is not a gap.
-
-Standard-gauge rail and London Underground locomotives are complete (`BR-Class47` -> `2000-05`, `BR-Class58` -> `1989-11`, `BR-Class67` -> `2014-11`, `BR-Class70` -> `2026-10`, `BR-Class73` -> `2014-05`, `BR-Class90` -> `2014-04`, `SR-CC` -> `1958-11`, `Metropolitan-B-Class` -> `1891-07`), with zero multi-year type gaps remaining in standard-gauge, London Underground or narrow-gauge locomotives.
-
-**Next check**: audit multi-year type gaps in non-locomotive sectors (multiple units, carriages, road, water, air, trams and narrow-gauge stock) using the same policy rule.
-
 ### A26, A27 and A30 — Integer `runningcost` resolution and validator coverage
 
-Live [cost-balancing/validate_traction_maintenance.py](cost-balancing/validate_traction_maintenance.py) coverage across all 3,669 live sections (`duty_failures=0`, `structural_and_series_failures=0`, `ambiguous=0`):
+Live [cost-balancing/validate_traction_maintenance.py](cost-balancing/validate_traction_maintenance.py) coverage across all 3,682 live sections (`duty_failures=0`, `structural_and_series_failures=0`, `ambiguous=0`):
 
 | Class group | Total | Duty-checked | All-fixed | Rounding (`rc` 1–4) | Band / no single split |
 |---|---:|---:|---:|---:|---:|
@@ -88,18 +78,18 @@ Live [cost-balancing/validate_traction_maintenance.py](cost-balancing/validate_t
 | `carriage` | 896 | 183 | 0 | 713 (`A27`) | 0 |
 | `tram` | 95 | 53 | 36 (horses + 30 zero-cost LRV) | 6 | 0 |
 | `wagon` | 97 | 4 | 23 (`A26`) | 70 (`A26`) | 0 |
-| `road` | 703 | 0 | 0 | 0 | 703 (band split; audited in `A47`–`A49`) |
+| `road` | 716 | 0 | 0 | 0 | 716 (band split; audited in `A47`–`A49`) |
 | `water` | 216 | 0 | 93 (sail/unpowered/horses) | 0 | 123 (60/40 band; `A28`, `A53`) |
 | `air` | 230 | 0 | 0 | 0 | 230 (DMC calendar/km band; `A28`, `A54`) |
 | `maglev` | 22 | 0 | 0 | 0 | 22 (`fixed_cost=0`; `A50`) |
 | `unpowered-other` | 249 | 0 | 249 (tenders/Garratt/holds) | 0 | 0 |
-| **Total** | **3,669** | **1,359** | **410** | **822** | **1,078** |
+| **Total** | **3,682** | **1,359** | **410** | **822** | **1,091** |
 
 Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carriages (`A27`) and freight wagons (`A26`) cannot represent a precise fixed/running ratio below `runningcost=5` without changing engine field resolution; they still recover their full annual maintenance envelope through `fixed_cost`.
 
 ---
 
-## Closed anomalies register (`A1`–`A81`)
+## Closed anomalies register (`A1`–`A90`)
 
 | ID | Summary | Closed | Resolution record |
 |---|---|---|---|
@@ -113,6 +103,7 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | A8 | `0.85` diesel duty factor vs measured ratio | 2026-12-03 | Re-expressed as transmission efficiency in `fuel_per_kwh` (estimate tracked in `A9`) |
 | A11 | Compressed formations on `BR-373` and `BR-374` | 2026-12-08 | Closed under `[USER-DIRECTION:2026-12-08]`: intentional under the work-based `fuel_per_kwh` charge law and repeatable intermediate cars; underlying coupling and cost/drag defects split to `A62` and `A63` |
 | A12 | 60 trams carried duty `1.00`, doubling total fuel charge | 2026-12-03 | Migrated to work-based `fuel_per_kwh` in [fuel/pass-2026-12-03](fuel/pass-2026-12-03.md) |
+| A13 | Retire-date role-continuity gaps across locomotive and non-locomotive vehicle sectors | 2026-12-08 | Locomotive gaps closed first, followed by non-locomotive retire-date continuity fixes across `trains/br-mk4-*.dat` (`2019-10`), `bus/thornycroft-amazon.dat` (`1955-05`), `air/douglas-dc-6-*.dat` (`1961-02`), `trains/br-506.dat` (`1980-04`), and removal of terminal retire dates on `trains/tyne-wear-cl994.dat` and `bus/dennis-dominator-trolley.dat` (`0` multi-year role gaps remaining across all live sectors) |
 | A14 | `BR-Class66` and `BR-Class74` duty-identity mismatch | 2026-12-05 | [cost-balancing/traction-cost-correction-targets.csv](cost-balancing/traction-cost-correction-targets.csv) and [cost-balancing/traction-cost-proposals.csv](cost-balancing/traction-cost-proposals.csv) |
 | A15 | `BR-Class69`, `BR-Class93`, `BR-Class99` wear ramp centred above target | 2026-12-05 | [cost-balancing/traction-cost-correction-targets.csv](cost-balancing/traction-cost-correction-targets.csv) |
 | A16 | [conversion-chains](conversion-chains.md) vehicle purchase/fixed factors off by 8x | 2026-12-05 | Corrected to `0.00049539` and `0.00099078` with `x 0.125` object scale |
@@ -178,3 +169,11 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | A79 | Road light vans out-carried 7.5 t rigids; 10 cargo aircraft plus DC-6A carried 4–8× structural payload in piece/cool crates; 2 LSWR fruit vans, `CarferryAddCool1`, `skiff-wherry`, `tub-boat` and `ClydePufferBulk` carried inconsistent capacities or split tares | 2026-12-08 | Mass-based payloads, diagram/pair fixes and `ClydePufferBulk` tare alignment applied in [cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv](cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv); `<= 0.55 x fuel_ref_weight` cargo-aircraft Gate 2 invariant added to `validate_field_semantics.py` |
 | A80 | Five modern buses (`VolvoB7TL`, `MercedesCitaroG`, `caetano-levante-3-axle`, `volvo-b10m-coach`, `volvo-b12m-coach`) carried GVW in `weight` | 2026-12-08 | Replaced with measured primary unladen weights in [cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv](cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv); remaining 10 unmeasured modern bus families and `leyland-comet.dat` tracked in `A82` |
 | A81 | Inter-city stagecoaches and mail coaches lacked explicit journey limits and all 2,130 live passenger vehicles relied on legacy `comfort[i]` + `3x` fallback; 3 comfort-point data bugs (`BR-196Rear-first`, `gwr-collett-autotrailer-rear`, `met-mv-stock-rear`) and 5 LSWR 48 ft suburban duplicate `payload[1]=0` key typos | 2026-12-08 | Explicit `maximum_comfortable_journey_minutes` / `maximum_tolerable_journey_minutes` applied across all 2,130 live passenger vehicles (2,469 classes) plus the 3 comfort-point fixes in [comfort/player-comfort-targets-2026-12-08.csv](comfort/player-comfort-targets-2026-12-08.csv) ([comfort/player-vehicles](comfort/player-vehicles.md)); LSWR duplicate key typos fixed in `trains/lswr-48ft-sub.dat` and `trains/lswr-48ft-arc-sub.dat`; Gate 2 comfort bounds and monotonicity invariants added to `validate_field_semantics.py` |
+| A82 | Ten modern bus families and `bus/leyland-comet.dat` stored GVW in `weight` | 2026-12-08 | Measured unladen weights and `[USER-DIRECTION:2026-12-08]` class estimates applied across all 11 families in [cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv); articulated axle splits aligned in `bus/mercedes-citaro-g.dat` and `bus/wright-streetcar.dat` |
+| A83 | Boeing 747-200F and 727-200F freighter OEW and coupled fuel/drag mismatches; 220 superseded movement-mass `weight` rows in `New/ai/fuel/air-values.csv`; aircraft-family power and comfort inconsistencies | 2026-12-08 | Published Boeing 747-200F (`156.4 t`) and 727-200F (`42.1 t`) OEWs, Junkers W 34 (`1.7 t`) and Lockheed Vega (`1.2 t`) OEWs, sibling power typos (`Fokker-F27-500-high-density`, `airbus-a319-high-density`, `boeing-727-200-advanced-mail`) and coupled `fuel_ref_weight`/`fuel_per_km`/`air_resistance` recalibrations applied in [cost-balancing/anomaly-remediation-pass2-air-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass2-air-targets-2026-12-08.csv); 220 withdrawn movement-mass `weight` rows cleared in [fuel/air-values.csv](fuel/air-values.csv), updated rows synced in [fuel/air-altitude-ground.csv](fuel/air-altitude-ground.csv), 9 non-passenger `comfort` keys removed and Zeppelin `weight=5.0` comments clarified |
+| A84 | Mail-only aircraft useful-load violations and `# payload` comment contradictions; split cargo-aircraft bulk-mail densities | 2026-12-08 | Uniform `112.13 kg/m³` (`7.0 lb/ft³`) integrator packing density capped at structural payload applied across all 11 dedicated freighter `Post` variants and useful-load/fuel-margin corrections applied across 19 mail-only aircraft with coupled `fuel_ref_weight`/`fuel_per_km`/`air_resistance` updates in [cost-balancing/anomaly-remediation-pass2-air-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass2-air-targets-2026-12-08.csv) |
+| A85 | `ClanLineSteamerCars` capacity outlier, `boats/box-boat.dat` tare/hull outlier and `weight=1` coastal mail holds | 2026-12-08 | `ClanLineSteamerCars` set to volume-limited `500` cars, `boats/box-boat.dat` remodelled as the 1761 20 t Bridgewater container box barge (`weight=7`, `length=8`, `intro_year=1761`, `retire_year=1950`, paired with `ways/canal_narrowboat.dat` `intro_year=1761`), and all 9 coastal-steamer mail holds set to `weight=0` in [cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv) |
+| A86 | Fictional maglev freight cars (`RMU_Flatcars.dat`, `RMU_Boxcars.dat`) carried `payload=128` (`103.68 t` on a `16 t` car) | 2026-12-08 | Set to lightweight high-speed maglev cargo limits (`20 t` on `RMU_Flatcars.dat`: `25` piece / `49` cool; `25 t` on `RMU_Boxcars.dat`: `31` piece / `61` cool) under `[USER-DIRECTION:2026-12-08]` in [cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv) |
+| A87 | Cross-sector goods-unit and capacity conventions between road/air (mass-based) and rail/water (equal-count), plus `trains/milk-van.dat` `freight=meat` | 2026-12-08 | Conventional rail wagons (`New/trains/`, `New/narrowgauge/`) and watercraft (`New/boats/`, `New/boats/holds/`) migrated to the Mass-Based Payload Convention (`810 kg` piece, `410 kg` cool, `858 kg` fluid, `1,000 kg` bulk/long; preserving volume-limited `livestock`/`Autos` and floor-area-limited Victorian milk/fruit vans) with 14 coupled `water_resistance` updates in [cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv) and [fuel/water-resistance.csv](fuel/water-resistance.csv); `trains/milk-van.dat` switched to `freight=milk`; `build_sg_wagons_targets_2026-12-08.py` synced; `New/goods/goods-128.dat` unit masses retained for savegame compatibility |
+| A88 | Pre-war and early-postwar lorries and steam wagons lacked primary published tare/payload specs and showed implied-axle `way_wear_factor` discrepancies; `thornycroft-bt.dat` and `morris-fg.dat` mixed launch and later variants | 2026-12-08 | Primary Commercial Motor Archive specifications, unified DG4/DG6 tares and road-wear corrections applied across 25 `New/bus/*.dat` files in [cost-balancing/anomaly-remediation-pass3-a88-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass3-a88-targets-2026-12-08.csv) (fixing `bus/thornycroft-bt.dat` to the 1913 24 hp B.T. retiring `1920-01` and `bus/morris-fg.dat` to the 1960 3-ton FG K60); second historical variants built in Blender 4.5, rendered in Blender 2.79 and integrated as `bus/morris-fg-k100.dat` (1963 5-ton K100, 104 sprites) and `bus/thornycroft-bt-1919.dat` (1919 30 hp B.T., 120 sprites) with Gate C appearance acceptance `[USER-DIRECTION:2026-12-08]` |
+| A90 | `trains/lswr-30ft-full-brake-6-wheel-elliptical.dat` declared `Post` `payload=185` against `245` on its identical-diagram arc-roof twin | 2026-12-08 | Aligned to `payload=245` (matching LSWR Drawing 688 / `lswr-6-wheel-30ft-full-brake`) in [cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv](cost-balancing/anomaly-remediation-pass1-targets-2026-12-08.csv) |

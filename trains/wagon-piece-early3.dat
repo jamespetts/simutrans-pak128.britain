@@ -10,14 +10,17 @@ retire_year=1855
 retire_month=9
 waytype=track
 freight=Bucher
-payload=5
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 5 t rated chassis
+payload=6
 length=2
 brake_force=0
 rolling_resistance=19
 
 weight=2
-axle_load=2
-way_wear_factor=7750
+# re-derived axle_load from the migrated cargo mass
+axle_load=4
+# re-derived way_wear_factor from the migrated cargo mass
+way_wear_factor=8800
 cost=58540 # 29 GBP1900 x 2018.617 = 58540 raw
 runningcost=0 # target 0.4080 raw, wear multiple 1.16, runningcost 0 and max_running_cost 0; implied duty 0 km/yr; all fixed: running charge below half a raw unit
 fixed_cost=204 # H = 0.80 x A = 2.4286 GBP1900/year; 0.65 x H / 0.01188936 = 204 raw; all fixed: running charge below half a raw unit

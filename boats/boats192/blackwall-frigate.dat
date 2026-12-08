@@ -1,6 +1,7 @@
 obj=vehicle
 name=BlackwallFrigateHull
-fuel_ref_weight=1199 # whole-vessel laden displacement (300 t hull + 899 t holds); Option-A vessel-grouped water drag reference
+# whole-vessel laden displacement: BlackwallFrigateAddPax 100 x 70 kg = 7.00 t; BlackwallFrigateAddBulk 275 x 1000 kg = 275.00 t; BlackwallFrigateAddMail 1000 x 1 kg = 1.00 t; BlackwallFrigateAddPiece 340 x 810 kg = 275.40 t; BlackwallFrigateAddCool 671 x 410 kg = 275.11 t; BlackwallFrigateAddLong 275 x 1000 kg = 275.00 t; BlackwallFrigateAddLivestock 275 x 120 kg = 33.00 t; BlackwallFrigateAddPax-second-class 20 x 70 kg = 1.40 t; BlackwallFrigateAddPax-first-class 16 x 70 kg = 1.12 t
+fuel_ref_weight=1444
 water_resistance=1 # three-term hull model at laden 1199 t and 16 km/h: below 0.002*m*g linear residual -> 1
 copyright=James
 waytype=water

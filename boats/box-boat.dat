@@ -4,10 +4,13 @@ water_resistance=1
 copyright=Jamespetts
 waytype=water
 freight=Kohle
-payload=17
+# [USER-DIRECTION:2026-12-08] 20,000 kg / 1,000 kg per bulk unit
+payload=20
 speed=7
-weight=1
-length=3
+# [USER-DIRECTION:2026-12-08] box barge tare scaled from the measured 1801 boat
+weight=7
+# Bridgewater 20.5 m container box barge (sprite width 42 px matches narrowboat length=8)
+length=8
 cost=444096 # canal hull class 220 GBP1900
 runningcost=0 # fixed=673, running=0/0 raw
 fixed_cost=673 # fixed=673, running=0/0 raw
@@ -19,10 +22,12 @@ starting_availability=94 # availability: 94/93 within-cycle pair; defect-ramp on
 minimum_availability=93 # availability: 94/93 within-cycle pair; defect-ramp on the Dumb barge, canal budget (H 300; D_c 15; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # fixed=673, running=0/0 raw
 overhaul_month_tenths=4 # class unpowered canal craft, ref 10000 km,  yr, mdo 657, 22205/66614 raw events
-intro_year=1750
-intro_month=1
-retire_year=1761	
-retire_month=3
+# Bridgewater Canal opened 17 July 1761 (Bridgewater 250, Univ. of Salford 2012)
+intro_year=1761
+intro_month=7
+# Bridgewater container box barges served into the 1950s (Bridgewater 250 ch. 4)
+retire_year=1950
+retire_month=1
 
 # 20-30 minutes
 min_loading_time=1200
@@ -105,10 +110,13 @@ water_resistance=1
 copyright=Jamespetts
 waytype=water
 freight=Bretter
-payload=17
+# [USER-DIRECTION:2026-12-08] 20,000 kg / 1,000 kg per long unit
+payload=20
 speed=7
-weight=1
-length=3
+# [USER-DIRECTION:2026-12-08] box barge tare scaled from the measured 1801 boat
+weight=7
+# Bridgewater 20.5 m container box barge (sprite width 42 px matches narrowboat length=8)
+length=8
 cost=444096 # canal hull class 220 GBP1900
 runningcost=0 # fixed=673, running=0/0 raw
 fixed_cost=673 # fixed=673, running=0/0 raw
@@ -120,10 +128,12 @@ starting_availability=94 # availability: 94/93 within-cycle pair; defect-ramp on
 minimum_availability=93 # availability: 94/93 within-cycle pair; defect-ramp on the Dumb barge, canal budget (H 300; D_c 15; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # fixed=673, running=0/0 raw
 overhaul_month_tenths=4 # class unpowered canal craft, ref 10000 km,  yr, mdo 657, 22205/66614 raw events
-intro_year=1750
-intro_month=1
-retire_year=1761	
-retire_month=3
+# Bridgewater Canal opened 17 July 1761 (Bridgewater 250, Univ. of Salford 2012)
+intro_year=1761
+intro_month=7
+# Bridgewater container box barges served into the 1950s (Bridgewater 250 ch. 4)
+retire_year=1950
+retire_month=1
 
 # 20-30 minutes
 min_loading_time=1200
@@ -176,10 +186,13 @@ water_resistance=1
 copyright=Jamespetts
 waytype=water
 freight=vegetables
-payload=17
+# [USER-DIRECTION:2026-12-08] 20,000 kg / 810 kg per transport unit = 24.69
+payload=25
 speed=7
-weight=1
-length=3
+# [USER-DIRECTION:2026-12-08] box barge tare scaled from the measured 1801 boat
+weight=7
+# Bridgewater 20.5 m container box barge (sprite width 42 px matches narrowboat length=8)
+length=8
 cost=444096 # canal hull class 220 GBP1900
 runningcost=0 # fixed=673, running=0/0 raw
 fixed_cost=673 # fixed=673, running=0/0 raw
@@ -191,10 +204,12 @@ starting_availability=94 # availability: 94/93 within-cycle pair; defect-ramp on
 minimum_availability=93 # availability: 94/93 within-cycle pair; defect-ramp on the Dumb barge, canal budget (H 300; D_c 15; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # fixed=673, running=0/0 raw
 overhaul_month_tenths=4 # class unpowered canal craft, ref 10000 km,  yr, mdo 657, 22205/66614 raw events
-intro_year=1750
-intro_month=1
-retire_year=1761	
-retire_month=3
+# Bridgewater Canal opened 17 July 1761 (Bridgewater 250, Univ. of Salford 2012)
+intro_year=1761
+intro_month=7
+# Bridgewater container box barges served into the 1950s (Bridgewater 250 ch. 4)
+retire_year=1950
+retire_month=1
 
 # 20-30 minutes
 min_loading_time=1200
@@ -232,14 +247,18 @@ FreightImage[NE]=./images/box-boat-loaded.1.3
 -----------------------------------------
 obj=vehicle
 name=BoxBoatCool
-water_resistance=244 # re-derived at actual laden mass 8.0 t (was 18.0 t payload-as-tonnes bug)
+# BoxBoatCool converges to the 1 hundredth coefficient of its three siblings
+water_resistance=1
 copyright=Jamespetts
 waytype=water
 freight=fish
-payload=17
+# [USER-DIRECTION:2026-12-08] 20,000 kg / 410 kg per transport unit = 48.78
+payload=49
 speed=7
-weight=1
-length=3
+# [USER-DIRECTION:2026-12-08] box barge tare scaled from the measured 1801 boat
+weight=7
+# Bridgewater 20.5 m container box barge (sprite width 42 px matches narrowboat length=8)
+length=8
 cost=444096 # canal hull class 220 GBP1900
 runningcost=0 # fixed=673, running=0/0 raw
 fixed_cost=673 # fixed=673, running=0/0 raw
@@ -251,10 +270,12 @@ starting_availability=94 # availability: 94/93 within-cycle pair; defect-ramp on
 minimum_availability=93 # availability: 94/93 within-cycle pair; defect-ramp on the Dumb barge, canal budget (H 300; D_c 15; D_w 6); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # fixed=673, running=0/0 raw
 overhaul_month_tenths=4 # class unpowered canal craft, ref 10000 km,  yr, mdo 657, 22205/66614 raw events
-intro_year=1750
-intro_month=1
-retire_year=1761	
-retire_month=3
+# Bridgewater Canal opened 17 July 1761 (Bridgewater 250, Univ. of Salford 2012)
+intro_year=1761
+intro_month=7
+# Bridgewater container box barges served into the 1950s (Bridgewater 250 ch. 4)
+retire_year=1950
+retire_month=1
 
 # 20-30 minutes
 min_loading_time=1200

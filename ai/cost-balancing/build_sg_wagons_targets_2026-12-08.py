@@ -242,11 +242,13 @@ def true_tons_of(d: dict) -> float:
         if name not in OEL_TRUE_TONS:
             raise SystemExit('unregistered tank wagon: ' + name)
         return OEL_TRUE_TONS[name]
-    if freight in ('bucher', 'meat', 'livestock'):
+    if freight == 'bucher':
+        return payload * 0.81
+    if freight == 'meat':
+        return payload * 0.41
+    if freight == 'livestock':
         if payload <= 6:
             return max(2.0, payload * 0.70)
-        if payload >= 50:
-            return 45.0
         return payload * 0.85
     raise SystemExit('unregistered freight code %s on %s' % (freight, name))
 

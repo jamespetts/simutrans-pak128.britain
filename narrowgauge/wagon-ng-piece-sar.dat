@@ -7,13 +7,15 @@ intro_year=1966
 intro_month=3
 waytype=narrowgauge_track
 freight=Bucher
-payload=10
+# [USER-DIRECTION:2026-12-08] mass-based payload on the 7 t rated chassis
+payload=9
 length=5
 rolling_resistance=13
 
 weight=5
 axle_load=3
-way_wear_factor=16750
+# re-derived way_wear_factor from the migrated cargo mass
+way_wear_factor=15700
 cost=226085 # 112 GBP1900 x 2018.617 = 226085 raw
 runningcost=1 # target 0.9610 raw; flat below five raw units; 1 raw
 fixed_cost=313 # 0.65 x 5.7200 / 0.01188936 = 313 raw

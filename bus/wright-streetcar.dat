@@ -24,7 +24,8 @@ replenishment_seconds=180 # replenishment: 180 s bus fuel; DERIVED
 calibration_speed=0 # calibration_speed retired
 tractive_effort=48
 gear=88 # gear 2026-12-08: 88 (road gearbox; 0.88 x 0.74 = 0.6512 Atlantean road-test calibration)
-weight=13
+# [USER-DIRECTION:2026-12-08] complete unladen weight for WrightStreetcar(Front)
+weight=9.0
 axles=2
 length=6
 cost=3732775 # eff_seats=65, intro=2006, cost=1849.174 GBP1900, 3732775 raw
@@ -84,8 +85,10 @@ payload=17
 overcrowded_capacity=34
 speed=84
 power=0
-weight=14
-axles=2
+# [USER-DIRECTION:2026-12-08] complete unladen weight for WrightStreetcar(Rear)
+weight=7.5
+# 3-axle articulated bus: 2 axles on front section, 1 on rear section
+axles=1
 length=5
 cost=0
 runningcost=0

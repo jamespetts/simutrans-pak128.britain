@@ -17,7 +17,8 @@ tractive_effort=240
 freight=Post
 #payload 17.8t
 payload[0]=0
-payload[1]=17800
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=17716
 weight=42.6 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=787514856 # airbus-a320: unified capital 787514856 raw

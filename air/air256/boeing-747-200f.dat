@@ -1,23 +1,28 @@
 obj=vehicle
 name=boeing-747-200f-mail
-air_resistance=294
+# published freighter OEW and mail payload coupled to fuel and drag
+air_resistance=314
 ground_fuel_km=36.3
 cruise_altitude_meters=10668
 aux_fuel_per_hour=410606
-fuel_ref_weight=324 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and mail payload coupled to fuel and drag
+fuel_ref_weight=345
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=160200
-fuel_per_km=20289 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and mail payload coupled to fuel and drag
+fuel_per_km=21620
 calibration_speed=907
 tractive_effort=890
 freight=Post
 #payload=41.5t
 payload[0]=0
-payload[1]=41500
-weight=164.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=79006
+# published 747-200F operating empty weight, replacing the 747-400F value
+weight=156.4
 #length=8
 cost=2704946780 # boeing-747-200f: unified capital 2704946780 raw
 runningcost=222 # target_rc 262.54; start of the wear ramp M=1.36
@@ -65,23 +70,27 @@ EmptyImage[NE]=../images/747_200F_SeaboardWorld.0.3,-62,-92
 ---
 obj=vehicle
 name=boeing-747-200f-piece
-air_resistance=338
+# published freighter OEW and structural payload coupled to fuel and drag
+air_resistance=356
 ground_fuel_km=36.3
 cruise_altitude_meters=10668
 aux_fuel_per_hour=410606
-fuel_ref_weight=372 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_ref_weight=392
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=160200
-fuel_per_km=23295 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_per_km=24565
 calibration_speed=907
 tractive_effort=890
 freight=Bucher
 #payload=41.5t
 payload=137 # Boeing 747-200F 111.25 t structural payload; 137 crates
-weight=164.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+# published 747-200F operating empty weight, replacing the 747-400F value
+weight=156.4
 #length=8
 cost=2704946780 # boeing-747-200f: unified capital 2704946780 raw
 runningcost=222 # target_rc 262.54; start of the wear ramp M=1.36
@@ -129,23 +138,27 @@ EmptyImage[NE]=../images/747_200F_SeaboardWorld.0.3,-62,-92
 ---
 obj=vehicle
 name=boeing-747-200f-cool
-air_resistance=338
+# published freighter OEW and structural payload coupled to fuel and drag
+air_resistance=356
 ground_fuel_km=36.3
 cruise_altitude_meters=10668
 aux_fuel_per_hour=410606
-fuel_ref_weight=372 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_ref_weight=392
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=907
 power=160200
-fuel_per_km=23295 # see New/ai/fuel/air-reaudit.md
+# published freighter OEW and structural payload coupled to fuel and drag
+fuel_per_km=24565
 calibration_speed=907
 tractive_effort=890
 freight=fish
 #payload=41.5t
 payload=271 # Boeing 747-200F 111.25 t structural payload; 271 crates
-weight=164.0 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
+# published 747-200F operating empty weight, replacing the 747-400F value
+weight=156.4
 #length=8
 cost=2704946780 # boeing-747-200f: unified capital 2704946780 raw
 runningcost=222 # target_rc 262.54; start of the wear ramp M=1.36

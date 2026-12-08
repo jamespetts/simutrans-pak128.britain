@@ -1,23 +1,27 @@
 obj=vehicle
 name=boeing-707-320c
-air_resistance=96
+# drag coefficient restated at the new reference mass
+air_resistance=102
 ground_fuel_km=35.4
 cruise_altitude_meters=12802
 aux_fuel_per_hour=211802
-fuel_ref_weight=101 # see New/ai/fuel/air-reaudit.md
+# reference mass restated after the measured or published load change
+fuel_ref_weight=107
 copyright=Milko
 waytype=air
 engine_type=turbine
 speed=885
 power=57600
-fuel_per_km=8533 # see New/ai/fuel/air-reaudit.md
+# cruise burn rescaled to the new reference mass
+fuel_per_km=9040
 calibration_speed=885
 tractive_effort=320
 #gear=1
 freight=Post
 #payload 17,8t
 payload[0]=0
-payload[1]=17800
+# [USER-DIRECTION:2026-12-08] bulk-mail load from published hold volume at 112.13 kg/m^3, capped at the published structural payload
+payload[1]=23827
 weight=64.7 # weight: published OEW; fuel_ref_weight stays the separate fuel reference
 #length=8
 cost=847819140 # boeing-707-320c: unified capital 847819140 raw

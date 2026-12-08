@@ -25,7 +25,8 @@ tractive_effort=5
 speed=65
 weight=6.8
 axle_load=5
-way_wear_factor=4338
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=4
 cost=1588651
 runningcost=13
@@ -133,7 +134,8 @@ tractive_effort=5
 speed=65
 weight=6.8
 axle_load=5
-way_wear_factor=4338
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=4
 cost=1588651
 runningcost=13
@@ -211,7 +213,8 @@ tractive_effort=5
 speed=65
 weight=6.8
 axle_load=5
-way_wear_factor=4338
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=4
 cost=1588651 # A47 road asset-family unification 2026-12-07: aligned to sentinel-s6-bulk
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to sentinel-s6-bulk
@@ -269,7 +272,8 @@ tractive_effort=5
 speed=65
 weight=6.8
 axle_load=5
-way_wear_factor=4338
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=4
 cost=1985814 # special road bodies 2026-12-07: R1 cost = 1588651 x 1.25 = 1985814
 runningcost=13 # A47 road asset-family unification 2026-12-07: aligned to sentinel-s6-bulk
@@ -325,8 +329,10 @@ calibration_speed=0 # calibration_speed retired
 tractive_effort=5
 speed=65
 weight=6.8
-axle_load=5
-way_wear_factor=4338
+# integer axle_load for the volume-limited body: the livestock section is 8.72 t gross on three axles
+axle_load=3
+# road-wear factor re-derived at 3 t on 3 axles
+way_wear_factor=593
 length=4
 cost=2001700 # special road bodies 2026-12-07: L2 cost = 1588651 x 1.26 = 2001700
 runningcost=15 # special road bodies 2026-12-07: L2 runningcost = 15 (M=1.15 wear ramp)
@@ -386,7 +392,8 @@ tractive_effort=5
 speed=65
 weight=6.8
 axle_load=5
-way_wear_factor=4338
+# road-wear factor re-derived on 3 axles at 5 t
+way_wear_factor=4578
 length=4
 cost=1985814 # special road bodies 2026-12-07: T1 cost = 1588651 x 1.25 = 1985814
 runningcost=13

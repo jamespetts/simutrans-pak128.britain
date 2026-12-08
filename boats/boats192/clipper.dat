@@ -1,7 +1,9 @@
 obj=vehicle
 name=ClipperHull
-fuel_ref_weight=792 # whole-vessel laden displacement (300 t hull + 492 t holds); Option-A vessel-grouped water drag reference
-water_resistance=21711 # three-term hull model at laden 792 t and 20 km/h -> 21711 hundredths
+# whole-vessel laden displacement: ClipperAddPax 70 x 70 kg = 4.90 t; ClipperAddBulk 150 x 1000 kg = 150.00 t; ClipperAddMail 700 x 1 kg = 0.70 t; ClipperAddPiece 185 x 810 kg = 149.85 t; ClipperAddCool 366 x 410 kg = 150.06 t; ClipperAddLong 150 x 1000 kg = 150.00 t; ClipperAddLivestock 150 x 120 kg = 18.00 t; ClipperAddPax-second-class 14 x 70 kg = 0.98 t; ClipperAddPax-first-class 10 x 70 kg = 0.70 t
+fuel_ref_weight=925
+# three-term hull model at the migrated whole-vessel displacement
+water_resistance=19700
 copyright=James
 waytype=water
 engine_type=sail

@@ -37,8 +37,9 @@ max_running_cost=14 # GCW 20 t, cap_eq 13.7931 t, H 35.7454 GBP1900/yr, mean_rc 
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 driver[5]=1
 
@@ -73,7 +74,8 @@ payload=14
 speed=50
 weight=4
 axle_load=6
-way_wear_factor=6328
+# road-wear factor re-derived on 3 axles at 6 t
+way_wear_factor=9492
 length=5
 cost=524840 # 1933 14 t semi-trailer: 482 x 0.35/0.65 = 260 GBP1900.
 runningcost=8 # split_rc(8.8787, 1.19) = 8/10 raw/km
@@ -88,8 +90,9 @@ max_running_cost=10 # split_rc(8.8787, 1.19) = 8/10 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
@@ -168,7 +171,8 @@ payload=14
 speed=50
 weight=4
 axle_load=6
-way_wear_factor=6328
+# road-wear factor re-derived on 3 axles at 6 t
+way_wear_factor=9492
 length=5
 cost=524840 # 1933 14 t semi-trailer: 482 x 0.35/0.65 = 260 GBP1900.
 runningcost=8 # split_rc(8.8787, 1.19) = 8/10 raw/km
@@ -183,8 +187,9 @@ max_running_cost=10 # split_rc(8.8787, 1.19) = 8/10 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
@@ -235,7 +240,8 @@ payload=17 # 14 t bulk payload declared in thornycroft-amazon.dat; 17 units
 speed=50
 weight=4
 axle_load=6
-way_wear_factor=6328
+# road-wear factor re-derived on 3 axles at 6 t
+way_wear_factor=9492
 length=5
 cost=524840 # 1933 14 t semi-trailer: 482 x 0.35/0.65 = 260 GBP1900.
 runningcost=8 # split_rc(8.8787, 1.19) = 8/10 raw/km
@@ -250,8 +256,9 @@ max_running_cost=10 # split_rc(8.8787, 1.19) = 8/10 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
@@ -281,7 +288,8 @@ payload=34 # 14 t bulk payload declared in thornycroft-amazon.dat; 34 units
 speed=50
 weight=4
 axle_load=6
-way_wear_factor=6328
+# road-wear factor re-derived on 3 axles at 6 t
+way_wear_factor=9492
 length=5
 cost=656050 # specialist body: 524840 x 1.25 = 656050 raw on the general-freight floor 524840 raw; refurbishment overhaul 0.33 x cost
 runningcost=8 # split_rc(8.8787, 1.19) = 8/10 raw/km
@@ -296,8 +304,9 @@ max_running_cost=10 # split_rc(8.8787, 1.19) = 8/10 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
@@ -326,8 +335,10 @@ freight=livestock
 payload=20
 speed=50
 weight=4
-axle_load=6
-way_wear_factor=6328
+# integer axle_load for the volume-limited body: the livestock body is 6.4 t gross on three trailer axles
+axle_load=3
+# road-wear factor re-derived at 3 t on 3 axles
+way_wear_factor=593
 length=5
 cost=619311 # specialist body: 524840 x 1.18 = 619311 raw on the general-freight floor 524840 raw; refurbishment overhaul 0.33 x cost
 runningcost=9 # split_rc(9.7427, 1.19) = 9/11 raw/km
@@ -342,8 +353,9 @@ max_running_cost=11 # split_rc(9.7427, 1.19) = 9/11 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
@@ -375,7 +387,8 @@ payload=14
 speed=50
 weight=4
 axle_load=6
-way_wear_factor=6328
+# road-wear factor re-derived on 3 axles at 6 t
+way_wear_factor=9492
 length=5
 cost=787260 # specialist body: 524840 x 1.50 = 787260 raw on the general-freight floor 524840 raw; refurbishment overhaul 0.33 x cost
 runningcost=8 # split_rc(8.8787, 1.19) = 8/10 raw/km
@@ -390,8 +403,9 @@ max_running_cost=10 # split_rc(8.8787, 1.19) = 8/10 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
@@ -420,8 +434,10 @@ freight=Autos
 payload=2
 speed=50
 weight=4
-axle_load=5
-way_wear_factor=3052
+# integer axle_load for the volume-limited body: the cars body is 7.6 t gross on three trailer axles
+axle_load=3
+# road-wear factor re-derived at 3 t on 3 axles
+way_wear_factor=593
 length=5
 cost=561579 # specialist body: 524840 x 1.07 = 561579 raw on the general-freight floor 524840 raw; refurbishment overhaul 0.33 x cost
 runningcost=8 # split_rc(8.8787, 1.19) = 8/10 raw/km
@@ -436,8 +452,9 @@ max_running_cost=10 # split_rc(8.8787, 1.19) = 8/10 raw/km
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=2
-retire_year=1949
-retire_month=9
+# A13 retire-date policy: production ended 1949-09; extended +3 months past ScammellHighwayman/Scammell1955Trailer intro (1955-02)
+retire_year=1955
+retire_month=5
 
 min_loading_time=180
 max_loading_time=600
