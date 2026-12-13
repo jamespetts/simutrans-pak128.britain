@@ -1,7 +1,8 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29; the nine area reports and the evidence registers read
-  2026-11-29; the applied policy read 2026-11-30
+verified: New ex-15 @ 230a19e76 plus working tree, 2026-12-13 (replenishment facilities and applied
+  dwell values); the nine area reports and the evidence registers read 2026-11-29; the applied
+  policy read 2026-11-30
 ---
 # Maintenance and wear: research synthesis
 
@@ -12,10 +13,11 @@ mean annual distance that converts a year interval into the engine's kilometre t
 is `New/cost-balancing-wear.xlsx`. The shared schema and rules are in
 [wear-research-brief](wear-research-brief.md).
 
-**Status**: research record, 2026-11-29; the `.dat` policy derived from it was applied on
-2026-11-30 and is recorded in [dat-pass-2026-11-30](dat-pass-2026-11-30.md). The proposed values in
-this document and in the workbook's `Proposals` sheet remain the evidence record; where the applied
-values differ, the pass document states the difference.
+**Status**: research record, 2026-11-29. The `.dat` policy derived from it is recorded in
+[dat-pass-2026-11-30](dat-pass-2026-11-30.md) and
+[range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md). The proposed values
+in this document and in the workbook's `Proposals` sheet remain the evidence record; where the
+applied values differ, the pass documents state the difference.
 
 ## Terms
 
@@ -344,14 +346,13 @@ or cycles. The distance field is a conversion of another quantity for almost eve
 accuracy depends entirely on the class duty. A vehicle run below its historical duty will
 overhaul later in calendar time than history did, and one run above it earlier.
 
-### 8. Replenishment time is on the engine default
+### 8. Replenishment time and facilities
 
 The engine applies the longest `replenishment_seconds` among the vehicles in a convoy with
-`range > 0`. The pakset has 367 files with a non-zero range, but only nine set the field: eight at
-0 and one at 600 seconds (the GNR Stirling 8-foot). Every other vehicle, including every horse,
-takes the 60-second default.
-
-The research gives a per-class value:
+`range > 0`. The 2026-11-30 range pass writes the field on every fuelled vehicle; the coverage
+audit reports 1,461 fuelled vehicles with 0 missing ranges and 0 missing dwells
+[range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md). The applied values
+are:
 
 - **Aircraft:** the full turnaround, not refuelling only — piston airliner 2,400 s, large piston
   3,600, turboprop 1,800, narrow-body jet 2,100, pre-1945 and light 900. The wide-body 6,300 s is
@@ -364,27 +365,31 @@ The research gives a per-class value:
 - **Narrow gauge:** steam 1,200 s, diesel 480.
 - **Horses:** the full rest of the same horse, 5,400 s (90 minutes), not the 50-240 s change time.
   The canal boat horse takes the overnight 32,400 s.
-- **Ships:** the bunkering gap is now filled. Coal moved at 50-70 tonnes an hour by lighter at
-  anchor, 120-150 tonnes an hour per electric grab and up to 1,500 tonnes an hour at Panama; oil at
-  130-150 tonnes an hour from a barge and 400-1,000 tonnes an hour at a shore terminal. Because the
-  game's range is 6-400 km, the field carries a top-up, not the full bunker: coal coaster and puffer
-  900 s, coal cargo 1,800, coal passenger and liner 2,700, oil-fired steamer 1,800, diesel ferry and
-  loch steamer 900, fast craft 600, sail and rowed 0. Full bunkers are 11-38 hours for a tramp and
-  37-60 hours for a liner; they are recorded separately and are not the field value.
+- **Ships:** full-bunker endurance and the full-bunker dwell. Coal moved at 50-70 tonnes an hour by
+  lighter at anchor, 120-150 tonnes an hour per electric grab and up to 1,500 tonnes an hour at
+  Panama; oil at 130-150 tonnes an hour from a barge and 400-1,000 tonnes an hour at a shore
+  terminal. Full bunkers are 11-38 hours for a tramp and 37-60 hours for a liner. The applied
+  values include the Clyde puffer 3,333 km and 1,890 s, the Clyde cargo steamer 52,885 km and
+  95,400 s, the Clan Line steamer 9,815 km and 27,960 s, and the Mersey ferry 4,656 km and
+  2,700 s [range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md).
 
 **The stage-coach horse is the sharpest case.** A Yorkshire coach double runs at 18 km/h with
-`range=19`. At the 60-second default it averages 17.7 km/h and covers 284 km in a 16-hour day; at
-the 5,400-second full rest it averages 7.4 km/h and covers 119 km. The fixed cost per seat-km rises
-about 2.4 times, while the per-kilometre running cost is unchanged. That is the economics the full
-rest is meant to represent: the engine keeps the same horse in the convoy, so the coach cannot
-change to a fresh team at the staging post. If a future engine allowed the tractive unit to be
-exchanged at a stop, 60 seconds would become correct and the coach would average 17.7 km/h, close
-to the 16-19 km/h recorded for the best roads.
+`range=19`; 19 km take 63 minutes. With the 5,400-second full rest the cycle is 153 minutes, the
+average is 7.4 km/h and the coach covers 119 km in a 16-hour day. A 60-second change time would give
+284 km in the same day, so the full rest cuts output per vehicle-hour to 42 per cent and raises the
+fixed cost per seat-km about 2.4 times, while the per-kilometre running cost is unchanged. That is
+the economics of the full rest: the engine keeps the same horse in the convoy, so the coach cannot
+change to a fresh team at the staging post. The 60-second change time would apply only if the engine
+exchanged the tractive unit at a stop; it would average 17.7 km/h, close to the 16-19 km/h recorded
+for the best roads.
 
-There is also a building gap. `replenish_enable=1` is set on the harbour buildings, the truck
-stops, two bus stops and the staging inn; **no airport building sets it**. Aircraft have a
-turnaround value but nowhere to use it until the airport buildings carry the flag. The ship
-position is worse: the harbour has the flag, but the bunkering time is unmeasured.
+The building flag `replenish_enable=1`, which makes a halt a replenishment facility when the
+building's waytype matches the convoy, is set on the air aprons, the harbour buildings and the
+`StagingInn` stop. Air terminal buildings, bus terminals, truck stops, loading bays and rail station
+buildings carry 0 or omit the key. Aircraft replenish at the apron and ships at the berth; the
+horse-era `StagingInn` is the road facility; motor road vehicles and trains replenish at depots. The
+ship dwell is the full-bunker time from
+[range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md).
 
 ## What the evidence would change
 

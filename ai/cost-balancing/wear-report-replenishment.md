@@ -5,34 +5,41 @@ Evidence register: [wear-rows-replenishment.csv](wear-rows-replenishment.csv). N
 
 **Terms.** A **range stop** is a halt at which a convoy replenishes because its remaining range
 cannot reach a later facility. **Replenishment** is restoring the range: coal, water, fuel, or (for
-a horse) rest and feed. The **dwell** is the time the convoy stands there; the engine takes the
-longest `replenishment_seconds` among vehicles with `range > 0`. For a horse, the **change time**
-puts a fresh team into the coach and the **full rest** is what the same horse needs before working
-again. For an aircraft, the **turnaround** runs from brakes-on to doors closed. **Bunkering** is
-taking ship's fuel and **coaling** is loading locomotive coal.
+a horse) rest and feed. A **replenishment facility** is a halt containing a building with
+`replenish_enable=1` whose `waytype` matches the convoy's waytype. The **dwell** is the time the
+convoy stands there; the engine takes the longest `replenishment_seconds` among vehicles with
+`range > 0`. For a horse, the **change time** puts a fresh team into the coach and the **full rest**
+is what the same horse needs before working again. For an aircraft, the **turnaround** runs from
+brakes-on to doors closed. **Bunkering** is taking ship's fuel and **coaling** is loading locomotive
+coal.
 
 ## 1. What the pakset holds
 
 Every vehicle with a non-zero `range` carries the class `replenishment_seconds` from section 2
-onward, and the airport aprons and terminal buildings carry `replenish_enable=1`. The applied values
-are in [dat-pass-2026-11-30](dat-pass-2026-11-30.md). A vehicle without a range has no replenishment
-event, so the engine does not apply the field to it.
+onward, and the airport aprons carry `replenish_enable=1`. The applied values
+are in [range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md). A vehicle
+without a range has no replenishment event, so the engine does not apply the field to it.
 
-Two rail files carry an explicit value without a range: the eight carriage sections in
-`New/trains/4wheel-1870s.dat` carry 0, and `GNR-Stirling8Foot` in
-`New/trains/gnr-stirling-8foot.dat` carries 600 with the comment `# 10 minutes for coaling`
-`[CODE New ex-15 working tree, 2026-11-30]`. The field has no effect on either object until a range
-is set.
+The eight carriage sections in `New/trains/4wheel-1870s.dat` carry `replenishment_seconds=0`; a
+carriage is unpowered and has no `range`, so the field has no effect on it
+`[CODE New/trains/4wheel-1870s.dat]`.
 
-**The horse does not set the field.** `road-horse-cleveland-bay-double` sets `range=24` and no
-`replenishment_seconds`, so it takes the 60-second default
-`[CODE New/bus/horse-cleveland-bay.dat]`. The brief's 600 seconds is not in the file.
+**The horse carries the field.** `road-horse-cleveland-bay-double` sets `range=24` and
+`replenishment_seconds=5400`, the full rest of the same horse
+`[CODE New/bus/horse-cleveland-bay.dat]`. The 50-240-second change time would apply only if the
+engine exchanged the tractive unit at a stop; it keeps the same horse in the convoy.
 
-`replenish_enable=1` appears on the harbour buildings (6), `truck-stops.dat` (11, from 1750),
-`bus-stops.dat` (2, 1920 and 1952) and `staging-inn.dat` (2, 1700-1844); every other station
-building sets it to 0 `[CODE New/stations]`. Road replenishment is therefore already placed at
-truck stops and bus terminals, and the horse era already has `StagingInn`, a road stop with
-`replenish_enable=1`.
+`replenish_enable=1` appears on the air aprons in `New/stations/airport.dat`; the harbour buildings
+in `New/stations/harbour.dat` (6); and the `StagingInn` stop in
+`New/stations/staging-inn.dat` (1700-1844). The air terminal buildings in
+`New/stations/1950s-terminal-building.dat`, `New/stations/deco-terminal.dat` and
+`New/stations/modern-terminal-building.dat`, the bus terminals in `New/stations/bus-stops.dat`
+(1920 and 1952), the truck stops in `New/stations/truck-stops.dat` (11, from 1750), the loading bays
+in `New/stations/bus-stops.dat` and every rail station building carry 0 or omit the key, which
+defaults to 0 `[CODE New/stations]`. `LargeInn` in `New/stations/staging-inn.dat` is an extension
+without `waytype`, so its `replenish_enable=1` does not match a road convoy and has no effect
+`[CODE New/stations/staging-inn.dat]`. Aircraft and ships replenish at the stand and berth; the
+horse-era `StagingInn` is the road facility; motor road vehicles and trains replenish at depots.
 
 ## 2. Aircraft
 
@@ -52,18 +59,13 @@ modern band, `ESTIMATE` rung 2; no period schedule was read.
 
 ## 3. Ships
 
-**Superseded by [wear-report-bunkering](wear-report-bunkering.md).** The marine bunkering gap is
-now filled: coal at 50-70 tonnes an hour by lighter at anchor, 120-150 tonnes an hour per electric
-grab and up to 1,500 tonnes an hour at Panama; oil at 130-150 tonnes an hour from a barge and
-400-1,000 tonnes an hour at a shore terminal. The five transferred estimates have been removed from
-the register. The recommended range-stop values are top-ups, not full bunkers: coal coaster and
-puffer 900 s, coal cargo 1,800, coal passenger and liner 2,700, oil-fired steamer 1,800, diesel
-ferry and loch steamer 900, fast craft 600, sail and rowed 0.
-
-Two pakset facts make the distinction necessary: ship ranges are 6-400 km, far below a real bunker
-range, so almost every port call is a range stop; and `harbour.dat` carries `replenish_enable=1`.
-The full-bunker times (11-38 hours for a tramp, 37-60 hours for a liner) are recorded in the new
-report but are not the field value.
+The bunkering rates are in [wear-report-bunkering](wear-report-bunkering.md): coal at 50-70 tonnes
+an hour by lighter at anchor, 120-150 tonnes an hour per electric grab and up to 1,500 tonnes an
+hour at Panama; oil at 130-150 tonnes an hour from a barge and 400-1,000 tonnes an hour at a shore
+terminal. The applied policy is full-bunker endurance and the full-bunker dwell; the applied values
+are in [range-replenishment-pass-2026-11-30](range-replenishment-pass-2026-11-30.md). Full bunkers
+are 11-38 hours for a tramp and 37-60 hours for a liner. `harbour.dat` carries
+`replenish_enable=1`, so a ship replenishes at the berth.
 
 ## 4. Steam locomotives
 
@@ -95,10 +97,12 @@ leave the default on them.
 ## 6. Road, narrow gauge and bio vehicles
 
 At the same certificate rates: bus 180 s, coach 240 s, lorry 300 s, van 90 s, all fuel only. The
-pakset already lets a lorry replenish at a TruckStop from 1750 and a bus at a bus terminal from
-1920. Narrow-gauge steam takes the manual coaling case at a 1-3 ton bunker (1,200 s) and
-narrow-gauge diesel the 130 litre a minute rate (480 s). The other human-powered bio vehicles have
-no fuel event; where they have a range, the horse rest value applies.
+motor-road stops carry `replenish_enable=0`; the horse-era `StagingInn` is the only effective road
+facility with 1. A bus or lorry therefore replenishes at a depot, where `depot_t::convoi_arrived()`
+discards the load, so no passenger is aboard during fuelling. Narrow-gauge steam takes the manual
+coaling case at a 1-3 ton bunker (1,200 s) and narrow-gauge diesel the 130 litre a minute rate
+(480 s). The other human-powered bio vehicles have no fuel event; where they have a range, the horse
+rest value applies.
 
 ## 7. Horses and stage coaches: the recommendation
 

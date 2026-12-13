@@ -116,6 +116,8 @@ These fields drive the range-stop runtime described in the Simutrans-Extended re
 
 The facility query is waytype-matched: a building counts only when its `get_finance_waytype()` equals the convoy's waytype `[RECOLLECTION:2026-11-28]`. A `type=stop` or `type=extension` building therefore needs the correct `waytype=` (`track`, `road`, `air`, `water`, `tram_track`, `narrowgauge_track`, `maglev_track` or `monorail_track`). A generic extension with no waytype does not count.
 
+`haltestelle_t::can_replenish()` scans every tile in the halt, so the facility is halt-wide: a flagged building anywhere in the station serves every convoy of its waytype that calls there. An air apron in a station that also has a bus stop matches only air convoys; a bus replenishes there only when a road building in the same halt carries the flag.
+
 A maintenance or overhaul visit resets the counter, so a depot is a replenishment point for that visit. Whether every depot departure resets it is an engine design question; do not assume that a stored convoy that never undergoes maintenance has been replenished. A halt replenishment facility is therefore needed only for range stops away from depots.
 
 The range-stop design replenishes every vehicle in the convoy with `range > 0` when the distance to the next replenishment facility exceeds the convoy's limiting remaining range `[RECOLLECTION:2026-11-28]`. The limiting remaining range is the smallest remaining range among the vehicles with `range > 0`. A **replenishment point** is an unconditional depot entry or a halt with a matching replenishment facility. The dwell is the longest `replenishment_seconds()` among those vehicles. The pakset must therefore:
@@ -131,8 +133,8 @@ Where a pakset places `replenish_enable` is a realism decision. Road and rail re
 The measured replenishment times are in
 [cost-balancing/wear-report-replenishment](cost-balancing/wear-report-replenishment.md). The pakset
 sets `replenishment_seconds` on every vehicle with a non-zero range, using the class range-stop dwell
-in [cost-balancing/dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md); the airport aprons
-and terminal buildings carry `replenish_enable=1`. The stage-coach horse takes the full rest of the
+in [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md); the airport aprons
+carry `replenish_enable=1`. The stage-coach horse takes the full rest of the
 same horse (5,400 seconds), because the engine cannot exchange the tractive unit at a stop.
 
 The 2026-11-30 range pass completes the coverage: every fuelled vehicle (steam, diesel, petrol,
