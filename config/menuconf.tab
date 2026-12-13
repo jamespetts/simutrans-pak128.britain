@@ -203,7 +203,10 @@ simple_tool[33]=,B
 simple_tool[34]=,O
 simple_tool[35]=,;
 simple_tool[37]=,F5
-simple_tool[129]=,:
+# simple_tool[129] (TOOL_SHOW_RIBI) has no key binding here because ':' opens
+# dialog_tool[132] (DIALOG_LANE_USE), which toggles both the Lane use dialogue
+# and the road lane use map overlay.
+#simple_tool[129]=,:
 simple_tool[132]=,$
 simple_tool[133]=,I
 #simple_tool[134]=,
@@ -289,6 +292,8 @@ dialog_tool[129]=30,^r
 # DIALOG_FLEET_MANAGEMENT=131. The icon carries the shortcut in its top right
 # corner, so the binding and menu_buttons.3.5 must be changed together.
 dialog_tool[131]=31,^N
+# DIALOG_LANE_USE=132 (opens the Lane use dialogue and toggles the road lane use map overlay; shortcut ':')
+dialog_tool[132]=32,:
 
 # FINAL SECTION: compose all tool bars
 # now the defintion of all tool bars
@@ -499,13 +504,14 @@ toolbar[8][3]=piers(A)
 toolbar[8][4]=tunnels(1)
 toolbar[8][5]=wayobjs(1)
 toolbar[8][6]=signs(1)
-toolbar[8][7]=general_tool[17],18,q,1 
-toolbar[8][8]=general_tool[33],30,,1
-toolbar[8][9]=buildings(33,1)
-toolbar[8][10]=buildings(34,1)
-toolbar[8][11]=buildings(35,1)
-toolbar[8][12]=buildings(35,0)
-toolbar[8][13]=general_tool[14],,s,1
+toolbar[8][7]=dialog_tool[132]
+toolbar[8][8]=general_tool[17],18,q,1 
+toolbar[8][9]=general_tool[33],30,,1
+toolbar[8][10]=buildings(33,1)
+toolbar[8][11]=buildings(34,1)
+toolbar[8][12]=buildings(35,1)
+toolbar[8][13]=buildings(35,0)
+toolbar[8][14]=general_tool[14],,s,1
 
 # shiptools (waytype 3)
 toolbar[9][0]=ways(3,0)
