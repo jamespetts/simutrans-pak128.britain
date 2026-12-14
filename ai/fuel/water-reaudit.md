@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New working tree @ 2e423538d, 2026-12-03
+verified: New working tree, 2026-12-14 (hovercraft traction types); New working tree @ 2e423538d,
+  2026-12-03
 ---
 # Water fuel re-audit
 
@@ -20,7 +21,7 @@ The definitions below apply throughout this note. The engine's charge is specifi
 section 4.2.
 
 - **`fuel_per_km`**: the cruise burn of a water vehicle in grammes of coal per kilometre for coal-fired
-  steam, or millilitres of liquid fuel per kilometre for diesel, petrol and oil-fired steam, at the
+  steam, or millilitres of liquid fuel per kilometre for diesel, petrol, turbine and oil-fired steam, at the
   object's `speed` and at the mass `fuel_ref_weight`. The engine charges this figure scaled by
   `(m / fuel_ref_weight)^(2/3) * (v / speed)^2` for a displacement hull, and by
   `(m / fuel_ref_weight)^(2/3) * (v / speed)` for a non-displacement hull (`fuel_model = 3`).
@@ -65,7 +66,7 @@ Every row in the target CSV carries one of those grades and the arithmetic that 
    `fuel_per_km` and `speed` compared with the `.dat`. All 76 values match: no existing water
    `fuel_per_km` value differs from the derivation.
 2. **The object count.** The checked-out tree holds 345 vehicle objects in the four water folders:
-   123 fuelled (52 `steam`, 65 `diesel`, 6 `petrol`), 90 `sail`, 8 `bio` and 124 with no engine type.
+   123 fuelled (52 `steam`, 68 `diesel`, 3 `turbine`), 90 `sail`, 8 `bio` and 124 with no engine type.
    The 90 sail objects are 26 sailing hulls and 64 sail-rigged holds; the 8 bio objects are two horse
    teams and six rowed skiff wherries.
 3. **The model count.** [consumption-recalibration](consumption-recalibration.md) section 6 and
@@ -324,7 +325,7 @@ hull; the resulting displacement is graded `DERIVED`, not `STATED`.
 |---|---:|---|
 | `fuel_ref_weight` | 123 | one laden displacement on every fuelled object |
 | `power` | 33 | 24 models, every object of a family |
-| `fuel_model` | 6 | the six petrol hovercraft |
+| `fuel_model` | 6 | the six diesel hovercraft |
 | `fuel_per_km` | 4 | the four models whose power correction changes the burn |
 | `weight` | 3 | the three Brunel hulls |
 
@@ -332,7 +333,7 @@ The CSV uses the compact eight-column schema specified for this re-audit
 (`dat_file,base_name,field,value,basis,source,grade,note`). The application step maps it to the full
 target-row schema in [evidence-standards](../evidence-standards.md).
 
-The six petrol hovercraft, with the exact `Name=` values from the `.dat` files, are:
+The six diesel hovercraft, with the exact `Name=` values from the `.dat` files, are:
 
 - `BHC-AP1-88_100` and `BHC-AP1-88_400(Piece)` and `BHC-AP1-88_400(Cool)` in `boats/ap1-88.dat`;
 - `BHT-130` in `boats/bht-130.dat`;
@@ -381,44 +382,38 @@ or where the same documented displacement is already being written as its `fuel_
 
 ## 9. Unresolved items and accepted approximations
 
-1. **Three diesel-coded hovercraft do not take the non-displacement law.** `SR-N4-Mountbatten-Mk1`,
-   `SR-N4-Mountbatten-Mk3` and `SR-N6-Winchester` are hovercraft, but they carry `engine_type=diesel`
-   and [consumption-recalibration](consumption-recalibration.md) section 6 limits `fuel_model = 3` to
-   the six petrol hovercraft. They keep the displacement-hull law, which understates their fuel at low
-   speed and overstates it at high speed. Applying `fuel_model = 3` to them is the physically consistent
-   action, but it is outside that scope and is recorded here for a user decision rather than written.
-2. **`HSS-1500` has no measured fuel rate.** Its 172,891 mL/km rests on 68,000 kW at a 0.65 load
+1. **`HSS-1500` has no measured fuel rate.** Its 172,891 mL/km rests on 68,000 kW at a 0.65 load
    factor and a 6,000 t displacement. At the 68,000 kW `.dat` power the coefficient is 196; at the
    reference power implied by the 0.65 load factor it is 301. The accounts recorded in
    [water-derivation](water-derivation.md) section 4.6 that put the class near 6.5 t/h could not be
    traced to a primary source. The figure is kept with `fuel_ref_weight = 6000`; the load factor is
    the item to replace if an operator figure is found.
-3. **The early steamer powers remain estimates.** Seventeen of the twenty-four power corrections are
+2. **The early steamer powers remain estimates.** Seventeen of the twenty-four power corrections are
    `ESTIMATE` values anchored on the type and checked by the Admiralty coefficient. Lloyd's Register
    returns of nominal horsepower would replace about a dozen of them with measurements; that source
    was not read in this re-audit.
-4. **The `PSWaverley2` and `PSChevalier` ihp/nhp ratios are estimates.** Both use a factor of three to
+3. **The `PSWaverley2` and `PSChevalier` ihp/nhp ratios are estimates.** Both use a factor of three to
    four ihp per nhp for a compound or simple oscillating engine. A measured indicator diagram would
    settle each. The `RMSColumba` figure is documented horsepower and does not rest on the ratio.
-5. **Forty-eight of the 123 reference masses are `ESTIMATE`, not derived from a documented
+4. **Forty-eight of the 123 reference masses are `ESTIMATE`, not derived from a documented
    displacement.** The largest are `ChannelPaddleSteamerHull` and `ChannelScrewSteamship` at 3,000 t,
    `BTCLordWarden` at 5,000 t and `Super-Loch` at 1,300 t. The smallest are the inland craft at 20-80 t,
    where an error of a few tonnes is immaterial to the two-thirds power scaling.
-6. **`SSGreatEastern`'s 32,160 t is a displacement at load draught, not a deadweight breakdown.** The
+5. **`SSGreatEastern`'s 32,160 t is a displacement at load draught, not a deadweight breakdown.** The
    source gives no light displacement, so the cross-check against light plus deadweight cannot be made.
-7. **The 90 sail objects and 8 bio objects carry no `fuel_ref_weight`.** They have no priced fuel and
+6. **The 90 sail objects and 8 bio objects carry no `fuel_ref_weight`.** They have no priced fuel and
    no `fuel_per_km` charge, so the field is inert on them. The gate in
    [consumption-recalibration](consumption-recalibration.md) section 10.3 should be read as applying to
    fuelled water vehicles; if it is applied literally to every water object, 98 rows would fail for a
    field that has no effect.
-8. **`TowpathTractor` is not a vessel.** It is a diesel vehicle on the waterway and takes
+7. **`TowpathTractor` is not a vessel.** It is a diesel vehicle on the waterway and takes
    `fuel_ref_weight = 10`, its own mass. The water law then scales its burn by its own mass, which is
    the only mass the object has.
-9. **`ClydePuffer` has no measured coal log.** Its 3,780 g/km rests on a documented 100 ihp engine and
+8. **`ClydePuffer` has no measured coal log.** Its 3,780 g/km rests on a documented 100 ihp engine and
    a 0.50 load factor; the folklore "ton of coal a day" is consistent but is not a measurement.
-10. **`PSComet`'s 3-4 hp engine is documented, but her coal rate is not.** The 484 g/km uses the
-    derivation's 8.00 lb/ihp-hour, which is an estimate for an 1812 engine. The direction of the
-    correction (a fivefold reduction from the old 2,419 g/km) is certain; the absolute figure is not.
+9. **`PSComet`'s 3-4 hp engine is documented, but her coal rate is not.** The 484 g/km uses the
+   derivation's 8.00 lb/ihp-hour, which is an estimate for an 1812 engine. The direction of the
+   correction (a fivefold reduction from the old 2,419 g/km) is certain; the absolute figure is not.
 
 ## 10. Provenance
 
@@ -452,20 +447,16 @@ folders.
 
 ## 11. Open questions
 
-1. **Should the three diesel-coded hovercraft take `fuel_model = 3`?** `SR-N4-Mountbatten-Mk1`,
-   `SR-N4-Mountbatten-Mk3` and `SR-N6-Winchester` are non-displacement craft but the specified scope
-   covers only the six petrol hovercraft. The physical law says they should take the linear speed
-   exponent; the decision is the user's because it departs from the specified scope.
-2. **Should the fleet-wide `weight` correction be made?** This re-audit corrects three Brunel hulls.
+1. **Should the fleet-wide `weight` correction be made?** This re-audit corrects three Brunel hulls.
    About a dozen other hulls still carry a `weight` far below their displacement (`ClanLineSteamer`
    320 t, `Handysize` 500 t, `SRInvicta` 1,982 t, `SRIsleOfThanet` 853 t, `SECRQueen` 800 t,
    `TSSQueenMary` 600 t). Their fuel reference mass is correct through `fuel_ref_weight`; their
    buoyancy and acceleration are not. A separate physics pass is needed.
-3. **Is the HSS 1500 load factor of 0.65 correct?** It sets a reference coefficient of 301, above the
+2. **Is the HSS 1500 load factor of 0.65 correct?** It sets a reference coefficient of 301, above the
    fast-craft band. A measured fuel rate from an operator would settle the figure.
-4. **Should the seventeen `ESTIMATE` early steamer powers be replaced from Lloyd's Register
+3. **Should the seventeen `ESTIMATE` early steamer powers be replaced from Lloyd's Register
    nominal-horsepower returns?** That source would convert about a dozen rows from `ESTIMATE` to
    `STATED`.
-5. **Should the forty-eight `ESTIMATE` reference masses be replaced with measured displacements?**
+4. **Should the forty-eight `ESTIMATE` reference masses be replaced with measured displacements?**
    The largest gaps are the generic Channel steamers at 3,000 t each, `BTCLordWarden` at 5,000 t and
    `Super-Loch` at 1,300 t.

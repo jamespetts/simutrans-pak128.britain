@@ -1,8 +1,9 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-03; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873
-  plus the 2026-11-28 working tree; vehicle extended version 14 read 2026-11-30; staff table
-  addition read 2026-12-03
+verified: New working tree, 2026-12-14 (building replenishment masks); New ex-15 working tree,
+  2026-12-03; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873 plus the 2026-11-28 working
+  tree; vehicle extended version 14 read 2026-11-30; staff table addition read 2026-12-03;
+  building extended version 11 read 2026-12-14
 ---
 # Pakset compatibility
 
@@ -83,6 +84,20 @@ compatibility, and the restrictions on changing them.
   so no running ship becomes out of range. The dwells become full-bunker times, which apply only
   when a replenishment point is selected. The pass record is
   [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
+
+## Building replenishment masks
+
+- `replenish_type[N]` makes the building descriptor extended version 11. An engine built before
+  version 11 rejects the pak at load, because `building_reader_t::read_node` treats a version above
+  its supported maximum as incompatible. The pakset therefore requires an engine and a makeobj built
+  from the source that reads and writes version 11. `[CODE simutrans-extended ex-15 working tree,
+  2026-12-14]`
+- A building without `replenish_type[N]` has extended version 10 or lower. The legacy
+  `replenish_enable=1` without a list sets every Traction Type bit (defined in
+  [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment)); an explicit
+  `replenish_type[N]` list is the form that produces a per-type mask.
+- The mask is part of `building_desc_t::calc_checksum` when it is nonzero, so network peers need the
+  same pakset. The savegame does not gain or lose a field.
 
 ## Staff table additions
 

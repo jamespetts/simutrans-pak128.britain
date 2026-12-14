@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 @ 2e423538d (working tree), 2026-12-04; engine note
+verified: New working tree, 2026-12-14 (hovercraft traction types); New ex-15 @ 2e423538d
+  (working tree), 2026-12-04; engine note
   simutrans-extended-sources/ai/ex-15/fuel-consumption-model.md, 2026-12-04
 ---
 # Water non-displacement drag: air_resistance for twenty craft
@@ -130,8 +131,8 @@ h   = T + 1.00 freeboard + 2.60 per passenger deck + 0.40 roof
 
 ## 4. Class table
 
-`stored` is the value to write. The hovercraft carry `fuel_model = 3`; the eleven fast ferries keep
-`fuel_model = 0`, the waytype default.
+`stored` is the value to write. The nine hovercraft and the eleven fast ferries carry
+`fuel_model = 3`, the non-displacement law; section 5 records the selector.
 
 ### Hovercraft
 
@@ -140,12 +141,12 @@ h   = T + 1.00 freeboard + 2.60 per passenger deck + 0.40 roof
 | SR-N4-Mountbatten-Mk1 | gas turbine | 9,800 | 110 | 129.5 | 12,951 | 7.5 |
 | SR-N4-Mountbatten-Mk3 | gas turbine | 11,350 | 110 | 150.0 | 14,999 | 4.5 |
 | SR-N6-Winchester | gas turbine | 780 | 90 | 18.8 | 1,882 | 11.0 |
-| BHC-AP1-88_100 | petrol piston | 894 | 90 | 21.6 | 2,157 | 2.9 |
-| BHC-AP1-88_400(Piece) | petrol piston | 894 | 90 | 21.6 | 2,157 | 2.9 |
-| BHC-AP1-88_400(Cool) | petrol piston | 894 | 90 | 21.6 | 2,157 | 2.9 |
-| BHT-130 | petrol piston | 900 | 90 | 21.7 | 2,172 | 2.0 |
-| BHT-150(Piece) | petrol piston | 900 | 90 | 21.7 | 2,172 | 1.7 |
-| BHC-BHT-150_400(Cool) | petrol piston | 900 | 90 | 21.7 | 2,172 | 1.7 |
+| BHC-AP1-88_100 | diesel | 894 | 90 | 21.6 | 2,157 | 2.9 |
+| BHC-AP1-88_400(Piece) | diesel | 894 | 90 | 21.6 | 2,157 | 2.9 |
+| BHC-AP1-88_400(Cool) | diesel | 894 | 90 | 21.6 | 2,157 | 2.9 |
+| BHT-130 | diesel | 900 | 90 | 21.7 | 2,172 | 2.0 |
+| BHT-150(Piece) | diesel | 900 | 90 | 21.7 | 2,172 | 1.7 |
+| BHC-BHT-150_400(Cool) | diesel | 900 | 90 | 21.7 | 2,172 | 1.7 |
 
 `F/W` is the drag at the reference speed divided by the craft's weight.
 
@@ -173,13 +174,13 @@ and slowest craft in the list, where the superstructure is large relative to the
 
 | group | objects | present | proposed |
 |---|---:|---|---|
-| petrol hovercraft (AP1-88, BHT-130, BHT-150) | 6 | 3 | 3, confirmed |
-| diesel hovercraft (SR.N4 Mk1/Mk3, SR.N6) | 3 | no key (displacement law) | 3 |
+| diesel hovercraft (AP1-88, BHT-130, BHT-150) | 6 | 3 | 3, confirmed |
+| turbine hovercraft (SR.N4 Mk1/Mk3, SR.N6) | 3 | 3 | 3 |
 | fast ferries and river catamarans | 11 | no key (displacement law) | no key, unchanged |
 
-The six petrol craft already carry `fuel_model=3`, confirmed in `boats/ap1-88.dat`, `boats/bht-130.dat`
-and `boats/bht-150.dat`. The three diesel craft carried no `fuel_model` key and took the displacement
-law; they are the only `fuel_model` change this file proposes.
+The six diesel craft carry `fuel_model=3` in `boats/ap1-88.dat`, `boats/bht-130.dat` and
+`boats/bht-150.dat`; the three turbine craft carry it in `boats/sr-n4-mountbatten-mk1.dat`,
+`boats/sr-n4-mountbatten-mk3.dat` and `boats/sr-n6-winchester.dat`.
 
 **Applied state.** The working tree carries `fuel_model=3` on all twenty objects. For the nine
 hovercraft this is the displacement-to-non-displacement correction; for the eleven fast ferries it
@@ -193,10 +194,8 @@ hull. That is an engine model gap, not a missing pakset value.
 
 ## 6. Coverage
 
-All 20 objects have a row. No object is uncovered and no object outside the list is touched. This
-file's target changes `fuel_model` on the three diesel hovercraft; the six petrol hovercraft already
-carry 3 and take only the new `air_resistance`; eleven rows change only `air_resistance`. The applied
-working tree changes `fuel_model` on all twenty, as section 5 records.
+All 20 objects have a row. No object is uncovered and no object outside the list is touched. The nine
+hovercraft carry `fuel_model=3`; the eleven fast ferries carry the value recorded in section 5.
 
 ## 7. Connected values and warnings
 

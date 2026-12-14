@@ -147,8 +147,8 @@ narrowboat gives 4.0 l/h at the coded 8 km/h; the measured canal figure is 1.0-1
 ### 1.6 Petrol
 
 `ml/km = kW x LF x 300 g/kWh / 0.74 kg/l / speed`. 300 g/kWh is a 1980s-2000s spark-ignition
-figure. All six petrol objects are hovercraft (AP1-88, BHT-130, BHT-150); 894-900 kW at 90 km/h
-gives 308 l/h, which matches the published ~300 l/h of an AP.1-88.
+figure. No water object uses this relation. The six AP1-88 and BHT hovercraft carry
+`engine_type=diesel`; their 3,423-3,446 mL/km is the published ~300 L/h diesel burn of an AP1-88.
 
 ### 1.7 Sail, bio, holds and unpowered craft
 
@@ -755,11 +755,11 @@ pakset ihp / substituted ihp; the model table gives both numbers.
  pakset by a factor of three. It is what 8,000 ihp at 3.6 lb/ihp-h gives, and the ship's
  15,000-ton coal capacity against a 35-day half-world voyage is consistent with roughly 190-430
  t/day, but no measured daily log was found.
-* **Hovercraft traction types.** `SR-N4-Mountbatten-Mk1`, `SR-N4-Mountbatten-Mk3`,
- `SR-N6-Winchester` and the three petrol hovercraft burned kerosene in gas turbines, not diesel
- or petrol. The units are litres either way, so the arithmetic survives, but the price series
- used (`fuel[diesel]`, `fuel[petrol]`) is the wrong one; `fuel[turbine]` exists and is the jet
- fuel series. This is a pakset coding question, not a research gap.
+* **Hovercraft traction types.** `SR-N4-Mountbatten-Mk1`, `SR-N4-Mountbatten-Mk3` and
+ `SR-N6-Winchester` are gas turbine craft burning kerosene: they carry `engine_type=turbine` and
+ are priced against `fuel[turbine]`. The six AP1-88 and BHT hovercraft are diesel craft: they carry
+ `engine_type=diesel` and are priced against `fuel[diesel]`. The units are litres for both, so the
+ arithmetic is unchanged.
 * **`range`.** I have reported the existing `range` values as found and have not reviewed or
  changed any of them; `range` is a routing constraint, not a fuel quantity.
 

@@ -1,7 +1,8 @@
 ---
 status: draft
-verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29; simutrans-extended ex-15
-  working tree, 2026-11-29 for the per-object depot price section; the time-based overhaul interval
+verified: New working tree, 2026-12-14 (replenishment Traction Type masks); simutrans-extended ex-15
+  working tree, 2026-12-14 (`replenish_type` and building extended version 11); New ex-15 @ e01f6b504
+  (cost-pass-2026-11-29) for the per-object depot price section; the time-based overhaul interval
   and the wear-ramp fields read 2026-11-30
 ---
 # Engine feature gaps
@@ -109,7 +110,7 @@ migration for the months trigger beyond that constructor initialisation.
 
 ## Range stops and replenishment
 
-**Range** is the maximum distance a vehicle can travel before it must be replenished. **Remaining range** is `get_range()` minus `km_since_last_replenish`. **Replenishment** is refuelling or otherwise restoring the range. A **range stop** is a scheduled halt at which the convoy replenishes because it cannot reach a later replenishment facility within its remaining range.
+**Range** is the maximum distance a vehicle can travel before it must be replenished. **Remaining range** is `get_range()` minus `km_since_last_replenish`. **Replenishment** is refuelling or otherwise restoring the range. A **range stop** is a scheduled halt at which the convoy replenishes because it cannot reach a later replenishment facility within its remaining range. A **Traction Type** is one of the engine's power-source classes, `vehicle_desc_t::engine_t`: `steam`, `diesel`, `electric`, `bio`, `sail`, `fuel_cell`, `hydrogene`, `battery`, `petrol` or `turbine`.
 
 These fields drive the range-stop runtime described in the Simutrans-Extended repository's `ai/ex-15/range-stops-replenishment.md`.
 
@@ -117,12 +118,21 @@ These fields drive the range-stop runtime described in the Simutrans-Extended re
 |---|---|---|---|---|
 | `range` | vehicle | uint16 | 0 | Maximum distance in kilometres before the vehicle must be replenished. 0 means no range restriction. |
 | `replenishment_seconds` | vehicle | uint32 | 60 | Time required to replenish the vehicle at a replenishment stop. 0 means no dwell; use it only where instant replenishment is intended. |
-| `replenish_enable` | building | flag | 0 | A halt containing a building with this flag is a replenishment facility. 0 means the building cannot replenish. |
+| `replenish_type[N]` | building | keyword list | empty | The Traction Types the building can replenish. `N` counts from 0 and the list ends at the first empty index. Each value is an `engine_t` name: `steam`, `diesel`, `electric`, `bio`, `sail`, `fuel_cell`, `hydrogene`, `battery`, `petrol` or `turbine`. An unknown name stops the compile with a fatal error. |
+| `replenish_enable` | building | flag | 0 | The legacy form of the same field. 1 with no `replenish_type[N]` list sets every Traction Type bit; an explicit list takes precedence. |
 | `waytype` | building | keyword | none | The building's waytype. A `type=extension` building without a waytype is a generic extension with `ignore_wt`; `ignore_wt` is the sentinel waytype for a building that is not tied to a transport mode, so it does not match a specific convoy waytype. |
 
-The facility query is waytype-matched: a building counts only when its `get_finance_waytype()` equals the convoy's waytype `[RECOLLECTION:2026-11-28]`. A `type=stop` or `type=extension` building therefore needs the correct `waytype=` (`track`, `road`, `air`, `water`, `tram_track`, `narrowgauge_track`, `maglev_track` or `monorail_track`). A generic extension with no waytype does not count.
+The building stores the list as `building_desc_t::replenish_types`, a `uint16` with one bit per
+`vehicle_desc_t::engine_t` (`1 << engine_type`). The facility query is waytype-matched and
+Traction-Type-matched: a building counts only when its `get_finance_waytype()` equals the convoy's
+waytype and its `get_replenish_types()` mask intersects the convoy's Traction Type mask. The
+convoy's Traction Type mask is `vehicle_desc_t::get_traction_type()`, the union of the powered modes
+of every vehicle in the consist. A zero mask never matches, so an explicit `replenish_type[N]` list
+limits the facility to the named types. A `type=stop` or `type=extension` building needs the correct
+`waytype=` (`track`, `road`, `air`, `water`, `tram_track`, `narrowgauge_track`, `maglev_track` or
+`monorail_track`); an extension without a waytype has `ignore_wt` and matches no convoy.
 
-`haltestelle_t::can_replenish()` scans every tile in the halt, so the facility is halt-wide: a flagged building anywhere in the station serves every convoy of its waytype that calls there. An air apron in a station that also has a bus stop matches only air convoys; a bus replenishes there only when a road building in the same halt carries the flag.
+`haltestelle_t::can_replenish()` scans every tile in the halt, so the facility is halt-wide: a replenishing building anywhere in the station serves every convoy of its waytype that calls there. An air apron in a station that also has a bus stop matches only air convoys; a bus replenishes there only when a road building in the same halt carries the facility.
 
 A maintenance or overhaul visit resets the counter, so a depot is a replenishment point for that visit. Whether every depot departure resets it is an engine design question; do not assume that a stored convoy that never undergoes maintenance has been replenished. A halt replenishment facility is therefore needed only for range stops away from depots.
 
@@ -134,14 +144,43 @@ The range-stop design replenishes every vehicle in the convoy with `range > 0` w
 - keep road and rail halt facilities to deliberate service stops, because road and rail refuelling is normally a depot operation;
 - keep the spacing between replenishment points within the smallest range of the vehicles that serve the route.
 
-Where a pakset places `replenish_enable` is a realism decision. Road and rail refuelling is normally a depot or garage operation, so a pakset that follows the normal practice does not put the flag on road or rail station buildings; a convoy that needs to replenish visits a depot, which costs time and discards the load. Aircraft and ship replenishment normally happens at the stand or berth, so airports and ports carry the flag and passengers stay aboard. A road or rail halt facility is a deliberate service stop; its cost is the `replenishment_seconds` dwell, and the player chooses whether to use it. `replenish_enable` does not force the payload off; `discharge_payload` is the separate schedule flag for that.
+Where a pakset places a replenishment facility is a realism decision. Road and rail refuelling is
+normally a depot or garage operation, so a pakset that follows the normal practice keeps road and
+rail station buildings without a facility; a convoy that needs to replenish visits a depot, which
+costs time and discards the load. Aircraft and ship replenishment normally happens at the stand or
+berth, so airports and ports carry the facility and passengers stay aboard. A road or rail halt
+facility is a deliberate service stop; its cost is the `replenishment_seconds` dwell, and the
+player chooses whether to use it. A replenishment facility does not force the payload off;
+`discharge_payload` is the separate schedule flag for that.
+
+The pakset sets these masks, in `New/stations/`:
+
+| Building | `replenish_type[N]` | Basis |
+|---|---|---|
+| `BasicApron`, `JetwayApron` | `petrol`, `turbine` | Every aircraft in `New/air/` is petrol or turbine. |
+| `OldGoodsHarbour`, `HarbourPassengerOld` | `bio`, `steam`, `diesel` | Horse and rowed craft, steam watercraft from 1812, diesel watercraft from 1905. |
+| `ModernGoodsHarbour` | `diesel`, `steam`, `turbine` | Diesel watercraft are in service throughout the building's life, steam watercraft remain in service until 1975, and gas turbine hovercraft enter service in 1965. |
+| `HarbourPassengerDeco` | `diesel`, `steam` | Steam watercraft remain in service until 1975; the harbour retires in 1949, before gas turbine hovercraft enter service in 1965. |
+| `HarbourPassenger1950s` | `diesel`, `steam`, `turbine` | Steam watercraft remain in service until 1975; gas turbine hovercraft enter service in 1965. |
+| `HarbourPassengerModern` | `diesel`, `turbine` | The last steam watercraft retires in 1975; gas turbine hovercraft are in service from 1965. |
+| `StagingInn`, `LargeInn` | `bio` | The first steam road vehicle enters service in 1857, after the inn retires in 1844. |
+| `OldPassengerQuay`, `ModernPassengerQuay`, `GoodsQuay` | `bio` | Horse and rowed craft rest at any quay; motor vessels take bunkers at a harbour. |
+
+Each harbour mask covers the Traction Types of the watercraft available during that building's
+life. The quays carry `bio` so the rowed `skiff-wherry` sections, which have no retirement date,
+keep a replenishment facility in every era. `LargeInn` carries `waytype=road` so its facility
+applies; an extension without a waytype has `ignore_wt` and matches no convoy.
+
+The mask makes the building descriptor extended version 11. An engine built before version 11
+rejects the pak at load, and makeobj must be built from the engine source that writes `replenish_type`.
+`[CODE simutrans-extended ex-15 working tree, 2026-12-14]`
 
 The measured replenishment times are in
 [cost-balancing/wear-report-replenishment](cost-balancing/wear-report-replenishment.md). The pakset
 sets `replenishment_seconds` on every vehicle with a non-zero range, using the class range-stop dwell
-in [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md); the airport aprons
-carry `replenish_enable=1`. The stage-coach horse takes the full rest of the
-same horse (5,400 seconds), because the engine cannot exchange the tractive unit at a stop.
+in [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
+The stage-coach horse takes the full rest of the same horse (5,400 seconds), because the engine
+cannot exchange the tractive unit at a stop.
 
 The 2026-11-30 range pass completes the coverage: every fuelled vehicle (steam, diesel, petrol,
 turbine, battery and horse) carries a range derived from its fuel capacity and a dwell; sail,
@@ -194,7 +233,8 @@ rg -l '^maintenance_interval_km' New/trains New/bus New/air New/boats New/trams 
 
 The folder list must follow the current [repo-map](repo-map.md); some vehicle folders are not compiled into the pak. A file that sets the field for one section may contain several sections; search the section, not only the file.
 
-For a building facility, search `New/stations/` for `replenish_enable` and read the `type` and `waytype` in the same section.
+For a building facility, search `New/stations/` for `replenish_type` and read the `type`, `waytype`
+and mask in the same section.
 
 ## Open questions
 
@@ -207,6 +247,5 @@ For a building facility, search `New/stations/` for `replenish_enable` and read 
 - Should the engine model a separate water range for steam locomotives, in addition to the coal range? The engine has one `range` field; the pakset has coal-range figures but no water-range source.
 - Should `replenishment_seconds` be a vehicle field, a facility field, or both? It is currently a vehicle field with a 60-second default.
 - Should a replenishment building have to be on the tile the convoy serves, or does any tile in the halt count? The current proposal counts any tile in the halt that carries a matching building.
-- Should a replenishment building with no waytype serve every waytype? The current proposal requires a waytype, so a generic extension does not count.
 - Should automatic upgrades be configured for every class that had an in-service upgrade, or only where the upgrade changed the vehicle's capability enough to matter?
 - Should depot maintenance capacity vary by depot, or is the default of 4 sufficient for every depot?

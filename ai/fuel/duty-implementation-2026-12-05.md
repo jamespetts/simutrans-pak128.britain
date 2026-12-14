@@ -1,6 +1,8 @@
 ---
 status: draft
-verified: working tree 2026-12-05 (New master @ 2e423538d); gas-oil 1947-1968 and avgas 1982-2012
+verified: New working tree, 2026-12-14 (hovercraft traction types and fuel_duty[turbine,water]);
+  working tree 2026-12-05
+  (New master @ 2e423538d); gas-oil 1947-1968 and avgas 1982-2012
   corrections applied 2026-12-05
 ---
 # Fuel duty implementation, 2026-12-05
@@ -76,17 +78,18 @@ multi-mode object is counted in each of its engine modes; `fuelled` counts the o
 | diesel | road | 246 / 244 | Full heavy-oil duty (DERV) | 52.95 | `[diesel,road]` | existing |
 | diesel | track | 225 / 190 | Rebated gas oil | 10.18 | `[diesel,track]` | applied |
 | diesel | narrowgauge_track | 3 / 3 | Rebated gas oil | 10.18 | `[diesel,narrowgauge_track]` | applied |
-| diesel | water | 65 / 65 | Rebated gas oil | 10.18 | `[diesel,water]` | applied |
+| diesel | water | 68 / 68 | Rebated gas oil | 10.18 | `[diesel,water]` | applied |
 | diesel | air | 1 / 1 | Rebated gas oil, the same series as marine; LZ 129 airship | 10.18 | `[diesel,air]` | applied 2026-12-05; identical to `[diesel,water]` |
 | petrol | road | 172 / 172 | Full light-oil duty | 52.95 | `[petrol,road]` | existing |
 | petrol | track | 1 / 1 | Full light-oil duty; NER petrol-electric railcar | 52.95 | `[petrol,track]` | applied |
-| petrol | water | 6 / 6 | Full light-oil duty; petrol hovercraft | 52.95 | `[petrol,water]` | applied |
+| petrol | water | 0 / 0 | No petrol water vehicle | 52.95 | `[petrol,water]` | series retained |
 | petrol | air | 71 / 71 | Aviation gasoline | 36.29 | `[petrol,air]` | applied |
 | electric | road, track, tram_track, maglev_track | 736 / 480 | CCL exempt; duty nil | 0 | absent | nil by statute |
 | battery | road, track | 2 / 2 | Falls back to the electric duty when no own series | 0 | absent | nil by statute |
 | bio | road, track, tram_track, narrowgauge_track, water | 44 / 0 | No priced fuel; `fuel[bio]` is zero | 0 | absent | nil |
 | sail | water | 90 / 0 | No fuel duty | 0 | absent | nil by statute |
 | turbine | air | 158 / 158 | Avtur fully rebated for aircraft use | 0 | absent | nil by statute |
+| turbine | water | 3 / 3 | Kerosene: heavy-oil rate to 1978, 0.22 ppl 1979-1983, nil from 13 March 1984 | 0 | `[turbine,water]` | applied 2026-12-14 |
 | fuel_cell, hydrogene | any | 0 / 0 | No vehicle in the pakset; would fall back to electric | 0 | absent | not present |
 | any | monorail_track | 0 / 0 | No vehicle in the pakset | 0 | absent | not present |
 
@@ -211,6 +214,11 @@ the full light-oil series; their 2025 value is `10166` = 52.95 ppl.
 than private pleasure flying: HODA 1979 s.11(1)(c) and s.13AC; HMRC *Excise Notice 179a* section
 1.5 and *Excise Notice 554* section 12.2.
 `[LITERATURE:https://www.gov.uk/guidance/aviation-turbine-fuel-excise-notice-179a]`
+`fuel_duty[turbine,water]` carries the kerosene duty for the three gas turbine hovercraft: the
+heavy-oil rate to 1978, 0.22 ppl (42 units) in 1979-1983 under HODA 1979 s.11(1)(a) as enacted
+(the rebate was the duty less £0.0022 a litre), and nil from 6 p.m. on 13 March 1984 under
+Finance Act 1984 s.3(2). The derivation is in
+[duty-series-research](duty-series-research.md) section 6.2.
 `fuel_duty[electric,...]` is absent because railway, tramway and metro traction is exempt from
 the Climate Change Levy ([ccl-and-electricity-research](ccl-and-electricity-research.md) section
 7). Battery and fuel-cell modes fall back to the electric duty in
@@ -257,16 +265,23 @@ values.
 | 5. Documentation | **PASS** | `New/config/prices.tab` comment, [duty-series-research](duty-series-research.md), [consumption-recalibration](consumption-recalibration.md) sections 5.1, 5.3 and 12.1, and this record state one position. |
 | 6. Completion | **PASS with open questions** | The implementation is applied and the validator passes. Open questions 1-3 remain; the record is `draft`. |
 
-**Validator.** `py -3 New/ai/fuel/validate_duty_series.py` reports `RESULT: PASS (9 series, 21
+**Validator.** `py -3 New/ai/fuel/validate_duty_series.py` reports `RESULT: PASS (10 series, 21
 fuelled pairs)`, with every 2025 value matching: road diesel 10166 (52.95 ppl), rail, narrow-gauge,
-marine and diesel-air diesel 1955 (10.18 ppl), avgas 6968 (36.29 ppl), and petrol road, rail and
-marine 10166 (52.95 ppl). The validator also checks that every `fuel_duty` key names a real engine
+marine and diesel-air diesel 1955 (10.18 ppl), avgas 6968 (36.29 ppl), petrol road, rail and
+marine 10166 (52.95 ppl), and turbine water 0 (nil from 13 March 1984). The validator also checks
+that every `fuel_duty` key names a real engine
 and waytype, that every non-zero statutory pair has a series, that every nil pair has none, that
 each series is annual over its covered range, and that no series changes value across a gap of more
 than one year. It applies the regression tests for the two 2026-12-05 corrections: the rebated
 gas-oil rate at 1933, 1947, 1961, 1967 and 1969 against the statutory pence per gallon; the avgas
 half rate at every year 1982-2007 and the free-standing amounts at 2008-2012; and an exact
 year-by-year identity between `fuel_duty[diesel,air]` and `fuel_duty[diesel,water]`.
+
+**2026-12-14 addition.** `fuel_duty[turbine,water]` applies the kerosene series to the three SR.N
+hovercraft re-typed from diesel to turbine on 2026-12-14. The regression check holds the
+1965-1966 35, 1967-1968 39, 1969-1976 42, 1977-1978 106, 1979-1983 42 and 1984 0 values against
+HODA 1979 s.11(1)(a) as enacted and Finance Act 1984 s.3(2); the evidence is in
+[duty-series-research](duty-series-research.md) section 6.2.
 
 **Gap check.** The check fails when a series changes value across a gap of more than one year.
 Run against a copy of the applied file with the `1908,0` and `1932,0` anchors removed, it reports
@@ -298,6 +313,8 @@ build loads the same pakset.
 | `New/ai/fuel/consumption-recalibration.md` | Sections 5.1 and 5.3 now state the non-zero duty keys and the nil rows. |
 | `New/ai/fuel/validate_duty_series.py` | New validator for the matrix, key names, coverage, gaps, 2025 values, the gas-oil steps, the avgas half rate and the diesel-air identity. |
 | `New/ai/fuel/duty-implementation-2026-12-05.md` | This record. |
+| `New/config/prices.tab` (2026-12-14) | Added `fuel_duty[turbine,water]`: the kerosene series for the three gas turbine hovercraft. |
+| `New/ai/fuel/validate_duty_series.py` (2026-12-14) | Added the turbine-water series to the matrix, the 2025 value and the kerosene regression check. |
 | `simutrans-extended-sources/simutrans/pak128.Britain-Ex/config/prices.tab` | Copied build output (disposable), as required by the build rule. |
 
 ## 7. Open questions
@@ -315,8 +332,8 @@ build loads the same pakset.
    the statutory avgas rate; only the product price is a proxy. This is a `fuel[...]` question,
    not a duty question.
 
-The former questions 1 (the 1937-1968 gas-oil rates), 3 (avgas before 2008) and 4 (diesel air after
-1940) are closed by the sources in sections 3.1 and 3.3 and by
+The former questions 1 (the 1937-1968 gas-oil rates), 3 (avgas before 2008), 4 (diesel air after
+1940) and the pre-1984 kerosene duty are closed by the sources in sections 3.1, 3.3 and 3.4 and by
 `[USER-DIRECTION:2026-12-05]`.
 
 ## 8. Proposed index entry

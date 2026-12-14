@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-30 (BTCLordWarden recoded to diesel; SRInvictaOil added; see water-derivation §4.1)
+verified: New working tree, 2026-12-14 (hovercraft traction types); New ex-15 working tree, 2026-11-30 (BTCLordWarden recoded to diesel; SRInvictaOil added; see water-derivation section 4.1)
 ---
 # Fuel consumption: water
 
@@ -9,7 +9,7 @@ verified: New ex-15 working tree, 2026-11-30 (BTCLordWarden recoded to diesel; S
 convention: [fuel-consumption](../fuel-consumption.md).
 
 `fuel_per_km` is grammes of coal per kilometre for `steam`, and millilitres per kilometre for
-`diesel`, `petrol` and `bio`. `calibration_speed` is the object's own service speed, which is the
+`diesel`, `petrol`, `turbine` and `bio`. `calibration_speed` is the object's own service speed, which is the
 pakset `speed` field. `range` is already set on many vessels and was not touched.
 
 ## What the 342 objects are
@@ -34,7 +34,8 @@ correct, because a dumb barge burns nothing.
   runs from 163-176 g/kWh for modern slow-speed two-stroke plant through 205-215 for 1950s-70s
   engines to 300 for 1905-1920 hot-bulb semi-diesels; load factors 0.40 for canal craft to 0.80 for
   fast craft. `[LITERATURE:MAN B&W engine programme; Wärtsilä 31 data]`
-- **Petrol**: three hovercraft, by the same relation.
+- **Turbine**: the three SR.N hovercraft, by the same relation with the jet fuel density of
+  0.80 kg/L. The AP1-88 and BHT hovercraft are diesel-engined and use the diesel relation.
 
 **Validation.** SS *Great Western* (1838) is independently documented as crossing the Atlantic in 15
 days 5 hours on 400 of her 600 tons of coal, which is 26.3 t a day. The method gives 28.3 t a day,
@@ -48,8 +49,8 @@ mapping: [water-derivation](water-derivation.md).
 | Traction | Objects | Range of `fuel_per_km` |
 |---|---:|---|
 | coal steam | 53 | 1,990 g/km (steam narrowboat) to 303,325 g/km (SS *Great Eastern*) |
-| diesel | 62 | 500 mL/km (diesel narrowboat) to 172,891 mL/km (HSS 1500) |
-| petrol | 6 | 3,423-3,446 mL/km |
+| diesel | 65 | 500 mL/km (diesel narrowboat) to 172,891 mL/km (HSS 1500) |
+| turbine | 3 | 3,033 mL/km (SR.N6) to 41,328 mL/km (SR.N4) |
 
 The two extremes are not errors: a narrowboat moves a few tonnes at walking pace and an ocean liner
 of 18,900 tons displaces at 25 km/h.

@@ -33,3 +33,5 @@ way_wear_factor,1/10000 standard axle loads,uint32 wear units,1,axles * (axle_lo
 comfort,legacy 0-255 comfort rating,uint8 points mapped via max_tolerable_journey(),settings_t::max_tolerable_journey(points)/6 tenths,0 (180 min fallback),indexed,0-255,vehicle_desc_t::get_maximum_comfortable_journey,field_semantics
 maximum_comfortable_journey_minutes,minutes,uint16 tenths of minutes,makeobj writes value*10,0 (derive from comfort),indexed,1-6553,vehicle_desc_t::get_maximum_comfortable_journey,field_semantics + load
 maximum_tolerable_journey_minutes,minutes,uint16 tenths of minutes,makeobj writes value*10,0 (3 x comfortable),indexed,1-6553,vehicle_desc_t::get_maximum_tolerable_journey,field_semantics + load
+replenish_type,engine type name,bit 1<<engine_type,makeobj maps each listed name to its bit,empty,no,steam; diesel; electric; bio; sail; fuel_cell; hydrogene; battery; petrol; turbine,building_desc_t::replenish_types,field_semantics
+replenish_enable,boolean,all Traction Types mask,1 sets every bit,0,no,0 or 1,building_desc_t::replenish_types,field_semantics

@@ -80,11 +80,10 @@ them off the boundary would be a fabricated value.
    force. No wind model is needed: a sailing hull can share the same constant-force abstraction as a
    horse boat or a paddle steamer. The nominal force is a model parameter; the design speed is the real
    cap.
-5. **The six petrol hovercraft are on `fuel_model=3`.** The root-cause study finds the cruise exponent
-   of an air-cushion vehicle is the displacement law (law 2, `V²`), not the non-displacement law (law 3,
-   `V`); the three diesel hovercraft are on law 2. Set the six petrol craft to law 2, or add a
-   hovercraft law once the engine defines one. This is a fuel-model correction, not a speed or power
-   correction.
+5. **The nine hovercraft are on `fuel_model=3`.** The root-cause study finds the cruise exponent
+   of an air-cushion vehicle is the displacement law (law 2, V^2), not the non-displacement law
+   (law 3, V); all nine are on law 3. Set them to law 2, or add a hovercraft law once the engine
+   defines one. This is a fuel-model correction, not a speed or power correction.
 6. **The re-audit's power rule is inconsistent.** It corrected the Brunel ships to documented figures
    but left `TSSKingEdward` 30 per cent low. State the rule for when the pakset power is authoritative
    before the next pass, so the same object is not treated two ways.

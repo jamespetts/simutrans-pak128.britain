@@ -1,6 +1,8 @@
 ---
 status: draft
-verified: New master @ 2e423538d + uncommitted duty pass 2026-12-05 (gas-oil 1947-1968 and avgas
+verified: New working tree, 2026-12-14 (hovercraft traction types; fuel_duty[turbine,water]);
+  New master @ 2e423538d +
+  uncommitted duty pass 2026-12-05 (gas-oil 1947-1968 and avgas
   1982-2012 corrections applied 2026-12-05)
 ---
 # Hydrocarbon oil duty on road fuels, 1909-2026
@@ -10,7 +12,7 @@ by calendar year, in nominal pence per litre; the rebated gas oil rate for railw
 diesel; the aviation gasoline rate and the aviation turbine fuel rebate; the VAT and purchase tax
 treatment; and the reconciliation against DESNZ *Quarterly Energy Prices* (QEP) table 4.1.2 for
 1990-2026. Data: [duty-series.csv](duty-series.csv) for the road series; the rebated gas-oil
-and avgas series are tabulated in sections 6.1 and 7 and applied in `New/config/prices.tab`. Parent:
+and avgas series are tabulated in sections 6.1, 6.2 and 7 and applied in `New/config/prices.tab`. Parent:
 [fuel-evidence](../fuel-evidence.md). Related: [oil-and-power](oil-and-power.md),
 [road](road.md), [consumption-recalibration](consumption-recalibration.md).
 
@@ -425,6 +427,37 @@ before 25 April 1933, 18 units (0.092 ppl) in 1933-1946, nil in 1947-1960, 35 un
 from 1977. The pass record is
 [duty-implementation-2026-12-05](duty-implementation-2026-12-05.md).
 
+### 6.2 Kerosene for marine gas turbines, 1965-1984
+
+Kerosene other than aviation turbine fuel is a heavy oil. Before the Hydrocarbon Oil Duties Act
+1979 it paid the general heavy-oil duty: 2d a gallon (0.183 ppl) from 17 April 1961, 2.2d
+(0.202 ppl) from 11 April 1967, 2.4d (0.22 ppl) from 15 April 1969 and 6d (0.55 ppl) from
+29 March 1977, the same series as the rebated heavy oils in section 6. The 1961 Budget statement
+names kerosene with fuel oil and gas oil (S26).
+
+HODA 1979 s.11(1)(a) as enacted allowed a rebate on kerosene other than aviation turbine fuel
+"of £0.0022 a litre less than the rate at which the duty is for the time being chargeable": the
+duty retained was therefore £0.0022 a litre, 0.22 ppl, from 1979 regardless of the heavy-oil
+rate. Section 11(1)(b) set the rebate on aviation turbine fuel and the other heavy oils £0.0066
+a litre less than the rate, raised to £0.0077 by the Finance Act 1980 s.3(2); that is the 0.66
+and 0.77 ppl gas-oil series in section 6. The Finance Act 1984 s.3(2) replaced "of £0.0022 a
+litre less than" with "equal to" from 6 p.m. on 13 March 1984, making kerosene nil; the GOV.UK
+historical table records kerosene as nil from 1984 (S1).
+
+The pakset series `fuel_duty[turbine,water]` therefore stores:
+
+| Period | Stored | ppl | Basis |
+|---|---:|---:|---|
+| 1965-1966 | 35 | 0.183 | 2d/gal |
+| 1967-1968 | 39 | 0.202 | 2.2d/gal |
+| 1969-1976 | 42 | 0.22 | 2.4d/gal |
+| 1977-1978 | 106 | 0.55 | 6d/gal |
+| 1979-1983 | 42 | 0.22 | HODA 1979 s.11(1)(a) as enacted |
+| 1984 onwards | 0 | 0 | Finance Act 1984 s.3(2), from 13 March 1984 |
+
+The 1984 annual value is 0: the 0.22 ppl rate held for 72 days and nil for 294. The stored values
+are rounded 192 x ppl.
+
 ## 7. Aviation fuels
 
 **Aviation gasoline (avgas)** is a light oil. It is not exempt. All avgas bears the same rate
@@ -488,7 +521,8 @@ the use of that rebated kerosene to private pleasure flying. HMRC *Excise Notice
 states that "avtur benefits from a full rebate of fuel duty", and *Excise Notice 554* section 12.2
 states that avtur "is fully rebated to a nil rate of duty". The pakset therefore leaves
 `fuel_duty[turbine,air]` absent. Private pleasure flying pays an amount equal to the rebate under
-s.13AC(3)-(4); the pakset models commercial air transport, for which the nil is correct.
+s.13AC(3)-(4); the pakset models commercial air transport, for which the nil is correct. Kerosene
+burned in a marine gas turbine is charged under the kerosene series in section 6.2.
 
 **Diesel air.** Diesel is heavy oil. It is neither avgas (light oil, spark ignition) nor avtur
 (kerosene, turbine), so neither the avgas rate nor the avtur rebate applies. The single diesel air
@@ -588,6 +622,9 @@ obtained in a usable form.
 | S27 | HC Deb 22 April 1947, Hydrocarbon Oils (Customs) (removal of the 1d duty from fuel, diesel and gas oils) | https://api.parliament.uk/historic-hansard/commons/1947/apr/22/hydrocarbon-oils-customs-1 |
 | S28 | HC Deb 16 May 1961, Clause 2 (Rebate on Heavy Oils) (1d on all heavy hydrocarbon oils 1933-1947) | https://api.parliament.uk/historic-hansard/commons/1961/may/16/clause-2-rebate-on-heavy-oils |
 | S29 | HODA 1979 s.6 at the point-in-time versions of 1 April 2008, 1 November 2008, 1 May 2009, 1 September 2009, 1 April 2010 and 1 January 2011 (aviation gasoline amounts) | https://www.legislation.gov.uk/ukpga/1979/5/section/6 |
+| S30 | Hydrocarbon Oil Duties Act 1979, s.11 as originally enacted (kerosene other than aviation turbine fuel: rebate of £0.0022 a litre less than the rate) | https://www.legislation.gov.uk/ukpga/1979/5/section/11/enacted |
+| S31 | Finance Act 1984, s.3(2) (kerosene rebate made equal to the rate from 6 p.m. on 13 March 1984) | https://www.legislation.gov.uk/ukpga/1984/43/section/3 |
+| S32 | Finance Act 1980, s.3 (heavy-oil rate 10.00 ppl; aviation and other heavy-oil rebate raised from £0.0066 to £0.0077 a litre from 6 p.m. on 26 March 1980) | https://www.legislation.gov.uk/ukpga/1980/48/section/3 |
 
 Every Finance Act cited in the tables can be read at `https://www.legislation.gov.uk/ukpga/<year>/<chapter>`.
 The Hansard URLs above are the ones quoted for the anchor rates; the other Budget statements are in the
@@ -631,8 +668,9 @@ same historic Hansard series.
    2027, the same treatment as the road duty series' 1 November 2026 rise. Should both series be
    restated at the 2027 statutory rate?
 
-The former questions 8 (avgas before 1 November 2008), 10 (the 1937-1968 rebated gas-oil rates)
-and 11 (diesel air after 1940) are closed. HODA 1979 s.6(3), inserted by the Finance Act 1982, makes
+The former questions 8 (avgas before 1 November 2008), 9 (kerosene for marine gas turbines, now
+section 6.2), 10 (the 1937-1968 rebated gas-oil rates) and 11 (diesel air after 1940) are closed.
+HODA 1979 s.6(3), inserted by the Finance Act 1982, makes
 the pre-2008 avgas position a statutory half rate rather than a missing series (section 7); the
 Budget statements and the Finance Act 1967 give the pre-1969 gas-oil steps (section 6.1); and the
 user directed on 2026-12-05 that diesel air carry the marine series with no separate category

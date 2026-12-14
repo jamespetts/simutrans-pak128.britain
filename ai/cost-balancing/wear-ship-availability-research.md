@@ -120,10 +120,10 @@ horses (`BoatHorsesSingle`, `BoatHorsesFly`, which are animals, not vessels) mak
 No class reaches half of the water type or of its traction group except two, both explained by the
 pakset's traction coding rather than by a shared regime:
 
-- **Hovercraft, 100 per cent of the `petrol` group.** The six petrol objects are all hovercraft
-  because no other petrol water craft exists in the pakset. The class is 9 of 215 water objects
-  (4.2 per cent) and 9 of the 156 powered water objects (5.8 per cent). The row is `UNAVAILABLE`,
-  so no value is spread from it.
+- **Hovercraft, 100 per cent of the `turbine` group.** The three turbine objects are all SR.N
+  hovercraft because no other turbine water craft exists in the pakset. The class is 9 of 215 water
+  objects (4.2 per cent) and 9 of the 156 powered water objects (5.8 per cent). The row is
+  `UNAVAILABLE`, so no value is spread from it.
 - **Wherry, 75 per cent of the `bio` group.** The `bio` group contains two towing horses
   (`BoatHorsesSingle`, `BoatHorsesFly`) and six rowed skiffs; a horse is an animal, not a vessel.
   The class is 6.0 per cent of the water type and 26.9 per cent of the sail group.

@@ -33,6 +33,10 @@ employment_capacity=3
 staff[4]=2
 staff[14]=1
 allow_underground=0
+# Replenishment: horse (bio) and rowed craft rest at any quay; motor vessels
+# take bunkers at a harbour. Traction Type names are the engine_t identifiers;
+# see New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
 # Stop waiting comfort (see New/ai/comfort/stop-waiting.md)
 maximum_comfortable_wait_minutes=10
 maximum_tolerable_wait_minutes=240
@@ -70,6 +74,10 @@ staff[14]=1
 allow_underground=0
 pier_sub_1_mask=0x1F
 pier_sub_2_mask=0xFFFFFFFF
+# Replenishment: rowed craft rest at any quay; motor vessels take bunkers at a
+# harbour. Traction Type names are the engine_t identifiers; see
+# New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
 # Stop waiting comfort (see New/ai/comfort/stop-waiting.md)
 maximum_comfortable_wait_minutes=10
 maximum_tolerable_wait_minutes=240
@@ -104,6 +112,10 @@ staff[14]=2
 allow_underground=0
 pier_sub_1_mask=0x1F
 pier_sub_2_mask=0xFFFFFFFF
+# Replenishment: horse (bio) and rowed craft rest at any quay; motor vessels
+# take bunkers at a harbour. Traction Type names are the engine_t identifiers;
+# see New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
 BackImage[0][0][0][0][0][0]=goods-quay.0.0
 FrontImage[0][0][0][0][0][0]=goods-quay.0.1
 BackImage[1][0][0][0][0][0]=goods-quay.0.2

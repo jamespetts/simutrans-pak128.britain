@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: engine note simutrans-extended-sources/ai/ex-15/fuel-consumption-model.md and the
+verified: New working tree, 2026-12-14 (hovercraft traction types); engine note
+  simutrans-extended-sources/ai/ex-15/fuel-consumption-model.md and the
   New/ working tree, 2026-12-04; the applied state re-audited against the working tree on
   2026-12-06 by ai/temp/audit_aux_regen.py (353 of 353 target rows present in the `.dat`
   files, 0 value mismatches)
@@ -129,7 +130,7 @@ era's auxiliary machinery, not one number written to every member.
 | diesel, 1950-1979 | 15 | 215 g/kWh | 1,024-136,615 mL/h | DERIVED | medium |
 | diesel, 1980-1999 | 11 | 200 g/kWh | 3,571-464,286 mL/h | DERIVED | medium |
 | diesel, 2000+ | 7 | 195 g/kWh | 11,607-243,750 mL/h | DERIVED | medium |
-| petrol hovercraft | 6 | 300 g/kWh | 18,122-18,243 mL/h | ESTIMATE | low |
+| diesel hovercraft (AP1-88, BHT) | 6 | 300 g/kWh | 18,122-18,243 mL/h | ESTIMATE | low |
 
 The auxiliary rate is 2.8 to 15.1 per cent of the object's own hourly main-engine burn at its
 `fuel_per_km` and `speed`. For the coal steamers the range is 4.7 to 15.1 per cent, median 9.6; for
@@ -256,9 +257,9 @@ Unpowered holds, dumb barges and sail objects have no engine and no fuel system,
    typically 10 to 15 g/kWh worse than the propulsion engine of the same date; the bands used here
    sit at the top of each era band for that reason.
 6. **The hovercraft rate uses a ship formula.** A hovercraft's electrical and hydraulic load is not
-   measured in any source found. The EEDI default gives 44.7 kW for the petrol craft, which may be
+   measured in any source found. The EEDI default gives 44.7 kW for the six diesel craft, which may be
    high for auxiliaries that are engine-driven; those rows are `ESTIMATE`, low confidence. The same
-   proxy applies to the three diesel hovercraft, where the auxiliary is under 3 per cent of the main
+   proxy applies to the three turbine hovercraft, where the auxiliary is under 3 per cent of the main
    burn.
 
 ## 6. Provenance

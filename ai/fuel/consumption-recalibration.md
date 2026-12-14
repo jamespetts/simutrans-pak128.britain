@@ -195,7 +195,7 @@ second boiler-standby charge on top of the water law's own five or ten per cent 
    - `HSS-1500`, `PSWaverley2` and `RMSColumba` have implied Admiralty coefficients outside the band that displacement hulls of their type occupy; `fuel/water.md` already records that the `HSS-1500` figure may be about twice too high.
 2. **Write `fuel_ref_weight` as the laden displacement at which the figure holds.** Every vessel that carries cargo on separate `...Add*` hold objects, and every tug, must state it, because the engine cannot see a hold's payload from the hull and would otherwise scale from the bare hull weight. For a tug, state the documented towing displacement, so that running light falls and towing barges rises according to the two-thirds power law.
 3. **Write `aux_fuel_per_hour` only where the derivation used a hotel or auxiliary share that is known separately.** The engine's water law splits a fixed five or ten per cent auxiliary share itself, so a value here replaces that split rather than adding to it.
-4. **Set `fuel_model = 3` on the six petrol hovercraft**, whose resistance rises approximately linearly with speed rather than with its square.
+4. **Set `fuel_model = 3` on the six diesel hovercraft**, whose resistance rises approximately linearly with speed rather than with its square.
 
 ## 7. Air
 

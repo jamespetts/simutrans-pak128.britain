@@ -5,13 +5,13 @@ Checks:
   (a) every fuel_duty[engine,waytype] key names an engine and a waytype that the
       engine reader accepts;
   (b) every (engine, waytype) pair on a fuelled vehicle whose statutory duty is
-      non-zero has a series, and every pair whose statutory duty is nil has none;
+      non-nil has a series, and every pair whose statutory duty is nil has none;
   (c) the series is annual over its covered range (so the engine never
       interpolates across a rate change), has no duplicate years, and the new
       series obey their intended direction and bounds;
   (d) the 2025 values match the research; the diesel-air series is identical to
-      the marine series in every year; the rebated gas-oil steps and the avgas
-      half rate match the statute.
+      the marine series in every year; the rebated gas-oil steps, the kerosene
+      duty steps and the avgas half rate match the statute.
 
 Usage:
     py -3 New/ai/fuel/validate_duty_series.py [--prices PATH]
@@ -42,6 +42,7 @@ NON_ZERO = {
     ("diesel", "water"), ("diesel", "air"),
     ("petrol", "road"), ("petrol", "track"), ("petrol", "water"),
     ("petrol", "air"),
+    ("turbine", "water"),
 }
 # Nil pairs: the default 0 is the correct statutory value, so no series.
 NIL = {
@@ -67,6 +68,7 @@ EXPECTED_2025 = {
     ("petrol", "air"): 6968,
     ("petrol", "track"): 10166,
     ("petrol", "water"): 10166,
+    ("turbine", "water"): 0,
 }
 
 KEY_RE = re.compile(r"^fuel_duty\[([a-z_]+),([a-z_]+)\]=(.*)$")
@@ -226,7 +228,7 @@ def main():
             for y, v in pts:
                 if y == 2025:
                     rate = "%.2f" % ppl(v)
-        status = "non-zero" if key in NON_ZERO else ("nil" if key in NIL else "UNCLASSIFIED")
+        status = "series" if key in NON_ZERO else ("nil" if key in NIL else "UNCLASSIFIED")
         print("%-9s %-18s %8d %8d %8s %8s  %s" % (
             key[0], key[1], rec["objects"], rec["fuelled"],
             "yes" if pts else "no", rate, status))
@@ -265,6 +267,9 @@ def main():
     notes.append("rebated gas oil is 0 before 25 April 1933; 1d/gal (18 units) in 1933-1946; "
                  "nil in 1947-1960; 2d/gal (35 units) in 1961-1966 and 2.2d/gal (39 units) in "
                  "1967-1968; then 2.4d/gal (42 units) from 1969")
+    notes.append("kerosene duty (fuel_duty[turbine,water]) matches the heavy-oil rate to 1978, "
+                 "is 0.22 ppl (42 units) in 1979-1983 under HODA 1979 s.11(1)(a) as enacted, "
+                 "and is nil from 13 March 1984 under Finance Act 1984 s.3(2)")
 
     # (c2) No multi-year gap between adjacent entries whose values differ. Such
     # a gap is the signature of the engine interpolating a step over several
@@ -347,6 +352,17 @@ def main():
             if avgas_step.get(year) != expected:
                 errors.append("fuel_duty[petrol,air] %d is %r, expected %d" % (
                     year, avgas_step.get(year), expected))
+    # (e) Kerosene duty for marine gas turbines: the heavy-oil rate before
+    # HODA 1979, 0.22 ppl under HODA 1979 s.11(1)(a) as enacted, and nil from
+    # 13 March 1984 under Finance Act 1984 s.3(2).
+    turbine_water = dict(series.get(("turbine", "water"), []))
+    if turbine_water:
+        for year, expected in [(1965, 35), (1966, 35), (1967, 39), (1968, 39),
+                               (1969, 42), (1976, 42), (1977, 106), (1978, 106),
+                               (1979, 42), (1983, 42), (1984, 0), (2025, 0)]:
+            if turbine_water.get(year) != expected:
+                errors.append("fuel_duty[turbine,water] %d is %r, expected %d" % (
+                    year, turbine_water.get(year), expected))
 
     print()
     for note in notes:

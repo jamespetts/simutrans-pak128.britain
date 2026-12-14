@@ -9,7 +9,10 @@
 #####################################################
 Obj=building
 Name=BasicApron
-replenish_enable=1
+# Replenishment: aviation petrol (piston) and turbine (jet and turboprop) only.
+# Traction Type names are the engine_t identifiers; see New/ai/engine-feature-gaps.md.
+replenish_type[0]=petrol
+replenish_type[1]=turbine
 cost=1413032 # station capital (700.0 GBP1900)
 maintenance=1682 # station upkeep (20.0 GBP1900/yr)
 # must be 1*1
@@ -32,7 +35,10 @@ cursor=airport-apron-basic.0.4
 ---------------------------------------
 Obj=building
 Name=JetwayApron
-replenish_enable=1
+# Replenishment: aviation petrol (piston) and turbine (jet and turboprop) only.
+# Traction Type names are the engine_t identifiers; see New/ai/engine-feature-gaps.md.
+replenish_type[0]=petrol
+replenish_type[1]=turbine
 cost=12919149 # station capital (6400.0 GBP1900)
 maintenance=7149 # station upkeep (85.0 GBP1900/yr)
 # must be 1*1

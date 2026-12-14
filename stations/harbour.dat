@@ -49,7 +49,12 @@ class_proportion_jobs[3]=2
 class_proportion_jobs[4]=0
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: horse (bio) and rowed craft, coal (steam), and the early
+# diesel craft from 1905. Traction Type names are the engine_t identifiers;
+# see New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
+replenish_type[1]=steam
+replenish_type[2]=diesel
 
 BackImage[0][0][0][0][0][0]=harbour-goods-old.1.1
 BackImage[1][0][0][0][0][0]=harbour-goods-old.2.1
@@ -122,7 +127,12 @@ class_proportion_jobs[3]=5
 class_proportion_jobs[4]=0
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: diesel and coal (steam) bunkers, and kerosene for the gas
+# turbine hovercraft. No horse or rowed craft: those use the water quays.
+# Traction Type names are the engine_t identifiers; see New/ai/engine-feature-gaps.md.
+replenish_type[0]=diesel
+replenish_type[1]=steam
+replenish_type[2]=turbine
 
 BackImage[0][0][0][0][0][0]=harbour-goods-modern.1.1
 BackImage[1][0][0][0][0][0]=harbour-goods-modern.2.1
@@ -201,7 +211,12 @@ maximum_tolerable_wait_minutes=1440
 comfort_capacity=60
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: horse (bio) and rowed craft, coal (steam), and the early
+# diesel craft from 1905. Traction Type names are the engine_t identifiers;
+# see New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
+replenish_type[1]=steam
+replenish_type[2]=diesel
 
 BackImage[0][0][0][0][0][0]=harbour-passenger.1.1
 BackImage[1][0][0][0][0][0]=harbour-passenger.2.1
@@ -281,7 +296,11 @@ maximum_tolerable_wait_minutes=1200
 comfort_capacity=70
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: diesel and coal (steam) bunkers. No horse or rowed craft:
+# those use the water quays. Traction Type names are the engine_t identifiers;
+# see New/ai/engine-feature-gaps.md.
+replenish_type[0]=diesel
+replenish_type[1]=steam
 
 BackImage[0][0][0][0][0][0]=harbour-passenger-deco.1.1
 BackImage[1][0][0][0][0][0]=harbour-passenger-deco.2.1
@@ -361,7 +380,13 @@ maximum_tolerable_wait_minutes=1080
 comfort_capacity=85
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: diesel and coal (steam) bunkers, and kerosene for the gas
+# turbine hovercraft from 1965. Steam watercraft remain in service until 1975.
+# No horse or rowed craft: those use the water quays. Traction Type names are
+# the engine_t identifiers; see New/ai/engine-feature-gaps.md.
+replenish_type[0]=diesel
+replenish_type[1]=steam
+replenish_type[2]=turbine
 
 BackImage[0][0][0][0][0][0]=harbour-passenger-1950s.1.1
 BackImage[1][0][0][0][0][0]=harbour-passenger-1950s.2.1
@@ -440,7 +465,12 @@ maximum_tolerable_wait_minutes=900
 comfort_capacity=105
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: diesel bunkers and kerosene for the gas turbine hovercraft.
+# The last steam watercraft retires in 1975; the first gas turbine hovercraft
+# enters service in 1965. No horse or rowed craft: those use the water quays.
+# Traction Type names are the engine_t identifiers; see New/ai/engine-feature-gaps.md.
+replenish_type[0]=diesel
+replenish_type[1]=turbine
 
 BackImage[0][0][0][0][0][0]=harbour-passenger-modern.1.1
 BackImage[1][0][0][0][0][0]=harbour-passenger-modern.2.1

@@ -1,6 +1,8 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling), 2026-12-08
+verified: New working tree, 2026-12-14 (hovercraft traction types); New ex-15 working tree,
+  2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc
+  Option-A vessel-grouped scaling), 2026-12-08
 ---
 # Fuel consumption
 
@@ -98,8 +100,8 @@ every such mode. The applied values and the conversion arithmetic are in
 | `cut_off_speed` | yes | km/h | `0` | retired |
 
 `fuel_model` values: `1` land, `2` displacement hull, `3` non-displacement hull (linear speed
-exponent), `4` aerodynamic lift, `5` lighter than air. The six petrol hovercraft take `3`; the four
-airship types take `5`.
+exponent), `4` aerodynamic lift, `5` lighter than air. The nine hovercraft (six diesel and three
+turbine) take `3`; the four airship types take `5`.
 
 **There is no derived auxiliary rate.** The engine charges a mode's measured
 `aux_fuel_per_hour` and nothing else. The rates for every land, water and air mode are in

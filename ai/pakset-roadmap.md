@@ -68,9 +68,12 @@ for new engine features.
   consequences are in [engine-feature-gaps](engine-feature-gaps.md). The 2026-11-30 range pass
   applies a range and a replenishment dwell to every fuelled vehicle (1,461 of them, excluding
   sail, electric, hydrogen, unpowered and human-powered stock); ships use full-bunker endurance.
-  The outstanding work is to set a per-class maintenance and overhaul policy, review road and rail
-  halt facilities outside depots, provide aircraft and ship facilities at airports and ports, and
-  set depot maintenance capacity. The pass record is
+  Air and water replenishment facilities carry per-era Traction Type masks (defined in
+  [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment)) in `New/stations/`: the
+  air aprons replenish petrol and turbine, the harbours carry the masks of the watercraft available
+  during each building's life, and the water quays replenish bio. The outstanding work is to set a
+  per-class maintenance and overhaul policy, review road and rail halt facilities outside depots,
+  and set depot maintenance capacity. The pass record is
   [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md).
   `[OPEN:2026-11-30]`
 - **Steam tram fuel and power re-based on measured company accounts.** The six tram engines now carry

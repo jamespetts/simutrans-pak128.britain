@@ -37,7 +37,10 @@ cost=1326231 # buildings-series and class-rate correction
 maintenance=1792 # station upkeep (21.3 GBP1900/yr)
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: the horse (bio) teams of the coaching era. The first steam
+# road vehicle enters service in 1857, after this inn retires in 1844.
+# Traction Type names are the engine_t identifiers; see New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
 
 BackImage[3][0][0][0][0][0]=staging-inn-back.0.3
 FrontImage[3][0][0][0][0][0]=staging-inn-front.0.3
@@ -62,6 +65,7 @@ cursor=staging-inn-icon.0.0
 Obj=building
 Name=LargeInn
 type=extension
+waytype=road
 intro_year=1700
 intro_month=1
 retire_year=1844
@@ -85,7 +89,10 @@ cost=3980712 # buildings-series and class-rate correction
 maintenance=4483 # station upkeep (53.3 GBP1900/yr)
 
 layover_enable=1
-replenish_enable=1
+# Replenishment: the horse (bio) teams of the coaching era, as at the StagingInn
+# stop. Traction Type names are the engine_t identifiers; see
+# New/ai/engine-feature-gaps.md.
+replenish_type[0]=bio
 
 FrontImage[0][0][0][0][0][0]=staging-inn-front.1.0
 FrontImage[0][0][0][0][0][1]=staging-inn-front-snow.1.0

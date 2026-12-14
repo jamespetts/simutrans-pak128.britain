@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: engine ex-15 @ 95dcd9caa5 plus the working tree; New @ 2e423538d plus the working tree
+verified: New working tree, 2026-12-14 (hovercraft traction types); engine ex-15 @ 95dcd9caa5
+  plus the working tree; New @ 2e423538d plus the working tree
 ---
 # Engine one-force physics: pakset handoff
 
@@ -77,9 +78,9 @@ explicitly, because the engine does not derive a physical value from a missing k
    or the hull model at the reference condition, excluding the `0.002 * weight` residual that the
    vehicle rolling and way base already provide. Record the derivation and source in the target row.
    No water object currently has the key.
-3. Hovercraft: write `air_resistance` as the on-cushion drag and set `fuel_model = 3` on the three
-   diesel hovercraft (`SR-N4-Mountbatten-Mk1`, `SR-N4-Mountbatten-Mk3`, `SR-N6-Winchester`). The six
-   petrol hovercraft are already on law 3 but have no measured drag. A hovercraft uses the
+3. Hovercraft: write `air_resistance` as the on-cushion drag. All nine hovercraft carry
+   `fuel_model = 3`: the three turbine craft (`SR-N4-Mountbatten-Mk1`, `SR-N4-Mountbatten-Mk3`,
+   `SR-N6-Winchester`) and the six diesel craft (AP1-88 and BHT). A hovercraft uses the
    constant-force law, no displacement scaling and no propeller curve.
 4. Write measured bollard pull as `tractive_effort` for the 123 mechanical vessels. Write a nominal
    constant force for the 33 powered sail and bio objects that have none. `BoatHorsesSingle`'s 30 kN
@@ -189,7 +190,6 @@ model parameter with its basis.
   surface of a fine paddle hull?
 - Which speed should a ship object carry: service or maximum? The pakset convention is maximum, but
   the fuel figures were derived at the coded speed.
-- Should the three diesel hovercraft take `fuel_model = 3` and measured on-cushion `air_resistance`?
 - What is the bollard pull of each powered vessel? Only the horse boat records a force, and its
   30 kN is a game device.
 - How should sail thrust be modelled: a nominal constant force per object (the current engine
