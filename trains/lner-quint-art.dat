@@ -33,14 +33,21 @@ axles=3
 cost=1493777 # LNER-quint-art-a 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
 runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
 fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
-initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
-max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 84656 raw; P conserved at 15896.7 raw/yr
+initial_overhaul_cost=84656
+# max_overhaul_cost: max_overhaul_cost = 120937 raw; P conserved at 15896.7 raw/yr
+max_overhaul_cost=120937
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 355661 km / 76.0917 = 4674 game km
+max_distance_between_overhauls=4674
+# max_months_between_overhauls: band C4: 6.5 yr x 12 = 78 game months
+max_months_between_overhauls=78
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -115,14 +122,21 @@ axles=2
 cost=888191 # LNER-quint-art-b-1 1925, 4w ladder, : 440.000 GBP1900 -> 888191 raw
 runningcost=3 # target_rc 2.997; wear factor 1.09; rc 3
 fixed_cost=1685 # fixed share 0.70 x H 28.613 / 0.01188936 = 1685 raw
-initial_overhaul_cost=33472 # 0.70 x 23.688 GBP1900 -> 33472 raw
-max_overhaul_cost=47818 # 2 x 6.712 x 3.0 / 1.70 GBP1900 -> 47818 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 70560 raw; P conserved at 13548.3 raw/yr
+initial_overhaul_cost=70560
+# max_overhaul_cost: max_overhaul_cost = 100800 raw; P conserved at 13548.3 raw/yr
+max_overhaul_cost=100800
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 347820 km / 76.0917 = 4571 game km
+max_distance_between_overhauls=4571
+# max_months_between_overhauls: band C4: 6.3 yr x 12 = 76 game months
+max_months_between_overhauls=76
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.997; wear factor 1.09; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -200,14 +214,21 @@ axles=2
 cost=888191 # LNER-quint-art-b-2 1925, 4w ladder, : 440.000 GBP1900 -> 888191 raw
 runningcost=3 # target_rc 2.997; wear factor 1.09; rc 3
 fixed_cost=1685 # fixed share 0.70 x H 28.613 / 0.01188936 = 1685 raw
-initial_overhaul_cost=33472 # 0.70 x 23.688 GBP1900 -> 33472 raw
-max_overhaul_cost=47818 # 2 x 6.712 x 3.0 / 1.70 GBP1900 -> 47818 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 70560 raw; P conserved at 13548.3 raw/yr
+initial_overhaul_cost=70560
+# max_overhaul_cost: max_overhaul_cost = 100800 raw; P conserved at 13548.3 raw/yr
+max_overhaul_cost=100800
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 347820 km / 76.0917 = 4571 game km
+max_distance_between_overhauls=4571
+# max_months_between_overhauls: band C4: 6.3 yr x 12 = 76 game months
+max_months_between_overhauls=76
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.997; wear factor 1.09; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -285,14 +306,21 @@ axles=2
 cost=888191 # LNER-quint-art-b-3 1925, 4w ladder, : 440.000 GBP1900 -> 888191 raw
 runningcost=3 # target_rc 2.997; wear factor 1.09; rc 3
 fixed_cost=1685 # fixed share 0.70 x H 28.613 / 0.01188936 = 1685 raw
-initial_overhaul_cost=33472 # 0.70 x 23.688 GBP1900 -> 33472 raw
-max_overhaul_cost=47818 # 2 x 6.712 x 3.0 / 1.70 GBP1900 -> 47818 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 70560 raw; P conserved at 13548.3 raw/yr
+initial_overhaul_cost=70560
+# max_overhaul_cost: max_overhaul_cost = 100800 raw; P conserved at 13548.3 raw/yr
+max_overhaul_cost=100800
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 347820 km / 76.0917 = 4571 game km
+max_distance_between_overhauls=4571
+# max_months_between_overhauls: band C4: 6.3 yr x 12 = 76 game months
+max_months_between_overhauls=76
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.997; wear factor 1.09; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -371,14 +399,21 @@ axles=3
 cost=1493777 # LNER-quint-art-c 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
 runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
 fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
-initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
-max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 75029 raw; P conserved at 15896.7 raw/yr
+initial_overhaul_cost=75029
+# max_overhaul_cost: max_overhaul_cost = 107185 raw; P conserved at 15896.7 raw/yr
+max_overhaul_cost=107185
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 315216 km / 76.0917 = 4143 game km
+max_distance_between_overhauls=4143
+# max_months_between_overhauls: band C4: 5.7 yr x 12 = 69 game months
+max_months_between_overhauls=69
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -455,14 +490,21 @@ axles=3
 cost=1493777 # LNER-quint-art-d 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
 runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
 fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
-initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
-max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 73948 raw; P conserved at 15896.7 raw/yr
+initial_overhaul_cost=73948
+# max_overhaul_cost: max_overhaul_cost = 105641 raw; P conserved at 15896.7 raw/yr
+max_overhaul_cost=105641
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 310675 km / 76.0917 = 4083 game km
+max_distance_between_overhauls=4083
+# max_months_between_overhauls: band C4: 5.6 yr x 12 = 68 game months
+max_months_between_overhauls=68
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -538,14 +580,21 @@ axles=2
 cost=888191 # LNER-quint-art-e-1 1925, 4w ladder, : 440.000 GBP1900 -> 888191 raw
 runningcost=3 # target_rc 2.997; wear factor 1.09; rc 3
 fixed_cost=1685 # fixed share 0.70 x H 28.613 / 0.01188936 = 1685 raw
-initial_overhaul_cost=33472 # 0.70 x 23.688 GBP1900 -> 33472 raw
-max_overhaul_cost=47818 # 2 x 6.712 x 3.0 / 1.70 GBP1900 -> 47818 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 67127 raw; P conserved at 13548.3 raw/yr
+initial_overhaul_cost=67127
+# max_overhaul_cost: max_overhaul_cost = 95895 raw; P conserved at 13548.3 raw/yr
+max_overhaul_cost=95895
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 330898 km / 76.0917 = 4349 game km
+max_distance_between_overhauls=4349
+# max_months_between_overhauls: band C4: 6.0 yr x 12 = 72 game months
+max_months_between_overhauls=72
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.997; wear factor 1.09; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -622,14 +671,21 @@ axles=2
 cost=888191 # LNER-quint-art-e-2 1925, 4w ladder, : 440.000 GBP1900 -> 888191 raw
 runningcost=3 # target_rc 2.997; wear factor 1.09; rc 3
 fixed_cost=1685 # fixed share 0.70 x H 28.613 / 0.01188936 = 1685 raw
-initial_overhaul_cost=33472 # 0.70 x 23.688 GBP1900 -> 33472 raw
-max_overhaul_cost=47818 # 2 x 6.712 x 3.0 / 1.70 GBP1900 -> 47818 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 67127 raw; P conserved at 13548.3 raw/yr
+initial_overhaul_cost=67127
+# max_overhaul_cost: max_overhaul_cost = 95895 raw; P conserved at 13548.3 raw/yr
+max_overhaul_cost=95895
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 330898 km / 76.0917 = 4349 game km
+max_distance_between_overhauls=4349
+# max_months_between_overhauls: band C4: 6.0 yr x 12 = 72 game months
+max_months_between_overhauls=72
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.997; wear factor 1.09; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -706,14 +762,21 @@ axles=2
 cost=888191 # LNER-quint-art-e-3 1925, 4w ladder, : 440.000 GBP1900 -> 888191 raw
 runningcost=3 # target_rc 2.997; wear factor 1.09; rc 3
 fixed_cost=1685 # fixed share 0.70 x H 28.613 / 0.01188936 = 1685 raw
-initial_overhaul_cost=33472 # 0.70 x 23.688 GBP1900 -> 33472 raw
-max_overhaul_cost=47818 # 2 x 6.712 x 3.0 / 1.70 GBP1900 -> 47818 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 67127 raw; P conserved at 13548.3 raw/yr
+initial_overhaul_cost=67127
+# max_overhaul_cost: max_overhaul_cost = 95895 raw; P conserved at 13548.3 raw/yr
+max_overhaul_cost=95895
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 330898 km / 76.0917 = 4349 game km
+max_distance_between_overhauls=4349
+# max_months_between_overhauls: band C4: 6.0 yr x 12 = 72 game months
+max_months_between_overhauls=72
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.997; wear factor 1.09; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0
@@ -791,14 +854,21 @@ axles=3
 cost=1493777 # LNER-quint-art-f 1925, 6w ladder, : 740.000 GBP1900 -> 1493777 raw
 runningcost=4 # target_rc 3.516; wear factor 1.09; rc 4
 fixed_cost=1977 # fixed share 0.70 x H 33.573 / 0.01188936 = 1977 raw
-initial_overhaul_cost=39274 # 0.70 x 27.794 GBP1900 -> 39274 raw
-max_overhaul_cost=56106 # 2 x 7.875 x 3.0 / 1.70 GBP1900 -> 56106 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2168 # 2168 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 76896 raw; P conserved at 15896.7 raw/yr
+initial_overhaul_cost=76896
+# max_overhaul_cost: max_overhaul_cost = 109851 raw; P conserved at 15896.7 raw/yr
+max_overhaul_cost=109851
+# overhauls_before_max_cost: band C4: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C4: 323057 km / 76.0917 = 4246 game km
+max_distance_between_overhauls=4246
+# max_months_between_overhauls: band C4: 5.9 yr x 12 = 70 game months
+max_months_between_overhauls=70
 starting_availability=98 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Grouping main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.516; wear factor 1.09; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C4: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 
 can_lead_from_rear=0

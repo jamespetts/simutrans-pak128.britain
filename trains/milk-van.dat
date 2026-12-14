@@ -22,14 +22,21 @@ axle_load=5
 way_wear_factor=11375
 cost=426433 # milk-van 1865, 4w ladder, x0.65: 211.250 GBP1900 -> 426433 raw
 fixed_cost=731 # fixed share 0.65 x H 13.365 / 0.01188936 = 731 raw
-initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
-max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=3154 # 3154 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 57018 raw; P conserved at 10491.8 raw/yr
+initial_overhaul_cost=57018
+# max_overhaul_cost: max_overhaul_cost = 76024 raw; P conserved at 10491.8 raw/yr
+max_overhaul_cost=76024
+# overhauls_before_max_cost: band W13: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band W13: 190210 km / 76.0917 = 2500 game km
+max_distance_between_overhauls=2500
+# max_months_between_overhauls: band W13: 6.3 yr x 12 = 76 game months
+max_months_between_overhauls=76
 starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=2 # target_rc 2.245; wear factor 1.19; max rc 2
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band W13: overhaul_month_tenths = 3
+overhaul_month_tenths=3
 runningcost=2 # target_rc 2.245; wear factor 1.19; rc 2
 
 

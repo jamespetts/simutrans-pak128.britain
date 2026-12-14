@@ -30,14 +30,21 @@ axles=4
 cost=23078845
 runningcost=30 # target 32.839; M 1.22; 30 raw
 fixed_cost=14025 # 0.60 x 277.913 / 0.01188936 = 14025 raw
-initial_overhaul_cost=2067639 # 1024.285 GBP1900 -> 2067639 raw
-max_overhaul_cost=2953770 # 1463.264 GBP1900 -> 2953770 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=5980
+# initial_overhaul_cost: initial overhaul cost 2673162 raw
+initial_overhaul_cost=2673162
+# max_overhaul_cost: maximum overhaul cost 3818803 raw
+max_overhaul_cost=3818803
+# overhauls_before_max_cost: 2 major overhauls before the maximum event cost
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 9.05 years x 46000 historical km a year = 416300 historical km; 5471 game km
+max_distance_between_overhauls=5471
+# max_months_between_overhauls: 9.05 years x 12 = 109 game months
+max_months_between_overhauls=109
 starting_availability=85 # availability: 85/79; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=79 # availability: 85/79; reconstructed defect-ramp plus qualitative class note; very low confidence
 max_running_cost=36 # target 32.839; M 1.22; 36 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 
 increase_maintenance_after_years=25
 rolling_resistance=13

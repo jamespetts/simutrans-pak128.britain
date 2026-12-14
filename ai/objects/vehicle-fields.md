@@ -147,11 +147,14 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
 
 ## Capacity, comfort and loading
 
-- `payload[i]` is capacity per accommodation class index, and `comfort[i]` its comfort
-  rating; see [class](../class.md). If `payload[0]`/`comfort[0]` are omitted they fall back
-  to the older unindexed `payload`/`comfort` keys, with defaults 0 and 100 respectively;
-  later class indices omitted repeat the previous class's comfort value.
-  `[CODE simutrans-extended master @ d09e920]`
+- `payload[i]` is capacity per accommodation class index (`payload` when unindexed; default 0).
+  Passenger comfort per class index is declared directly in journey minutes via
+  `maximum_comfortable_journey_minutes[i]` and `maximum_tolerable_journey_minutes[i]` (or their
+  unindexed / `_tenths` forms; `uint16` tenths of a minute up to `6,553` min;
+  [comfort-calibration](../comfort-calibration.md), [player-vehicles](../comfort/player-vehicles.md)).
+  Legacy `comfort` and `comfort[i]` keys are an inactive engine fallback and are prohibited for new
+  vehicles and comfort edits in Pak128.Britain-Ex (`[USER-DIRECTION:2026-12-14]`).
+  `[CODE simutrans-extended ex-15, descriptor/writer/vehicle_writer.cc, descriptor/vehicle_desc.cc]`
 - `overcrowded_capacity` is standing capacity; if omitted it is 0.
   `[CODE simutrans-extended master @ d09e920]`
 - `mixed_load_prohibition` forbids mixing another good in the same car; if omitted it is

@@ -36,13 +36,20 @@ axle_load=14
 cost=5375576 # 2662.999 GBP1900 -> 5375576 raw
 runningcost=16 # target 18.288; M 1.26; 16 raw
 fixed_cost=5951 # 0.65 x 108.852 / 0.01188936 = 5951 raw
-initial_overhaul_cost=470892 # 233.275 GBP1900 -> 470892 raw
-max_overhaul_cost=1414090 # 700.524 GBP1900 -> 1414090 raw
+# initial_overhaul_cost: 73.6241 GBP1900 -> 148,619 raw
+initial_overhaul_cost=148619
+# max_overhaul_cost: 221.0933 GBP1900 -> 446,303 raw
+max_overhaul_cost=446303
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# max_distance_between_overhauls: 50,952 historical miles = 81,999 km = 1,078 game km (was 3,417 game km)
+max_distance_between_overhauls=1078
+# max_months_between_overhauls: 96 game months; late Victorian (1875-1899): 96 months
+max_months_between_overhauls=96
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=20 # target 18.288; M 1.26; 20 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 brake_force=0

@@ -33,14 +33,21 @@ axles=6
 cost=33242580
 runningcost=25 # target 28.300; M 1.23; 25 raw
 fixed_cost=15062 # 0.60 x 298.455 / 0.01188936 = 15062 raw
-initial_overhaul_cost=2220471 # 1099.996 GBP1900 -> 2220471 raw
-max_overhaul_cost=3172101 # 1571.423 GBP1900 -> 3172101 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=7452
+# initial_overhaul_cost: initial overhaul cost 3505172 raw
+initial_overhaul_cost=3505172
+# max_overhaul_cost: maximum overhaul cost 5007388 raw
+max_overhaul_cost=5007388
+# overhauls_before_max_cost: 2 major overhauls before the maximum event cost
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 11.05 years x 81000 historical km a year = 895050 historical km; 11763 game km
+max_distance_between_overhauls=11763
+# max_months_between_overhauls: 11.05 years x 12 = 133 game months
+max_months_between_overhauls=133
 starting_availability=83 # availability: 83/82; donor slope -0.274 pts/yr (Class 47) over the 2.75-year works cycle, centred on the class level 83; interpolated, low confidence
 minimum_availability=82 # availability: 83/82; donor slope -0.274 pts/yr (Class 47) over the 2.75-year works cycle, centred on the class level 83; interpolated, low confidence
 max_running_cost=31 # target 28.300; M 1.23; 31 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 15 tenths of a game month out of service
+overhaul_month_tenths=15
 sound=video47-class-37.wav
 
 increase_maintenance_after_years=25

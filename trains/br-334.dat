@@ -32,14 +32,21 @@ axles=4
 cost=25030851 # 12400.000 GBP1900 -> 25030851 raw
 runningcost=24 # target 25.593; M 1.13; 24 raw
 fixed_cost=18049 # 0.50 x 429.190 / 0.01188936 = 18049 raw
-initial_overhaul_cost=1007268 # 498.989 GBP1900 -> 1007268 raw
-max_overhaul_cost=1438955 # 712.842 GBP1900 -> 1438955 raw
+# initial_overhaul_cost: initial overhaul cost 1045041 raw
+initial_overhaul_cost=1045041
+# max_overhaul_cost: maximum overhaul cost 1492916 raw
+max_overhaul_cost=1492916
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=16927
+# max_distance_between_overhauls: 8.30 years x 161000 historical km a year = 1336300 historical km; 17562 game km
+max_distance_between_overhauls=17562
+# max_months_between_overhauls: 8.30 years x 12 = 100 game months
+max_months_between_overhauls=100
 starting_availability=89 # availability: 89/86 within-cycle pair; defect-ramp on the MU6 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=86 # availability: 89/86 within-cycle pair; defect-ramp on the MU6 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 25.593; M 1.13; 27 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=panos-g-class-375.wav
 
 min_loading_time=17
@@ -118,14 +125,21 @@ axles=4
 cost=25030851 # 12400.000 GBP1900 -> 25030851 raw
 runningcost=24 # target 25.593; M 1.13; 24 raw
 fixed_cost=18049 # 0.50 x 429.190 / 0.01188936 = 18049 raw
-initial_overhaul_cost=1007268 # 498.989 GBP1900 -> 1007268 raw
-max_overhaul_cost=1438955 # 712.842 GBP1900 -> 1438955 raw
+# initial_overhaul_cost: initial overhaul cost 1045041 raw
+initial_overhaul_cost=1045041
+# max_overhaul_cost: maximum overhaul cost 1492916 raw
+max_overhaul_cost=1492916
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=16927
+# max_distance_between_overhauls: 8.30 years x 161000 historical km a year = 1336300 historical km; 17562 game km
+max_distance_between_overhauls=17562
+# max_months_between_overhauls: 8.30 years x 12 = 100 game months
+max_months_between_overhauls=100
 starting_availability=89 # availability: 89/86 within-cycle pair; defect-ramp on the MU6 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=86 # availability: 89/86 within-cycle pair; defect-ramp on the MU6 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 25.593; M 1.13; 27 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=panos-g-class-375.wav
 
 min_loading_time=17
@@ -204,14 +218,21 @@ axles=4
 cost=25030851 # 12400.000 GBP1900 -> 25030851 raw
 runningcost=24 # target 25.593; M 1.13; 24 raw
 fixed_cost=18049 # 0.50 x 429.190 / 0.01188936 = 18049 raw
-initial_overhaul_cost=1007268 # 498.989 GBP1900 -> 1007268 raw
-max_overhaul_cost=1438955 # 712.842 GBP1900 -> 1438955 raw
+# initial_overhaul_cost: initial overhaul cost 1045041 raw
+initial_overhaul_cost=1045041
+# max_overhaul_cost: maximum overhaul cost 1492916 raw
+max_overhaul_cost=1492916
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=16927
+# max_distance_between_overhauls: 8.30 years x 161000 historical km a year = 1336300 historical km; 17562 game km
+max_distance_between_overhauls=17562
+# max_months_between_overhauls: 8.30 years x 12 = 100 game months
+max_months_between_overhauls=100
 starting_availability=89 # availability: 89/86 within-cycle pair; defect-ramp on the MU6 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=86 # availability: 89/86 within-cycle pair; defect-ramp on the MU6 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 25.593; M 1.13; 27 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 min_loading_time=17
 max_loading_time=60

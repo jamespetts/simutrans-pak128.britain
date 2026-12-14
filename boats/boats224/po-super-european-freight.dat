@@ -18,14 +18,21 @@ length=14
 cost=2471271676 # ferry rate 121.2 x 28138^0.90
 runningcost=1443 # fixed=846411, running=1443/1588 raw
 fixed_cost=846411 # fixed=846411, running=1443/1588 raw
-initial_overhaul_cost=49425434 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
-max_overhaul_cost=49425434 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
-overhauls_before_max_cost=6 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
-max_distance_between_overhauls=1117 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
+# initial_overhaul_cost: classed ferry: 4178 game km, 48 months, 4.00 years, 98850868/296552604 raw events
+initial_overhaul_cost=98850868
+# max_overhaul_cost: classed ferry: 4178 game km, 48 months, 4.00 years, 98850868/296552604 raw events
+max_overhaul_cost=296552604
+# overhauls_before_max_cost: classed ferry: 4178 game km, 48 months, 4.00 years, 98850868/296552604 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: classed ferry: 4178 game km, 48 months, 4.00 years, 98850868/296552604 raw events
+max_distance_between_overhauls=4178
+# max_months_between_overhauls: classed ferry: 4178 game km, 48 months, 4.00 years, 98850868/296552604 raw events
+max_months_between_overhauls=48
 starting_availability=98 # availability: 98/97; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=97 # availability: 98/97; reconstructed budget for a no-curve class; very low confidence
 max_running_cost=1588 # fixed=846411, running=1443/1588 raw
-overhaul_month_tenths=4 # class diesel ferry, Ro-Pax or fast craft, ref 85000 km,  yr, mdo 1117, 49425434/49425434 raw events
+# overhaul_month_tenths: classed ferry: 4178 game km, 48 months, 4.00 years, 98850868/296552604 raw events
+overhaul_month_tenths=10
 intro_year=1991
 intro_month=9
 is_tall=1

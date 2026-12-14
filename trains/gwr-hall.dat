@@ -37,13 +37,20 @@ axle_load=19
 cost=7548246 # 3739.316 GBP1900 -> 7548246 raw
 runningcost=26 # target 29.290; M 1.26; 26 raw
 fixed_cost=9531 # 0.65 x 174.337 / 0.01188936 = 9531 raw
-initial_overhaul_cost=381720 # 189.100 GBP1900 -> 381720 raw
-max_overhaul_cost=1146306 # 567.867 GBP1900 -> 1146306 raw
+# initial_overhaul_cost: 249.6134 GBP1900 -> 503,874 raw
+initial_overhaul_cost=503874
+# max_overhaul_cost: 749.5899 GBP1900 -> 1,513,135 raw
+max_overhaul_cost=1513135
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1860
+# max_distance_between_overhauls: 116,000 historical miles = 186,684 km = 2,453 game km (was 1,860 game km)
+max_distance_between_overhauls=2453
+# max_months_between_overhauls: 144 game months; section-5 class value: 144 months
+max_months_between_overhauls=144
 starting_availability=59 # availability: 59/55 within-cycle pair; defect-ramp on the steam.hall budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=55 # availability: 59/55 within-cycle pair; defect-ramp on the steam.hall budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=33 # target 29.290; M 1.26; 33 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 increase_maintenance_after_years=16
@@ -122,12 +129,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=1860
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=59 # availability: 59/55 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 minimum_availability=55 # availability: 59/55 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 increase_maintenance_after_years=16
 years_before_maintenance_max_reached=13

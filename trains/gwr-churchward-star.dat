@@ -34,13 +34,20 @@ cost=12063253 # 5975.999 GBP1900 -> 12063253 raw
 # See Ahrons p. 356 - 2.83lb of coal per drawbar horsepower, 0.101lb of coal per ton mile. 
 runningcost=21 # target 23.321; M 1.26; 21 raw
 fixed_cost=7589 # 0.65 x 138.808 / 0.01188936 = 7589 raw
-initial_overhaul_cost=485025 # 240.276 GBP1900 -> 485025 raw
-max_overhaul_cost=1456531 # 721.549 GBP1900 -> 1456531 raw
+# initial_overhaul_cost: 152.6722 GBP1900 -> 308,187 raw
+initial_overhaul_cost=308187
+# max_overhaul_cost: 458.4750 GBP1900 -> 925,485 raw
+max_overhaul_cost=925485
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2760
+# max_distance_between_overhauls: 82,852 historical miles = 133,338 km = 1,752 game km (was 2,760 game km)
+max_distance_between_overhauls=1752
+# max_months_between_overhauls: 120 game months; Edwardian (1900-1919): 120 months
+max_months_between_overhauls=120
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=26 # target 23.321; M 1.26; 26 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 increase_maintenance_after_years=28
@@ -166,13 +173,20 @@ cost=12263096 # 6074.999 GBP1900 -> 12263096 raw
 upgrade_price=1139492 # upgrade price ESTIMATE: 1.35 x 336.538 GBP1900 x (75.0/55)^0.7 = 564.491 GBP1900 -> 1139492 raw; [USER-DIRECTION:2026-12-08]
 runningcost=21 # target 23.880; M 1.26; 21 raw
 fixed_cost=7771 # 0.65 x 142.135 / 0.01188936 = 7771 raw
-initial_overhaul_cost=496653 # 246.036 GBP1900 -> 496653 raw
-max_overhaul_cost=1491451 # 738.848 GBP1900 -> 1491451 raw
+# initial_overhaul_cost: 167.4790 GBP1900 -> 338,076 raw
+initial_overhaul_cost=338076
+# max_overhaul_cost: 502.9399 GBP1900 -> 1,015,243 raw
+max_overhaul_cost=1015243
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2760
+# max_distance_between_overhauls: 88,759 historical miles = 142,844 km = 1,877 game km (was 2,760 game km)
+max_distance_between_overhauls=1877
+# max_months_between_overhauls: 120 game months; Edwardian (1900-1919): 120 months
+max_months_between_overhauls=120
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 23.880; M 1.26; 27 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 
@@ -284,12 +298,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=51 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 minimum_availability=46 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 increase_maintenance_after_years=28
 years_before_maintenance_max_reached=16

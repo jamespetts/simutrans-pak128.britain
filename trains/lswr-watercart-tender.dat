@@ -22,12 +22,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 #fixed_coupling[prev]=1
 Constraint[Prev][0]=LSWR-T9

@@ -21,14 +21,21 @@ axles=4
 cost=2052933 # 1017 GBP1900 x 2018.617 = 2052933 raw
 runningcost=10 # target 9.7206 raw; wear ramp M=1.04; 10 raw
 fixed_cost=3974 # 0.70 x 67.5000 / 0.01188936 = 3974 raw
-initial_overhaul_cost=37404 # 18.5294 GBP1900 x 2018.617 = 37404 raw
-max_overhaul_cost=53434 # 26.4706 GBP1900 x 2018.617 = 53434 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=1577 # 1577 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 101778 raw; P conserved at 15139.7 raw/yr
+initial_overhaul_cost=101778
+# max_overhaul_cost: max_overhaul_cost = 145398 raw; P conserved at 15139.7 raw/yr
+max_overhaul_cost=145398
+# overhauls_before_max_cost: band NG3: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG3: 204080 km / 76.0917 = 2682 game km
+max_distance_between_overhauls=2682
+# max_months_between_overhauls: band NG3: 8.2 yr x 12 = 98 game months
+max_months_between_overhauls=98
 starting_availability=99 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=97 # availability: 99/97 pair for unpowered.mk34-main; mean unchanged at 98; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 max_running_cost=10 # target 9.7206 raw; wear ramp M=1.04; 10 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG3: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 # http://www.flickr.com/photos/14730981@N08/8007231863/in/photostream/
 comfort[0]=0

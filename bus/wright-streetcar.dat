@@ -31,13 +31,20 @@ length=6
 cost=3732775 # eff_seats=65, intro=2006, cost=1849.174 GBP1900, 3732775 raw
 runningcost=14 # eff_seats 68, A_gross 83.2425 GBP1900/yr, target_rc 14.9846 raw/km, mean overhaul 137.3502 GBP1900
 fixed_cost=1094 # eff_seats 68, A_gross 83.2425 GBP1900/yr, target_rc 14.9846 raw/km, mean overhaul 137.3502 GBP1900
-initial_overhaul_cost=213275 # eff_seats 68, A_gross 83.2425 GBP1900/yr, target_rc 14.9846 raw/km, mean overhaul 137.3502 GBP1900
-max_overhaul_cost=341240 # eff_seats 68, A_gross 83.2425 GBP1900/yr, target_rc 14.9846 raw/km, mean overhaul 137.3502 GBP1900
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2891 # eff_seats 68, A_gross 83.2425 GBP1900/yr, target_rc 14.9846 raw/km, mean overhaul 137.3502 GBP1900
+# initial_overhaul_cost: R10: 4507 game km, 82 months, 3 rungs, 5 tenths, 364376/583002 raw events
+initial_overhaul_cost=364376
+# max_overhaul_cost: R10: 4507 game km, 82 months, 3 rungs, 5 tenths, 364376/583002 raw events
+max_overhaul_cost=583002
+# overhauls_before_max_cost: R10: 4507 game km, 82 months, 3 rungs, 5 tenths, 364376/583002 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: R10: 4507 game km, 82 months, 3 rungs, 5 tenths, 364376/583002 raw events
+max_distance_between_overhauls=4507
+# max_months_between_overhauls: R10: 4507 game km, 82 months, 3 rungs, 5 tenths, 364376/583002 raw events
+max_months_between_overhauls=82
 starting_availability=96 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
 minimum_availability=90 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
 max_running_cost=16 # eff_seats 68, A_gross 83.2425 GBP1900/yr, target_rc 14.9846 raw/km, mean overhaul 137.3502 GBP1900
+# overhaul_month_tenths: R10: 4507 game km, 82 months, 3 rungs, 5 tenths, 364376/583002 raw events
 overhaul_month_tenths=5
 intro_year=2006
 intro_month=5

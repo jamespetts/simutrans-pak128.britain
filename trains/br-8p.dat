@@ -33,13 +33,20 @@ way_wear_factor=141488
 cost=16732314 # 8288.999 GBP1900 -> 16732314 raw
 runningcost=20 # target 22.174; M 1.26; 20 raw
 fixed_cost=11725 # 0.65 x 214.466 / 0.01188936 = 11725 raw
-initial_overhaul_cost=696805 # 345.189 GBP1900 -> 696805 raw
-max_overhaul_cost=2092508 # 1036.605 GBP1900 -> 2092508 raw
+# initial_overhaul_cost: 264.3759 GBP1900 -> 533,674 raw
+initial_overhaul_cost=533674
+# max_overhaul_cost: 793.9215 GBP1900 -> 1,602,623 raw
+max_overhaul_cost=1602623
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=4485
+# max_distance_between_overhauls: 162,290 historical miles = 261,180 km = 3,432 game km (was 4,485 game km)
+max_distance_between_overhauls=3432
+# max_months_between_overhauls: 168 game months; section-5 class value: 168 months
+max_months_between_overhauls=168
 starting_availability=70 # availability: 70/65 within-cycle pair; defect-ramp on the steam.8p budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=65 # availability: 70/65 within-cycle pair; defect-ramp on the steam.8p budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=25 # target 22.174; M 1.26; 25 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=konakaboom-black-five.wav
 increase_maintenance_after_years=5

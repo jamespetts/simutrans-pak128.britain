@@ -36,14 +36,21 @@ axle_load=7
 cost=2123140 # 1051.780 GBP1900 -> 2123140 raw
 runningcost=11 # target 12.895; M 1.26; 11 raw
 fixed_cost=4196 # 0.65 x 76.751 / 0.01188936 = 4196 raw
-initial_overhaul_cost=318153 # 157.609 GBP1900 -> 318153 raw
-max_overhaul_cost=955413 # 473.301 GBP1900 -> 955413 raw
+# initial_overhaul_cost: 13.9062 GBP1900 -> 28,071 raw
+initial_overhaul_cost=28071
+# max_overhaul_cost: 41.7603 GBP1900 -> 84,298 raw
+max_overhaul_cost=84298
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# max_distance_between_overhauls: 13,649 historical miles = 21,966 km = 289 game km (was 3,417 game km)
+max_distance_between_overhauls=289
+# max_months_between_overhauls: 120 game months; shunting/industrial boiler examination cycle: 120 months
+max_months_between_overhauls=120
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=14 # target 12.895; M 1.26; 14 raw
-overhaul_month_tenths=15
+# overhaul_month_tenths: 12 tenths of a month; pioneer, shunting or small pre-1860 steam: 12 tenths of a month
+overhaul_month_tenths=12
 sound=lwalker-br-4mt-tank.wav
 
 # Rough range based on 2 hours between coal/water stops. Someone with good steam knowledge should make a better value.

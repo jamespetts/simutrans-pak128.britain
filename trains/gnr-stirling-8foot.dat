@@ -54,10 +54,16 @@ self_contained_catering=0
 driver[0]=1
 staff[1]=1
 
-initial_overhaul_cost=459839 # 227.799 GBP1900 -> 459839 raw
-max_overhaul_cost=1380897 # 684.081 GBP1900 -> 1380897 raw
+# initial_overhaul_cost: 56.5596 GBP1900 -> 114,172 raw
+initial_overhaul_cost=114172
+# max_overhaul_cost: 169.8485 GBP1900 -> 342,859 raw
+max_overhaul_cost=342859
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=3417 # 166km/month * 60% availability * 4 years
+# max_distance_between_overhauls: 40,085 historical miles = 64,511 km = 848 game km (was 3,417 game km)
+max_distance_between_overhauls=848
+# max_months_between_overhauls: 84 game months; early/mid Victorian (1840-1874): 84 months
+max_months_between_overhauls=84
 max_takeoffs=0
 availability_decay_start_takeoffs=0
 availability_decay_start_km=0
@@ -67,6 +73,7 @@ replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
 max_running_cost=20 # target 17.859; M 1.26; 20 raw
 auto_upgrade_index=255
 maintenance_interval_km=0 # Use default yearly interval
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 
 upgrade[0]=gnr-g2

@@ -23,14 +23,21 @@ way_wear_factor=21250
 cost=143322 # 71 GBP1900 x 2018.617 = 143322 raw
 runningcost=1 # target 0.5645 raw, wear multiple 1.16, runningcost 1 and max_running_cost 1; implied duty 22618 km/yr
 fixed_cost=184 # H = 0.80 x A = 3.3600 GBP1900/year; 0.65 x H / 0.01188936 = 184 raw
-initial_overhaul_cost=8720 # 0.75 x max 5.7600 GBP1900 x 2018.617 = 8720 raw
-max_overhaul_cost=11627 # 1.20 x A / 0.875 = 5.7600 GBP1900 x 2018.617 = 11627 raw
-overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
-max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
+# initial_overhaul_cost: initial_overhaul_cost = 8398 raw; P conserved at 1695.6 raw/yr
+initial_overhaul_cost=8398
+# max_overhaul_cost: max_overhaul_cost = 11197 raw; P conserved at 1695.6 raw/yr
+max_overhaul_cost=11197
+# overhauls_before_max_cost: band W2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band W2: 86674 km / 76.0917 = 1139 game km
+max_distance_between_overhauls=1139
+# max_months_between_overhauls: band W2: 5.8 yr x 12 = 69 game months
+max_months_between_overhauls=69
 starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=1 # target 0.5645 raw, wear multiple 1.16, runningcost 1 and max_running_cost 1; implied duty 22618 km/yr
-overhaul_month_tenths=2 # overhaul_month_tenths = 2
+# overhaul_month_tenths: band W2: overhaul_month_tenths = 3
+overhaul_month_tenths=3
 
 min_loading_time=360
 max_loading_time=975

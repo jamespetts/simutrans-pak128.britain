@@ -24,15 +24,23 @@ weight=1.9 # weight: published OEW; fuel_ref_weight stays the separate fuel refe
 cost=10918699 # dhc3-otter: unified capital 10918699 raw
 runningcost=84 # target_rc 89.39; start of the wear ramp M=1.12
 fixed_cost=19142 # DMC 1517.3 x 0.1500 calendar share
-initial_overhaul_cost=459417 # initial heavy check 227.6 GBP1900
-max_overhaul_cost=1378250 # maximum heavy check 682.8 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=5997 # 5997 game km heavy-check distance
-max_months_between_overhauls=24 # 24 game months
+# initial_overhaul_cost: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+initial_overhaul_cost=882586
+# max_overhaul_cost: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+max_overhaul_cost=2647756
+# overhauls_before_max_cost: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+max_distance_between_overhauls=11520
+# max_takeoffs: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+max_takeoffs=0
+# max_months_between_overhauls: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+max_months_between_overhauls=46
 starting_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
 minimum_availability=91 # availability: 91 rounded to 91; defect-ramp on the class time budget; integer field
 max_running_cost=94 # end of the wear ramp; mean equals target_rc 89.39
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# overhaul_month_tenths: dhc3-otter: 11520 game km, 46 months, 0 takeoffs, 3 rungs, 6 tenths, 882586/2647756 raw events
+overhaul_month_tenths=6
 intro_year=1953
 intro_month=6
 retire_year=1967

@@ -24,13 +24,20 @@ length=2
 cost=1287878 # 1955 Highwayman: 36.5 x 24^0.90 = 638 GBP1900; equals 1287878 raw.
 runningcost=8 # GCW 24 t, cap_eq 16.5517 t, H 24.1722 GBP1900/yr, mean_rc 8.7025 raw/km, mean overhaul 59.2609 GBP1900, mdo 2103
 fixed_cost=508 # GCW 24 t, cap_eq 16.5517 t, H 24.1722 GBP1900/yr, mean_rc 8.7025 raw/km, mean overhaul 59.2609 GBP1900, mdo 2103
-initial_overhaul_cost=59812 # GCW 24 t, cap_eq 16.5517 t, H 24.1722 GBP1900/yr, mean_rc 8.7025 raw/km, mean overhaul 59.2609 GBP1900, mdo 2103
-max_overhaul_cost=179437 # GCW 24 t, cap_eq 16.5517 t, H 24.1722 GBP1900/yr, mean_rc 8.7025 raw/km, mean overhaul 59.2609 GBP1900, mdo 2103
+# initial_overhaul_cost: R16: 2366 game km, 48 months, 2 rungs, 5 tenths, 59804/179414 raw events
+initial_overhaul_cost=59804
+# max_overhaul_cost: R16: 2366 game km, 48 months, 2 rungs, 5 tenths, 59804/179414 raw events
+max_overhaul_cost=179414
+# overhauls_before_max_cost: R16: 2366 game km, 48 months, 2 rungs, 5 tenths, 59804/179414 raw events
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2103 # GCW 24 t, cap_eq 16.5517 t, H 24.1722 GBP1900/yr, mean_rc 8.7025 raw/km, mean overhaul 59.2609 GBP1900, mdo 2103
+# max_distance_between_overhauls: R16: 2366 game km, 48 months, 2 rungs, 5 tenths, 59804/179414 raw events
+max_distance_between_overhauls=2366
+# max_months_between_overhauls: R16: 2366 game km, 48 months, 2 rungs, 5 tenths, 59804/179414 raw events
+max_months_between_overhauls=48
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=9 # GCW 24 t, cap_eq 16.5517 t, H 24.1722 GBP1900/yr, mean_rc 8.7025 raw/km, mean overhaul 59.2609 GBP1900, mdo 2103
+# overhaul_month_tenths: R16: 2366 game km, 48 months, 2 rungs, 5 tenths, 59804/179414 raw events
 overhaul_month_tenths=5
 intro_year=1955
 intro_month=2
@@ -84,13 +91,20 @@ length=2
 cost=1384771 # 1955 Handyman: 36.5 x 26^0.90 = 686 GBP1900; equals 1384771 raw.
 runningcost=8 # GCW 26 t, cap_eq 17.931 t, H 25.0587 GBP1900/yr, mean_rc 9.0217 raw/km, mean overhaul 61.4343 GBP1900, mdo 2103
 fixed_cost=527 # GCW 26 t, cap_eq 17.931 t, H 25.0587 GBP1900/yr, mean_rc 9.0217 raw/km, mean overhaul 61.4343 GBP1900, mdo 2103
-initial_overhaul_cost=62006 # GCW 26 t, cap_eq 17.931 t, H 25.0587 GBP1900/yr, mean_rc 9.0217 raw/km, mean overhaul 61.4343 GBP1900, mdo 2103
-max_overhaul_cost=186018 # GCW 26 t, cap_eq 17.931 t, H 25.0587 GBP1900/yr, mean_rc 9.0217 raw/km, mean overhaul 61.4343 GBP1900, mdo 2103
+# initial_overhaul_cost: R16: 2461 game km, 50 months, 2 rungs, 5 tenths, 64581/193744 raw events
+initial_overhaul_cost=64581
+# max_overhaul_cost: R16: 2461 game km, 50 months, 2 rungs, 5 tenths, 64581/193744 raw events
+max_overhaul_cost=193744
+# overhauls_before_max_cost: R16: 2461 game km, 50 months, 2 rungs, 5 tenths, 64581/193744 raw events
 overhauls_before_max_cost=2
-max_distance_between_overhauls=2103 # GCW 26 t, cap_eq 17.931 t, H 25.0587 GBP1900/yr, mean_rc 9.0217 raw/km, mean overhaul 61.4343 GBP1900, mdo 2103
+# max_distance_between_overhauls: R16: 2461 game km, 50 months, 2 rungs, 5 tenths, 64581/193744 raw events
+max_distance_between_overhauls=2461
+# max_months_between_overhauls: R16: 2461 game km, 50 months, 2 rungs, 5 tenths, 64581/193744 raw events
+max_months_between_overhauls=50
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=10 # GCW 26 t, cap_eq 17.931 t, H 25.0587 GBP1900/yr, mean_rc 9.0217 raw/km, mean overhaul 61.4343 GBP1900, mdo 2103
+# overhaul_month_tenths: R16: 2461 game km, 50 months, 2 rungs, 5 tenths, 64581/193744 raw events
 overhaul_month_tenths=5
 intro_year=1955
 intro_month=2
@@ -135,14 +149,21 @@ length=5
 cost=696423 # 1964 20 t semi-trailer: 1695 / 4.91 = 345 GBP1900.
 runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
 fixed_cost=296 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
-max_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer
+# initial_overhaul_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+initial_overhaul_cost=113005
+# max_overhaul_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_distance_between_overhauls=1934
+# max_months_between_overhauls: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_months_between_overhauls=59
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer
+# overhaul_month_tenths: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973
@@ -229,14 +250,21 @@ length=5
 cost=696423 # 1964 20 t semi-trailer: 1695 / 4.91 = 345 GBP1900.
 runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
 fixed_cost=296 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
-max_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer
+# initial_overhaul_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+initial_overhaul_cost=113005
+# max_overhaul_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_distance_between_overhauls=1934
+# max_months_between_overhauls: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_months_between_overhauls=59
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer
+# overhaul_month_tenths: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973
@@ -294,14 +322,21 @@ length=5
 cost=696423 # 1964 20 t semi-trailer: 1695 / 4.91 = 345 GBP1900.
 runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
 fixed_cost=296 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
-max_overhaul_cost=229820 # general sibling(s) Scammell1955TrailerBulk,Scammell1955TrailerLong,Scammell1955TrailerPiece: 229820/229820 raw
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer
+# initial_overhaul_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+initial_overhaul_cost=113005
+# max_overhaul_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_distance_between_overhauls=1934
+# max_months_between_overhauls: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+max_months_between_overhauls=59
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer
+# overhaul_month_tenths: R30: 1934 game km, 59 months, 2 rungs, 4 tenths, 113005/113005 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973
@@ -340,14 +375,21 @@ length=5
 cost=1392846 # specialist body: 696423 x 2.00 = 1392846 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
 runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
 fixed_cost=841 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-2
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-2
+# initial_overhaul_cost: special-body trailer floored at 113005/113005 raw
+initial_overhaul_cost=113005
+# max_overhaul_cost: special-body trailer floored at 113005/113005 raw
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_months_between_overhauls=54
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer-2
+# overhaul_month_tenths: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973
@@ -385,14 +427,21 @@ length=5
 cost=1114277 # specialist body: 696423 x 1.60 = 1114277 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
 runningcost=11 # split_rc(12.2614, 1.19) = 11/13 raw/km
 fixed_cost=1137 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-3
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-3
+# initial_overhaul_cost: special-body trailer floored at 113005/113005 raw
+initial_overhaul_cost=113005
+# max_overhaul_cost: special-body trailer floored at 113005/113005 raw
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_months_between_overhauls=54
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=13 # split_rc(12.2614, 1.19) = 11/13 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer-3
+# overhaul_month_tenths: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973
@@ -433,14 +482,21 @@ length=5
 cost=1392846 # specialist body: 696423 x 2.00 = 1392846 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
 runningcost=5 # split_rc(5.0614, 1.19) = 5/6 raw/km
 fixed_cost=709 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-4
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-4
+# initial_overhaul_cost: special-body trailer floored at 113005/113005 raw
+initial_overhaul_cost=113005
+# max_overhaul_cost: special-body trailer floored at 113005/113005 raw
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_months_between_overhauls=54
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=6 # split_rc(5.0614, 1.19) = 5/6 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer-4
+# overhaul_month_tenths: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973
@@ -478,14 +534,21 @@ length=5
 cost=1288383 # specialist body: 696423 x 1.85 = 1288383 raw on the general-freight floor 696423 raw; refurbishment overhaul 0.33 x cost
 runningcost=7 # split_rc(7.7494, 1.19) = 7/8 raw/km
 fixed_cost=1003 # bulk 15 t, A_gross 20.0836 GBP1900/yr, H 14.0585, target_rc 5.0614 raw/km
-initial_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-max_overhaul_cost=229820 # overhaul equal to the general sibling (229820/229820 raw)
-overhauls_before_max_cost=1 # family recomputation: scammell1955trailer-5
-max_distance_between_overhauls=5782 # family recomputation: scammell1955trailer-5
+# initial_overhaul_cost: special-body trailer floored at 113005/113005 raw
+initial_overhaul_cost=113005
+# max_overhaul_cost: special-body trailer floored at 113005/113005 raw
+max_overhaul_cost=113005
+# overhauls_before_max_cost: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+max_months_between_overhauls=54
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=8 # split_rc(7.7494, 1.19) = 7/8 raw/km
-overhaul_month_tenths=5 # family recomputation: scammell1955trailer-5
+# overhaul_month_tenths: R30: 1779 game km, 54 months, 2 rungs, 4 tenths, 103428/103428 raw events
+overhaul_month_tenths=4
 intro_year=1955
 intro_month=2
 retire_year=1973

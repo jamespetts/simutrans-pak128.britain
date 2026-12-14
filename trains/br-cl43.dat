@@ -35,14 +35,21 @@ axles=4
 cost=41595616
 runningcost=43 # target 47.671; M 1.23; 43 raw
 fixed_cost=62645 # 0.60 x 1241.350 / 0.01188936 = 62645 raw
-initial_overhaul_cost=9235493 # 4575.159 GBP1900 -> 9235493 raw
-max_overhaul_cost=13193562 # 6535.941 GBP1900 -> 13193562 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=18399 # 18399 tiles
+# initial_overhaul_cost: initial overhaul cost 3298390 raw
+initial_overhaul_cost=3298390
+# max_overhaul_cost: maximum overhaul cost 4711986 raw
+max_overhaul_cost=4711986
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 2.50 years x 200000 historical km a year = 500000 historical km; 6571 game km
+max_distance_between_overhauls=6571
+# max_months_between_overhauls: 2.50 years x 12 = 30 game months
+max_months_between_overhauls=30
 starting_availability=89 # availability: 89/84; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=84 # availability: 89/84; reconstructed defect-ramp plus qualitative class note; very low confidence
 max_running_cost=53 # target 47.671; M 1.23; 53 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 10 tenths of a game month out of service
+overhaul_month_tenths=10
 sound=sans-pareil-hst-valenta.wav
 # sound=konakaboom-hst-mtu.wav
 
@@ -236,14 +243,21 @@ axles=4
 cost=41595616
 runningcost=43 # target 47.671; M 1.23; 43 raw
 fixed_cost=62645 # 0.60 x 1241.350 / 0.01188936 = 62645 raw
-initial_overhaul_cost=9235493 # 4575.159 GBP1900 -> 9235493 raw
-max_overhaul_cost=13193562 # 6535.941 GBP1900 -> 13193562 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=18399 # 18399 tiles
+# initial_overhaul_cost: initial overhaul cost 3298390 raw
+initial_overhaul_cost=3298390
+# max_overhaul_cost: maximum overhaul cost 4711986 raw
+max_overhaul_cost=4711986
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 2.50 years x 200000 historical km a year = 500000 historical km; 6571 game km
+max_distance_between_overhauls=6571
+# max_months_between_overhauls: 2.50 years x 12 = 30 game months
+max_months_between_overhauls=30
 starting_availability=89 # availability: 89/84; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=84 # availability: 89/84; reconstructed defect-ramp plus qualitative class note; very low confidence
 max_running_cost=53 # target 47.671; M 1.23; 53 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 10 tenths of a game month out of service
+overhaul_month_tenths=10
 sound=x84asrd84boxy-hst-valenta.wav
 # sound=konakaboom-hst-mtu.wav
 

@@ -148,13 +148,44 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   applied record is
   [cost-balancing/range-replenishment-pass-2026-11-30](cost-balancing/range-replenishment-pass-2026-11-30.md);
   the audit is `cost-balancing/audit_range_coverage.py`. `[USER-DIRECTION:2026-11-30]`
-- **Estimates are per object, not per class.** An `ESTIMATE` value is a stated function of the
-  object's own characteristics (power, weight, era, duty) and its class anchor, within the evidence
-  band; the formula and arithmetic are in the row's basis. A constant is admissible only where the
-  members are physically identical in the determining characteristic, or the evidence cannot
-  distinguish them and the basis says so. The rule applies to every field and every object. Full
-  statement and examples: [evidence-standards](evidence-standards.md#estimates-are-per-object);
-  the gate is `validate_evidence.py`. `[USER-DIRECTION:2026-11-30]`
+- **Estimates are per object, with variation inside every estimated class.** An `ESTIMATE` value
+  is a stated function of the object's own characteristics (power, weight, era, duty, qualitative
+  reliability) and its class anchor, within the evidence band; the formula and arithmetic are in
+  the row's basis. Where physical and qualitative evidence cannot distinguish two distinct vehicle
+  classes in the same estimated class, apply deterministic seeded variation keyed on the physical
+  family or diagram stem inside the class's evidence band. Identical values across objects require
+  an evidence-based reason for identity — members of one physical asset family in
+  `New/ai/cost-balancing/vehicle-families.csv`, cars of one fixed trainset, or a legally uniform
+  statutory calendar limit. Full statement and examples:
+  [evidence-standards](evidence-standards.md#estimates-are-per-object); the gate is
+  `New/ai/validate_evidence.py`. `[USER-DIRECTION:2026-11-30]` `[USER-DIRECTION:2026-12-13]`
+- **Passenger comfort uses explicit journey times, never legacy comfort points.** Every
+  passenger vehicle (`Obj=vehicle`, `freight=Passagiere`) and private car (`Obj=citycar`) in
+  Pak128.Britain-Ex calibrates and declares `maximum_comfortable_journey_minutes` and
+  `maximum_tolerable_journey_minutes` (indexed `[i]` on multi-class vehicles, or their `_tenths`
+  forms) directly in minutes. Legacy 0–255 `comfort` and `comfort[i]` keys are deprecated engine
+  fallbacks (`descriptor/vehicle_desc.cc`) that this pakset does not use: omit them from new
+  vehicles and leave them unused when calibrating or revising passenger comfort. Full rules:
+  [comfort-calibration](comfort-calibration.md) and [comfort/player-vehicles](comfort/player-vehicles.md).
+  `[USER-DIRECTION:2026-12-14]`
+- **An overhaul is a major overhaul, never a routine maintenance check.** `max_distance_between_overhauls`
+  (game km = `historical_km / 76.0917`), `max_months_between_overhauls` (game months), and
+  `max_takeoffs` (aircraft heavy structural flight cycles, scaled to game takeoffs via
+  `historical_cycles / 76.0917` because `air_vehicle.cc` counts literal in-game takeoffs) represent
+  the major works overhaul
+  (steam general repair with boiler lift, diesel/electric heavy general works overhaul, multiple-unit
+  C6/heavy works overhaul, carriage C1/full renovation, wagon General Repair, tram major body/truck
+  overhaul or mid-life refurbishment, road major chassis/engine rebuild, ship Special Survey,
+  aircraft heavy D-check or complete airframe overhaul, and horse working-life replacement). Routine
+  examinations, C-checks, annual dockings, and light periodical visits belong in routine maintenance
+  (`maintenance_interval_months`, `fixed_cost`, `runningcost`, and availability). Zero-cost
+  auxiliary sections (`cost=0`: steam tenders, unpowered Garratt sections, zero-cost articulated
+  tram parts, cargo holds) carry `0` so the coupled paid vehicle owns the overhaul event without
+  spurious zero-cost depot visits. `overhauls_before_max_cost` must be at least `1` whenever
+  `max_overhaul_cost > initial_overhaul_cost` because `sigmoid(overhauls, 0)` returns `0` in
+  `utils/simrandom.h`. Applied fleet-wide record:
+  [cost-balancing/overhaul-redesign-pass-2026-12-14](cost-balancing/overhaul-redesign-pass-2026-12-14.md).
+  `[USER-DIRECTION:2026-12-13]`
 - **When the research subagent's provider blocks or censors a response, relaunch the same task as
   a `general` subagent.** Do not retry the blocked provider for that task. The provider block is
   recorded in the affected report; the `general` route has working search and write access.

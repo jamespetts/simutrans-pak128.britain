@@ -31,15 +31,23 @@ air_resistance=22
 cost=5321074 # lockheed-vega: unified capital 5321074 raw
 runningcost=41 # target_rc 43.33; start of the wear ramp M=1.12
 fixed_cost=10849 # DMC 859.9 x 0.1500 calendar share
-initial_overhaul_cost=260386 # initial heavy check 129.0 GBP1900
-max_overhaul_cost=781158 # maximum heavy check 387.0 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=7012 # 7012 game km heavy-check distance
-max_months_between_overhauls=24 # 24 game months
+# initial_overhaul_cost: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+initial_overhaul_cost=269812
+# max_overhaul_cost: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_overhaul_cost=809436
+# overhauls_before_max_cost: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_distance_between_overhauls=7265
+# max_takeoffs: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_takeoffs=0
+# max_months_between_overhauls: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_months_between_overhauls=25
 starting_availability=89 # availability: 89 rounded to 89; defect-ramp on the class time budget; integer field
 minimum_availability=87 # availability: 87 rounded to 87; defect-ramp on the class time budget; integer field
 max_running_cost=46 # end of the wear ramp; mean equals target_rc 43.33
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# overhaul_month_tenths: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+overhaul_month_tenths=6
 intro_year=1928
 intro_month=3
 retire_year=1933
@@ -111,17 +119,25 @@ runningcost=41
 # economic profile of the Vega 5C airframe carried by its passenger object
 fixed_cost=10849
 # economic profile of the Vega 5C airframe carried by its passenger object
-initial_overhaul_cost=260386
+# initial_overhaul_cost: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+initial_overhaul_cost=269812
 # economic profile of the Vega 5C airframe carried by its passenger object
-max_overhaul_cost=781158
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=7012 # 7012 game km heavy-check distance
-max_months_between_overhauls=24 # 24 game months
+# max_overhaul_cost: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_overhaul_cost=809436
+# overhauls_before_max_cost: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_distance_between_overhauls=7265
+# max_takeoffs: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_takeoffs=0
+# max_months_between_overhauls: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+max_months_between_overhauls=25
 starting_availability=89 # availability: 89 rounded to 89; defect-ramp on the class time budget; integer field
 minimum_availability=87 # availability: 87 rounded to 87; defect-ramp on the class time budget; integer field
 # economic profile of the Vega 5C airframe carried by its passenger object
 max_running_cost=46
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# overhaul_month_tenths: lockheed-vega: 7265 game km, 25 months, 0 takeoffs, 3 rungs, 6 tenths, 269812/809436 raw events
+overhaul_month_tenths=6
 intro_year=1928
 intro_month=3
 retire_year=1933

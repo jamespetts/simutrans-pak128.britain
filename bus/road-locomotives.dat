@@ -23,14 +23,21 @@ length=3
 cost=908378 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
 runningcost=12 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
 fixed_cost=366 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
-initial_overhaul_cost=28765 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
-max_overhaul_cost=86296 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
+# initial_overhaul_cost: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 26472/79416 raw events
+initial_overhaul_cost=26472
+# max_overhaul_cost: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 26472/79416 raw events
+max_overhaul_cost=79416
+# overhauls_before_max_cost: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 26472/79416 raw events
 overhauls_before_max_cost=2
-max_distance_between_overhauls=526 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
+# max_distance_between_overhauls: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 26472/79416 raw events
+max_distance_between_overhauls=500
+# max_months_between_overhauls: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 26472/79416 raw events
+max_months_between_overhauls=34
 starting_availability=89 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.road-locomotive-and-traction-engine budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured); the class carries two applied levels; this row covers the HeavyRoadLocomotive subgroup
 minimum_availability=87 # availability: 89/87 within-cycle pair; defect-ramp on the steam-road.road-locomotive-and-traction-engine budget (W 300; D_c 34.96; D_w 5.95); rung 2; very low confidence; decay start 0 (no flat period measured); the class carries two applied levels; this row covers the HeavyRoadLocomotive subgroup
 max_running_cost=13 # weight 5 t, price 450 GBP1900, A_gross 31.6667 GBP1900/yr, H 17.4167, target_rc 12.5408 raw/km, mean overhaul 28.5000 GBP1900, mdo 526
-overhaul_month_tenths=5
+# overhaul_month_tenths: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 26472/79416 raw events
+overhaul_month_tenths=8
 intro_year=1857
 intro_month=6
 retire_year=1921
@@ -80,14 +87,21 @@ length=4
 cost=1170798 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
 runningcost=14 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
 fixed_cost=426 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
-initial_overhaul_cost=33468 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
-max_overhaul_cost=100403 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
+# initial_overhaul_cost: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 30800/92398 raw events
+initial_overhaul_cost=30800
+# max_overhaul_cost: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 30800/92398 raw events
+max_overhaul_cost=92398
+# overhauls_before_max_cost: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 30800/92398 raw events
 overhauls_before_max_cost=2
-max_distance_between_overhauls=526 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
+# max_distance_between_overhauls: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 30800/92398 raw events
+max_distance_between_overhauls=500
+# max_months_between_overhauls: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 30800/92398 raw events
+max_months_between_overhauls=34
 starting_availability=96 # availability: 96/94 within-cycle pair; defect-ramp on the steam-road.road-locomotive-and-traction-engine budget (W 300; D_c 13.49; D_w 2.30); rung 2; very low confidence; decay start 0 (no flat period measured); the class carries two applied levels; this row covers the HeavyRoadLocomotive subgroup
 minimum_availability=94 # availability: 96/94 within-cycle pair; defect-ramp on the steam-road.road-locomotive-and-traction-engine budget (W 300; D_c 13.49; D_w 2.30); rung 2; very low confidence; decay start 0 (no flat period measured); the class carries two applied levels; this row covers the HeavyRoadLocomotive subgroup
 max_running_cost=16 # weight 7 t, price 580 GBP1900, A_gross 36.8434 GBP1900/yr, H 20.2639, target_rc 14.5909 raw/km, mean overhaul 33.1591 GBP1900, mdo 526
-overhaul_month_tenths=5
+# overhaul_month_tenths: R01: 500 game km, 34 months, 2 rungs, 8 tenths, 30800/92398 raw events
+overhaul_month_tenths=8
 intro_year=1876
 intro_month=4
 retire_year=1932

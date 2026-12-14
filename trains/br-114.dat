@@ -38,14 +38,21 @@ axles=4
 cost=8477788 # 4199.800 GBP1900 -> 8477788 raw
 runningcost=31 # target 34.753; M 1.22; 31 raw
 fixed_cost=15223 # 0.50 x 361.988 / 0.01188936 = 15223 raw
-initial_overhaul_cost=849550 # 420.858 GBP1900 -> 849550 raw
-max_overhaul_cost=1213643 # 601.225 GBP1900 -> 1213643 raw
+# initial_overhaul_cost: initial overhaul cost 589376 raw
+initial_overhaul_cost=589376
+# max_overhaul_cost: maximum overhaul cost 841965 raw
+max_overhaul_cost=841965
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=10514
+# max_distance_between_overhauls: 5.55 years x 100000 historical km a year = 555000 historical km; 7294 game km
+max_distance_between_overhauls=7294
+# max_months_between_overhauls: 5.55 years x 12 = 67 game months
+max_months_between_overhauls=67
 starting_availability=89 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 minimum_availability=88 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 max_running_cost=38 # target 34.753; M 1.22; 38 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=spompeytransportvideo-class-117.wav
 
 can_lead_from_rear=1
@@ -156,14 +163,21 @@ axles=4
 cost=6782230 # 3359.840 GBP1900 -> 6782230 raw
 runningcost=31 # target 34.753; M 1.22; 31 raw
 fixed_cost=15223 # 0.50 x 361.988 / 0.01188936 = 15223 raw
-initial_overhaul_cost=849550 # 420.858 GBP1900 -> 849550 raw
-max_overhaul_cost=1213643 # 601.225 GBP1900 -> 1213643 raw
+# initial_overhaul_cost: initial overhaul cost 589376 raw
+initial_overhaul_cost=589376
+# max_overhaul_cost: maximum overhaul cost 841965 raw
+max_overhaul_cost=841965
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=10514
+# max_distance_between_overhauls: 5.55 years x 100000 historical km a year = 555000 historical km; 7294 game km
+max_distance_between_overhauls=7294
+# max_months_between_overhauls: 5.55 years x 12 = 67 game months
+max_months_between_overhauls=67
 starting_availability=89 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 minimum_availability=88 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 max_running_cost=38 # target 34.753; M 1.22; 38 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 can_lead_from_rear=1
 bidirectional=0

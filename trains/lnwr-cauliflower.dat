@@ -34,13 +34,20 @@ axles=3
 cost=4368287 # 2164.000 GBP1900 -> 4368287 raw
 runningcost=15 # target 16.856; M 1.26; 15 raw
 fixed_cost=5485 # 0.65 x 100.326 / 0.01188936 = 5485 raw
-initial_overhaul_cost=233708 # 115.776 GBP1900 -> 233708 raw
-max_overhaul_cost=701826 # 347.676 GBP1900 -> 701826 raw
+# initial_overhaul_cost: 55.6193 GBP1900 -> 112,274 raw
+initial_overhaul_cost=112274
+# max_overhaul_cost: 167.0249 GBP1900 -> 337,159 raw
+max_overhaul_cost=337159
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1840
+# max_distance_between_overhauls: 41,762 historical miles = 67,209 km = 883 game km (was 1,840 game km)
+max_distance_between_overhauls=883
+# max_months_between_overhauls: 96 game months; late Victorian (1875-1899): 96 months
+max_months_between_overhauls=96
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=19 # target 16.856; M 1.26; 19 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
@@ -109,12 +116,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=56 # availability: 56/51 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 minimum_availability=51 # availability: 56/51 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 #fixed_coupling[prev]=1
 Constraint[Prev][0]=LNWR-Cauliflower

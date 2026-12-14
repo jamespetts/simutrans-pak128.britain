@@ -40,14 +40,21 @@ axle_load=5
 cost=1360548 # 674.000 GBP1900 -> 1360548 raw
 runningcost=9 # target 10.058; M 1.26; 9 raw
 fixed_cost=3273 # 0.65 x 59.863 / 0.01188936 = 3273 raw
-initial_overhaul_cost=203878 # 100.999 GBP1900 -> 203878 raw
-max_overhaul_cost=612247 # 303.300 GBP1900 -> 612247 raw
+# initial_overhaul_cost: 9.7766 GBP1900 -> 19,735 raw
+initial_overhaul_cost=19735
+# max_overhaul_cost: 29.3592 GBP1900 -> 59,265 raw
+max_overhaul_cost=59265
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# max_distance_between_overhauls: 12,302 historical miles = 19,798 km = 260 game km (was 3,417 game km)
+max_distance_between_overhauls=260
+# max_months_between_overhauls: 60 game months; pioneer (intro <= 1839): 60 months, constant rebuilding
+max_months_between_overhauls=60
 starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=11 # target 10.058; M 1.26; 11 raw
-overhaul_month_tenths=15
+# overhaul_month_tenths: 12 tenths of a month; pioneer, shunting or small pre-1860 steam: 12 tenths of a month
+overhaul_month_tenths=12
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=bury-bar-frame-tender
@@ -95,12 +102,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=51 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 minimum_availability=46 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 #fixed_coupling[prev]=1
 Constraint[Prev][0]=bury-bar-frame-passenger

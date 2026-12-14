@@ -23,14 +23,21 @@ weight=4.8
 cost=524840 # 260 GBP1900 x 2018.617 = 524840 raw
 runningcost=1 # target 0.8764 raw; flat below five raw units; 1 raw
 fixed_cost=358 # 0.70 x 6.0859 / 0.01188936 = 358 raw
-initial_overhaul_cost=15975 # 7.9136 GBP1900 x 2018.617 = 15975 raw
-max_overhaul_cost=22821 # 11.3051 GBP1900 x 2018.617 = 22821 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=2628 # 2628 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 26889 raw; P conserved at 3879.6 raw/yr
+initial_overhaul_cost=26889
+# max_overhaul_cost: max_overhaul_cost = 38413 raw; P conserved at 3879.6 raw/yr
+max_overhaul_cost=38413
+# overhauls_before_max_cost: band NG2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG2: 168320 km / 76.0917 = 2212 game km
+max_distance_between_overhauls=2212
+# max_months_between_overhauls: band NG2: 8.4 yr x 12 = 101 game months
+max_months_between_overhauls=101
 starting_availability=98 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Edwardian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=1 # target 0.8764 raw; flat below five raw units; 1 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG2: overhaul_month_tenths = 6
+overhaul_month_tenths=6
 
 comfort[0]=0
 comfort[1]=23

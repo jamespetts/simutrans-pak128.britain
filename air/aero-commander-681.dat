@@ -1,0 +1,79 @@
+# FAA Type Certificate Data Sheet 2A4 (Model 681 Hawk Commander, approved 20 Mar 1969)
+# https://www.twincommander.com/models/681
+# http://www.aerofiles.com/_ab.html ($369,500 list price, 1969)
+# Metres master: Git Blends/Pak128.Britain-blends/air/4.5/aero-commander-681.blend
+# 2.79 render file: Git Blends/Pak128.Britain-blends/air/aero-commander-681.blend
+obj=vehicle
+name=aero-commander-681
+ground_fuel_km=17.9
+cruise_altitude_meters=7620
+aux_fuel_per_hour=0
+fuel_ref_weight=4 # see New/ai/fuel/air-reaudit.md
+copyright=JamesPetts
+waytype=air
+engine_type=turbine
+speed=447
+power=858
+fuel_per_km=561 # see New/ai/fuel/air-reaudit.md (TPS L/D=12.0, BSFC=0.500, cfac=1.30 at 4 t)
+calibration_speed=447
+tractive_effort=7
+freight=Passagiere
+payload[0]=0
+payload[1]=0
+payload[2]=11
+weight=2.5 # published OEW 5,515 lb (2,501 kg), Twin Commander LLC
+cost=52944287 # $369,500 (1969) / 2.40 / vp[1969]=5.87 = 26,228 GBP1900
+runningcost=63 # target_rc 67.64; start of the wear ramp M=1.15
+fixed_cost=23838 # Class 4a DMC 2834.2 GBP1900/yr x 0.1000 calendar share
+# initial_overhaul_cost: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+initial_overhaul_cost=1727766
+# max_overhaul_cost: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+max_overhaul_cost=5183299
+# overhauls_before_max_cost: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+max_distance_between_overhauls=31933
+# max_takeoffs: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+max_takeoffs=105
+# max_months_between_overhauls: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+max_months_between_overhauls=48
+starting_availability=93 # availability: 93; defect-ramp on class time budget
+minimum_availability=91 # availability: 91; defect-ramp on class time budget
+max_running_cost=72 # end of the wear ramp; mean equals target_rc 67.64
+# overhaul_month_tenths: aero-commander-681: 31933 game km, 48 months, 105 takeoffs, 3 rungs, 6 tenths, 1727766/5183299 raw events
+overhaul_month_tenths=6
+intro_year=1969
+intro_month=3
+retire_year=1986
+retire_month=8
+# comfort pass 2026-12-14: A1 pressurised 4.2 psi turboprop commuter (95 min comfortable, 285 min tolerable)
+maximum_comfortable_journey_minutes[2]=95
+maximum_tolerable_journey_minutes[2]=285
+min_loading_time=1650
+max_loading_time=1650
+catering_level=0
+
+air_resistance=15
+
+minimum_runway_length=650
+
+range=2002
+replenishment_seconds=900
+
+sound=bigpickle51-turboprop.wav
+
+Constraint[Next][0]=none
+Constraint[Prev][0]=none
+
+staff[10]=1
+
+EmptyImage[E]=./images/aero-commander-681_E.0.0
+EmptyImage[SE]=./images/aero-commander-681_SE.0.0
+EmptyImage[S]=./images/aero-commander-681_S.0.0
+EmptyImage[SW]=./images/aero-commander-681_SW.0.0
+EmptyImage[W]=./images/aero-commander-681_W.0.0
+EmptyImage[NW]=./images/aero-commander-681_NW.0.0
+EmptyImage[N]=./images/aero-commander-681_N.0.0
+EmptyImage[NE]=./images/aero-commander-681_NE.0.0
+
+---

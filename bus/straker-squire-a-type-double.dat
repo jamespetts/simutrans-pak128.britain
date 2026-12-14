@@ -27,13 +27,20 @@ way_wear_factor=320
 cost=2630258
 runningcost=32 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1924
 fixed_cost=2381 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1924
-initial_overhaul_cost=95985 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1924
-max_overhaul_cost=95985 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1924
+# initial_overhaul_cost: R03: 660 game km, 18 months, 1 rungs, 5 tenths, 143969/143969 raw events
+initial_overhaul_cost=143969
+# max_overhaul_cost: R03: 660 game km, 18 months, 1 rungs, 5 tenths, 143969/143969 raw events
+max_overhaul_cost=143969
+# overhauls_before_max_cost: R03: 660 game km, 18 months, 1 rungs, 5 tenths, 143969/143969 raw events
 overhauls_before_max_cost=1
-max_distance_between_overhauls=460
+# max_distance_between_overhauls: R03: 660 game km, 18 months, 1 rungs, 5 tenths, 143969/143969 raw events
+max_distance_between_overhauls=660
+# max_months_between_overhauls: R03: 660 game km, 18 months, 1 rungs, 5 tenths, 143969/143969 raw events
+max_months_between_overhauls=18
 starting_availability=94 # availability: 94/85 within-cycle pair; defect-ramp on the 89 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=85 # availability: 94/85 within-cycle pair; defect-ramp on the 89 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=33 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1924
+# overhaul_month_tenths: R03: 660 game km, 18 months, 1 rungs, 5 tenths, 143969/143969 raw events
 overhaul_month_tenths=5
 intro_year=1924
 intro_month=11

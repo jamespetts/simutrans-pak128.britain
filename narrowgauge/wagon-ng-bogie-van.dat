@@ -21,14 +21,21 @@ way_wear_factor=10050
 cost=115061 # 57 GBP1900 x 2018.617 = 115061 raw
 runningcost=0 # target 0.4731 raw; all fixed: running charge below half a raw unit; 0 raw
 fixed_cost=237 # 1.00 x 2.8160 / 0.01188936 = 237 raw
-initial_overhaul_cost=6395 # 3.1680 GBP1900 x 2018.617 = 6395 raw
-max_overhaul_cost=8527 # 4.2240 GBP1900 x 2018.617 = 8527 raw
-overhauls_before_max_cost=2 # 2 events
-max_distance_between_overhauls=3154 # 3154 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 8051 raw; P conserved at 1243.5 raw/yr
+initial_overhaul_cost=8051
+# max_overhaul_cost: max_overhaul_cost = 10735 raw; P conserved at 1243.5 raw/yr
+max_overhaul_cost=10735
+# overhauls_before_max_cost: band NGW1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NGW1: 75539 km / 76.0917 = 993 game km
+max_distance_between_overhauls=993
+# max_months_between_overhauls: band NGW1: 7.6 yr x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=96 # availability: 96/90 pair for interp:Tank wagon; mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; very low: private-owner regime not measured); decay start 0
 minimum_availability=93 # availability: interpolated 93%; Tank wagon; low confidence
 max_running_cost=0 # target 0.4731 raw; all fixed: running charge below half a raw unit; 0 raw
-overhaul_month_tenths=2 # 2 tenths of a month
+# overhaul_month_tenths: band NGW1: overhaul_month_tenths = 3
+overhaul_month_tenths=3
 
 bidirectional=1
 

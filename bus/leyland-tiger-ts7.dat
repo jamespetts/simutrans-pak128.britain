@@ -38,13 +38,20 @@ length=5
 cost=2085231
 runningcost=31
 fixed_cost=2360
-initial_overhaul_cost=217405
-max_overhaul_cost=435012
+# initial_overhaul_cost: R05: 1572 game km, 30 months, 2 rungs, 5 tenths, 271764/543780 raw events
+initial_overhaul_cost=271764
+# max_overhaul_cost: R05: 1572 game km, 30 months, 2 rungs, 5 tenths, 271764/543780 raw events
+max_overhaul_cost=543780
+# overhauls_before_max_cost: R05: 1572 game km, 30 months, 2 rungs, 5 tenths, 271764/543780 raw events
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1577
+# max_distance_between_overhauls: R05: 1572 game km, 30 months, 2 rungs, 5 tenths, 271764/543780 raw events
+max_distance_between_overhauls=1572
+# max_months_between_overhauls: R05: 1572 game km, 30 months, 2 rungs, 5 tenths, 271764/543780 raw events
+max_months_between_overhauls=30
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=33
+# overhaul_month_tenths: R05: 1572 game km, 30 months, 2 rungs, 5 tenths, 271764/543780 raw events
 overhaul_month_tenths=5
 intro_year=1933
 intro_month=11

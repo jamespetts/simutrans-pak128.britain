@@ -34,13 +34,20 @@ way_wear_factor=133375
 cost=14170689 # 7019.999 GBP1900 -> 14170689 raw
 runningcost=26 # target 29.090; M 1.26; 26 raw
 fixed_cost=9466 # 0.65 x 173.144 / 0.01188936 = 9466 raw
-initial_overhaul_cost=360356 # 178.516 GBP1900 -> 360356 raw
-max_overhaul_cost=1082151 # 536.085 GBP1900 -> 1082151 raw
+# initial_overhaul_cost: 245.7744 GBP1900 -> 496,124 raw
+initial_overhaul_cost=496124
+# max_overhaul_cost: 738.0613 GBP1900 -> 1,489,863 raw
+max_overhaul_cost=1489863
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1768
+# max_distance_between_overhauls: 115,000 historical miles = 185,075 km = 2,432 game km (was 1,768 game km)
+max_distance_between_overhauls=2432
+# max_months_between_overhauls: 144 game months; section-5 class value: 144 months
+max_months_between_overhauls=144
 starting_availability=63 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 63/58 within-cycle pair; defect-ramp on the steam.new.express.1923-48 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=32 # target 29.090; M 1.26; 32 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=the-mart-ban-lner-a4.wav
 increase_maintenance_after_years=23

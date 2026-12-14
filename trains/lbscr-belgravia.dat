@@ -39,13 +39,20 @@ axle_load=15
 cost=5633959 # 2790.999 GBP1900 -> 5633959 raw
 runningcost=16 # target 18.186; M 1.26; 16 raw
 fixed_cost=5918 # 0.65 x 108.244 / 0.01188936 = 5918 raw
-initial_overhaul_cost=468263 # 231.972 GBP1900 -> 468263 raw
-max_overhaul_cost=1406195 # 696.613 GBP1900 -> 1406195 raw
+# initial_overhaul_cost: 63.4753 GBP1900 -> 128,132 raw
+initial_overhaul_cost=128132
+# max_overhaul_cost: 190.6166 GBP1900 -> 384,782 raw
+max_overhaul_cost=384782
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# max_distance_between_overhauls: 44,173 historical miles = 71,090 km = 934 game km (was 3,417 game km)
+max_distance_between_overhauls=934
+# max_months_between_overhauls: 84 game months; early/mid Victorian (1840-1874): 84 months
+max_months_between_overhauls=84
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=20 # target 18.186; M 1.26; 20 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 
 Constraint[Next][0]=LBSCR-Belgravia-tender
@@ -103,12 +110,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=50 # availability: 50/45 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 minimum_availability=45 # availability: 50/45 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 can_lead_from_rear=0
 bidirectional=0

@@ -37,14 +37,21 @@ axles=4
 cost=7941239 # 3934 GBP1900 x 2018.617 = 7941239 raw
 runningcost=10 # target 10.9725 raw; wear ramp M=1.26; 10 raw
 fixed_cost=3570 # 0.65 x 65.3082 / 0.01188936 = 3570 raw
-initial_overhaul_cost=157221 # 77.8856 GBP1900 x 2018.617 = 157221 raw
-max_overhaul_cost=471663 # 233.6568 GBP1900 x 2018.617 = 471663 raw
-overhauls_before_max_cost=4 # 4 events
-max_distance_between_overhauls=1971 # 1971 tiles
+# initial_overhaul_cost: 133.6405 GBP1900 -> 269,769 raw
+initial_overhaul_cost=269769
+# max_overhaul_cost: 401.3229 GBP1900 -> 810,117 raw
+max_overhaul_cost=810117
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 99,992 historical miles = 160,922 km = 2,115 game km (was 1,971 game km)
+max_distance_between_overhauls=2115
+# max_months_between_overhauls: 120 game months; narrow-gauge statutory ten-year boiler ticket
+max_months_between_overhauls=120
 starting_availability=57 # availability: 57/51 within-cycle pair; defect-ramp on the steam.new.ng.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 57/51 within-cycle pair; defect-ramp on the steam.new.ng.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=12 # target 10.9725 raw; wear ramp M=1.26; 12 raw
-overhaul_month_tenths=10 # 10 tenths of a month
+# overhaul_month_tenths: 10 tenths of a month; narrow-gauge steam works visit: 10 tenths of a month
+overhaul_month_tenths=10
 sound=the-mart-ban-ngg16.wav
 
 bidirectional=1
@@ -101,7 +108,13 @@ minimum_availability=51 # availability: 57/51 within-cycle pair; inherited from 
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 initial_overhaul_cost=0
 max_overhaul_cost=0
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
 overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
 overhaul_month_tenths=0
 
 bidirectional=1
@@ -155,7 +168,13 @@ minimum_availability=51 # availability: 57/51 within-cycle pair; inherited from 
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
 initial_overhaul_cost=0
 max_overhaul_cost=0
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
 overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
 overhaul_month_tenths=0
 sound=the-mart-ban-ngg16.wav
 

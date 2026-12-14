@@ -28,15 +28,23 @@ weight=2.9 # weight: published OEW; fuel_ref_weight stays the separate fuel refe
 cost=15246612 # lockheed-10-electra: unified capital 15246612 raw
 runningcost=74 # target_rc 78.22; start of the wear ramp M=1.12
 fixed_cost=26286 # DMC 2083.5 x 0.1500 calendar share
-initial_overhaul_cost=630870 # initial heavy check 312.5 GBP1900
-max_overhaul_cost=1892611 # maximum heavy check 937.6 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=9410 # 9410 game km heavy-check distance
-max_months_between_overhauls=24 # 24 game months
+# initial_overhaul_cost: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+initial_overhaul_cost=606266
+# max_overhaul_cost: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+max_overhaul_cost=1818799
+# overhauls_before_max_cost: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+max_distance_between_overhauls=9043
+# max_takeoffs: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+max_takeoffs=0
+# max_months_between_overhauls: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+max_months_between_overhauls=23
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
 max_running_cost=83 # end of the wear ramp; mean equals target_rc 78.22
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# overhaul_month_tenths: lockheed-10-electra: 9043 game km, 23 months, 0 takeoffs, 3 rungs, 6 tenths, 606266/1818799 raw events
+overhaul_month_tenths=6
 intro_year=1935
 intro_month=1
 retire_year=1940

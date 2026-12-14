@@ -23,14 +23,21 @@ way_wear_factor=3350
 cost=42391 # 21 GBP1900 x 2018.617 = 42391 raw
 runningcost=0 # target 0.2366 raw; all fixed: running charge below half a raw unit; 0 raw
 fixed_cost=118 # 1.00 x 1.4080 / 0.01188936 = 118 raw
-initial_overhaul_cost=3197 # 1.5840 GBP1900 x 2018.617 = 3197 raw
-max_overhaul_cost=4263 # 2.1120 GBP1900 x 2018.617 = 4263 raw
-overhauls_before_max_cost=2 # 2 events
-max_distance_between_overhauls=3154 # 3154 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 4366 raw; P conserved at 621.7 raw/yr
+initial_overhaul_cost=4366
+# max_overhaul_cost: max_overhaul_cost = 5822 raw; P conserved at 621.7 raw/yr
+max_overhaul_cost=5822
+# overhauls_before_max_cost: band NGW0: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NGW0: 40970 km / 76.0917 = 538 game km
+max_distance_between_overhauls=538
+# max_months_between_overhauls: band NGW0: 8.2 yr x 12 = 98 game months
+max_months_between_overhauls=98
 starting_availability=95 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=89 # availability: 95/89 pair for interp:Wooden wagon; mean unchanged at 92; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=0 # target 0.2366 raw; all fixed: running charge below half a raw unit; 0 raw
-overhaul_month_tenths=2 # 2 tenths of a month
+# overhaul_month_tenths: band NGW0: overhaul_month_tenths = 3
+overhaul_month_tenths=3
 
 bidirectional=1
 

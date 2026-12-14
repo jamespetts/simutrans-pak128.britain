@@ -166,6 +166,21 @@ rendering, and check every file (recorded 2026-09-23):
 - In-game alignment, heading and appearance confirmed against the 707 at the same apron
   position, all rotations. `[EXECUTION-VERIFIED:2026-09-24]`
 
+## Aero Commander 681 Hawk Commander instance (confirmed)
+
+- Sources: Stage A metres master `air/4.5/aero-commander-681.blend` (`13.100 m` × `13.430 m` ×
+  `4.124 m`, 31 objects, flat-shaded, pure-black shadeless glazing, N29PR white-over-navy livery)
+  built in Blender 4.5.16 LTS MCP from Wikimedia Commons photographs and Twin Commander LLC
+  orthographic drawings; pak-scale Collada `air/4.5/aero-commander-681.dae` exported at uniform
+  isotropic scale `0.5471` matching sibling `air/aero-commander-520.blend` and
+  `air/aero-commander-680.blend`.
+- Stage B render file `air/aero-commander-681.blend` (Blender 2.79, 128×128 RGBA transparent,
+  OSA 11, layers 1+3, `op_list` `"2"` vehicle alignment matching sibling Aero Commanders with zero
+  `.dat` image offsets; `AC681_White` toned to `(0.74, 0.75, 0.77)`, `diffuse_intensity = 0.62`,
+  lit-pixel mean RGB `136–178`). Gate C user acceptance, `make copy air`, `makeobj LIST`, and
+  headless `Simutrans-Extended-debug.exe` `MAP-GEN: PASS` verified.
+  `[USER-DIRECTION:2026-12-14]` `[EXECUTION-VERIFIED:2026-12-14]`
+
 ## End-to-end procedure (new aircraft)
 
 Inputs: visual references (livery, proportions) and data references (dimensions, dates,

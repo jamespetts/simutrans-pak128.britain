@@ -30,13 +30,20 @@ length=5
 cost=2375912
 runningcost=16
 fixed_cost=1225
-initial_overhaul_cost=112841
-max_overhaul_cost=225883
+# initial_overhaul_cost: R06: 1731 game km, 34 months, 2 rungs, 5 tenths, 159863/320010 raw events
+initial_overhaul_cost=159863
+# max_overhaul_cost: R06: 1731 game km, 34 months, 2 rungs, 5 tenths, 159863/320010 raw events
+max_overhaul_cost=320010
+# overhauls_before_max_cost: R06: 1731 game km, 34 months, 2 rungs, 5 tenths, 159863/320010 raw events
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1577
+# max_distance_between_overhauls: R06: 1731 game km, 34 months, 2 rungs, 5 tenths, 159863/320010 raw events
+max_distance_between_overhauls=1731
+# max_months_between_overhauls: R06: 1731 game km, 34 months, 2 rungs, 5 tenths, 159863/320010 raw events
+max_months_between_overhauls=34
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Coach budget (W 320; D_c 19.83; D_w 15.73); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Coach budget (W 320; D_c 19.83; D_w 15.73); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=18
+# overhaul_month_tenths: R06: 1731 game km, 34 months, 2 rungs, 5 tenths, 159863/320010 raw events
 overhaul_month_tenths=5
 intro_year=1951
 intro_month=10

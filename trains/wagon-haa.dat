@@ -19,14 +19,21 @@ way_wear_factor=56250
 cost=1136481 # 563 GBP1900 x 2018.617 = 1136481 raw
 runningcost=3 # target 2.7031 raw, wear multiple 1.11, runningcost 3 and max_running_cost 3; implied duty 36058 km/yr
 fixed_cost=880 # H = 0.80 x A = 16.0891 GBP1900/year; 0.65 x H / 0.01188936 = 880 raw
-initial_overhaul_cost=41757 # 0.75 x max 27.5813 GBP1900 x 2018.617 = 41757 raw
-max_overhaul_cost=55676 # 1.20 x A / 0.875 = 27.5813 GBP1900 x 2018.617 = 55676 raw
-overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
-max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
+# initial_overhaul_cost: initial_overhaul_cost = 48717 raw; P conserved at 8119.4 raw/yr
+initial_overhaul_cost=48717
+# max_overhaul_cost: max_overhaul_cost = 64955 raw; P conserved at 8119.4 raw/yr
+max_overhaul_cost=64955
+# overhauls_before_max_cost: band W6: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band W6: 280000 km / 76.0917 = 3680 game km
+max_distance_between_overhauls=3680
+# max_months_between_overhauls: band W6: 7.0 yr x 12 = 84 game months
+max_months_between_overhauls=84
 starting_availability=97 # availability: 97/91; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=91 # availability: 97/91; reconstructed budget for a no-curve class; very low confidence
 max_running_cost=3 # target 2.7031 raw, wear multiple 1.11, runningcost 3 and max_running_cost 3; implied duty 36058 km/yr
-overhaul_month_tenths=2 # overhaul_month_tenths = 2
+# overhaul_month_tenths: band W6: overhaul_month_tenths = 2
+overhaul_month_tenths=2
 
 
 bidirectional=1

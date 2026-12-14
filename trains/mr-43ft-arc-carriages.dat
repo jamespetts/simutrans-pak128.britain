@@ -21,14 +21,21 @@ axles=4
 cost=1963711 # MR-clayton-8wheel-arc-roof-third 1879, bogie ladder, : 972.800 GBP1900 -> 1963711 raw
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 110603 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=110603
+# max_overhaul_cost: max_overhaul_cost = 158004 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=158004
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 237616 km / 76.0917 = 3123 game km
+max_distance_between_overhauls=3123
+# max_months_between_overhauls: band C2: 7.2 yr x 12 = 86 game months
+max_months_between_overhauls=86
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=MR-clayton-8wheel-arc-roof-third-lav
 
@@ -233,14 +240,21 @@ axles=4
 cost=1963711 # MR-clayton-8wheel-arc-roof-composite 1879, bogie ladder, : 972.800 GBP1900 -> 1963711 raw
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 91395 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=91395
+# max_overhaul_cost: max_overhaul_cost = 130564 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=130564
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 196350 km / 76.0917 = 2580 game km
+max_distance_between_overhauls=2580
+# max_months_between_overhauls: band C2: 6.0 yr x 12 = 71 game months
+max_months_between_overhauls=71
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=MR-clayton-8wheel-arc-roof-composite-lav
 
@@ -448,14 +462,21 @@ cost=2112281 # MR-clayton-8wheel-arc-roof-third-lav 1887, bogie ladder, : 1046.4
 upgrade_price=272513 # upgrade price ESTIMATE: 135.0 GBP1900 -> 272513 raw; band 108-170 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 100367 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=100367
+# max_overhaul_cost: max_overhaul_cost = 143381 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=143381
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 215625 km / 76.0917 = 2834 game km
+max_distance_between_overhauls=2834
+# max_months_between_overhauls: band C2: 6.5 yr x 12 = 78 game months
+max_months_between_overhauls=78
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -650,14 +671,21 @@ cost=2112281 # MR-clayton-8wheel-arc-roof-composite-lav 1887, bogie ladder, : 10
 upgrade_price=272513 # upgrade price ESTIMATE: 135.0 GBP1900 -> 272513 raw; band 108-170 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 91395 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=91395
+# max_overhaul_cost: max_overhaul_cost = 130564 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=130564
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 196350 km / 76.0917 = 2580 game km
+max_distance_between_overhauls=2580
+# max_months_between_overhauls: band C2: 6.0 yr x 12 = 71 game months
+max_months_between_overhauls=71
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -853,14 +881,21 @@ axles=4
 cost=1963711 # MR-clayton-8wheel-arc-roof-brake-front 1879, bogie ladder, : 972.800 GBP1900 -> 1963711 raw
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 102809 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=102809
+# max_overhaul_cost: max_overhaul_cost = 146871 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=146871
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 220873 km / 76.0917 = 2903 game km
+max_distance_between_overhauls=2903
+# max_months_between_overhauls: band C2: 6.7 yr x 12 = 80 game months
+max_months_between_overhauls=80
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=MR-clayton-8wheel-arc-roof-brake-lav-front
 
@@ -994,14 +1029,21 @@ axles=4
 cost=1963711 # MR-clayton-8wheel-arc-roof-brake-front 1879, bogie ladder, : 972.800 GBP1900 -> 1963711 raw
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 102809 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=102809
+# max_overhaul_cost: max_overhaul_cost = 146871 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=146871
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 220873 km / 76.0917 = 2903 game km
+max_distance_between_overhauls=2903
+# max_months_between_overhauls: band C2: 6.7 yr x 12 = 80 game months
+max_months_between_overhauls=80
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=MR-clayton-8wheel-arc-roof-brake-lav-rear
 
@@ -1135,14 +1177,21 @@ cost=2112281 # MR-clayton-8wheel-arc-roof-brake-lav-front 1887, bogie ladder, : 
 upgrade_price=272513 # upgrade price ESTIMATE: 135.0 GBP1900 -> 272513 raw; band 108-170 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 115936 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=115936
+# max_overhaul_cost: max_overhaul_cost = 165623 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=165623
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 249073 km / 76.0917 = 3273 game km
+max_distance_between_overhauls=3273
+# max_months_between_overhauls: band C2: 7.5 yr x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -1266,14 +1315,21 @@ cost=2112281 # MR-clayton-8wheel-arc-roof-brake-lav-front 1887, bogie ladder, : 
 upgrade_price=272513 # upgrade price ESTIMATE: 135.0 GBP1900 -> 272513 raw; band 108-170 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=4 # target_rc 3.910; wear factor 1.19; rc 4
 fixed_cost=1399 # fixed share 0.70 x H 23.760 / 0.01188936 = 1399 raw
-initial_overhaul_cost=92163 # 0.70 x 65.224 GBP1900 -> 92163 raw
-max_overhaul_cost=131661 # 2 x 9.240 x 6.0 / 1.70 GBP1900 -> 131661 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 115936 raw; P conserved at 18652.0 raw/yr
+initial_overhaul_cost=115936
+# max_overhaul_cost: max_overhaul_cost = 165623 raw; P conserved at 18652.0 raw/yr
+max_overhaul_cost=165623
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 249073 km / 76.0917 = 3273 game km
+max_distance_between_overhauls=3273
+# max_months_between_overhauls: band C2: 7.5 yr x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=4 # target_rc 3.910; wear factor 1.19; max rc 4
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 # Only arc roof carriages built after 1879.
 available_only_as_upgrade=0
@@ -1394,14 +1450,21 @@ axles=4
 cost=1385054 # MR-clayton-8wheel-arc-roof-mail 1888, bogie ladder, x0.65: 686.140 GBP1900 -> 1385054 raw
 runningcost=3 # target_rc 2.933; wear factor 1.19; rc 3
 fixed_cost=1049 # fixed share 0.70 x H 17.820 / 0.01188936 = 1049 raw
-initial_overhaul_cost=69122 # 0.70 x 48.918 GBP1900 -> 69122 raw
-max_overhaul_cost=98746 # 2 x 6.930 x 6.0 / 1.70 GBP1900 -> 98746 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 83171 raw; P conserved at 13989.0 raw/yr
+initial_overhaul_cost=83171
+# max_overhaul_cost: max_overhaul_cost = 118816 raw; P conserved at 13989.0 raw/yr
+max_overhaul_cost=118816
+# overhauls_before_max_cost: band C2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C2: 238244 km / 76.0917 = 3131 game km
+max_distance_between_overhauls=3131
+# max_months_between_overhauls: band C2: 7.2 yr x 12 = 87 game months
+max_months_between_overhauls=87
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=3 # target_rc 2.933; wear factor 1.19; max rc 3
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C2: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=MR-clayton-8wheel-arc-roof-third-lav
 

@@ -26,13 +26,20 @@ axle_load=1 # 1,829 kg published gross on two axles is 0.915 t per axle; the int
 cost=248290
 runningcost=4
 fixed_cost=142
-initial_overhaul_cost=23416
-max_overhaul_cost=70450
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+# initial_overhaul_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+initial_overhaul_cost=30242
+# max_overhaul_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_overhaul_cost=90986
+# overhauls_before_max_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_months_between_overhauls=62
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=4
+# overhaul_month_tenths: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
 overhaul_month_tenths=5
 intro_year=1960
 intro_month=6
@@ -85,13 +92,20 @@ axle_load=1 # 1,829 kg published gross on two axles is 0.915 t per axle; the int
 cost=384850 # special road bodies 2026-12-07: R2 cost = 248290 x 1.55 = 384850
 runningcost=4 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
 fixed_cost=636 # special road bodies 2026-12-07: R2 fixed_cost = 636 (add-on 494 raw, not a proportion of purchase price)
-initial_overhaul_cost=23416 # general sibling(s) MorrisJ4Piece,MorrisJ4Post: 23416/70450 raw
-max_overhaul_cost=70450 # general sibling(s) MorrisJ4Piece,MorrisJ4Post: 23416/70450 raw
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+# initial_overhaul_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+initial_overhaul_cost=30242
+# max_overhaul_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_overhaul_cost=90986
+# overhauls_before_max_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_months_between_overhauls=62
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=4 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
+# overhaul_month_tenths: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
 overhaul_month_tenths=5
 intro_year=1960
 intro_month=6
@@ -144,13 +158,20 @@ axles=2
 cost=248290 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
 runningcost=4 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
 fixed_cost=142 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
-initial_overhaul_cost=23416 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
-max_overhaul_cost=70450 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
-overhauls_before_max_cost=2
-max_distance_between_overhauls=2103
+# initial_overhaul_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+initial_overhaul_cost=30242
+# max_overhaul_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_overhaul_cost=90986
+# overhauls_before_max_cost: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_distance_between_overhauls=1779
+# max_months_between_overhauls: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
+max_months_between_overhauls=62
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=4 # A47 road asset-family unification 2026-12-07: aligned to MorrisJ4Piece
+# overhaul_month_tenths: R21: 1779 game km, 62 months, 3 rungs, 5 tenths, 30242/90986 raw events
 overhaul_month_tenths=5
 intro_year=1960
 intro_month=6

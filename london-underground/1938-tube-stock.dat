@@ -30,14 +30,21 @@ axles=4
 cost=5981499 # 2963.167 GBP1900 -> 5981499 raw
 runningcost=9 # target 10.106; M 1.22; 9 raw
 fixed_cost=5312 # 0.50 x 126.318 / 0.01188936 = 5312 raw
-initial_overhaul_cost=296456 # 146.861 GBP1900 -> 296456 raw
-max_overhaul_cost=423509 # 209.802 GBP1900 -> 423509 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 177874 raw
+initial_overhaul_cost=177874
+# max_overhaul_cost: maximum overhaul cost 254105 raw
+max_overhaul_cost=254105
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.80 years x 120000 historical km a year = 576000 historical km; 7570 game km
+max_distance_between_overhauls=7570
+# max_months_between_overhauls: 4.80 years x 12 = 58 game months
+max_months_between_overhauls=58
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=11 # target 10.106; M 1.22; 11 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 sound=lul-1938-stock-ff3170.wav
 upgrade[0]=BR-Class483Front
 
@@ -105,14 +112,21 @@ axles=4
 cost=5981499 # 2963.167 GBP1900 -> 5981499 raw
 runningcost=9 # target 10.106; M 1.22; 9 raw
 fixed_cost=5312 # 0.50 x 126.318 / 0.01188936 = 5312 raw
-initial_overhaul_cost=296456 # 146.861 GBP1900 -> 296456 raw
-max_overhaul_cost=423509 # 209.802 GBP1900 -> 423509 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 177874 raw
+initial_overhaul_cost=177874
+# max_overhaul_cost: maximum overhaul cost 254105 raw
+max_overhaul_cost=254105
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.80 years x 120000 historical km a year = 576000 historical km; 7570 game km
+max_distance_between_overhauls=7570
+# max_months_between_overhauls: 4.80 years x 12 = 58 game months
+max_months_between_overhauls=58
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=11 # target 10.106; M 1.22; 11 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 upgrade[0]=BR-Class483NDM
 
@@ -172,14 +186,21 @@ weight=18
 cost=4421108 # 2190.167 GBP1900 -> 4421108 raw
 runningcost=9 # target 10.106; M 1.22; 9 raw
 fixed_cost=5312 # 0.50 x 126.318 / 0.01188936 = 5312 raw
-initial_overhaul_cost=296456 # 146.861 GBP1900 -> 296456 raw
-max_overhaul_cost=423509 # 209.802 GBP1900 -> 423509 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 177874 raw
+initial_overhaul_cost=177874
+# max_overhaul_cost: maximum overhaul cost 254105 raw
+max_overhaul_cost=254105
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.80 years x 120000 historical km a year = 576000 historical km; 7570 game km
+max_distance_between_overhauls=7570
+# max_months_between_overhauls: 4.80 years x 12 = 58 game months
+max_months_between_overhauls=58
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=11 # target 10.106; M 1.22; 11 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 upgrade[0]=BR-Class483Trailer
 
@@ -244,14 +265,21 @@ axles=4
 cost=5981499 # 2963.167 GBP1900 -> 5981499 raw
 runningcost=9 # target 10.106; M 1.22; 9 raw
 fixed_cost=5312 # 0.50 x 126.318 / 0.01188936 = 5312 raw
-initial_overhaul_cost=296456 # 146.861 GBP1900 -> 296456 raw
-max_overhaul_cost=423509 # 209.802 GBP1900 -> 423509 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 177874 raw
+initial_overhaul_cost=177874
+# max_overhaul_cost: maximum overhaul cost 254105 raw
+max_overhaul_cost=254105
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.80 years x 120000 historical km a year = 576000 historical km; 7570 game km
+max_distance_between_overhauls=7570
+# max_months_between_overhauls: 4.80 years x 12 = 58 game months
+max_months_between_overhauls=58
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=11 # target 10.106; M 1.22; 11 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 sound=lul-1938-stock-ff3170.wav
 upgrade[0]=BR-Class483Rear
 

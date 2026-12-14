@@ -88,8 +88,24 @@ workbook patch script in [cost-balancing](../cost-balancing/);
 4. **Overhaul and maintenance intervals are per class AND per era**, never universal: one class's
    interval is not a default for another (LMS practice, for example, ran long), and one era's is
    not a default for another (a Victorian four-wheeler and a Mk 3 do not share an overhaul cycle).
-   Where a class or era has no measured figure, estimate from its archetype and era band with the
-   scaling basis recorded. `[USER-DIRECTION:2026-11-24]`
+   Where a class or era has no measured figure, estimate from its archetype and era band with
+   physical, duty, qualitative reliability, and (where those do not separate distinct designs)
+   deterministic seeded variation inside the class evidence band, with the basis recorded on the
+   row. `[USER-DIRECTION:2026-11-24]` `[USER-DIRECTION:2026-12-13]`
+5. **An overhaul is a major overhaul, never a routine maintenance check.**
+   `max_distance_between_overhauls` (game km = `historical_km / 76.0917`),
+   `max_months_between_overhauls` (game months), and `max_takeoffs` (aircraft structural cycles)
+   carry the major works event: steam general repair with boiler lift (Landau Table 4 / heavy
+   general, rather than Bond Table IV intermediate periodical-repair spacing), diesel/electric heavy
+   general works overhaul, multiple-unit C6/heavy works overhaul, carriage C1/full renovation,
+   wagon General Repair, tram major body/truck overhaul or mid-life refurbishment, road major
+   chassis/engine rebuild, ship Special Survey, aircraft heavy structural D-check or complete
+   airframe overhaul, and horse working-life replacement. Zero-cost auxiliary sections (`cost=0`,
+   including steam tenders, unpowered Garratt sections, zero-cost articulated tram sections, and
+   ship cargo holds) carry `0` so the coupled paid vehicle owns the overhaul event.
+   `overhauls_before_max_cost` is at least `1` whenever `max_overhaul_cost > initial_overhaul_cost`
+   because `sigmoid(overhauls, 0)` returns `0` in `utils/simrandom.h`.
+   `[USER-DIRECTION:2026-12-13]`
 
 ## What the engine charges (summary; full: vehicle-cost-model)
 
@@ -317,20 +333,15 @@ row by row. Duty scaling for unmeasured classes (computed from Bond): heavy frei
 light branch 2-6-0 1.83 × mixed; suburban tanks 0.72-0.85 × main line; manganese-steel axlebox
 liners ×1.71 (Class 5) / ×1.43 (2-6-4T).
 
-**Ladder mapping**: interval = the class's periodical-repair spacing (Bond Table IV where
-measured), `overhauls_before_max_cost` = 2, the sigmoid reaching max at the heavy general /
-boiler-exchange event (Hart-Davies: intermediate at the halfway mark of the general cycle;
-corrected GWR 2874 ladder: intermediate year 2, heavy overhaul year 6.5, heavy general year 13-14).
-`overhaul_month_tenths` ≈ 15-20 (works time 12-53 days; Crewe average 24). Note the call-in rule:
-BR practice was **by condition** with mileage a factor, so interval figures are averages with wide
-class-to-class scatter (Bond's own caution). **The trigger, as in force**: the engine triggers
-overhauls on distance only, while historical practice mixed mileage-based generals with time-based
-intermediates (and BR diesels were wholly time-based). The pakset enters the class's historical
-distance between overhauls, converted from its years interval at the class's mean annual distance
-([mean-annual-distance](mean-annual-distance.md)): `interval_km = interval_years × k`. The
-conversion uses the real-world class duty, not the distance a vehicle covers in a game month; a
-play-test that measures actual in-game duty is a utilisation finding, not a change to this
-conversion.
+**Ladder mapping**: interval = the class's **general repair with boiler lift** (measured directly
+from Landau Table 4 or derived from Bond Table IV periodical-repair spacing using the measured
+company periodical-to-general ratio: `1.28` LNER, `1.32` GWR, `2.10` LMS, `1.45` SR), converted to
+game kilometres by dividing by `76.0917`, with `overhauls_before_max_cost = 2`, a calendar boiler
+cap in `max_months_between_overhauls` (`60`–`168` months by era; `120` months for narrow gauge),
+and `overhaul_month_tenths` = `12`–`15` (`10` narrow gauge). Zero-cost tenders carry `0` so the
+coupled locomotive owns the overhaul event and shared tenders cannot prematurely pull coupled
+locomotives out of traffic (`simdepot.cc`). `[USER-DIRECTION:2026-12-13]`
+See [cost-balancing/overhaul-redesign-pass-2026-12-14](../cost-balancing/overhaul-redesign-pass-2026-12-14.md).
 
 ## Per-class decomposition
 

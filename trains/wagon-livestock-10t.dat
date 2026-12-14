@@ -20,14 +20,21 @@ axle_load=8
 cost=143322 # 71 GBP1900 x 2018.617 = 143322 raw
 runningcost=1 # target 0.5819 raw, wear multiple 1.16, runningcost 1 and max_running_cost 1; implied duty 23233 km/yr
 fixed_cost=189 # H = 0.80 x A = 3.4634 GBP1900/year; 0.65 x H / 0.01188936 = 189 raw
-initial_overhaul_cost=8989 # 0.75 x max 5.9372 GBP1900 x 2018.617 = 8989 raw
-max_overhaul_cost=11985 # 1.20 x A / 0.875 = 5.9372 GBP1900 x 2018.617 = 11985 raw
-overhauls_before_max_cost=2 # overhauls_before_max_cost = 2
-max_distance_between_overhauls=3154 # max_distance_between_overhauls = 3154
+# initial_overhaul_cost: initial_overhaul_cost = 8570 raw; P conserved at 1747.8 raw/yr
+initial_overhaul_cost=8570
+# max_overhaul_cost: max_overhaul_cost = 11427 raw; P conserved at 1747.8 raw/yr
+max_overhaul_cost=11427
+# overhauls_before_max_cost: band W2: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band W2: 85810 km / 76.0917 = 1128 game km
+max_distance_between_overhauls=1128
+# max_months_between_overhauls: band W2: 5.7 yr x 12 = 69 game months
+max_months_between_overhauls=69
 starting_availability=96 # availability: 96/90 pair for interp:Livestock wagon; mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Livestock wagon; mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=1 # target 0.5819 raw, wear multiple 1.16, runningcost 1 and max_running_cost 1; implied duty 23233 km/yr
-overhaul_month_tenths=2 # overhaul_month_tenths = 2
+# overhaul_month_tenths: band W2: overhaul_month_tenths = 3
+overhaul_month_tenths=3
 
 min_loading_time=300
 max_loading_time=900

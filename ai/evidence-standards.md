@@ -111,15 +111,31 @@ consumption; weight or displacement for a ship's bunker; seating, floor area or 
 accommodation and capacity; era, duty and technology for a maintenance regime. A continuous
 function is preferred to a handful of bands, and a band value is preferred to a class constant.
 
-A constant is admissible only when one of these is true:
+Where exact per-vehicle data are unavailable, members of a class still vary within the class's
+evidence-backed band (`[USER-DIRECTION:2026-12-13]`):
 
-- the members are physically identical in the characteristic that determines the field (for
-  example the six body variants of one wagon share one fuel tank); or
-- the available evidence cannot distinguish them, and the basis says what was checked and why the
-  constant is the most plausible value.
+1. Direct per-vehicle or per-class measurements take precedence and keep their measured value.
+2. Physical, era, duty, company and qualitative reliability differences (such as
+   `New/ai/cost-balancing/vehicle-adjustments.csv`) differentiate distinct designs inside the class.
+3. Where physical and qualitative evidence cannot distinguish two distinct designs in the same
+   class, apply reproducible deterministic seeded variation (for example, an FNV-1a 32-bit hash of
+   the lowercase physical family or diagram stem mapped inside the class's stated band) so distinct
+   classes do not collapse onto one identical plateau.
+
+An identical value across multiple objects is admissible only when an evidence-based reason
+requires identity:
+
+- the objects are configurations of one physical asset family in
+  `New/ai/cost-balancing/vehicle-families.csv` (for example, the cargo, mail or livery fits of one
+  hull, airframe or chassis, or the cars of one fixed multiple-unit or maglev trainset); or
+- a statutory or regulatory rule fixes an identical calendar threshold for every member (for
+  example, the Lloyd's Register four- or five-year Special Survey calendar period for classed metal
+  hulls, or the ten-year narrow-gauge boiler ticket cap), in which case the distance trigger still
+  varies with each vessel's or locomotive's own duty and characteristics.
 
 "The class value" is not a reason. An `ESTIMATE` row whose basis gives neither a differentiating
-formula and its arithmetic nor a constant justification is not applied: the gate refuses it.
+formula (including qualitative or deterministic seeded variation within a stated band) nor an
+evidence-based identity justification is refused by `New/ai/validate_evidence.py`.
 
 Worked examples from the range pass:
 
@@ -229,9 +245,9 @@ added before it is researched.
 | `starting_availability`, `minimum_availability` | vehicle | Share of active service time for which the vehicle is fit for revenue traffic. Downtime includes washouts, preparation and disposal, examinations, unscheduled repairs and waiting. The scheduled overhaul is carried by `overhaul_month_tenths` and is excluded from this field unless that field is set to 0. | Per cent; `active service hours / (active service hours + downtime hours)`. The engine's denominator excludes depot storage, layover, maintenance and overhaul (`vehicle_t::get_maintenance_duration`). | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `availability_decay_start_km`, `availability_decay_start_takeoffs` | vehicle | Point in the overhaul cycle at which availability begins to fall. | Game km or takeoffs from the last overhaul. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `maintenance_interval_km` | vehicle | Distance between the first depot-level periodic examinations, not the daily check and not the annual rung. | Game km. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
-| `max_distance_between_overhauls` | vehicle | Distance between heavy works events, converted from the historical interval at the class duty. | Game km. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
-| `max_months_between_overhauls` | vehicle | Calendar interval between heavy works events, whether or not the vehicle is used. | Game months. | [engine-feature-gaps](engine-feature-gaps.md#time-based-overhaul-interval) |
-| `max_takeoffs` | vehicle | Takeoffs between heavy works events, for an aircraft: the structural cycle limit of the class, not the routine C-check cycle limit. | Takeoffs since the last overhaul. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls), [wear-report-aircraft-cycles](cost-balancing/wear-report-aircraft-cycles.md) |
+| `max_distance_between_overhauls` | vehicle | Distance between **major overhauls** (heavy general overhaul with boiler lift, heavy works C6/C1 renovation, General Repair, major chassis/engine rebuild, Special Survey, or heavy structural D-check — never a routine check or light depot exam), converted from the historical distance by dividing by `76.0917`. | Game km (`historical_km / 76.0917`). | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls); `[USER-DIRECTION:2026-12-13]` |
+| `max_months_between_overhauls` | vehicle | Calendar interval between **major overhauls** (or working-life replacement for horses), whether or not the vehicle is used; triggers alongside `max_distance_between_overhauls` on whichever limit is reached first. | Game months. | [engine-feature-gaps](engine-feature-gaps.md#time-based-overhaul-interval); `[USER-DIRECTION:2026-12-13]` |
+| `max_takeoffs` | vehicle | Takeoffs between **major overhauls** (heavy structural airframe cycle limit, never a routine C-check cycle limit) for aircraft, converted from historical structural flight cycles by dividing by `76.0917` so it matches the game timescale alongside `max_distance_between_overhauls`. | Game takeoffs (`historical_cycles / 76.0917`) since the last overhaul. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls), [wear-report-aircraft-cycles](cost-balancing/wear-report-aircraft-cycles.md); `[USER-DIRECTION:2026-12-13]` |
 | `overhaul_month_tenths` | vehicle | Out-of-service time for one heavy works event. | Tenths of a game month. | [engine-feature-gaps](engine-feature-gaps.md#routine-maintenance-and-overhauls) |
 | `max_running_cost` | vehicle | Per-kilometre running cost at the end of the overhaul cycle, as an absolute value. | Raw cost per km; the base is `runningcost`. | [vehicle-cost-model](vehicle-cost-model.md), [maintenance-decomposition](vehicle-cost/maintenance-decomposition.md) |
 | `range` | vehicle | Maximum distance the vehicle can travel on one full load of its own fuel before it must replenish, at the calibrated service consumption. For a horse, the stage between rests, which is the distance the same animal can work before it must be fed and rested. | Game km; usable fuel capacity divided by `fuel_per_km`, both in the fuel's own unit (grammes of coal, millilitres of liquid or watt-hours). A horse row states its stage source instead of a capacity. | [engine-feature-gaps](engine-feature-gaps.md#range-stops-and-replenishment) |
@@ -268,7 +284,7 @@ added before it is researched.
 | `payload`, `payload[i]` | vehicle | Maximum number of goods or passenger transport units carried by the vehicle (or by accommodation class `i`). Loaded cargo mass equals `payload x weight_per_unit` from `New/goods/goods-128.dat`. | Integer transport units (tonnes for bulk/long, crates for piece/cooled, kilolitres for fluid, bundles for mail, head for livestock, cars for vehicles, seated passengers per class). | `descriptor/vehicle_desc.h`; [objects/good](objects/good.md) |
 | `axle_load` | vehicle | Heaviest single-axle load of the vehicle in service, checked against way `max_weight` under `enforce_weight_limits` and used by `set_scale()` to compute road/rail wear when `way_wear_factor` is omitted. | Whole tonnes. | `descriptor/writer/vehicle_writer.cc`; `dataobj/route.cc` |
 | `way_wear_factor` | vehicle | Way wear inflicted per tile traversed, in ten-thousandths of a standard axle load (`axles x (axle_load / standard_axle_load)^power x 10000`, with `standard_axle_load = 8` and road `power = 4` in `New/config/simuconf.tab`). | Engine wear units (`uint32`). | `descriptor/vehicle_desc.h` (`set_scale`) |
-| `comfort`, `comfort[i]` | vehicle | Legacy 0–255 passenger comfort rating per accommodation class `i`, mapped by `settings_t::max_tolerable_journey()` to comfortable journey minutes when explicit journey-time keys are absent. | Legacy integer points (0–255; 0 = absent). | `descriptor/vehicle_desc.cc`; [comfort-calibration](comfort-calibration.md) |
+| `comfort`, `comfort[i]` | vehicle | **Deprecated — do not use in Pak128.Britain-Ex (`[USER-DIRECTION:2026-12-14]`).** Legacy 0–255 engine fallback ignored whenever explicit journey-time keys are non-zero. Omit on new vehicles and calibrate comfort directly in `maximum_comfortable_journey_minutes` and `maximum_tolerable_journey_minutes`. | Deprecated legacy integer (do not write). | `descriptor/vehicle_desc.cc`; [comfort-calibration](comfort-calibration.md); `[USER-DIRECTION:2026-12-14]` |
 | `maximum_comfortable_journey_minutes`, `maximum_comfortable_journey_minutes[i]` | vehicle | Longest journey duration in accommodation class `i` with zero perceived-time discomfort penalty. | Whole minutes in `.dat` (makeobj writes `uint16` tenths, max 6,553 min). | `descriptor/writer/vehicle_writer.cc`; `descriptor/vehicle_desc.cc`; [comfort-calibration](comfort-calibration.md) |
 | `maximum_tolerable_journey_minutes`, `maximum_tolerable_journey_minutes[i]` | vehicle | Hard maximum journey duration in accommodation class `i`; above this limit, passengers refuse the connection under `comfort_routing`. Must satisfy `comfortable <= tolerable <= 6553`. | Whole minutes in `.dat` (makeobj writes `uint16` tenths, max 6,553 min). | `descriptor/writer/vehicle_writer.cc`; `descriptor/vehicle_desc.cc`; [comfort-calibration](comfort-calibration.md) |
 

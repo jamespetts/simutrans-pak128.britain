@@ -33,13 +33,20 @@ axle_load=18
 cost=8084600 # 4005.019 GBP1900 -> 8084600 raw
 runningcost=20 # target 23.135; M 1.26; 20 raw
 fixed_cost=7528 # 0.65 x 137.698 / 0.01188936 = 7528 raw
-initial_overhaul_cost=264457 # 131.009 GBP1900 -> 264457 raw
-max_overhaul_cost=794166 # 393.421 GBP1900 -> 794166 raw
+# initial_overhaul_cost: 173.1013 GBP1900 -> 349,425 raw
+initial_overhaul_cost=349425
+# max_overhaul_cost: 519.8236 GBP1900 -> 1,049,325 raw
+max_overhaul_cost=1049325
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1517
+# max_distance_between_overhauls: 94,700 historical miles = 152,405 km = 2,003 game km (was 1,517 game km)
+max_distance_between_overhauls=2003
+# max_months_between_overhauls: 120 game months; section-5 class value: 120 months
+max_months_between_overhauls=120
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.new.freight.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=26 # target 23.135; M 1.26; 26 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=nick-parry-gwr-city-class.wav
 

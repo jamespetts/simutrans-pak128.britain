@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-08
+verified: New ex-15 working tree, 2026-12-14; simutrans-extended ex-15 (descriptor/vehicle_desc.cc)
 ---
 # Comfort calibration
 
@@ -14,6 +14,12 @@ Children: [private cars](comfort/private-cars.md), [player vehicles](comfort/pla
 
 ## What the number means
 
+- **This pakset does not use legacy `comfort` or `comfort[i]` points (`[USER-DIRECTION:2026-12-14]`).**
+  Every passenger vehicle and private car calibrates and writes explicit journey times directly:
+  `maximum_comfortable_journey_minutes` and `maximum_tolerable_journey_minutes` (indexed `[i]` on
+  multi-class vehicles, or their `_tenths` forms). Omit legacy `comfort` / `comfort[i]` keys on new
+  vehicles and derive adjustments directly in minutes rather than through the deprecated 0–255 point
+  scale.
 - Comfort is a pair of **journey times in minutes**: the maximum comfortable journey time and the
   maximum tolerable journey time for that accommodation. Revenue falls once the journey exceeds the
   passengers' tolerance; above tolerance a luxury bonus applies ([class](class.md)).
@@ -25,12 +31,11 @@ Children: [private cars](comfort/private-cars.md), [player vehicles](comfort/pla
 - **Player vehicles** (`Obj=vehicle`, `freight=Passagiere`) declare explicit
   `maximum_comfortable_journey_minutes` and `maximum_tolerable_journey_minutes` (indexed `[i]` on
   multi-class vehicles) across all 2,130 live passenger vehicles (2,469 passenger-carrying classes)
-  alongside the legacy `comfort[i]` points ([player vehicles](comfort/player-vehicles.md),
-  [vehicle-fields](objects/vehicle-fields.md)). Omitting either explicit field falls back to the
-  `tolerable_comfort_*` breakpoint table in `config/simuconf.tab` and a `3x` tolerable ratio.
-- The legacy **0–255 comfort rating** (`comfort[i]`) maps onto minutes through the `simuconf.tab`
-  table and serves as the baseline input for the player-vehicle explicit journey-time model; the
-  explicit `uint16` tenths-of-minute fields support up to `6,553` minutes (`65,530` tenths).
+  ([player vehicles](comfort/player-vehicles.md), [vehicle-fields](objects/vehicle-fields.md)).
+  The engine (`descriptor/vehicle_desc.cc`, `get_maximum_comfortable_journey` and
+  `get_maximum_tolerable_journey`) reads those explicit `uint16` tenths-of-minute fields (supporting
+  up to `6,553` minutes / `65,530` tenths) directly and ignores legacy `comfort[i]` whenever both
+  explicit fields are non-zero.
 
 ## Anchors
 

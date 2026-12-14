@@ -23,16 +23,23 @@ weight=12.6 # weight: published OEW; fuel_ref_weight stays the separate fuel ref
 cost=319449899 # erj-145: unified capital 319449899 raw
 runningcost=79 # target_rc 87.88; start of the wear ramp M=1.23
 fixed_cost=43173 # DMC 8850.0 x 0.0580 calendar share
-initial_overhaul_cost=2915529 # initial heavy check 1444.3 GBP1900
-max_overhaul_cost=11662116 # maximum heavy check 5777.3 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=85389 # 85389 game km heavy-check distance
-max_months_between_overhauls=48 # 48 game months
+# initial_overhaul_cost: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+initial_overhaul_cost=5831058
+# max_overhaul_cost: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+max_overhaul_cost=23324232
+# overhauls_before_max_cost: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+max_distance_between_overhauls=170778
+# max_months_between_overhauls: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+max_months_between_overhauls=96
 starting_availability=98 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
 minimum_availability=97 # availability: 98/97; 0.5-point budget gap is below the engine's 1-point resolution; the smallest representable gradient (1 point) is used, mean -0.5
 max_running_cost=97 # end of the wear ramp; mean equals target_rc 87.88
-max_takeoffs=3500
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# max_takeoffs: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+max_takeoffs=210
+# overhaul_month_tenths: erj-145: 170778 game km, 96 months, 210 takeoffs, 4 rungs, 8 tenths, 5831058/23324232 raw events
+overhaul_month_tenths=8
 intro_year=1997
 intro_month=4
 # No replacements

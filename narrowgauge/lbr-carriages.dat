@@ -24,14 +24,21 @@ axles=4
 cost=868005 # 430 GBP1900 x 2018.617 = 868005 raw
 runningcost=1 # target 1.0823 raw; flat below five raw units; 1 raw
 fixed_cost=442 # 0.70 x 7.5157 / 0.01188936 = 442 raw
-initial_overhaul_cost=19727 # 9.7727 GBP1900 x 2018.617 = 19727 raw
-max_overhaul_cost=28182 # 13.9610 GBP1900 x 2018.617 = 28182 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=2628 # 2628 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 29048 raw; P conserved at 4790.9 raw/yr
+initial_overhaul_cost=29048
+# max_overhaul_cost: max_overhaul_cost = 41497 raw; P conserved at 4790.9 raw/yr
+max_overhaul_cost=41497
+# overhauls_before_max_cost: band NG1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG1: 110435 km / 76.0917 = 1451 game km
+max_distance_between_overhauls=1451
+# max_months_between_overhauls: band NG1: 7.4 yr x 12 = 88 game months
+max_months_between_overhauls=88
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=1 # target 1.0823 raw; flat below five raw units; 1 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 comfort[0]=0
 comfort[1]=41
@@ -146,14 +153,21 @@ axles=4
 cost=868005 # 430 GBP1900 x 2018.617 = 868005 raw
 runningcost=1 # target 1.0823 raw; flat below five raw units; 1 raw
 fixed_cost=442 # 0.70 x 7.5157 / 0.01188936 = 442 raw
-initial_overhaul_cost=19727 # 9.7727 GBP1900 x 2018.617 = 19727 raw
-max_overhaul_cost=28182 # 13.9610 GBP1900 x 2018.617 = 28182 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=2628 # 2628 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 23475 raw; P conserved at 4790.9 raw/yr
+initial_overhaul_cost=23475
+# max_overhaul_cost: max_overhaul_cost = 33536 raw; P conserved at 4790.9 raw/yr
+max_overhaul_cost=33536
+# overhauls_before_max_cost: band NG1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG1: 89250 km / 76.0917 = 1173 game km
+max_distance_between_overhauls=1173
+# max_months_between_overhauls: band NG1: 6.0 yr x 12 = 71 game months
+max_months_between_overhauls=71
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=1 # target 1.0823 raw; flat below five raw units; 1 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 comfort[0]=0
 comfort[1]=41
@@ -271,14 +285,21 @@ axles=4
 cost=868005 # 430 GBP1900 x 2018.617 = 868005 raw
 runningcost=1 # target 0.7576 raw; flat below five raw units; 1 raw
 fixed_cost=310 # 0.70 x 5.2610 / 0.01188936 = 310 raw
-initial_overhaul_cost=13809 # 6.8409 GBP1900 x 2018.617 = 13809 raw
-max_overhaul_cost=19727 # 9.7727 GBP1900 x 2018.617 = 19727 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=2628 # 2628 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 18131 raw; P conserved at 3353.6 raw/yr
+initial_overhaul_cost=18131
+# max_overhaul_cost: max_overhaul_cost = 25901 raw; P conserved at 3353.6 raw/yr
+max_overhaul_cost=25901
+# overhauls_before_max_cost: band NG1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG1: 98473 km / 76.0917 = 1294 game km
+max_distance_between_overhauls=1294
+# max_months_between_overhauls: band NG1: 6.6 yr x 12 = 79 game months
+max_months_between_overhauls=79
 starting_availability=98 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); class share is over a quarter and the regime test is in wear-unpowered-gradients.md section 4; decay start 0
 minimum_availability=94 # availability: 98/94 pair for interp:Victorian main-line carriage; mean unchanged at 96; donor slope from unpowered.mk12-main (interpolated; low); decay start 0
 max_running_cost=1 # target 0.7576 raw; flat below five raw units; 1 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 comfort[0]=0
 comfort[1]=41

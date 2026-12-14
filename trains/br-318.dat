@@ -34,14 +34,21 @@ axles=4
 cost=15079876 # 7470.400 GBP1900 -> 15079876 raw
 runningcost=23 # target 25.485; M 1.17; 23 raw
 fixed_cost=14624 # 0.50 x 347.748 / 0.01188936 = 14624 raw
-initial_overhaul_cost=816132 # 404.302 GBP1900 -> 816132 raw
-max_overhaul_cost=1165902 # 577.575 GBP1900 -> 1165902 raw
+# initial_overhaul_cost: initial overhaul cost 816131 raw
+initial_overhaul_cost=816131
+# max_overhaul_cost: maximum overhaul cost 1165902 raw
+max_overhaul_cost=1165902
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles
+# max_distance_between_overhauls: 8.00 years x 131000 historical km a year = 1048000 historical km; 13773 game km
+max_distance_between_overhauls=13773
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 25.485; M 1.17; 27 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=video47-class-508.wav
 
 can_lead_from_rear=1
@@ -137,14 +144,21 @@ axles=4
 cost=18849846 # 9338.000 GBP1900 -> 18849846 raw
 runningcost=23 # target 25.485; M 1.17; 23 raw
 fixed_cost=14624 # 0.50 x 347.748 / 0.01188936 = 14624 raw
-initial_overhaul_cost=816132 # 404.302 GBP1900 -> 816132 raw
-max_overhaul_cost=1165902 # 577.575 GBP1900 -> 1165902 raw
+# initial_overhaul_cost: initial overhaul cost 816131 raw
+initial_overhaul_cost=816131
+# max_overhaul_cost: maximum overhaul cost 1165902 raw
+max_overhaul_cost=1165902
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles
+# max_distance_between_overhauls: 8.00 years x 131000 historical km a year = 1048000 historical km; 13773 game km
+max_distance_between_overhauls=13773
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 25.485; M 1.17; 27 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 can_lead_from_rear=1
 bidirectional=0
@@ -229,14 +243,21 @@ axles=4
 cost=15079876 # 7470.400 GBP1900 -> 15079876 raw
 runningcost=23 # target 25.485; M 1.17; 23 raw
 fixed_cost=14624 # 0.50 x 347.748 / 0.01188936 = 14624 raw
-initial_overhaul_cost=816132 # 404.302 GBP1900 -> 816132 raw
-max_overhaul_cost=1165902 # 577.575 GBP1900 -> 1165902 raw
+# initial_overhaul_cost: initial overhaul cost 816131 raw
+initial_overhaul_cost=816131
+# max_overhaul_cost: maximum overhaul cost 1165902 raw
+max_overhaul_cost=1165902
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles
+# max_distance_between_overhauls: 8.00 years x 131000 historical km a year = 1048000 historical km; 13773 game km
+max_distance_between_overhauls=13773
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 94/92 within-cycle pair; defect-ramp on the MU5 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=27 # target 25.485; M 1.17; 27 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=video47-class-508.wav
 
 can_lead_from_rear=1

@@ -23,14 +23,21 @@ weight=10
 cost=1235394 # tug rate 47.1 x 13 GT
 runningcost=7 # fixed=727, running=7/8 raw
 fixed_cost=727 # fixed=727, running=7/8 raw
-initial_overhaul_cost=61770 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
-max_overhaul_cost=185309 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
-overhauls_before_max_cost=6 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
-max_distance_between_overhauls=986 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
+# initial_overhaul_cost: classed coastal: 626 game km, 48 months, 4.00 years, 49416/148247 raw events
+initial_overhaul_cost=49416
+# max_overhaul_cost: classed coastal: 626 game km, 48 months, 4.00 years, 49416/148247 raw events
+max_overhaul_cost=148247
+# overhauls_before_max_cost: classed coastal: 626 game km, 48 months, 4.00 years, 49416/148247 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: classed coastal: 626 game km, 48 months, 4.00 years, 49416/148247 raw events
+max_distance_between_overhauls=626
+# max_months_between_overhauls: classed coastal: 626 game km, 48 months, 4.00 years, 49416/148247 raw events
+max_months_between_overhauls=48
 starting_availability=95 # availability: 95/92 within-cycle pair; defect-ramp on the Tug budget (H 340; D_c 15.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=92 # availability: 95/92 within-cycle pair; defect-ramp on the Tug budget (H 340; D_c 15.7; D_w 8); rung 5; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=8 # fixed=727, running=7/8 raw
-overhaul_month_tenths=4 # class inland motor canal craft, ref 15000 km, 1882 yr, mdo 986, 61770/185309 raw events
+# overhaul_month_tenths: classed coastal: 626 game km, 48 months, 4.00 years, 49416/148247 raw events
+overhaul_month_tenths=10
 
 way_constraint_permissive[4]=4  # Waterway
 way_constraint_prohibitive[2]=2 # Barge

@@ -30,14 +30,21 @@ axles=4
 cost=7622298 # 3776.000 GBP1900 -> 7622298 raw
 runningcost=25 # target 26.354; M 1.15; 25 raw
 fixed_cost=6926 # 0.60 x 137.250 / 0.01188936 = 6926 raw
-initial_overhaul_cost=1021123 # 505.853 GBP1900 -> 1021123 raw
-max_overhaul_cost=1458748 # 722.647 GBP1900 -> 1458748 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=3680 # 3680 tiles
+# initial_overhaul_cost: initial overhaul cost 1210761 raw
+initial_overhaul_cost=1210761
+# max_overhaul_cost: maximum overhaul cost 1729658 raw
+max_overhaul_cost=1729658
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: 8.30 years x 40000 historical km a year = 332000 historical km; 4363 game km
+max_distance_between_overhauls=4363
+# max_months_between_overhauls: 8.30 years x 12 = 100 game months
+max_months_between_overhauls=100
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=28 # target 26.354; M 1.15; 28 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 sound=lul-1938-stock-ff3170.wav
 
 bidirectional=1

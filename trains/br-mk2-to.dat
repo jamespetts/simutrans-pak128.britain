@@ -25,14 +25,21 @@ axles=4
 cost=7312440 # BR-Mk2-TSO 1973, bogie ladder, x1.05: 3622.500 GBP1900 -> 7312440 raw
 runningcost=15 # target_rc 14.923; wear factor 1.05; rc 15
 fixed_cost=13423 # fixed share 0.70 x H 227.981 / 0.01188936 = 13423 raw
-initial_overhaul_cost=103362 # 0.70 x 73.149 GBP1900 -> 103362 raw
-max_overhaul_cost=147660 # 2 x 31.088 x 2.0 / 1.70 GBP1900 -> 147660 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2313 # 2313 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 499600 raw; P conserved at 62755.5 raw/yr
+initial_overhaul_cost=499600
+# max_overhaul_cost: max_overhaul_cost = 713715 raw; P conserved at 62755.5 raw/yr
+max_overhaul_cost=713715
+# overhauls_before_max_cost: band C5: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C5: 773360 km / 76.0917 = 10164 game km
+max_distance_between_overhauls=10164
+# max_months_between_overhauls: band C5: 9.7 yr x 12 = 116 game months
+max_months_between_overhauls=116
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
 max_running_cost=15 # target_rc 14.923; wear factor 1.05; max rc 15
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C5: overhaul_month_tenths = 8
+overhaul_month_tenths=8
 
 can_lead_from_rear=0
 bidirectional=1

@@ -26,16 +26,23 @@ cost=2947180820 # boeing-747-400: unified capital 2947180820 raw
 upgrade_price=9729411 # cabin re-seating for 544 seats
 runningcost=170 # target_rc 200.59; start of the wear ramp M=1.36
 fixed_cost=405590 # DMC 51300.0 x 0.0940 calendar share
-initial_overhaul_cost=30072387 # initial heavy check 14897.5 GBP1900
-max_overhaul_cost=120289549 # maximum heavy check 59590.1 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=303956 # 303956 game km heavy-check distance
-max_months_between_overhauls=72 # 72 game months
+# initial_overhaul_cost: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+initial_overhaul_cost=30072387
+# max_overhaul_cost: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_overhaul_cost=120289549
+# overhauls_before_max_cost: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_distance_between_overhauls=303956
+# max_months_between_overhauls: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_months_between_overhauls=72
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
 max_running_cost=231 # end of the wear ramp; mean equals target_rc 200.59
-max_takeoffs=3500
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# max_takeoffs: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_takeoffs=95
+# overhaul_month_tenths: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+overhaul_month_tenths=12
 intro_year=1989
 intro_month=2
 #official end of sales 03/2007, deliberately considering this model still being sold for a wide body available after 2007
@@ -111,16 +118,23 @@ cost=2947180820 # boeing-747-400: unified capital 2947180820 raw
 upgrade_price=9729411 # cabin re-seating for 544 seats
 runningcost=170 # target_rc 200.59; start of the wear ramp M=1.36
 fixed_cost=405590 # DMC 51300.0 x 0.0940 calendar share
-initial_overhaul_cost=30072387 # initial heavy check 14897.5 GBP1900
-max_overhaul_cost=120289549 # maximum heavy check 59590.1 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=303956 # 303956 game km heavy-check distance
-max_months_between_overhauls=72 # 72 game months
+# initial_overhaul_cost: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+initial_overhaul_cost=30072387
+# max_overhaul_cost: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_overhaul_cost=120289549
+# overhauls_before_max_cost: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_distance_between_overhauls=303956
+# max_months_between_overhauls: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_months_between_overhauls=72
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=94 # availability: 94 rounded to 94; defect-ramp on the class time budget; integer field
 max_running_cost=231 # end of the wear ramp; mean equals target_rc 200.59
-max_takeoffs=3500
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# max_takeoffs: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+max_takeoffs=95
+# overhaul_month_tenths: boeing-747-400: 303956 game km, 72 months, 95 takeoffs, 4 rungs, 12 tenths, 30072387/120289549 raw events
+overhaul_month_tenths=12
 intro_year=1989
 intro_month=2
 #official end of sales 03/2007, deliberately considering this model still being sold for a wide body available after 2007

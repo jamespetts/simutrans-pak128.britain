@@ -23,14 +23,21 @@ axles=4
 cost=7216556 # 3575.000 GBP1900 -> 7216556 raw
 runningcost=17 # target_rc 18.3746; M 1.17; rc 17
 fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
-initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
-max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
+# initial_overhaul_cost: initial overhaul cost 555258 raw
+initial_overhaul_cost=555258
+# max_overhaul_cost: maximum overhaul cost 793225 raw
+max_overhaul_cost=793225
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
+# max_distance_between_overhauls: 7.55 years x 131000 historical km a year = 989050 historical km; 12998 game km
+max_distance_between_overhauls=12998
+# max_months_between_overhauls: 7.55 years x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
 max_running_cost=20 # target_rc 18.3746; M 1.17; max rc 20
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=x24tohayes-epb.wav
 
 can_lead_from_rear=1
@@ -90,14 +97,21 @@ axles=4
 cost=6560505 # 3250.000 GBP1900 -> 6560505 raw
 runningcost=17 # target_rc 18.3746; M 1.17; rc 17
 fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
-initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
-max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
+# initial_overhaul_cost: initial overhaul cost 555258 raw
+initial_overhaul_cost=555258
+# max_overhaul_cost: maximum overhaul cost 793225 raw
+max_overhaul_cost=793225
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
+# max_distance_between_overhauls: 7.55 years x 131000 historical km a year = 989050 historical km; 12998 game km
+max_distance_between_overhauls=12998
+# max_months_between_overhauls: 7.55 years x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
 max_running_cost=20 # target_rc 18.3746; M 1.17; max rc 20
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 can_lead_from_rear=0
 bidirectional=1
@@ -152,14 +166,21 @@ axles=4
 cost=6560505 # 3250.000 GBP1900 -> 6560505 raw
 runningcost=17 # target_rc 18.3746; M 1.17; rc 17
 fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
-initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
-max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
+# initial_overhaul_cost: initial overhaul cost 555258 raw
+initial_overhaul_cost=555258
+# max_overhaul_cost: maximum overhaul cost 793225 raw
+max_overhaul_cost=793225
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
+# max_distance_between_overhauls: 7.55 years x 131000 historical km a year = 989050 historical km; 12998 game km
+max_distance_between_overhauls=12998
+# max_months_between_overhauls: 7.55 years x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
 max_running_cost=20 # target_rc 18.3746; M 1.17; max rc 20
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 can_lead_from_rear=0
 bidirectional=1
@@ -211,14 +232,21 @@ axles=4
 cost=7544581 # 3737.500 GBP1900 -> 7544581 raw
 runningcost=17 # target_rc 18.3746; M 1.17; rc 17
 fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
-initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
-max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
+# initial_overhaul_cost: initial overhaul cost 555258 raw
+initial_overhaul_cost=555258
+# max_overhaul_cost: maximum overhaul cost 793225 raw
+max_overhaul_cost=793225
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
+# max_distance_between_overhauls: 7.55 years x 131000 historical km a year = 989050 historical km; 12998 game km
+max_distance_between_overhauls=12998
+# max_months_between_overhauls: 7.55 years x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=98 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 minimum_availability=94 # availability: 98/94 pair for unpowered.mk12-cat (96 group); mean unchanged at 96; linear state-dependent ramp (ESTIMATE rung 3); decay start 0
 max_running_cost=20 # target_rc 18.3746; M 1.17; max rc 20
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 
 can_lead_from_rear=0
@@ -274,14 +302,21 @@ axles=4
 cost=7216556 # 3575.000 GBP1900 -> 7216556 raw
 runningcost=17 # target_rc 18.3746; M 1.17; rc 17
 fixed_cost=10544 # fixed_cost 12401 x 0.850257 = 10544.037 -> 10544
-initial_overhaul_cost=588363 # initial_overhaul_cost 691982 x 0.850257 = 588362.539 -> 588363
-max_overhaul_cost=840493 # max_overhaul_cost 988517 x 0.850257 = 840493.499 -> 840493
+# initial_overhaul_cost: initial overhaul cost 555258 raw
+initial_overhaul_cost=555258
+# max_overhaul_cost: maximum overhaul cost 793225 raw
+max_overhaul_cost=793225
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles (was 12616)
+# max_distance_between_overhauls: 7.55 years x 131000 historical km a year = 989050 historical km; 12998 game km
+max_distance_between_overhauls=12998
+# max_months_between_overhauls: 7.55 years x 12 = 91 game months
+max_months_between_overhauls=91
 starting_availability=99 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp from the class budget (ESTIMATE rung 3); decay start 0 (no measured flat period)
 minimum_availability=95 # availability: 99/95 pair for unpowered.mk12-main; mean unchanged at 97; linear state-dependent ramp (ESTIMATE rung 3); decay start 0 (no measured flat period)
 max_running_cost=20 # target_rc 18.3746; M 1.17; max rc 20
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 sound=x24tohayes-epb.wav
 
 can_lead_from_rear=1

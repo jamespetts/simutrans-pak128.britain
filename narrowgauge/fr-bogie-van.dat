@@ -21,14 +21,21 @@ axles=4
 cost=484468 # 240 GBP1900 x 2018.617 = 484468 raw
 runningcost=1 # target 0.6553 raw; flat below five raw units; 1 raw
 fixed_cost=268 # 0.70 x 4.5507 / 0.01188936 = 268 raw
-initial_overhaul_cost=11945 # 5.9173 GBP1900 x 2018.617 = 11945 raw
-max_overhaul_cost=17064 # 8.4532 GBP1900 x 2018.617 = 17064 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=2628 # 2628 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 15868 raw; P conserved at 2900.9 raw/yr
+initial_overhaul_cost=15868
+# max_overhaul_cost: max_overhaul_cost = 22669 raw; P conserved at 2900.9 raw/yr
+max_overhaul_cost=22669
+# overhauls_before_max_cost: band NG1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG1: 99632 km / 76.0917 = 1309 game km
+max_distance_between_overhauls=1309
+# max_months_between_overhauls: band NG1: 6.6 yr x 12 = 80 game months
+max_months_between_overhauls=80
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=1 # target 0.6553 raw; flat below five raw units; 1 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=FR-bogie-van-fitted
 
@@ -122,14 +129,21 @@ cost=514747 # 255 GBP1900 x 2018.617 = 514747 raw
 upgrade_price=49956 # upgrade price ESTIMATE: 24.75 GBP1900 -> 49956 raw; band 20-35 GBP1900; [USER-DIRECTION:2026-12-08]
 runningcost=1 # target 0.7086 raw; flat below five raw units; 1 raw
 fixed_cost=290 # 0.70 x 4.9203 / 0.01188936 = 290 raw
-initial_overhaul_cost=12915 # 6.3979 GBP1900 x 2018.617 = 12915 raw
-max_overhaul_cost=18450 # 9.1399 GBP1900 x 2018.617 = 18450 raw
-overhauls_before_max_cost=3 # 3 events
-max_distance_between_overhauls=2628 # 2628 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 19195 raw; P conserved at 3136.5 raw/yr
+initial_overhaul_cost=19195
+# max_overhaul_cost: max_overhaul_cost = 27421 raw; P conserved at 3136.5 raw/yr
+max_overhaul_cost=27421
+# overhauls_before_max_cost: band NG1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band NG1: 111468 km / 76.0917 = 1465 game km
+max_distance_between_overhauls=1465
+# max_months_between_overhauls: band NG1: 7.4 yr x 12 = 89 game months
+max_months_between_overhauls=89
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=1 # target 0.7086 raw; flat below five raw units; 1 raw
-overhaul_month_tenths=4 # 4 tenths of a month
+# overhaul_month_tenths: band NG1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 available_only_as_upgrade=0
 

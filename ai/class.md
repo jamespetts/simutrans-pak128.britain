@@ -66,10 +66,12 @@ catering and travelling post offices modify revenue.
 
 ## Accommodation
 
-- Vehicles declare capacity and comfort per class index: `payload[i]` and `comfort[i]`, for
-  example `New/trains/4wheel-1850s-first.dat` carries `payload[3]=18` with `comfort[3]=69`,
-  and later stock such as `New/trains/br-251.dat` uses index 4.
-  `[CODE New master @ eff439751]`
+- Vehicles declare passenger capacity and journey-time comfort per class index: `payload[i]`,
+  `maximum_comfortable_journey_minutes[i]`, and `maximum_tolerable_journey_minutes[i]` (for example
+  `New/trains/4wheel-1850s-first.dat` carries `payload[3]=18`, and later stock such as
+  `New/trains/br-251.dat` uses index 4). Legacy 0–255 `comfort[i]` points are not used in
+  Pak128.Britain-Ex (`[USER-DIRECTION:2026-12-14]`; [comfort-calibration](comfort-calibration.md)).
+  `[CODE New ex-15 working tree, 2026-12-14]`
 - A comfort rating is the maximum comfortable journey time for that accommodation. Revenue
   falls when comfort is below the passengers' tolerance; above tolerance a luxury bonus
   applies. Passengers in overcrowded vehicles count comfort as 10 for revenue purposes, or

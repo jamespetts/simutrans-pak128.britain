@@ -32,14 +32,21 @@ axles=2
 cost=47437500 # cost: 47437500 raw; intro_year 2012; 1200.5400 GBP1900/year
 runningcost=109 # runningcost: 109 raw; intro_year 2012; 1200.5400 GBP1900/year
 fixed_cost=47459 # fixed_cost: 47459 raw; intro_year 2012; 1200.5400 GBP1900/year
-initial_overhaul_cost=1744870 # initial_overhaul_cost: 1744870 raw; intro_year 2012; 1200.5400 GBP1900/year
-max_overhaul_cost=1744870 # max_overhaul_cost: 1744870 raw; intro_year 2012; 1200.5400 GBP1900/year
-overhauls_before_max_cost=1 # overhauls_before_max_cost: 1 raw; intro_year 2012; 1200.5400 GBP1900/year
-max_distance_between_overhauls=14193 # max_distance_between_overhauls: 14193 raw; intro_year 2012; 1200.5400 GBP1900/year
+# initial_overhaul_cost: initial_overhaul_cost = 1148584 raw; P conserved at 145405.8 raw/yr
+initial_overhaul_cost=1148584
+# max_overhaul_cost: max_overhaul_cost = 1640835 raw; P conserved at 145405.8 raw/yr
+max_overhaul_cost=1640835
+# overhauls_before_max_cost: band T5: overhauls_before_max_cost = 1
+overhauls_before_max_cost=1
+# max_distance_between_overhauls: band T5: 767347 km / 76.0917 = 10085 game km
+max_distance_between_overhauls=10085
+# max_months_between_overhauls: band T5: 9.6 yr x 12 = 115 game months
+max_months_between_overhauls=115
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the TR4 budget cross-checked against the measured M5000 fleet-share 88.5 and its age slope; low confidence
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp cross-checked against the measured M5000 fleet-share; low confidence; decay start 0 (no flat period measured)
 max_running_cost=131 # max_running_cost: 131 raw; intro_year 2012; 1200.5400 GBP1900/year
-overhaul_month_tenths=8
+# overhaul_month_tenths: band T5: overhaul_month_tenths = 10
+overhaul_month_tenths=10
 sound=zabuhailo-modern-tram.wav
 
 can_lead_from_rear=1
@@ -100,7 +107,10 @@ fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=3
-max_distance_between_overhauls=0 # cost 0 and runningcost 0: max_distance_between_overhauls = 0 raw
+# max_distance_between_overhauls: max_distance_between_overhauls = 0; zero-cost section
+max_distance_between_overhauls=0
+# max_months_between_overhauls: max_months_between_overhauls = 0; zero-cost section
+max_months_between_overhauls=0
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the TR4 budget cross-checked against the measured M5000 fleet-share 88.5 and its age slope; low confidence
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp cross-checked against the measured M5000 fleet-share; low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
@@ -162,7 +172,10 @@ fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=3
-max_distance_between_overhauls=0 # cost 0 and runningcost 0: max_distance_between_overhauls = 0 raw
+# max_distance_between_overhauls: max_distance_between_overhauls = 0; zero-cost section
+max_distance_between_overhauls=0
+# max_months_between_overhauls: max_months_between_overhauls = 0; zero-cost section
+max_months_between_overhauls=0
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the TR4 budget cross-checked against the measured M5000 fleet-share 88.5 and its age slope; low confidence
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp cross-checked against the measured M5000 fleet-share; low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
@@ -224,7 +237,10 @@ fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=3
-max_distance_between_overhauls=0 # cost 0 and runningcost 0: max_distance_between_overhauls = 0 raw
+# max_distance_between_overhauls: max_distance_between_overhauls = 0; zero-cost section
+max_distance_between_overhauls=0
+# max_months_between_overhauls: max_months_between_overhauls = 0; zero-cost section
+max_months_between_overhauls=0
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the TR4 budget cross-checked against the measured M5000 fleet-share 88.5 and its age slope; low confidence
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp cross-checked against the measured M5000 fleet-share; low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
@@ -291,7 +307,10 @@ fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
 overhauls_before_max_cost=3
-max_distance_between_overhauls=0 # cost 0 and runningcost 0: max_distance_between_overhauls = 0 raw
+# max_distance_between_overhauls: max_distance_between_overhauls = 0; zero-cost section
+max_distance_between_overhauls=0
+# max_months_between_overhauls: max_months_between_overhauls = 0; zero-cost section
+max_months_between_overhauls=0
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the TR4 budget cross-checked against the measured M5000 fleet-share 88.5 and its age slope; low confidence
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp cross-checked against the measured M5000 fleet-share; low confidence; decay start 0 (no flat period measured)
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01

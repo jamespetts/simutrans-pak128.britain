@@ -33,14 +33,21 @@ cost=15977653 # 7915.148 GBP1900 -> 15977653 raw
 upgrade_price=14453298 # 14453298 raw upgrade price
 runningcost=29 # target 30.920; M 1.15; 29 raw
 fixed_cost=30474 # 0.60 x 603.870 / 0.01188936 = 30474 raw
-initial_overhaul_cost=4492720 # 2225.643 GBP1900 -> 4492720 raw
-max_overhaul_cost=6418172 # 3179.490 GBP1900 -> 6418172 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=13799
+# initial_overhaul_cost: initial overhaul cost 4473743 raw
+initial_overhaul_cost=4473743
+# max_overhaul_cost: maximum overhaul cost 6391061 raw
+max_overhaul_cost=6391061
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: 7.05 years x 130000 historical km a year = 916500 historical km; 12045 game km
+max_distance_between_overhauls=12045
+# max_months_between_overhauls: 7.05 years x 12 = 85 game months
+max_months_between_overhauls=85
 starting_availability=86 # availability: 86/82; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=82 # availability: 86/82; reconstructed defect-ramp plus qualitative class note; very low confidence
 max_running_cost=33 # target 30.920; M 1.15; 33 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 sound=video47-class-57.wav
 
 can_lead_from_rear=0

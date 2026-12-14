@@ -29,14 +29,21 @@ axles=4
 cost=69928919
 runningcost=20 # target 21.828; M 1.15; 20 raw
 fixed_cost=25243 # 0.60 x 500.200 / 0.01188936 = 25243 raw
-initial_overhaul_cost=3721427 # 1843.553 GBP1900 -> 3721427 raw
-max_overhaul_cost=5316325 # 2633.647 GBP1900 -> 5316325 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=16191 # 16191 tiles
+# initial_overhaul_cost: initial overhaul cost 5422652 raw
+initial_overhaul_cost=5422652
+# max_overhaul_cost: maximum overhaul cost 7746645 raw
+max_overhaul_cost=7746645
+# overhauls_before_max_cost: 2 major overhauls before the maximum event cost
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 10.20 years x 176000 historical km a year = 1795200 historical km; 23593 game km
+max_distance_between_overhauls=23593
+# max_months_between_overhauls: 10.20 years x 12 = 122 game months
+max_months_between_overhauls=122
 starting_availability=90 # availability: 90/88 within-cycle pair; defect-ramp on the EL3 class time budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 90/88 within-cycle pair; defect-ramp on the EL3 class time budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=23 # target 21.828; M 1.15; 23 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 sound=treacher-rail-class-86.wav
 increase_maintenance_after_years=25
 

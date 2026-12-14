@@ -37,14 +37,21 @@ cost=2817989 # 1396 GBP1900 x 2018.617 = 2817989 raw
 upgrade_price=567420 # upgrade price ESTIMATE: 1.35 x 336.538 GBP1900 x (27.7/55)^0.7 = 281.093 GBP1900 -> 567420 raw; [USER-DIRECTION:2026-12-08]
 runningcost=9 # target 10.6144 raw; wear ramp M=1.26; 9 raw
 fixed_cost=3454 # 0.65 x 63.1767 / 0.01188936 = 3454 raw
-initial_overhaul_cost=152090 # 75.3437 GBP1900 x 2018.617 = 152090 raw
-max_overhaul_cost=456270 # 226.0310 GBP1900 x 2018.617 = 456270 raw
-overhauls_before_max_cost=4 # 4 events
-max_distance_between_overhauls=1971 # 1971 tiles
+# initial_overhaul_cost: 131.9456 GBP1900 -> 266,348 raw
+initial_overhaul_cost=266348
+# max_overhaul_cost: 396.2331 GBP1900 -> 799,843 raw
+max_overhaul_cost=799843
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 102,040 historical miles = 164,217 km = 2,158 game km (was 1,971 game km)
+max_distance_between_overhauls=2158
+# max_months_between_overhauls: 120 game months; narrow-gauge statutory ten-year boiler ticket
+max_months_between_overhauls=120
 starting_availability=62 # availability: 62/56 within-cycle pair; defect-ramp on the steam.manning budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=56 # availability: 62/56 within-cycle pair; defect-ramp on the steam.manning budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=12 # target 10.6144 raw; wear ramp M=1.26; 12 raw
-overhaul_month_tenths=10 # 10 tenths of a month
+# overhaul_month_tenths: 10 tenths of a month; narrow-gauge steam works visit: 10 tenths of a month
+overhaul_month_tenths=10
 sound=the-mart-ban-wllr-tank.wav
 
 #upgrade[0]=manning-wardle-2-6-2t-superheated

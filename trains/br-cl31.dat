@@ -31,14 +31,21 @@ cost=28462500 # 14100.000 GBP1900 -> 28462500 raw
 upgrade_price=7779750 # 7779750 raw upgrade price
 runningcost=26 # target 29.463; M 1.23; 26 raw
 fixed_cost=21876 # 0.60 x 433.483 / 0.01188936 = 21876 raw
-initial_overhaul_cost=3225059 # 1597.658 GBP1900 -> 3225059 raw
-max_overhaul_cost=4607227 # 2282.368 GBP1900 -> 4607227 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=10395
+# initial_overhaul_cost: initial overhaul cost 4261685 raw
+initial_overhaul_cost=4261685
+# max_overhaul_cost: maximum overhaul cost 6088121 raw
+max_overhaul_cost=6088121
+# overhauls_before_max_cost: 2 major overhauls before the maximum event cost
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 9.25 years x 79000 historical km a year = 730750 historical km; 9604 game km
+max_distance_between_overhauls=9604
+# max_months_between_overhauls: 9.25 years x 12 = 111 game months
+max_months_between_overhauls=111
 starting_availability=84 # availability: 84/77; reconstructed defect-ramp plus qualitative class note; very low confidence
 minimum_availability=77 # availability: 84/77; reconstructed defect-ramp plus qualitative class note; very low confidence
 max_running_cost=33 # target 29.463; M 1.23; 33 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 
 increase_maintenance_after_years=17
 rolling_resistance=13

@@ -37,14 +37,21 @@ axles=4
 cost=10009918 # 4958.800 GBP1900 -> 10009918 raw
 runningcost=27 # target 29.259; M 1.17; 27 raw
 fixed_cost=16790 # 0.50 x 399.234 / 0.01188936 = 16790 raw
-initial_overhaul_cost=936964 # 464.161 GBP1900 -> 936964 raw
-max_overhaul_cost=1338520 # 663.087 GBP1900 -> 1338520 raw
+# initial_overhaul_cost: initial overhaul cost 585603 raw
+initial_overhaul_cost=585603
+# max_overhaul_cost: maximum overhaul cost 836575 raw
+max_overhaul_cost=836575
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles
+# max_distance_between_overhauls: 5.00 years x 100000 historical km a year = 500000 historical km; 6571 game km
+max_distance_between_overhauls=6571
+# max_months_between_overhauls: 5.00 years x 12 = 60 game months
+max_months_between_overhauls=60
 starting_availability=92 # availability: 92/90; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 4-year C4 cycle, centred on the class level 91; interpolated, very low confidence
 minimum_availability=90 # availability: 92/90; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 4-year C4 cycle, centred on the class level 91; interpolated, very low confidence
 max_running_cost=32 # target 29.259; M 1.17; 32 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 # TODO: Attempt to find a suitable sound for this unit.
 sound=spompeytransportvideo-class-117.wav
 increase_maintenance_after_years=4
@@ -146,14 +153,21 @@ axles=4
 cost=7398635 # 3665.200 GBP1900 -> 7398635 raw
 runningcost=27 # target 29.259; M 1.17; 27 raw
 fixed_cost=16790 # 0.50 x 399.234 / 0.01188936 = 16790 raw
-initial_overhaul_cost=936964 # 464.161 GBP1900 -> 936964 raw
-max_overhaul_cost=1338520 # 663.087 GBP1900 -> 1338520 raw
+# initial_overhaul_cost: initial overhaul cost 585603 raw
+initial_overhaul_cost=585603
+# max_overhaul_cost: maximum overhaul cost 836575 raw
+max_overhaul_cost=836575
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles
+# max_distance_between_overhauls: 5.00 years x 100000 historical km a year = 500000 historical km; 6571 game km
+max_distance_between_overhauls=6571
+# max_months_between_overhauls: 5.00 years x 12 = 60 game months
+max_months_between_overhauls=60
 starting_availability=92 # availability: 92/90; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 4-year C4 cycle, centred on the class level 91; interpolated, very low confidence
 minimum_availability=90 # availability: 92/90; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 4-year C4 cycle, centred on the class level 91; interpolated, very low confidence
 max_running_cost=32 # target 29.259; M 1.17; 32 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 
 increase_maintenance_after_years=4
 
@@ -245,14 +259,21 @@ axles=4
 cost=10009918 # 4958.800 GBP1900 -> 10009918 raw
 runningcost=27 # target 29.259; M 1.17; 27 raw
 fixed_cost=16790 # 0.50 x 399.234 / 0.01188936 = 16790 raw
-initial_overhaul_cost=936964 # 464.161 GBP1900 -> 936964 raw
-max_overhaul_cost=1338520 # 663.087 GBP1900 -> 1338520 raw
+# initial_overhaul_cost: initial overhaul cost 585603 raw
+initial_overhaul_cost=585603
+# max_overhaul_cost: maximum overhaul cost 836575 raw
+max_overhaul_cost=836575
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=13773 # 13773 tiles
+# max_distance_between_overhauls: 5.00 years x 100000 historical km a year = 500000 historical km; 6571 game km
+max_distance_between_overhauls=6571
+# max_months_between_overhauls: 5.00 years x 12 = 60 game months
+max_months_between_overhauls=60
 starting_availability=92 # availability: 92/90; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 4-year C4 cycle, centred on the class level 91; interpolated, very low confidence
 minimum_availability=90 # availability: 92/90; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 4-year C4 cycle, centred on the class level 91; interpolated, very low confidence
 max_running_cost=32 # target 29.259; M 1.17; 32 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 7 tenths of a game month out of service
+overhaul_month_tenths=7
 increase_maintenance_after_years=4
 
 can_lead_from_rear=1

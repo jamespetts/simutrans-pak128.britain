@@ -29,14 +29,21 @@ axles=4
 cost=42520142
 runningcost=38 # target 40.364; M 1.15; 38 raw
 fixed_cost=17239 # 0.60 x 341.600 / 0.01188936 = 17239 raw
-initial_overhaul_cost=2541463 # 1259.012 GBP1900 -> 2541463 raw
-max_overhaul_cost=3630661 # 1798.588 GBP1900 -> 3630661 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=5980 # 5980 tiles
+# initial_overhaul_cost: initial overhaul cost 3303902 raw
+initial_overhaul_cost=3303902
+# max_overhaul_cost: maximum overhaul cost 4719860 raw
+max_overhaul_cost=4719860
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: 9.10 years x 65000 historical km a year = 591500 historical km; 7774 game km
+max_distance_between_overhauls=7774
+# max_months_between_overhauls: 9.10 years x 12 = 109 game months
+max_months_between_overhauls=109
 starting_availability=92 # availability: 92/90; reconstructed budget for a no-curve class; very low confidence
 minimum_availability=90 # availability: 92/90; reconstructed budget for a no-curve class; very low confidence
 max_running_cost=43 # target 40.364; M 1.15; 43 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 sound=antman09ful1-class-71.wav
 increase_maintenance_after_years=21
 

@@ -37,14 +37,21 @@ axles=3
 cost=1564428 # 775.000 GBP1900 -> 1564428 raw
 runningcost=9 # target 10.541; M 1.26; 9 raw
 fixed_cost=3430 # 0.65 x 62.741 / 0.01188936 = 3430 raw
-initial_overhaul_cost=146153 # 72.403 GBP1900 -> 146153 raw
-max_overhaul_cost=438899 # 217.426 GBP1900 -> 438899 raw
+# initial_overhaul_cost: 11.0203 GBP1900 -> 22,246 raw
+initial_overhaul_cost=22246
+# max_overhaul_cost: 33.0940 GBP1900 -> 66,804 raw
+max_overhaul_cost=66804
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1840
+# max_distance_between_overhauls: 13,232 historical miles = 21,295 km = 280 game km (was 1,840 game km)
+max_distance_between_overhauls=280
+# max_months_between_overhauls: 60 game months; pioneer (intro <= 1839): 60 months, constant rebuilding
+max_months_between_overhauls=60
 starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1870 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=12 # target 10.541; M 1.26; 12 raw
-overhaul_month_tenths=15
+# overhaul_month_tenths: 12 tenths of a month; pioneer, shunting or small pre-1860 steam: 12 tenths of a month
+overhaul_month_tenths=12
 sound=lwalker-br-4mt-tank.wav
 
 Constraint[Next][0]=royal-george-tender
@@ -91,12 +98,17 @@ runningcost=0
 fixed_cost=0
 initial_overhaul_cost=0
 max_overhaul_cost=0
-overhauls_before_max_cost=2
-max_distance_between_overhauls=3417
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
 starting_availability=50 # availability: 50/45 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 minimum_availability=45 # availability: 50/45 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-overhaul_month_tenths=15
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
 
 Constraint[Prev][0]=royal-george
 

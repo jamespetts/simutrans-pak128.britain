@@ -30,14 +30,21 @@ axles=4
 cost=4248644 # 2104.730 GBP1900 -> 4248644 raw
 runningcost=4 # target 4.229; M 1.22; 4 raw
 fixed_cost=2223 # 0.50 x 52.855 / 0.01188936 = 2223 raw
-initial_overhaul_cost=124046 # 61.451 GBP1900 -> 124046 raw
-max_overhaul_cost=177209 # 87.787 GBP1900 -> 177209 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 71327 raw
+initial_overhaul_cost=71327
+# max_overhaul_cost: maximum overhaul cost 101895 raw
+max_overhaul_cost=101895
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.60 years x 110000 historical km a year = 506000 historical km; 6650 game km
+max_distance_between_overhauls=6650
+# max_months_between_overhauls: 4.60 years x 12 = 55 game months
+max_months_between_overhauls=55
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=4 # target 4.229; M 1.22; 4 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 sound=lul-1938-stock-ff3170.wav
 
 can_lead_from_rear=1
@@ -113,14 +120,21 @@ axles=4
 cost=3140302 # 1555.670 GBP1900 -> 3140302 raw
 runningcost=4 # target 4.229; M 1.22; 4 raw
 fixed_cost=2223 # 0.50 x 52.855 / 0.01188936 = 2223 raw
-initial_overhaul_cost=124046 # 61.451 GBP1900 -> 124046 raw
-max_overhaul_cost=177209 # 87.787 GBP1900 -> 177209 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 71327 raw
+initial_overhaul_cost=71327
+# max_overhaul_cost: maximum overhaul cost 101895 raw
+max_overhaul_cost=101895
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.60 years x 110000 historical km a year = 506000 historical km; 6650 game km
+max_distance_between_overhauls=6650
+# max_months_between_overhauls: 4.60 years x 12 = 55 game months
+max_months_between_overhauls=55
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=4 # target 4.229; M 1.22; 4 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 can_lead_from_rear=0
 bidirectional=1
@@ -203,14 +217,21 @@ axles=4
 cost=4248644 # 2104.730 GBP1900 -> 4248644 raw
 runningcost=4 # target 4.229; M 1.22; 4 raw
 fixed_cost=2223 # 0.50 x 52.855 / 0.01188936 = 2223 raw
-initial_overhaul_cost=124046 # 61.451 GBP1900 -> 124046 raw
-max_overhaul_cost=177209 # 87.787 GBP1900 -> 177209 raw
-overhauls_before_max_cost=3
-max_distance_between_overhauls=12616
+# initial_overhaul_cost: initial overhaul cost 71327 raw
+initial_overhaul_cost=71327
+# max_overhaul_cost: maximum overhaul cost 101895 raw
+max_overhaul_cost=101895
+# overhauls_before_max_cost: 4 major overhauls before the maximum event cost
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: 4.60 years x 110000 historical km a year = 506000 historical km; 6650 game km
+max_distance_between_overhauls=6650
+# max_months_between_overhauls: 4.60 years x 12 = 55 game months
+max_months_between_overhauls=55
 starting_availability=88 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 minimum_availability=87 # availability: 88/87; decay from 0 km (whole cycle); defect-ramp D_w(u)=D_w(0.5+u) [user, 2026-12-01]
 max_running_cost=4 # target 4.229; M 1.22; 4 raw
-overhaul_month_tenths=10
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 sound=lul-1938-stock-ff3170.wav
 
 way_constraint_prohibitive[1]=1

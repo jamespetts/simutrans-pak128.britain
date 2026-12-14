@@ -29,14 +29,21 @@ axles=1
 cost=158211378 # S_eq 72.07 x 1087.5 GBP1900/seat = 78376.125 GBP1900; equals 158211378 raw.
 runningcost=113 # target_rc 120.6488 x 2 / (1 + 1.13) = 113 raw.
 fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
-initial_overhaul_cost=4423952 # initial 2191.5758 GBP1900; equals 4423952 raw.
-max_overhaul_cost=6319932 # max 3130.8225 GBP1900; equals 6319932 raw.
+# initial_overhaul_cost: initial overhaul cost 4423952 raw
+initial_overhaul_cost=4423952
+# max_overhaul_cost: maximum overhaul cost 6319932 raw
+max_overhaul_cost=6319932
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=31541
+# max_distance_between_overhauls: 8.00 years x 325000 historical km a year = 2600000 historical km; 34169 game km
+max_distance_between_overhauls=34169
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 max_running_cost=128 # wear multiple 1.13: equals 128 raw.
-overhaul_month_tenths=4
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 can_lead_from_rear=1
 bidirectional=0
@@ -96,14 +103,21 @@ axles=1
 cost=141264079 # S_eq 64.35 x 1087.5 GBP1900/seat = 69980.625 GBP1900; equals 141264079 raw.
 runningcost=101 # target_rc 107.7251 x 2 / (1 + 1.13) = 101 raw.
 fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
-initial_overhaul_cost=3950067 # initial 1956.8184 GBP1900; equals 3950067 raw.
-max_overhaul_cost=5642953 # max 2795.4548 GBP1900; equals 5642953 raw.
+# initial_overhaul_cost: initial overhaul cost 3950067 raw
+initial_overhaul_cost=3950067
+# max_overhaul_cost: maximum overhaul cost 5642953 raw
+max_overhaul_cost=5642953
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=31541
+# max_distance_between_overhauls: 8.00 years x 325000 historical km a year = 2600000 historical km; 34169 game km
+max_distance_between_overhauls=34169
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 max_running_cost=114 # wear multiple 1.13: equals 114 raw.
-overhaul_month_tenths=4
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 
 can_lead_from_rear=10
@@ -165,14 +179,21 @@ axles=1
 cost=152569596 # S_eq 69.50 x 1087.5 GBP1900/seat = 75581.250 GBP1900; equals 152569596 raw.
 runningcost=109 # target_rc 116.3464 x 2 / (1 + 1.13) = 109 raw.
 fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
-initial_overhaul_cost=4266195 # initial 2113.4247 GBP1900; equals 4266195 raw.
-max_overhaul_cost=6094564 # max 3019.1781 GBP1900; equals 6094564 raw.
+# initial_overhaul_cost: initial overhaul cost 4266195 raw
+initial_overhaul_cost=4266195
+# max_overhaul_cost: maximum overhaul cost 6094564 raw
+max_overhaul_cost=6094564
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=31541
+# max_distance_between_overhauls: 8.00 years x 325000 historical km a year = 2600000 historical km; 34169 game km
+max_distance_between_overhauls=34169
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 max_running_cost=123 # wear multiple 1.13: equals 123 raw.
-overhaul_month_tenths=4
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 
 can_lead_from_rear=0
@@ -234,14 +255,21 @@ axles=1
 cost=158211378 # S_eq 72.07 x 1087.5 GBP1900/seat = 78376.125 GBP1900; equals 158211378 raw.
 runningcost=113 # target_rc 120.6488 x 2 / (1 + 1.13) = 113 raw.
 fixed_cost=0 # 100% distance-driven rate: fixed_cost = 0 raw.
-initial_overhaul_cost=4423952 # initial 2191.5758 GBP1900; equals 4423952 raw.
-max_overhaul_cost=6319932 # max 3130.8225 GBP1900; equals 6319932 raw.
+# initial_overhaul_cost: initial overhaul cost 4423952 raw
+initial_overhaul_cost=4423952
+# max_overhaul_cost: maximum overhaul cost 6319932 raw
+max_overhaul_cost=6319932
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=31541
+# max_distance_between_overhauls: 8.00 years x 325000 historical km a year = 2600000 historical km; 34169 game km
+max_distance_between_overhauls=34169
+# max_months_between_overhauls: 8.00 years x 12 = 96 game months
+max_months_between_overhauls=96
 starting_availability=94 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 minimum_availability=92 # availability: 94/92 within-cycle pair; inherited from traction.MU5; maglev stock is fictional; ESTIMATE, very low confidence; decay start 0
 max_running_cost=128 # wear multiple 1.13: equals 128 raw.
-overhaul_month_tenths=4
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 
 can_lead_from_rear=1
 bidirectional=0

@@ -84,6 +84,10 @@ def check_row(row: dict[str, str], legacy: bool, proposal: bool = False,
     if legacy:
         return errors, warnings
 
+    if base_field == 'comfort':
+        errors.append('legacy comfort/comfort[i] points are not used in Pak128.Britain-Ex; '
+                      'use maximum_comfortable_journey_minutes and maximum_tolerable_journey_minutes directly')
+
     grade = (row.get('grade') or '').strip().upper()
     if grade not in GRADES:
         errors.append(f'grade {grade!r} is not one of {sorted(GRADES)}')

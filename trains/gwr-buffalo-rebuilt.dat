@@ -39,14 +39,21 @@ cost=4721948 # 2339.199 GBP1900 -> 4721948 raw
 upgrade_price=1180487 # upgrade price ESTIMATE: 0.25 x 4721948 = 1180487 raw; band 0.20-0.35; [USER-DIRECTION:2026-12-08]
 runningcost=19 # target 21.390; M 1.26; 19 raw
 fixed_cost=6960 # 0.65 x 127.313 / 0.01188936 = 6960 raw
-initial_overhaul_cost=296574 # 146.919 GBP1900 -> 296574 raw
-max_overhaul_cost=890613 # 441.200 GBP1900 -> 890613 raw
+# initial_overhaul_cost: 61.5800 GBP1900 -> 124,306 raw
+initial_overhaul_cost=124306
+# max_overhaul_cost: 184.9248 GBP1900 -> 373,292 raw
+max_overhaul_cost=373292
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1840
+# max_distance_between_overhauls: 36,438 historical miles = 58,642 km = 771 game km (was 1,840 game km)
+max_distance_between_overhauls=771
+# max_months_between_overhauls: 120 game months; shunting/industrial boiler examination cycle: 120 months
+max_months_between_overhauls=120
 starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=24 # target 21.390; M 1.26; 24 raw
-overhaul_month_tenths=15
+# overhaul_month_tenths: 12 tenths of a month; pioneer, shunting or small pre-1860 steam: 12 tenths of a month
+overhaul_month_tenths=12
 sound=konakaboom-gwr-pannier.wav
 
 can_lead_from_rear=0

@@ -32,14 +32,21 @@ axles=4
 cost=5314346 # 2632.667 GBP1900 -> 5314346 raw
 runningcost=18 # target 19.442; M 1.22; 18 raw
 fixed_cost=8516 # 0.50 x 202.509 / 0.01188936 = 8516 raw
-initial_overhaul_cost=475268 # 235.442 GBP1900 -> 475268 raw
-max_overhaul_cost=678955 # 336.346 GBP1900 -> 678955 raw
+# initial_overhaul_cost: initial overhaul cost 291102 raw
+initial_overhaul_cost=291102
+# max_overhaul_cost: maximum overhaul cost 415860 raw
+max_overhaul_cost=415860
+# overhauls_before_max_cost: 3 major overhauls before the maximum event cost
 overhauls_before_max_cost=3
-max_distance_between_overhauls=10514
+# max_distance_between_overhauls: 4.90 years x 60000 historical km a year = 294000 historical km; 3864 game km
+max_distance_between_overhauls=3864
+# max_months_between_overhauls: 4.90 years x 12 = 59 game months
+max_months_between_overhauls=59
 starting_availability=89 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 minimum_availability=88 # availability: 89/88; donor slope -0.274 pts/yr (Class 47, cross-type diesel) over the 2-year works cycle, centred on the class level 89; interpolated, very low confidence
 max_running_cost=21 # target 19.442; M 1.22; 21 raw
-overhaul_month_tenths=5
+# overhaul_month_tenths: 8 tenths of a game month out of service
+overhaul_month_tenths=8
 sound=laurie-gwr-railcar.wav
 
 can_lead_from_rear=0

@@ -32,14 +32,21 @@ axles=4
 cost=20234614
 runningcost=28 # target 31.194; M 1.22; 28 raw
 fixed_cost=13323 # 0.60 x 263.997 / 0.01188936 = 13323 raw
-initial_overhaul_cost=1964106 # 972.996 GBP1900 -> 1964106 raw
-max_overhaul_cost=2805866 # 1389.994 GBP1900 -> 2805866 raw
-overhauls_before_max_cost=0
-max_distance_between_overhauls=5980
+# initial_overhaul_cost: initial overhaul cost 2413045 raw
+initial_overhaul_cost=2413045
+# max_overhaul_cost: maximum overhaul cost 3447207 raw
+max_overhaul_cost=3447207
+# overhauls_before_max_cost: 2 major overhauls before the maximum event cost
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 8.60 years x 46000 historical km a year = 395600 historical km; 5199 game km
+max_distance_between_overhauls=5199
+# max_months_between_overhauls: 8.60 years x 12 = 103 game months
+max_months_between_overhauls=103
 starting_availability=91 # availability: 91/89; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the differentiated level 90 (uncapped budget 96.1 bounded to the class band); interpolated, low confidence
 minimum_availability=89 # availability: 91/89; donor slope -0.274 pts/yr (Class 47) over the 4-year works cycle, centred on the differentiated level 90; interpolated, low confidence
 max_running_cost=34 # target 31.194; M 1.22; 34 raw
-overhaul_month_tenths=8
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
 sound=laurie-class-20.wav
 
 can_lead_from_rear=0

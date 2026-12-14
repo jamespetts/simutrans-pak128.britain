@@ -19,14 +19,21 @@ weight=9.1
 cost=492760 # LBSCR-4Wheel-full-brake 1872, 4w ladder, x0.65 x x1.05: 244.108 GBP1900 -> 492760 raw
 runningcost=2 # target_rc 2.200; wear factor 1.19; rc 2
 fixed_cost=787 # fixed share 0.70 x H 13.365 / 0.01188936 = 787 raw
-initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
-max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 51506 raw; P conserved at 10491.8 raw/yr
+initial_overhaul_cost=51506
+# max_overhaul_cost: max_overhaul_cost = 73580 raw; P conserved at 10491.8 raw/yr
+max_overhaul_cost=73580
+# overhauls_before_max_cost: band C1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C1: 166911 km / 76.0917 = 2194 game km
+max_distance_between_overhauls=2194
+# max_months_between_overhauls: band C1: 6.0 yr x 12 = 72 game months
+max_months_between_overhauls=72
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=2 # target_rc 2.200; wear factor 1.19; max rc 2
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=LBSCR-4Wheel-full-brake-fitted
 
@@ -102,14 +109,21 @@ weight=9.1
 cost=492760 # LBSCR-4Wheel-full-brake-front 1872, 4w ladder, x0.65 x x1.05: 244.108 GBP1900 -> 492760 raw
 runningcost=2 # target_rc 2.200; wear factor 1.19; rc 2
 fixed_cost=787 # fixed share 0.70 x H 13.365 / 0.01188936 = 787 raw
-initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
-max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 51506 raw; P conserved at 10491.8 raw/yr
+initial_overhaul_cost=51506
+# max_overhaul_cost: max_overhaul_cost = 73580 raw; P conserved at 10491.8 raw/yr
+max_overhaul_cost=73580
+# overhauls_before_max_cost: band C1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C1: 166911 km / 76.0917 = 2194 game km
+max_distance_between_overhauls=2194
+# max_months_between_overhauls: band C1: 6.0 yr x 12 = 72 game months
+max_months_between_overhauls=72
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=2 # target_rc 2.200; wear factor 1.19; max rc 2
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 upgrade[0]=LBSCR-4Wheel-full-brake-fitted-front
 
@@ -187,14 +201,21 @@ cost=537650 # LBSCR-4Wheel-full-brake-fitted 1875, 4w ladder, x0.65 x x1.05 x x1
 upgrade_price=71365 # 35.354 GBP1900 -> 71365 raw upgrade price
 runningcost=2 # target_rc 2.200; wear factor 1.19; rc 2
 fixed_cost=787 # fixed share 0.70 x H 13.365 / 0.01188936 = 787 raw
-initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
-max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 50282 raw; P conserved at 10491.8 raw/yr
+initial_overhaul_cost=50282
+# max_overhaul_cost: max_overhaul_cost = 71832 raw; P conserved at 10491.8 raw/yr
+max_overhaul_cost=71832
+# overhauls_before_max_cost: band C1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C1: 162947 km / 76.0917 = 2141 game km
+max_distance_between_overhauls=2141
+# max_months_between_overhauls: band C1: 5.8 yr x 12 = 70 game months
+max_months_between_overhauls=70
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=2 # target_rc 2.200; wear factor 1.19; max rc 2
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 min_loading_time=35
 max_loading_time=100
@@ -302,14 +323,21 @@ cost=537650 # LBSCR-4Wheel-full-brake-fitted-front 1875, 4w ladder, x0.65 x x1.0
 upgrade_price=71365 # 35.354 GBP1900 -> 71365 raw upgrade price
 runningcost=2 # target_rc 2.200; wear factor 1.19; rc 2
 fixed_cost=787 # fixed share 0.70 x H 13.365 / 0.01188936 = 787 raw
-initial_overhaul_cost=51842 # 0.70 x 36.688 GBP1900 -> 51842 raw
-max_overhaul_cost=74059 # 2 x 5.198 x 6.0 / 1.70 GBP1900 -> 74059 raw
-overhauls_before_max_cost=3 # three overhauls before the maximum cost
-max_distance_between_overhauls=2760 # 2760 tiles
+# initial_overhaul_cost: initial_overhaul_cost = 50282 raw; P conserved at 10491.8 raw/yr
+initial_overhaul_cost=50282
+# max_overhaul_cost: max_overhaul_cost = 71832 raw; P conserved at 10491.8 raw/yr
+max_overhaul_cost=71832
+# overhauls_before_max_cost: band C1: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band C1: 162947 km / 76.0917 = 2141 game km
+max_distance_between_overhauls=2141
+# max_months_between_overhauls: band C1: 5.8 yr x 12 = 70 game months
+max_months_between_overhauls=70
 starting_availability=96 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 minimum_availability=90 # availability: 96/90 pair for interp:Parcel and milk wagon (93 group); mean unchanged at 93; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
 max_running_cost=2 # target_rc 2.200; wear factor 1.19; max rc 2
-overhaul_month_tenths=5 # 5 tenths of a month
+# overhaul_month_tenths: band C1: overhaul_month_tenths = 5
+overhaul_month_tenths=5
 
 min_loading_time=35
 max_loading_time=100

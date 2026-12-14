@@ -35,16 +35,23 @@ cost=891243493 # hs-trident-3b: unified capital 891243493 raw
 upgrade_price=3219290 # cabin re-seating for 180 seats
 runningcost=262 # target_rc 292.19; start of the wear ramp M=1.23
 fixed_cost=265584 # DMC 31576.2 x 0.1000 calendar share
-initial_overhaul_cost=12748051 # initial heavy check 6315.2 GBP1900
-max_overhaul_cost=38244152 # maximum heavy check 18945.7 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=87263 # 87263 game km heavy-check distance
-max_months_between_overhauls=48 # 48 game months
+# initial_overhaul_cost: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+initial_overhaul_cost=15986056
+# max_overhaul_cost: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_overhaul_cost=47958167
+# overhauls_before_max_cost: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_distance_between_overhauls=109428
+# max_months_between_overhauls: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_months_between_overhauls=60
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
 max_running_cost=322 # end of the wear ramp; mean equals target_rc 292.19
-max_takeoffs=3500
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# max_takeoffs: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_takeoffs=131
+# overhaul_month_tenths: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+overhaul_month_tenths=10
 intro_year=1971
 intro_month=4
 # Guessed
@@ -151,16 +158,23 @@ cost=891243493 # hs-trident-3b: unified capital 891243493 raw
 upgrade_price=3219290 # cabin re-seating for 180 seats
 runningcost=262 # target_rc 292.19; start of the wear ramp M=1.23
 fixed_cost=265584 # DMC 31576.2 x 0.1000 calendar share
-initial_overhaul_cost=12748051 # initial heavy check 6315.2 GBP1900
-max_overhaul_cost=38244152 # maximum heavy check 18945.7 GBP1900
-overhauls_before_max_cost=6 # 6 rungs
-max_distance_between_overhauls=87263 # 87263 game km heavy-check distance
-max_months_between_overhauls=48 # 48 game months
+# initial_overhaul_cost: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+initial_overhaul_cost=15986056
+# max_overhaul_cost: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_overhaul_cost=47958167
+# overhauls_before_max_cost: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+overhauls_before_max_cost=4
+# max_distance_between_overhauls: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_distance_between_overhauls=109428
+# max_months_between_overhauls: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_months_between_overhauls=60
 starting_availability=95 # availability: 95 rounded to 95; defect-ramp on the class time budget; integer field
 minimum_availability=93 # availability: 93 rounded to 93; defect-ramp on the class time budget; integer field
 max_running_cost=322 # end of the wear ramp; mean equals target_rc 292.19
-max_takeoffs=3500
-overhaul_month_tenths=8 # unchanged heavy-check duration
+# max_takeoffs: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+max_takeoffs=131
+# overhaul_month_tenths: hs-trident-3b: 109428 game km, 60 months, 131 takeoffs, 4 rungs, 10 tenths, 15986056/47958167 raw events
+overhaul_month_tenths=10
 intro_year=1971
 intro_month=4
 # Guessed

@@ -34,13 +34,20 @@ cost=10446341 # 5174.999 GBP1900 -> 10446341 raw
 upgrade_price=1157511 # upgrade price ESTIMATE: 1.35 x 336.538 GBP1900 x (76.7/55)^0.7 = 573.418 GBP1900 -> 1157511 raw; [USER-DIRECTION:2026-12-08]
 runningcost=21 # target 23.694; M 1.26; 21 raw
 fixed_cost=7710 # 0.65 x 141.026 / 0.01188936 = 7710 raw
-initial_overhaul_cost=328518 # 162.744 GBP1900 -> 328518 raw
-max_overhaul_cost=986540 # 488.721 GBP1900 -> 986540 raw
+# initial_overhaul_cost: 214.9153 GBP1900 -> 433,832 raw
+initial_overhaul_cost=433832
+# max_overhaul_cost: 645.3912 GBP1900 -> 1,302,798 raw
+max_overhaul_cost=1302798
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
 overhauls_before_max_cost=2
-max_distance_between_overhauls=1840
+# max_distance_between_overhauls: 114,800 historical miles = 184,753 km = 2,428 game km (was 1,840 game km)
+max_distance_between_overhauls=2428
+# max_months_between_overhauls: 120 game months; section-5 class value: 120 months
+max_months_between_overhauls=120
 starting_availability=56 # availability: 56/51 within-cycle pair; defect-ramp on the steam.28xx budget; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=51 # availability: 56/51 within-cycle pair; defect-ramp on the steam.28xx budget; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=26 # target 23.694; M 1.26; 26 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
 overhaul_month_tenths=15
 sound=keithpeter-gwr-hall.wav
 

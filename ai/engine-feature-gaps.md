@@ -77,10 +77,16 @@ carrying both fields overhauls on whichever is reached first.
 `is_overhaul_nearly_due`, the constructors and `overhaul()`). `[CODE simutrans-extended ex-15
 working tree, 2026-11-30]`
 
-**Pakset use.** Horses: `max_months_between_overhauls = 84` with
-`max_distance_between_overhauls = 0`. The aircraft C-checks carry their calendar limbs (A320 family
-20 months, 737 Classic 15, 737NG 24). Every other class keeps 0 and its distance trigger. The
-applied values are in [cost-balancing/dat-pass-2026-11-30](cost-balancing/dat-pass-2026-11-30.md).
+**Pakset use.** Every paid overhauled vehicle carries `max_months_between_overhauls` set to its
+major-overhaul calendar interval in game months alongside `max_distance_between_overhauls` in game
+kilometres (`historical_km / 76.0917`), so lightly worked vehicles overhaul on calendar schedule
+while heavily worked vehicles overhaul on distance (`[USER-DIRECTION:2026-12-13]`). Horses carry
+breed- and duty-specific working lives (`42`–`96` months) with `max_distance_between_overhauls = 0`.
+Aircraft carry heavy structural D-check or complete-airframe-overhaul calendar limits, distance
+limits, and structural `max_takeoffs` limits. Zero-cost auxiliary sections (steam tenders,
+unpowered Garratt sections, zero-cost articulated tram parts, and ship cargo holds) carry `0` so
+the coupled paid vehicle owns the overhaul event. The fleet-wide applied values are recorded in
+[cost-balancing/overhaul-redesign-pass-2026-12-14](cost-balancing/overhaul-redesign-pass-2026-12-14.md).
 
 **Compatibility.** The key is appended after the version 13 cost tail, so the vehicle descriptor
 gains extended version 14. An engine that predates the field loads the pak and ignores the trailing
