@@ -5,6 +5,16 @@
 # The capacities of these are based on the Silver Jubliee sets.
 obj=vehicle
 name=LNER-Coronation-RearBrake-Third-Twin(front)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=175
 copyright=Kieron
@@ -102,6 +112,16 @@ EmptyImage[NE][3]=./carriages/lner-coronation-coaches-maroon.6.7
 
 obj=vehicle
 name=LNER-Coronation-RearBrake-Third-Twin(rear)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=175
 copyright=Kieron
@@ -153,7 +173,7 @@ Constraint[Prev][0]=LNER-Coronation-RearBrake-Third-Twin(front)
 Constraint[Next][0]=LNER-Coronation-Observation
 Constraint[Next][1]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LNER-Silver-Jubilee
 liverytype[1]=LNER-Cornoation

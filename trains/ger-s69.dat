@@ -1,5 +1,14 @@
 obj=vehicle
 name=ger-s69
+upgrade[0]=ger-s69-dual
+auto_upgrade_index=0
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=52500
 air_resistance=690
 cut_off_speed=0 # cut_off_speed retired
@@ -63,6 +72,136 @@ increase_maintenance_after_years=27
 years_before_maintenance_max_reached=25
 
 Constraint[Next][0]=GER-Claud-Hamilton-Tender
+
+driver[0]=1
+staff[1]=1
+
+liverytype[0]=GER-Ultramarine
+liverytype[1]=WW1-Austerity
+liverytype[2]=LNER-Standard
+liverytype[3]=WW2-Austerity
+liverytype[4]=BR-Early
+
+EmptyImage[E][0]=./locomotives/ger-s69_E.0.0
+EmptyImage[SE][0]=./locomotives/ger-s69_SE.0.0
+EmptyImage[S][0]=./locomotives/ger-s69_S.0.0
+EmptyImage[SW][0]=./locomotives/ger-s69_SW.0.0
+EmptyImage[W][0]=./locomotives/ger-s69_W.0.0
+EmptyImage[NW][0]=./locomotives/ger-s69_NW.0.0
+EmptyImage[N][0]=./locomotives/ger-s69_N.0.0
+EmptyImage[NE][0]=./locomotives/ger-s69_NE.0.0
+
+EmptyImage[E][1]=./locomotives/ger-s69-ww1_E.0.0
+EmptyImage[SE][1]=./locomotives/ger-s69-ww1_SE.0.0
+EmptyImage[S][1]=./locomotives/ger-s69-ww1_S.0.0
+EmptyImage[SW][1]=./locomotives/ger-s69-ww1_SW.0.0
+EmptyImage[W][1]=./locomotives/ger-s69-ww1_W.0.0
+EmptyImage[NW][1]=./locomotives/ger-s69-ww1_NW.0.0
+EmptyImage[N][1]=./locomotives/ger-s69-ww1_N.0.0
+EmptyImage[NE][1]=./locomotives/ger-s69-ww1_NE.0.0
+
+EmptyImage[E][2]=./locomotives/ger-s69-lner_E.0.0
+EmptyImage[SE][2]=./locomotives/ger-s69-lner_SE.0.0
+EmptyImage[S][2]=./locomotives/ger-s69-lner_S.0.0
+EmptyImage[SW][2]=./locomotives/ger-s69-lner_SW.0.0
+EmptyImage[W][2]=./locomotives/ger-s69-lner_W.0.0
+EmptyImage[NW][2]=./locomotives/ger-s69-lner_NW.0.0
+EmptyImage[N][2]=./locomotives/ger-s69-lner_N.0.0
+EmptyImage[NE][2]=./locomotives/ger-s69-lner_NE.0.0
+
+EmptyImage[E][3]=./locomotives/ger-s69-wartime_E.0.0
+EmptyImage[SE][3]=./locomotives/ger-s69-wartime_SE.0.0
+EmptyImage[S][3]=./locomotives/ger-s69-wartime_S.0.0
+EmptyImage[SW][3]=./locomotives/ger-s69-wartime_SW.0.0
+EmptyImage[W][3]=./locomotives/ger-s69-wartime_W.0.0
+EmptyImage[NW][3]=./locomotives/ger-s69-wartime_NW.0.0
+EmptyImage[N][3]=./locomotives/ger-s69-wartime_N.0.0
+EmptyImage[NE][3]=./locomotives/ger-s69-wartime_NE.0.0
+
+EmptyImage[E][4]=./locomotives/ger-s69-br_E.0.0
+EmptyImage[SE][4]=./locomotives/ger-s69-br_SE.0.0
+EmptyImage[S][4]=./locomotives/ger-s69-br_S.0.0
+EmptyImage[SW][4]=./locomotives/ger-s69-br_SW.0.0
+EmptyImage[W][4]=./locomotives/ger-s69-br_W.0.0
+EmptyImage[NW][4]=./locomotives/ger-s69-br_NW.0.0
+EmptyImage[N][4]=./locomotives/ger-s69-br_N.0.0
+EmptyImage[NE][4]=./locomotives/ger-s69-br_NE.0.0
+
+----
+# Great Eastern: the LNER resolved in 1928 to standardise on the vacuum brake and dual-fitted some inherited Westinghouse-braked locomotives (documented examples include ex-GER F-4 and F-5 2-4-2Ts retaining Westinghouse pumps to 1939). The class list and date per class are not established; this model gives a dual-brake upgrade for every air-braked Great Eastern locomotive and tender in the pakset. The conversion applies to existing stock and is obtainable only by upgrading the base object from 1928-01.
+obj=vehicle
+name=ger-s69-dual
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+available_only_as_upgrade=1
+aux_fuel_per_hour=52500
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2087 # fuel recalibration 2026-12-03: STEAM-bituminous
+engine_type=steam
+smoke=Steam
+# Driver-proportioned from the sibling Claud (145 km/h at 84in drivers);
+# class precedent (N15/T14) suggests up to 140: see open questions.
+speed=135
+# Extrapolated (steam-physics-calcs.ods: grate 26.5, heating 1919,
+# firing rate 31.5, 180psi Schmidt superheater, efficiency 5.90%)
+power=400
+# 21,969 lbf: 20x28in cylinders, 6ft6in drivers, 180psi
+# https://en.wikipedia.org/wiki/GER_Class_S69
+# https://www.lner.info/locos/B/b12.php
+fuel_per_km=0 # fuel_per_km retired
+calibration_speed=0 # calibration_speed retired
+range=332
+replenishment_seconds=5400
+tractive_effort=98
+copyright=James
+intro_year=1928
+intro_month=1
+waytype=track
+freight=None
+payload=0
+length=6
+
+# 62 long tons 19.5 cwt
+# https://en.wikipedia.org/wiki/GER_Class_S69
+weight=64.0
+# 15.65t max axle load
+# https://en.wikipedia.org/wiki/GER_Class_S69
+axle_load=16
+# Weight-proportioned from GWR Saint (1910 4-6-0); see open questions.
+cost=7884717 # 3906.000 GBP1900 -> 7884717 raw
+# Fuel-proportioned from Belpaire Claud (12.37 vs 10.81 kg/km)
+runningcost=21 # target 23.673; M 1.26; 21 raw
+# Weight-proportioned from Belpaire Claud; see open questions.
+fixed_cost=7703 # 0.65 x 140.903 / 0.01188936 = 7703 raw
+# initial_overhaul_cost: 129.3007 GBP1900 -> 261,009 raw
+initial_overhaul_cost=261009
+# max_overhaul_cost: 388.2903 GBP1900 -> 783,809 raw
+max_overhaul_cost=783809
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 69,131 historical miles = 111,255 km = 1,462 game km (was 2,760 game km)
+max_distance_between_overhauls=1462
+# max_months_between_overhauls: 120 game months; Edwardian (1900-1919): 120 months
+max_months_between_overhauls=120
+starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+max_running_cost=26 # target 23.673; M 1.26; 26 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
+overhaul_month_tenths=15
+sound=konakaboom-black-five.wav
+increase_maintenance_after_years=27
+years_before_maintenance_max_reached=25
+
+constraint[next][0]=GER-Claud-Hamilton-Tender-dual
 
 driver[0]=1
 staff[1]=1

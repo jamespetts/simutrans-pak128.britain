@@ -2,6 +2,14 @@
 # These carriages were all tricomposites
 obj=vehicle
 name=FR-bogie-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=8
 air_resistance=409
 speed=60
 copyright=jamespetts
@@ -128,6 +136,14 @@ EmptyImage[SW][5]=./images/fr-bogie-red-cream_NE.0.0
 
 obj=vehicle
 name=FR-bogie-fitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=8
 air_resistance=409
 speed=60
 copyright=jamespetts

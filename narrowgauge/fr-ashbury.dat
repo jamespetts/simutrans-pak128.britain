@@ -2,6 +2,14 @@
 # Third
 obj=vehicle
 name=FR-Ashbury-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=8
 air_resistance=329
 speed=60
 copyright=jamespetts
@@ -126,6 +134,14 @@ EmptyImage[SW][5]=./images/fr-ashbury-third-red-cream_NE.0.0
 
 obj=vehicle
 name=FR-Ashbury-fitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=8
 air_resistance=329
 speed=60
 copyright=jamespetts
@@ -247,6 +263,14 @@ EmptyImage[SW][5]=./images/fr-ashbury-third-red-cream_NE.0.0
 
 obj=vehicle
 name=FR-Ashbury-first-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=8
 air_resistance=329
 speed=60
 copyright=jamespetts
@@ -368,6 +392,14 @@ EmptyImage[SW][5]=./images/fr-ashbury-first-red-cream_NE.0.0
 
 obj=vehicle
 name=FR-Ashbury-first-fitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=8
 air_resistance=329
 speed=60
 copyright=jamespetts

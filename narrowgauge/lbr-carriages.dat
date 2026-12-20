@@ -2,6 +2,11 @@
 # https://www.festipedia.org.uk/wiki/Carriage_14
 obj=vehicle
 name=lbr-third
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=409
 speed=72
 copyright=jamespetts
@@ -131,6 +136,11 @@ EmptyImage[SW][6]=./images/lbr-third-red-cream_NE.0.0
 
 obj=vehicle
 name=lbr-composite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=409
 speed=72
 copyright=jamespetts
@@ -263,6 +273,11 @@ EmptyImage[SW][6]=./images/lbr-composite-red-cream_NE.0.0
 
 obj=vehicle
 name=lbr-brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=409
 speed=72
 copyright=jamespetts

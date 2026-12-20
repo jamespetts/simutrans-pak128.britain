@@ -2,6 +2,11 @@
 # https://cdn.globalauctionplatform.com/2a8bcfc7-99db-4e45-b8ea-a51c0101e0f0/316f84f8-a424-4388-b799-1e2436539fa7/original.jpg
 obj=vehicle
 name=stevenson-goods
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=13130
 air_resistance=470
 cut_off_speed=0 # cut_off_speed retired

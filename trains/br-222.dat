@@ -1,6 +1,15 @@
 #
 obj=vehicle
 name=BR-222Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7940
 cut_off_speed=0 # cut_off_speed retired
@@ -122,6 +131,15 @@ EmptyImage[NE][3]=./railcars/br-222-front-midmain_NE.png
 
 obj=vehicle
 name=BR-222MidStandard
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7940
 air_resistance=460
@@ -244,6 +262,15 @@ EmptyImage[NE][3]=./railcars/br-222-middle-midmain_NE.png
 
 obj=vehicle
 name=BR-222MidBuffet
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7940
 air_resistance=460
@@ -368,6 +395,15 @@ EmptyImage[NE][3]=./railcars/br-222-buffet-midmain_NE.png
 
 obj=vehicle
 name=BR-222MidFirst
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7940
 air_resistance=460
@@ -489,6 +525,15 @@ EmptyImage[NE][3]=./railcars/br-222-middle-midmain_NE.png
 
 obj=vehicle
 name=BR-222MidComposite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7940
 air_resistance=460
@@ -611,6 +656,15 @@ EmptyImage[NE][3]=./railcars/br-222-middle-midmain_NE.png
 
 obj=vehicle
 name=BR-222Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7940
 cut_off_speed=0 # cut_off_speed retired
@@ -686,7 +740,7 @@ Constraint[Next][0]=BR-222Front
 Constraint[Next][1]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=42
 
 liverytype[0]=East-Midlands-Trains

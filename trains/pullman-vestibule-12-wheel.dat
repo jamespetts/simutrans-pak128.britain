@@ -2,6 +2,14 @@
 # Based on "The Arundel" and "Devonshire" used on the LBSCR
 obj=vehicle
 name=pullman-vestibule-12-wheel-parlour
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -110,6 +118,14 @@ EmptyImage[NE][3]=./carriages/pullman-vestibule-12-wheel-parlour_NE.0.0
 ----
 obj=vehicle
 name=pullman-vestibule-12-wheel-kitchen
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=JamesPetts

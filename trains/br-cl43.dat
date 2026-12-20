@@ -1,5 +1,14 @@
 obj=vehicle
 name=BR-Class43
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=1
 force_output_ratio=100
 power_output_ratio=85
 aux_fuel_per_hour=16640
@@ -70,7 +79,7 @@ Constraint[Next][4]=BR-Mk3-TRFB-pullman
 
 driver[0]=1
 
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=14
 
 liverytype[0]=BR-Blue
@@ -208,6 +217,15 @@ EmptyImage[NE][12]=./locomotives/br-cl43-front-vt_NE.0.0
 
 obj=vehicle
 name=BR-Class43Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=1
 force_output_ratio=100
 power_output_ratio=85
 aux_fuel_per_hour=16640
@@ -277,7 +295,7 @@ Constraint[Next][0]=BR-Class43
 Constraint[Next][1]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=14
 
 liverytype[0]=BR-Blue

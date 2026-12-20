@@ -2,6 +2,16 @@
 # See Jenkinson p. 487. This is the 1937 "Coronation Scot" set.
 obj=vehicle
 name=lms-coronation-to
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=Kieron
@@ -103,6 +113,16 @@ EmptyImage[NE][3]=./carriages/lms-coronation-to-blue_NE.0.0
 
 obj=vehicle
 name=lms-coronation-fk
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=Kieron
@@ -208,6 +228,16 @@ EmptyImage[NE][3]=./carriages/lms-coronation-fk-blue_NE.0.0
 
 obj=vehicle
 name=lms-coronation-bfk
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=Kieron
@@ -264,7 +294,7 @@ Constraint[Next][0]=lms-coronation-fk
 Constraint[Next][1]=lms-coronation-to
 Constraint[Next][2]=lms-coronation-kitchen
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LMS-Standard
 liverytype[1]=BR-Early
@@ -311,6 +341,16 @@ EmptyImage[NE][3]=./carriages/lms-coronation-bfk-blue_NE.0.0
 
 obj=vehicle
 name=lms-coronation-btk
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=Kieron
@@ -414,6 +454,16 @@ EmptyImage[NE][3]=./carriages/lms-coronation-btk-blue_NE.0.0
 
 obj=vehicle
 name=lms-coronation-kitchen
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=Kieron/JamesPetts
@@ -518,6 +568,16 @@ EmptyImage[NE][3]=./carriages/lms-coronation-kitchen-blue_NE.0.0
 # Dining saloon
 obj=vehicle
 name=lms-coronation-fo
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=Kieron/JamesPetts

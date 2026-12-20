@@ -1,6 +1,13 @@
 # https://en.wikipedia.org/wiki/British_Rail_Class_502
 obj=vehicle
 name=LMS-502Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=8000
 air_resistance=597
@@ -119,6 +126,14 @@ EmptyImage[NE][3]=./railcars/lms-502-driving-motor-br-blue-grey_NE.0.0
 
 obj=vehicle
 name=LMS-502Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -231,6 +246,14 @@ EmptyImage[NE][3]=./railcars/lms-502-centre-trailer-br-blue-grey_NE.0.0
 
 obj=vehicle
 name=LMS-502MiddleComposite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -346,6 +369,13 @@ EmptyImage[NE][3]=./railcars/lms-502-centre-trailer-br-blue-grey_NE.0.0
 
 obj=vehicle
 name=LMS-502Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -413,7 +443,7 @@ Constraint[Next][0]=LMS-502Front
 Constraint[Next][1]=none
 
 
-staff[2]=1
+consist_staff[2]=1
 
 driver[0]=1
 multiple_working_type=30

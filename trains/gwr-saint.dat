@@ -1,5 +1,14 @@
 obj=vehicle
 name=GWR-Saint
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=54170
 air_resistance=690
 cut_off_speed=0 # cut_off_speed retired
@@ -133,6 +142,15 @@ EmptyImage[NE][6]=./locomotives/gwr-saint-br-green_NE.0.0
 #  tender: http://www.gwr.org.uk/no-tenders.html
 obj=vehicle
 name=GWR-Saint-Tender
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=595
 speed=150
 power=0

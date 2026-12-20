@@ -1,5 +1,21 @@
 obj=vehicle
 name=BR-Mk2a-BSO
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=15
+coupling_constraint_provides[front][4]=14
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=15
+coupling_constraint_provides[rear][4]=14
+coupling_constraint_requires[front][0]=11
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 air_resistance=505
 speed=177
 copyright=Kieron/JamesPetts/Rollmaterial
@@ -46,7 +62,7 @@ comfort[1]=140
 maximum_comfortable_journey_minutes[1]=229 # comfort pass 2026-12-08: R5 intercity rail
 maximum_tolerable_journey_minutes[1]=732 # comfort pass 2026-12-08: R5 intercity rail
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=BR-Revised
 liverytype[1]=BR-Blue

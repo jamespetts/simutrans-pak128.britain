@@ -1,6 +1,15 @@
 # https://en.wikipedia.org/wiki/British_Rail_Class_707
 obj=vehicle
 name=BR-707Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 air_resistance=432
@@ -92,6 +101,16 @@ EmptyImage[NE][1]=./railcars/br-707-front-se_NE.0
 
 obj=vehicle
 name=BR-707MiddleTrailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -179,6 +198,16 @@ EmptyImage[NE][1]=./railcars/br-707-middle-se_NE.0
 
 obj=vehicle
 name=BR-707TSOW
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -262,6 +291,16 @@ EmptyImage[NE][1]=./railcars/br-707-tsow-se_NE.0
 
 obj=vehicle
 name=BR-707Panto
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -344,6 +383,15 @@ EmptyImage[NE][1]=./railcars/br-707-panto-se_NE.0
 
 obj=vehicle
 name=BR-707MiddlePower
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 air_resistance=460
@@ -433,6 +481,15 @@ EmptyImage[NE][1]=./railcars/br-707-middle-se_NE.0
 
 obj=vehicle
 name=BR-707Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 air_resistance=432

@@ -2,6 +2,16 @@
 #costs adapted from BR Mk3 and Mk4 vehicles
 obj=vehicle
 name=BR-Mk5a-TFO
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=487
 speed=200
 copyright=Kieron/jonbridg
@@ -70,6 +80,16 @@ EmptyImage[NE][0]=./carriages/br-mk5a-fo-tpe_NE.png
 
 obj=vehicle
 name=BR-Mk5a-TSO
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=487
 speed=200
 copyright=Kieron/jonbridg
@@ -139,6 +159,16 @@ EmptyImage[NE][0]=./carriages/br-mk5a-tso-tpe_NE.png
 
 obj=vehicle
 name=BR-Mk5a-TSOD
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=487
 speed=200
 copyright=Kieron/jonbridg
@@ -207,6 +237,16 @@ EmptyImage[NE][0]=./carriages/br-mk5a-tsod-tpe_NE.png
 
 obj=vehicle
 name=BR-Mk5a-DTSO
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=487
 speed=200
 copyright=Kieron/jonbridg

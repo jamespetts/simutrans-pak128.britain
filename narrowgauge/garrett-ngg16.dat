@@ -2,6 +2,13 @@
 
 obj=vehicle
 name=Garrett-NGG16-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 aux_fuel_per_hour=36930
 air_resistance=372
 cut_off_speed=0 # cut_off_speed retired
@@ -76,6 +83,13 @@ EmptyImage[SW]=./images/garrett-ngg16-front_NE.0.0
 
 obj=vehicle
 name=Garrett-NGG16-middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=1 # zero-length zero-weight Garratt middle section: minimal 1 to avoid duplicate locomotive drag
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -135,6 +149,13 @@ EmptyImage[SW]=./images/garrett-ngg16-middle_NE.0.0
 
 obj=vehicle
 name=Garrett-NGG16-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=372
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

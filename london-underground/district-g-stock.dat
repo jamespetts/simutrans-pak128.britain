@@ -2,6 +2,17 @@
 # Did this have first class when introduced?
 obj=vehicle
 name=District_G_StockFrontDM
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[front][3]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_provides[rear][3]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[rear][0]=6
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=8000
 air_resistance=571
@@ -92,6 +103,18 @@ EmptyImage[NE]=./images/district-g-stock.1.3
 # at the time that these were constructed.
 obj=vehicle
 name=District_G_StockMiddle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[front][3]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_provides[rear][3]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=6
 air_resistance=546
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -166,6 +189,17 @@ EmptyImage[NE]=./images/district-g-stock.1.3
 
 obj=vehicle
 name=District_G_StockRearDM
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[front][3]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_provides[rear][3]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[rear][0]=6
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=8000
 air_resistance=571
@@ -238,7 +272,7 @@ Constraint[Next][3]=none
 
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=21
 
 EmptyImage[E]=./images/district-g-stock.1.4

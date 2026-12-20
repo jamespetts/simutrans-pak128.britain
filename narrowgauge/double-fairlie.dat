@@ -1,6 +1,13 @@
 # http://www.festipedia.org.uk/wiki/Double_Fairlie
 obj=vehicle
 name=DoubleFairlie
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 aux_fuel_per_hour=20050
 air_resistance=372
 cut_off_speed=0 # cut_off_speed retired

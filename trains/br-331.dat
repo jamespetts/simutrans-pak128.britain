@@ -1,5 +1,14 @@
 obj=vehicle
 name=BR-331Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 cut_off_speed=0 # cut_off_speed retired
@@ -86,6 +95,17 @@ EmptyImage[NE][0]=./railcars/br-331-front-northern_NE.png
 
 obj=vehicle
 name=BR-331FrontPanto
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -163,6 +183,16 @@ EmptyImage[NE][0]=./railcars/br-331-frontpanto-northern_NE.png
 
 obj=vehicle
 name=BR-331Trailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -237,6 +267,15 @@ EmptyImage[NE][0]=./railcars/br-331-middle-northern_NE.png
 
 obj=vehicle
 name=BR-331Motor
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 air_resistance=460
@@ -314,6 +353,17 @@ EmptyImage[NE][0]=./railcars/br-331-middle-northern_NE.png
 
 obj=vehicle
 name=BR-331RearPanto
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=4
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -390,6 +440,15 @@ EmptyImage[NE][0]=./railcars/br-331-rearpanto-northern_NE.png
 ---
 obj=vehicle
 name=BR-331Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 cut_off_speed=0 # cut_off_speed retired

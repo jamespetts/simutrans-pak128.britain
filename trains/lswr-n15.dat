@@ -1,5 +1,12 @@
 obj=vehicle
 name=LSWR-N15
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=60750
 air_resistance=752
 cut_off_speed=0 # cut_off_speed retired
@@ -111,6 +118,13 @@ EmptyImage[NE][4]=./locomotives/sr-n15-br_NE.0.0
 
 obj=vehicle
 name=LSWR-N15-Tender
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=595
 speed=142
 power=0

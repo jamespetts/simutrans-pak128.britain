@@ -1,5 +1,14 @@
 obj=vehicle
 name=BR-350-2(front)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 air_resistance=432
@@ -117,6 +126,16 @@ EmptyImage[NE][3]=./railcars/br-350-front-lnr_NE.0
 
 obj=vehicle
 name=BR-350-2(centre1)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -229,6 +248,16 @@ EmptyImage[NE][3]=./railcars/br-350-middle-lnr_NE.0
 
 obj=vehicle
 name=BR-350-2(centre2)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -339,6 +368,15 @@ EmptyImage[NE][3]=./railcars/br-350-panto-lnr_NE.0
 
 obj=vehicle
 name=BR-350-2(rear)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000
 air_resistance=432

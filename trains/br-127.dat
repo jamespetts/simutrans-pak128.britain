@@ -3,6 +3,13 @@
 # These are functionally very similar to the class 125s - allow players to create this equivalence by making the TS optional.
 obj=vehicle
 name=BR-127-DMBS-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4670
 air_resistance=553
@@ -79,7 +86,7 @@ Constraint[Prev][1]=none
 Constraint[Next][0]=BR-127-TSL
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=11
 
 liverytype[0]=BR-Revised
@@ -118,6 +125,14 @@ EmptyImage[NE][2]=./railcars/br-127-dmbs-front-bg_NE.0.0
 # http://www.railcar.co.uk/print/diagrams/851.jpg
 obj=vehicle
 name=BR-127-TSL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=7
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -216,6 +231,14 @@ EmptyImage[NE][2]=./railcars/br-127-tsl-bg_NE.0.0
 # http://www.railcar.co.uk/print/diagrams/851.jpg
 obj=vehicle
 name=BR-127-TS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=7
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -313,6 +336,13 @@ EmptyImage[NE][2]=./railcars/br-127-ts-bg_NE.0.0
 
 obj=vehicle
 name=BR-127-DMBS-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4670
 air_resistance=553

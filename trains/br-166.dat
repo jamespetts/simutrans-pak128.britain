@@ -1,6 +1,15 @@
 # http://web.archive.org/web/20080219234526/http://www.therailwaycentre.com:80/New%20DMU%20Tech%20Data%20/DMU_166.html
 obj=vehicle
 name=BR-166Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4270
 air_resistance=432
@@ -96,6 +105,15 @@ EmptyImage[NE][0]=./railcars/br-165-front-nse_NE.0.0
 
 obj=vehicle
 name=BR-166Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4270
 air_resistance=460
@@ -186,6 +204,15 @@ EmptyImage[NE][0]=./railcars/br-165-centre-nse_NE.0.0
 
 obj=vehicle
 name=BR-166Middle-Trolley
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 maximum_comfortable_journey_minutes[1]=106 # comfort pass 2026-12-08: R4 regional rail
 maximum_tolerable_journey_minutes[1]=264 # comfort pass 2026-12-08: R4 regional rail
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
@@ -272,6 +299,15 @@ EmptyImage[NE][0]=./railcars/br-165-centre-nse_NE.0.0
 
 obj=vehicle
 name=BR-166Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4270
 air_resistance=432
@@ -352,7 +388,7 @@ Constraint[Next][1]=BR-165Front
 Constraint[Next][2]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=18
 
 liverytype[0]=NSE-Revised

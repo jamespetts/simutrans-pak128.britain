@@ -1,6 +1,17 @@
 # This shares a driving motor with the 2EPB
 obj=vehicle
 name=BR-4EPB(front)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=12000
 air_resistance=597
@@ -133,6 +144,17 @@ EmptyImage[NE][4]=./railcars/br-4epb-driving-motor-front-nse_NE.0.0
 # This is the driving *trailer* for the 2EBP only.
 obj=vehicle
 name=BR-2EPB(rear)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -200,7 +222,7 @@ Constraint[Next][5]=BR-421[CIG]Front
 Constraint[Next][6]=BR-4EPB(front)
 Constraint[Next][7]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 driver[0]=1
 multiple_working_type=8
@@ -261,6 +283,17 @@ EmptyImage[NE][4]=./railcars/br-4epb-driving-trailer-nse_NE.0.0
 # This is the driving *motor* for the 4EBP only.
 obj=vehicle
 name=BR-4EPB(rear)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=12000
 air_resistance=597
@@ -332,7 +365,7 @@ Constraint[Next][6]=BR-4EPB(front)
 Constraint[Next][7]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=8
 
 liverytype[0]=BR-Early
@@ -390,6 +423,16 @@ EmptyImage[NE][4]=./railcars/br-4epb-driving-motor-rear-nse_NE.0.0
 
 obj=vehicle
 name=BR-4EPB(centre1)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -505,6 +548,16 @@ EmptyImage[NE][4]=./railcars/br-4epb-centre-trailer-nse_NE.0.0
 
 obj=vehicle
 name=BR-4EPB(centre2)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

@@ -3,6 +3,15 @@
 
 obj=vehicle
 name=Metropolitan-Motor-Third-Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[rear][0]=6
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4000
 air_resistance=571
@@ -108,6 +117,16 @@ EmptyImage[NE][1]=./images/met-bogie-motorised-front-lt_NE.0.0
 
 obj=vehicle
 name=Metropolitan-Motor-Third-Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=6
 air_resistance=546
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -210,6 +229,16 @@ EmptyImage[NE][1]=./images/met-bogie-third-lt_NE.0.0
 
 obj=vehicle
 name=Metropolitan-Motor-First-Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=6
 air_resistance=546
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -312,6 +341,15 @@ EmptyImage[NE][1]=./images/met-bogie-first-lt_NE.0.0
 
 obj=vehicle
 name=Metropolitan-Motor-Third-Back
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[rear][0]=6
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4000
 air_resistance=546
@@ -390,7 +428,7 @@ Constraint[Next][1]=Metropolitan-Motor-Third-Front
 Constraint[Next][2]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=21
 
 liverytype[0]=Metropolitan-Red

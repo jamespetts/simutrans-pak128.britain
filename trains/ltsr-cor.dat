@@ -1,6 +1,14 @@
 # See Lacy & Dow vol. 2 p. 480
 obj=vehicle
 name=ltsr-cor
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=jamespetts
@@ -98,6 +106,14 @@ EmptyImage[NE][2]=./carriages/ltsr-cor-lms_NE.0.0
 
 obj=vehicle
 name=ltsr-cor-composite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=jamespetts
@@ -199,6 +215,14 @@ EmptyImage[NE][2]=./carriages/ltsr-cor-lms_NE.0.0
 
 obj=vehicle
 name=ltsr-cor-brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=jamespetts
@@ -257,7 +281,7 @@ Constraint[Next][2]=ltsr-cor-composite
 Constraint[Next][3]=ltsr-dining-saloon
 Constraint[Next][4]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LTSR-standard
 liverytype[1]=MR-Standard
@@ -294,6 +318,14 @@ EmptyImage[NE][2]=./carriages/ltsr-cor-brake-lms_NE.0.0
 
 obj=vehicle
 name=ltsr-dining-saloon
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=jamespetts

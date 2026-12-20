@@ -62,6 +62,9 @@ verified: New ex-15 @ 8b04b2114
 
 - Coupling rules (`Constraint[Prev]`, `Constraint[Next]`, direction and cab flags) are
   explained in full in [coupling-constraints](coupling-constraints.md).
+- The coupling categories that every rail vehicle declares on both faces
+  (`coupling_constraint_*`) and the per-consist staff key `consist_staff[N]` are explained in
+  [coupling](../coupling.md).
 - Way access bits are explained in full in [way-constraints](way-constraints.md), including
   the meaning of each index in this pakset.
 

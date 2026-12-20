@@ -3,6 +3,15 @@
 # See also Jenkinson pp. 442-3
 obj=vehicle
 name=lner-steam-railmotor-1928
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=20710
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
@@ -68,7 +77,7 @@ comfort[1]=70
 maximum_comfortable_journey_minutes[1]=84 # comfort pass 2026-12-08: R3 commuter rail
 maximum_tolerable_journey_minutes[1]=193 # comfort pass 2026-12-08: R3 commuter rail
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LNER-Standard
 liverytype[1]=BR-Early

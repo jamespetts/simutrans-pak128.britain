@@ -1,5 +1,14 @@
 obj=vehicle
 name=LBSCR-B4
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=46800
 air_resistance=690
 cut_off_speed=0 # cut_off_speed retired
@@ -51,6 +60,8 @@ overhaul_month_tenths=15
 sound=lwalker-br-4mt-tank.wav
 
 upgrade[0]=LBSCR-B4x
+upgrade[1]=LBSCR-B4-dual
+auto_upgrade_index=1
 Constraint[Next][0]=LBSCR-B4-tender
 
 driver[0]=1
@@ -120,6 +131,17 @@ EmptyImage[NE][5]=./locomotives/lbscr-b4-br_NE.0.0
 
 obj=vehicle
 name=LBSCR-B4-tender
+upgrade[0]=LBSCR-B4-tender-dual
+auto_upgrade_index=0
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=595
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -223,3 +245,250 @@ EmptyImage[NW][5]=./locomotives/lbscr-billinton-tender-br_NW.0.0
 EmptyImage[N][5]=./locomotives/lbscr-billinton-tender-br_N.0.0
 EmptyImage[NE][5]=./locomotives/lbscr-billinton-tender-br_NE.0.0
 --
+
+----
+# London, Brighton & South Coast: the Southern added vacuum to inherited Westinghouse-braked stock, altering the inherited push-pull sets to vacuum between November 1929 and February 1930, and fitting vacuum in addition to Westinghouse to some locomotives (documented example preserved LBSCR A1X Fenchurch, fitted in 1925-27). The class list and date per class are not established; this model gives a dual-brake upgrade for every air-braked LBSCR locomotive and tender in the pakset, dated from the November 1929 push-pull conversion. The conversion applies to existing stock and is obtainable only by upgrading the base object from 1929-11.
+obj=vehicle
+name=LBSCR-B4-dual
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[front][3]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_provides[rear][3]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+available_only_as_upgrade=1
+aux_fuel_per_hour=46800
+air_resistance=690
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2573 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
+engine_type=steam
+smoke=Steam
+speed=145
+# Extrapolated
+power=352
+# http://en.wikipedia.org/wiki/LB%26SCR_B4_class
+# Steam-physics-calcs.ods "Extrapolation", row for LBSCR B4 Class.
+fuel_per_km=0 # fuel_per_km retired
+range=319 # range: lbscr-b4; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
+calibration_speed=0 # calibration_speed retired
+tractive_effort=79
+copyright=James/jamespetts
+intro_year=1929
+intro_month=11
+# Actually built only until June 1902, but the successor (H1) is not introduced until 1905
+waytype=track
+freight=None
+payload=0
+length=4
+
+weight=49
+axle_load=17
+cost=6445443 # 3192.999 GBP1900 -> 6445443 raw
+runningcost=17 # target 19.706; M 1.26; 17 raw
+fixed_cost=6412 # 0.65 x 117.288 / 0.01188936 = 6412 raw
+# initial_overhaul_cost: 91.2964 GBP1900 -> 184,292 raw
+initial_overhaul_cost=184292
+# max_overhaul_cost: 274.1632 GBP1900 -> 553,431 raw
+max_overhaul_cost=553431
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 58,639 historical miles = 94,371 km = 1,240 game km (was 3,417 game km)
+max_distance_between_overhauls=1240
+# max_months_between_overhauls: 96 game months; late Victorian (1875-1899): 96 months
+max_months_between_overhauls=96
+starting_availability=51 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=46 # availability: 51/46 within-cycle pair; defect-ramp on the steam.new.express.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+max_running_cost=22 # target 19.706; M 1.26; 22 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
+overhaul_month_tenths=15
+sound=lwalker-br-4mt-tank.wav
+
+upgrade[0]=LBSCR-B4x
+constraint[next][0]=LBSCR-B4-tender-dual
+
+driver[0]=1
+staff[1]=1
+
+liverytype[0]=LBSCR-Stroudley
+liverytype[1]=LBSCR-Marsh
+liverytype[2]=SR-Olive-Green
+liverytype[3]=SR-Malachite-Green
+liverytype[4]=WW2-Austerity
+liverytype[5]=BR-Early
+
+EmptyImage[E][0]=./locomotives/lbscr-b4_E.0.0
+EmptyImage[SE][0]=./locomotives/lbscr-b4_SE.0.0
+EmptyImage[S][0]=./locomotives/lbscr-b4_S.0.0
+EmptyImage[SW][0]=./locomotives/lbscr-b4_SW.0.0
+EmptyImage[W][0]=./locomotives/lbscr-b4_W.0.0
+EmptyImage[NW][0]=./locomotives/lbscr-b4_NW.0.0
+EmptyImage[N][0]=./locomotives/lbscr-b4_N.0.0
+EmptyImage[NE][0]=./locomotives/lbscr-b4_NE.0.0
+
+EmptyImage[E][1]=./locomotives/lbscr-b4-umber_E.0.0
+EmptyImage[SE][1]=./locomotives/lbscr-b4-umber_SE.0.0
+EmptyImage[S][1]=./locomotives/lbscr-b4-umber_S.0.0
+EmptyImage[SW][1]=./locomotives/lbscr-b4-umber_SW.0.0
+EmptyImage[W][1]=./locomotives/lbscr-b4-umber_W.0.0
+EmptyImage[NW][1]=./locomotives/lbscr-b4-umber_NW.0.0
+EmptyImage[N][1]=./locomotives/lbscr-b4-umber_N.0.0
+EmptyImage[NE][1]=./locomotives/lbscr-b4-umber_NE.0.0
+
+EmptyImage[E][2]=./locomotives/lbscr-b4-olive_E.0.0
+EmptyImage[SE][2]=./locomotives/lbscr-b4-olive_SE.0.0
+EmptyImage[S][2]=./locomotives/lbscr-b4-olive_S.0.0
+EmptyImage[SW][2]=./locomotives/lbscr-b4-olive_SW.0.0
+EmptyImage[W][2]=./locomotives/lbscr-b4-olive_W.0.0
+EmptyImage[NW][2]=./locomotives/lbscr-b4-olive_NW.0.0
+EmptyImage[N][2]=./locomotives/lbscr-b4-olive_N.0.0
+EmptyImage[NE][2]=./locomotives/lbscr-b4-olive_NE.0.0
+
+EmptyImage[E][3]=./locomotives/lbscr-b4-malachite_E.0.0
+EmptyImage[SE][3]=./locomotives/lbscr-b4-malachite_SE.0.0
+EmptyImage[S][3]=./locomotives/lbscr-b4-malachite_S.0.0
+EmptyImage[SW][3]=./locomotives/lbscr-b4-malachite_SW.0.0
+EmptyImage[W][3]=./locomotives/lbscr-b4-malachite_W.0.0
+EmptyImage[NW][3]=./locomotives/lbscr-b4-malachite_NW.0.0
+EmptyImage[N][3]=./locomotives/lbscr-b4-malachite_N.0.0
+EmptyImage[NE][3]=./locomotives/lbscr-b4-malachite_NE.0.0
+
+EmptyImage[E][4]=./locomotives/lbscr-b4-austerity_E.0.0
+EmptyImage[SE][4]=./locomotives/lbscr-b4-austerity_SE.0.0
+EmptyImage[S][4]=./locomotives/lbscr-b4-austerity_S.0.0
+EmptyImage[SW][4]=./locomotives/lbscr-b4-austerity_SW.0.0
+EmptyImage[W][4]=./locomotives/lbscr-b4-austerity_W.0.0
+EmptyImage[NW][4]=./locomotives/lbscr-b4-austerity_NW.0.0
+EmptyImage[N][4]=./locomotives/lbscr-b4-austerity_N.0.0
+EmptyImage[NE][4]=./locomotives/lbscr-b4-austerity_NE.0.0
+
+EmptyImage[E][5]=./locomotives/lbscr-b4-br_E.0.0
+EmptyImage[SE][5]=./locomotives/lbscr-b4-br_SE.0.0
+EmptyImage[S][5]=./locomotives/lbscr-b4-br_S.0.0
+EmptyImage[SW][5]=./locomotives/lbscr-b4-br_SW.0.0
+EmptyImage[W][5]=./locomotives/lbscr-b4-br_W.0.0
+EmptyImage[NW][5]=./locomotives/lbscr-b4-br_NW.0.0
+EmptyImage[N][5]=./locomotives/lbscr-b4-br_N.0.0
+EmptyImage[NE][5]=./locomotives/lbscr-b4-br_NE.0.0
+----
+# London, Brighton & South Coast: the Southern added vacuum to inherited Westinghouse-braked stock, altering the inherited push-pull sets to vacuum between November 1929 and February 1930, and fitting vacuum in addition to Westinghouse to some locomotives (documented example preserved LBSCR A1X Fenchurch, fitted in 1925-27). The class list and date per class are not established; this model gives a dual-brake upgrade for every air-braked LBSCR locomotive and tender in the pakset, dated from the November 1929 push-pull conversion. The conversion applies to existing stock and is obtainable only by upgrading the base object from 1929-11.
+obj=vehicle
+name=LBSCR-B4-tender-dual
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[front][3]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_provides[rear][3]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+available_only_as_upgrade=1
+air_resistance=595
+cut_off_speed=0 # cut_off_speed retired
+calibration_speed=0 # calibration_speed retired
+fuel_per_km=0 # fuel_per_km retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=0 # fuel recalibration 2026-12-03: UNPOWERED
+engine_type=steam
+speed=150
+copyright=Kieron/JamesPetts
+intro_year=1929
+intro_month=11
+# Actually built only until June 1902, but the successor (H1) is not introduced until 1905
+waytype=track
+freight=None
+payload=0
+length=4
+
+weight=32
+axles=3
+cost=0
+runningcost=0
+fixed_cost=0
+initial_overhaul_cost=0
+max_overhaul_cost=0
+# overhauls_before_max_cost: 0 escalation rungs; no paid overhaul on this section
+overhauls_before_max_cost=0
+# max_distance_between_overhauls: 0 game km; zero-cost coupled section, no separate distance trigger
+max_distance_between_overhauls=0
+# max_months_between_overhauls: 0 game months; zero-cost coupled section, no separate calendar trigger
+max_months_between_overhauls=0
+starting_availability=51 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
+minimum_availability=46 # availability: 51/46 within-cycle pair; inherited from the parent locomotive; ESTIMATE, very low confidence; decay start 0
+max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
+# overhaul_month_tenths: 0 tenths of a month; no separate works visit on this section
+overhaul_month_tenths=0
+
+#fixed_coupling[prev]=1
+constraint[prev][0]=LBSCR-B4-dual
+constraint[prev][1]=LBSCR-B4x-dual
+
+liverytype[0]=LBSCR-Stroudley
+liverytype[1]=LBSCR-Marsh
+liverytype[2]=SR-Olive-Green
+liverytype[3]=SR-Malachite-Green
+liverytype[4]=WW2-Austerity
+liverytype[5]=BR-Early
+
+EmptyImage[E][0]=./locomotives/lbscr-billinton-tender_E.0.0
+EmptyImage[SE][0]=./locomotives/lbscr-billinton-tender_SE.0.0
+EmptyImage[S][0]=./locomotives/lbscr-billinton-tender_S.0.0
+EmptyImage[SW][0]=./locomotives/lbscr-billinton-tender_SW.0.0
+EmptyImage[W][0]=./locomotives/lbscr-billinton-tender_W.0.0
+EmptyImage[NW][0]=./locomotives/lbscr-billinton-tender_NW.0.0
+EmptyImage[N][0]=./locomotives/lbscr-billinton-tender_N.0.0
+EmptyImage[NE][0]=./locomotives/lbscr-billinton-tender_NE.0.0
+
+EmptyImage[E][1]=./locomotives/lbscr-billinton-tender-umber_E.0.0
+EmptyImage[SE][1]=./locomotives/lbscr-billinton-tender-umber_SE.0.0
+EmptyImage[S][1]=./locomotives/lbscr-billinton-tender-umber_S.0.0
+EmptyImage[SW][1]=./locomotives/lbscr-billinton-tender-umber_SW.0.0
+EmptyImage[W][1]=./locomotives/lbscr-billinton-tender-umber_W.0.0
+EmptyImage[NW][1]=./locomotives/lbscr-billinton-tender-umber_NW.0.0
+EmptyImage[N][1]=./locomotives/lbscr-billinton-tender-umber_N.0.0
+EmptyImage[NE][1]=./locomotives/lbscr-billinton-tender-umber_NE.0.0
+
+EmptyImage[E][2]=./locomotives/lbscr-billinton-tender-olive_E.0.0
+EmptyImage[SE][2]=./locomotives/lbscr-billinton-tender-olive_SE.0.0
+EmptyImage[S][2]=./locomotives/lbscr-billinton-tender-olive_S.0.0
+EmptyImage[SW][2]=./locomotives/lbscr-billinton-tender-olive_SW.0.0
+EmptyImage[W][2]=./locomotives/lbscr-billinton-tender-olive_W.0.0
+EmptyImage[NW][2]=./locomotives/lbscr-billinton-tender-olive_NW.0.0
+EmptyImage[N][2]=./locomotives/lbscr-billinton-tender-olive_N.0.0
+EmptyImage[NE][2]=./locomotives/lbscr-billinton-tender-olive_NE.0.0
+
+EmptyImage[E][3]=./locomotives/lbscr-billinton-tender-malachite_E.0.0
+EmptyImage[SE][3]=./locomotives/lbscr-billinton-tender-malachite_SE.0.0
+EmptyImage[S][3]=./locomotives/lbscr-billinton-tender-malachite_S.0.0
+EmptyImage[SW][3]=./locomotives/lbscr-billinton-tender-malachite_SW.0.0
+EmptyImage[W][3]=./locomotives/lbscr-billinton-tender-malachite_W.0.0
+EmptyImage[NW][3]=./locomotives/lbscr-billinton-tender-malachite_NW.0.0
+EmptyImage[N][3]=./locomotives/lbscr-billinton-tender-malachite_N.0.0
+EmptyImage[NE][3]=./locomotives/lbscr-billinton-tender-malachite_NE.0.0
+
+EmptyImage[E][4]=./locomotives/lbscr-billinton-tender-austerity_E.0.0
+EmptyImage[SE][4]=./locomotives/lbscr-billinton-tender-austerity_SE.0.0
+EmptyImage[S][4]=./locomotives/lbscr-billinton-tender-austerity_S.0.0
+EmptyImage[SW][4]=./locomotives/lbscr-billinton-tender-austerity_SW.0.0
+EmptyImage[W][4]=./locomotives/lbscr-billinton-tender-austerity_W.0.0
+EmptyImage[NW][4]=./locomotives/lbscr-billinton-tender-austerity_NW.0.0
+EmptyImage[N][4]=./locomotives/lbscr-billinton-tender-austerity_N.0.0
+EmptyImage[NE][4]=./locomotives/lbscr-billinton-tender-austerity_NE.0.0
+
+EmptyImage[E][5]=./locomotives/lbscr-billinton-tender-br_E.0.0
+EmptyImage[SE][5]=./locomotives/lbscr-billinton-tender-br_SE.0.0
+EmptyImage[S][5]=./locomotives/lbscr-billinton-tender-br_S.0.0
+EmptyImage[SW][5]=./locomotives/lbscr-billinton-tender-br_SW.0.0
+EmptyImage[W][5]=./locomotives/lbscr-billinton-tender-br_W.0.0
+EmptyImage[NW][5]=./locomotives/lbscr-billinton-tender-br_NW.0.0
+EmptyImage[N][5]=./locomotives/lbscr-billinton-tender-br_N.0.0
+EmptyImage[NE][5]=./locomotives/lbscr-billinton-tender-br_NE.0.0

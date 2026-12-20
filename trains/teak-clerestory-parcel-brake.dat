@@ -1,5 +1,13 @@
 obj=vehicle
 name=Teak-Clerestory-Parcel-Brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=569
 speed=160
 copyright=James
@@ -47,7 +55,7 @@ Constraint[Next][4]=Teak-Clerestory-Dining
 Constraint[Next][5]=Teak-Clerestory-Parcel-Brake
 Constraint[Next][6]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 EmptyImage[E]=./carriages/teak-clerestory-mail.1.0
 EmptyImage[SE]=./carriages/teak-clerestory-mail.1.1

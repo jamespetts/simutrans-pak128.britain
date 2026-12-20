@@ -5,6 +5,16 @@
 # so payload data are taken from that.
 obj=vehicle
 name=LNER-Coronation-Restaurant-Triple(front)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=175
 copyright=Kieron
@@ -108,6 +118,16 @@ EmptyImage[NE][3]=./carriages/lner-coronation-coaches-maroon.3.7
 
 obj=vehicle
 name=LNER-Coronation-Restaurant-Triple(middle)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=175
 copyright=Kieron
@@ -199,6 +219,16 @@ EmptyImage[NE][3]=./carriages/lner-coronation-coaches-maroon.4.7
 
 obj=vehicle
 name=LNER-Coronation-Restaurant-Triple(rear)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=175
 copyright=Kieron

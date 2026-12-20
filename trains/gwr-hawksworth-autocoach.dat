@@ -1,6 +1,14 @@
 # http://www.cs.rhrp.org.uk/se/CarriageInfo.asp?Ref=55
 obj=vehicle
 name=gwr-hawksworth-autocoach
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=9
 air_resistance=521
 speed=100
 copyright=JamesPetts
@@ -81,6 +89,14 @@ EmptyImage[NE][1]=./carriages/gwr-hawksworth-autocoach-br-revised_NE.0.0
 
 obj=vehicle
 name=gwr-hawksworth-autocoach-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=100
 copyright=JamesPetts

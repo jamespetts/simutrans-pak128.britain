@@ -1,6 +1,13 @@
 # https://www.gnrsociety.com/locomotive-class/120-class/
 obj=vehicle
 name=gnr-120-class
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=10
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=10
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=25150
 air_resistance=690
 cut_off_speed=0 # cut_off_speed retired

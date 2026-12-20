@@ -1,6 +1,11 @@
 # See Ahrons p. 58
 obj=vehicle
 name=stephenson-long-boiler-goods
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=18700
 air_resistance=574
 cut_off_speed=0 # cut_off_speed retired
@@ -86,6 +91,11 @@ EmptyImage[NE][1]=./locomotives/stephenson-long-boiler-goods-mr_NE.0.0
 
 obj=vehicle
 name=stephenson-long-boiler-goods-tender
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=595
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

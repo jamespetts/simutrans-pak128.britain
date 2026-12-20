@@ -2,6 +2,13 @@
 # NOTE: All locomotives grouped into the LNER are given their LNER class numbers in Pak128.Britain-Ex
 obj=vehicle
 name=gnr-k1
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=47930
 air_resistance=690
 cut_off_speed=0 # cut_off_speed retired
@@ -91,6 +98,13 @@ EmptyImage[NE][2]=./locomotives/gnr-k1-br_NE.0.0
 # We cannot use the C1 tender because this needs the LNER black livery
 obj=vehicle
 name=gnr-k1-tender
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=595
 speed=120
 power=0

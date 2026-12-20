@@ -2,6 +2,13 @@
 # https://en.wikipedia.org/wiki/British_Rail_Class_373
 obj=vehicle
 name=BR-373FrontCab
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=20000
 cut_off_speed=0 # cut_off_speed retired
@@ -97,6 +104,15 @@ EmptyImage[NE][2]=./railcars/br-373-cab-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373FrontPower
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -196,6 +212,14 @@ EmptyImage[NE][2]=./railcars/br-373-power-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373Coach
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -301,6 +325,14 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373Catering
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -393,6 +425,14 @@ EmptyImage[NE][2]=./railcars/br-373-buffet-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CoachFirstClass
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -498,6 +538,14 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373MiddleFront
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -594,6 +642,14 @@ EmptyImage[NE][2]=./railcars/br-373-middle-front-e300_NE.0.0
 
 obj=vehicle
 name=BR-373MiddleRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -690,6 +746,15 @@ EmptyImage[NE][2]=./railcars/br-373-middle-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CoachFirstClassRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=4
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -789,6 +854,15 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CateringRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=4
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -877,6 +951,15 @@ EmptyImage[NE][2]=./railcars/br-373-buffet-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373CoachRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=4
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -976,6 +1059,15 @@ EmptyImage[NE][2]=./railcars/br-373-intermediate-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373RearPower
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=4
+coupling_constraint_requires[rear][1]=11
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -1077,6 +1169,13 @@ EmptyImage[NE][2]=./railcars/br-373-power-rear-e300_NE.0.0
 
 obj=vehicle
 name=BR-373RearCab
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=20000
 cut_off_speed=0 # cut_off_speed retired

@@ -1,5 +1,14 @@
 obj=vehicle
 name=br-158-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4270
 air_resistance=432
@@ -98,6 +107,15 @@ EmptyImage[NE][0]=./railcars/br-158-front-rr_NE.0.0
 
 obj=vehicle
 name=br-158-centre
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4270
 air_resistance=460
@@ -180,6 +198,15 @@ EmptyImage[NE][0]=./railcars/br-158-centre-rr_NE.0.0
 
 obj=vehicle
 name=br-158-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4270
 air_resistance=432
@@ -261,7 +288,7 @@ Constraint[Next][12]=br-159-front
 Constraint[Next][13]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=18
 
 liverytype[0]=Regional-Railways-Standard

@@ -1,5 +1,14 @@
 obj=vehicle
 name=LBSCR-B1-Gladstone
+upgrade[0]=LBSCR-B1-Gladstone-dual
+auto_upgrade_index=0
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=40160
 air_resistance=574
 cut_off_speed=0 # cut_off_speed retired
@@ -94,3 +103,109 @@ EmptyImage[NW][2]=./locomotives/lbscr-gladstone-olive_NW.0.0
 EmptyImage[N][2]=./locomotives/lbscr-gladstone-olive_N.0.0
 EmptyImage[NE][2]=./locomotives/lbscr-gladstone-olive_NE.0.0
 --
+
+----
+# London, Brighton & South Coast: the Southern added vacuum to inherited Westinghouse-braked stock, altering the inherited push-pull sets to vacuum between November 1929 and February 1930, and fitting vacuum in addition to Westinghouse to some locomotives (documented example preserved LBSCR A1X Fenchurch, fitted in 1925-27). The class list and date per class are not established; this model gives a dual-brake upgrade for every air-braked LBSCR locomotive and tender in the pakset, dated from the November 1929 push-pull conversion. The conversion applies to existing stock and is obtainable only by upgrading the base object from 1929-11.
+obj=vehicle
+name=LBSCR-B1-Gladstone-dual
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+available_only_as_upgrade=1
+aux_fuel_per_hour=40160
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2420 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
+engine_type=steam
+smoke=Steam
+speed=130
+# Extrapolated
+power=275
+# http://www.semgonline.com/steam/gladstone_dat.html
+# See also Ahrons p. 273
+# Steam-physics-calcs.ods "Extrapolation", row for LBSCR B1 'Gladstone'.
+fuel_per_km=0 # fuel_per_km retired
+range=398 # range: lbscr-b1-gladstone; measured; medium confidence; Named-class coal-capacity source applied 2026-11-30, replacing the fallback band median.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
+calibration_speed=0 # calibration_speed retired
+tractive_effort=63
+copyright=James
+intro_year=1929
+intro_month=11
+# Should be 1891, but no replacements until 1895.
+waytype=track
+freight=None
+payload=0
+length=4
+brake_force=20
+
+# https://en.wikipedia.org/wiki/LB%26SCR_B1_class
+weight=39.3
+# See Ahrons p. 288
+axle_load=14
+# These should be expensive to construct and run by comparison to equivalents:
+# see: http://www.semgonline.com/steam/gladstone.html
+cost=5837839 # 2891.999 GBP1900 -> 5837839 raw
+runningcost=17 # target 19.748; M 1.26; 17 raw
+fixed_cost=6426 # 0.65 x 117.540 / 0.01188936 = 6426 raw
+# initial_overhaul_cost: 78.4894 GBP1900 -> 158,440 raw
+initial_overhaul_cost=158440
+# max_overhaul_cost: 235.7040 GBP1900 -> 475,796 raw
+max_overhaul_cost=475796
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 50,304 historical miles = 80,956 km = 1,064 game km (was 1,658 game km)
+max_distance_between_overhauls=1064
+# max_months_between_overhauls: 96 game months; late Victorian (1875-1899): 96 months
+max_months_between_overhauls=96
+starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+max_running_cost=22 # target 19.748; M 1.26; 22 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
+overhaul_month_tenths=15
+sound=lwalker-br-4mt-tank.wav
+increase_maintenance_after_years=42
+years_before_maintenance_max_reached=30
+
+constraint[next][0]=LBSCR-B1-Gladstone-Tender-dual
+
+driver[0]=1
+staff[1]=1
+
+liverytype[0]=LBSCR-Stroudley
+liverytype[1]=LBSCR-Marsh
+liverytype[2]=SR-Olive-Green
+
+EmptyImage[E][0]=./locomotives/lbscr-gladstone_E.0.0
+EmptyImage[SE][0]=./locomotives/lbscr-gladstone_SE.0.0
+EmptyImage[S][0]=./locomotives/lbscr-gladstone_S.0.0
+EmptyImage[SW][0]=./locomotives/lbscr-gladstone_SW.0.0
+EmptyImage[W][0]=./locomotives/lbscr-gladstone_W.0.0
+EmptyImage[NW][0]=./locomotives/lbscr-gladstone_NW.0.0
+EmptyImage[N][0]=./locomotives/lbscr-gladstone_N.0.0
+EmptyImage[NE][0]=./locomotives/lbscr-gladstone_NE.0.0
+
+EmptyImage[E][1]=./locomotives/lbscr-gladstone-umber_E.0.0
+EmptyImage[SE][1]=./locomotives/lbscr-gladstone-umber_SE.0.0
+EmptyImage[S][1]=./locomotives/lbscr-gladstone-umber_S.0.0
+EmptyImage[SW][1]=./locomotives/lbscr-gladstone-umber_SW.0.0
+EmptyImage[W][1]=./locomotives/lbscr-gladstone-umber_W.0.0
+EmptyImage[NW][1]=./locomotives/lbscr-gladstone-umber_NW.0.0
+EmptyImage[N][1]=./locomotives/lbscr-gladstone-umber_N.0.0
+EmptyImage[NE][1]=./locomotives/lbscr-gladstone-umber_NE.0.0
+
+EmptyImage[E][2]=./locomotives/lbscr-gladstone-olive_E.0.0
+EmptyImage[SE][2]=./locomotives/lbscr-gladstone-olive_SE.0.0
+EmptyImage[S][2]=./locomotives/lbscr-gladstone-olive_S.0.0
+EmptyImage[SW][2]=./locomotives/lbscr-gladstone-olive_SW.0.0
+EmptyImage[W][2]=./locomotives/lbscr-gladstone-olive_W.0.0
+EmptyImage[NW][2]=./locomotives/lbscr-gladstone-olive_NW.0.0
+EmptyImage[N][2]=./locomotives/lbscr-gladstone-olive_N.0.0
+EmptyImage[NE][2]=./locomotives/lbscr-gladstone-olive_NE.0.0

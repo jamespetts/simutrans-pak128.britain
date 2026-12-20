@@ -1,5 +1,12 @@
 obj=vehicle
 name=BR-390FrontCab
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 force_output_ratio=100
 power_output_ratio=100
 aux_fuel_per_hour=40000
@@ -88,6 +95,13 @@ EmptyImage[NE]=./railcars/br-390-virgin.0.7
 
 obj=vehicle
 name=BR-390FrontCoach
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 force_output_ratio=100
 power_output_ratio=100
 aux_fuel_per_hour=40000
@@ -170,6 +184,15 @@ EmptyImage[NE]=./railcars/br-390-virgin.1.7
 
 obj=vehicle
 name=BR-390FrontPantograph
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=401
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -251,6 +274,14 @@ EmptyImage[NE]=./railcars/br-390-virgin.2.7
 
 obj=vehicle
 name=BR-390Coach
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=401
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -335,6 +366,13 @@ EmptyImage[NE]=./railcars/br-390-virgin.1.7
 
 obj=vehicle
 name=BR-390PoweredCoach
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 force_output_ratio=100
 power_output_ratio=100
 aux_fuel_per_hour=40000
@@ -424,6 +462,13 @@ EmptyImage[NE]=./railcars/br-390-virgin.1.7
 
 obj=vehicle
 name=BR-390PoweredCoachFirst
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 force_output_ratio=100
 power_output_ratio=100
 aux_fuel_per_hour=40000
@@ -513,6 +558,15 @@ EmptyImage[NE]=./railcars/br-390-virgin.1.7
 
 obj=vehicle
 name=BR-390RearPantograph
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=4
+coupling_constraint_requires[rear][1]=11
 air_resistance=401
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -594,6 +648,13 @@ EmptyImage[NE]=./railcars/br-390-virgin.3.7
 
 obj=vehicle
 name=BR-390RearCoach
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 force_output_ratio=100
 power_output_ratio=100
 aux_fuel_per_hour=40000
@@ -678,6 +739,13 @@ EmptyImage[NE]=./railcars/br-390-virgin.1.7
 
 obj=vehicle
 name=BR-390RearCab
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 force_output_ratio=100
 power_output_ratio=100
 aux_fuel_per_hour=40000

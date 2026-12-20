@@ -1,5 +1,16 @@
 obj=vehicle
 name=BR-325Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 air_resistance=626
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -69,6 +80,15 @@ EmptyImage[NE]=./railcars/br-325-driving-front_NE.0.0
 
 obj=vehicle
 name=BR-325Power
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=20000
 air_resistance=626
@@ -135,6 +155,16 @@ EmptyImage[NE]=./railcars/br-325-pantograph_NE.0.0
 
 obj=vehicle
 name=BR-325Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=626
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -197,6 +227,17 @@ EmptyImage[NE]=./railcars/br-325-centre_NE.0.0
 
 obj=vehicle
 name=BR-325Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 air_resistance=626
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

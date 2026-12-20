@@ -2218,6 +2218,43 @@ staff_type_20_description
 Driver of a light goods vehicle or a small minibus.
 staff_type_21_description
 Head of department, general manager, company secretary, chief accountant or executive director at a regional or national company headquarters.
+#________________________coupling constraint categories_________________________
+# The engine looks up "coupling_constraint_N_description" for the name of each
+# coupling category, exactly as it does for staff type descriptions. The numbers
+# are defined in New/ai/coupling/categories.md. Every entry is a two-line pair; no
+# blank lines.
+coupling_constraint_0_description
+Loose-link coupling: a drawhook with side buffers carrying a three-link, instanter or screw link.
+coupling_constraint_1_description
+Knuckle coupler: a drophead buckeye, Alliance or Swinghead coupler on the 10A profile.
+coupling_constraint_2_description
+BSI Compact centre-buffer coupler.
+coupling_constraint_3_description
+Tightlock coupler of the electric multiple-unit type.
+coupling_constraint_4_description
+Dellner latch-type coupler.
+coupling_constraint_5_description
+Scharfenberg latch-type coupler.
+coupling_constraint_6_description
+Automatic coupler of London Underground and the early electric railways (Ward, Wedgelock, link and pin).
+coupling_constraint_7_description
+Semi-permanent coupler inside a fixed formation.
+coupling_constraint_8_description
+Narrow-gauge, tram or maglev coupler.
+coupling_constraint_9_description
+Automatic vacuum brake train pipe.
+coupling_constraint_10_description
+Simple (non-automatic) vacuum brake train pipe of the Smith pattern.
+coupling_constraint_11_description
+Automatic air brake train pipe.
+coupling_constraint_12_description
+Electro-pneumatic brake control wires.
+coupling_constraint_13_description
+Clarke & Webb chain brake.
+coupling_constraint_14_description
+Steam-heating pipe.
+coupling_constraint_15_description
+Electric train supply for heating.
 #___________________________________way-signs____________________________________
 #___________________________________way-signs____________________________________
 tvm-stop-board-maglev
@@ -2832,8 +2869,12 @@ Metropolitan-B-Class
 Metropolitan B Class 4-4-0T
 Metropolitan-C-Class
 Metropolitan C Class 0-4-4T
+Metropolitan-C-Class-vacuum
+Metropolitan C Class 0-4-4T (automatic vacuum brake)
 Metropolitan-Class-E
 Metropolitan E Class 0-4-4T
+Metropolitan-Class-E-vacuum
+Metropolitan E Class 0-4-4T (automatic vacuum brake)
 Metropolitan-F-Class
 Metropolitan F Class 0-6-2T
 Metropolitan-g-class
@@ -2856,12 +2897,20 @@ LMR-Rocket-Tender
 LMR "Rocket" (tender)
 LBSCR-A1
 LBSCR Class A1 "Terrier" 0-6-0T
+LBSCR-A1-dual
+LBSCR Class A1 "Terrier" 0-6-0T (dual brake)
 LBSCR-A1X
 LBSCR Class A1X "Terrier" 0-6-0T (push-pull)
+LBSCR-A1X-dual
+LBSCR Class A1X "Terrier" 0-6-0T (push-pull) (dual brake)
 LBSCR-D1
 LBSCR Class D1 0-4-2T
+LBSCR-D1-dual
+LBSCR Class D1 0-4-2T (dual brake)
 LBSCR-E1
 LBSCR Class E1 0-6-0T
+LBSCR-E1-dual
+LBSCR Class E1 0-6-0T (dual brake)
 LMS-3F-Jinty
 LMS Class 3F "Jinty" 0-6-0T
 LMS-3F-Jinty-Push-Pull
@@ -2932,12 +2981,16 @@ gnr-h-class
 GNR H Class 2-4-0
 gnr-h2-class
 GNR H2 Class 2-4-0
+gnr-h2-class-vacuum
+GNR H2 Class 2-4-0 (automatic vacuum brake)
 GNR-Stirling7Foot
 GNR B Class "Stirling 7ft Single" 2-2-2
 GNR-Stirling8Foot
 GNR G Class "Stirling 8ft Single" 4-2-2
 gnr-g1
 GNR G1 Class "Stirling 8ft Single" 4-2-2
+gnr-g1-vacuum
+GNR G1 Class "Stirling 8ft Single" 4-2-2 (automatic vacuum brake)
 gnr-g2
 GNR G2 Class "Stirling 8ft Single" 4-2-2
 gnr-g3
@@ -2946,12 +2999,16 @@ gnr-q
 GNR Q Class 2-2-2
 GNR-Stirling8Foot-Tender
 GNR Stirling tender
+GNR-Stirling8Foot-Tender-vacuum
+GNR Stirling tender (automatic vacuum brake)
 gnr-sturrock-tender
 GNR Sturrock tender
 gnr-766-class
 GNR 766 Class 0-4-4T
 gnr-658-class
 GNR 658 Class 0-4-4T
+gnr-658-class-vacuum
+GNR 658 Class 0-4-4T (automatic vacuum brake)
 gnr-120-class
 GNR 120 Class 0-4-4T
 gnr-241-class
@@ -3468,26 +3525,44 @@ BR-370RestaurantFront
 BR Class 370 APT (front restaurant car)
 GNR-6Wheel-Mail
 GNR six wheel mail carriage
+GNR-6Wheel-Mail-vacuum
+GNR six wheel mail carriage (automatic vacuum brake)
 GNR-6Wheel-tpo
 GNR six wheel TPO
+GNR-6Wheel-tpo-vacuum
+GNR six wheel TPO (automatic vacuum brake)
 GNR-6Wheel-First
 GNR six wheel four compartment carriage (first class)
+GNR-6Wheel-First-vacuum
+GNR six wheel four compartment carriage (first class) (automatic vacuum brake)
 GNR-6Wheel-Second
 GNR six wheel five compartment carriage (second class)
+GNR-6Wheel-Second-vacuum
+GNR six wheel five compartment carriage (second class) (automatic vacuum brake)
 GNR-6Wheel-Third
 GNR six wheel five compartment carriage (third class)
+GNR-6Wheel-Third-vacuum
+GNR six wheel five compartment carriage (third class) (automatic vacuum brake)
 GNR-6Wheel-cor-lav
 GNR six wheel four compartment lavatory corridor (non-gangwayed) (first class) 
+GNR-6Wheel-cor-lav-vacuum
+GNR six wheel four compartment lavatory corridor (non-gangwayed) (first class) (automatic vacuum brake)
 GNR-6Wheel-cor-lav-second
 GNR six wheel five compartment lavatory corridor (non-gangwayed) (second class)
 GNR-6Wheel-cor-lav-third
 GNR six wheel five compartment lavatory corridor (non-gangwayed) (third class)
 GNR-6Wheel-Guard
 GNR six wheel brake/mail carriage
+GNR-6Wheel-Guard-vacuum
+GNR six wheel brake/mail carriage (automatic vacuum brake)
 GNR-6Wheel-brake-third-front
 GNR six wheel four compartment brake carriage (third class)
+GNR-6Wheel-brake-third-front-vacuum
+GNR six wheel four compartment brake carriage (third class) (automatic vacuum brake)
 GNR-6Wheel-brake-third-rear
 GNR six wheel four compartment brake carriage (third class) (rear)
+GNR-6Wheel-brake-third-rear-vacuum
+GNR six wheel four compartment brake carriage (third class) (rear) (automatic vacuum brake)
 gnr-suburban-4wheel-third
 GNR 4 wheel six compartment suburban carriage (third class)
 gnr-suburban-4wheel-second
@@ -3572,30 +3647,52 @@ gnr-non-cor-mail
 GNR non-corridor mail carriage
 LNWR-6Wheel-non-lav
 LNWR six wheel five compartment carriage (third class)
+LNWR-6Wheel-non-lav-vacuum
+LNWR six wheel five compartment carriage (third class) (automatic vacuum brake)
 LNWR-6Wheel-lav
 LNWR six wheel four compartment lavatory carriage (third class)
 LNWR-6Wheel-lav-tricomposite
 LNWR six wheel three and a half compartment lavatory tricomposite carriage (first/second/third class)
 LNWR-6Wheel-Guard
 LNWR six wheel brake/mail carriage
+LNWR-6Wheel-Guard-vacuum
+LNWR six wheel brake/mail carriage (automatic vacuum brake)
 LNWR-6Wheel-brake-third
 LNWR six wheel three compartment brake carriage (third class)
+LNWR-6Wheel-brake-third-vacuum
+LNWR six wheel three compartment brake carriage (third class) (automatic vacuum brake)
 LNWR-6Wheel-brake-composite
 LNWR six wheel three compartment brake tricomposite carriage (first/second/third class)
+LNWR-6Wheel-brake-composite-vacuum
+LNWR six wheel three compartment brake tricomposite carriage (first/second/third class) (automatic vacuum brake)
 LNWR-6wheel-radial
 LNWR six wheel (radial) five compartment carriage (third class)
+LNWR-6wheel-radial-vacuum
+LNWR six wheel (radial) five compartment carriage (third class) (automatic vacuum brake)
 LNWR-6wheel-radial-first
 LNWR six wheel (radial) four compartment carriage (first class)
+LNWR-6wheel-radial-first-vacuum
+LNWR six wheel (radial) four compartment carriage (first class) (automatic vacuum brake)
 LNWR-6wheel-radial-tricomposite
 LNWR six wheel (radial) four compartment tricomposite carriage (composite first/second/third class)
+LNWR-6wheel-radial-tricomposite-vacuum
+LNWR six wheel (radial) four compartment tricomposite carriage (composite first/second/third class) (automatic vacuum brake)
 LNWR-6wheel-radial-brake-third
 LNWR six wheel (radial) three compartment brake carriage (third class)
+LNWR-6wheel-radial-brake-third-vacuum
+LNWR six wheel (radial) three compartment brake carriage (third class) (automatic vacuum brake)
 LNWR-6wheel-radial-full-brake
 LNWR six wheel (radial) mail/brake carriage
+LNWR-6wheel-radial-full-brake-vacuum
+LNWR six wheel (radial) mail/brake carriage (automatic vacuum brake)
 LNWR-6wheel-radial-mail
 LNWR six wheel (radial) mail carriage
+LNWR-6wheel-radial-mail-vacuum
+LNWR six wheel (radial) mail carriage (automatic vacuum brake)
 LNWR-6wheel-radial-tpo
 LNWR six wheel (radial) TPO
+LNWR-6wheel-radial-tpo-vacuum
+LNWR six wheel (radial) TPO (automatic vacuum brake)
 LNWR-50ft-6in-diner-twin-kitchen
 LNWR corridor dining car twin set (kitchen)
 LNWR-50ft-6in-diner-twin-saloon
@@ -4992,14 +5089,24 @@ Metropolitan1921CircleRear
 Metropolitan 1921 Circle Stock (rear driving motor)
 met-jubilee-third
 Metropolitan four wheel five compartment "Jubilee" carriage (third class)
+met-jubilee-third-vacuum
+Metropolitan four wheel five compartment "Jubilee" carriage (third class) (automatic vacuum brake)
 met-jubilee-second
 Metropolitan four wheel five compartment "Jubilee" carriage (second class)
+met-jubilee-second-vacuum
+Metropolitan four wheel five compartment "Jubilee" carriage (second class) (automatic vacuum brake)
 met-jubilee-first
 Metropolitan four wheel four compartment "Jubilee" carriage (first class)
+met-jubilee-first-vacuum
+Metropolitan four wheel four compartment "Jubilee" carriage (first class) (automatic vacuum brake)
 met-jubilee-brake-front
 Metropolitan four wheel three compartment "Jubilee" brake carriage (third class)
+met-jubilee-brake-front-vacuum
+Metropolitan four wheel three compartment "Jubilee" brake carriage (third class) (automatic vacuum brake)
 met-jubilee-brake-rear
 Metropolitan four wheel three compartment "Jubilee" brake carriage (third class) (rear)
+met-jubilee-brake-rear-vacuum
+Metropolitan four wheel three compartment "Jubilee" brake carriage (third class) (rear) (automatic vacuum brake)
 BR-465Front
 BR Class 465 "Networker" EMU
 BR-465Middle
@@ -5622,8 +5729,12 @@ LNWR-DXgoods
 LNWR DX Goods 0-6-0
 LNWR-special-dx
 LNWR Special DX 0-6-0
+LNWR-special-dx-vacuum
+LNWR Special DX 0-6-0 (automatic vacuum brake)
 LNWR-DXgoods-Tender
 LNWR DX Goods (tender)
+LNWR-DXgoods-Tender-vacuum
+LNWR DX Goods (tender) (automatic vacuum brake)
 JennyLind
 LBSCR "Jenny Lind" 2-2-2
 JennyLind-Tender
@@ -5678,30 +5789,56 @@ HR-Jones-Goods-Tender
 HR Jones Goods (tender)
 LBSCR-B1-Gladstone
 LBSCR B1 Class "Gladstone" 0-4-2
+LBSCR-B1-Gladstone-dual
+LBSCR B1 Class "Gladstone" 0-4-2 (dual brake)
 LBSCR-B1-Gladstone-Tender
 LBSCR Stroudley tender
+LBSCR-B1-Gladstone-Tender-dual
+LBSCR Stroudley tender (dual brake)
 LBSCR-L
 LBSCR L Class "Brighton Baltic" 4-6-4T
+LBSCR-L-dual
+LBSCR L Class "Brighton Baltic" 4-6-4T (dual brake)
 LBSCR-J
 LBSCR J Class 4-6-2T
+LBSCR-J-dual
+LBSCR J Class 4-6-2T (dual brake)
 LBSCR-I3
 LBSCR I3 Class 4-4-2T
+LBSCR-I3-dual
+LBSCR I3 Class 4-4-2T (dual brake)
 LBSCR-E2
 LBSCR E2 Class 0-6-0T
+LBSCR-E2-dual
+LBSCR E2 Class 0-6-0T (dual brake)
 LBSCR-E3
 LBSCR E3 Class 0-6-2T
+LBSCR-E3-dual
+LBSCR E3 Class 0-6-2T (dual brake)
 LBSCR-E4
 LBSCR E4 Class 0-6-2T
+LBSCR-E4-dual
+LBSCR E4 Class 0-6-2T (dual brake)
 LBSCR-E5
 LBSCR E5 Class 0-6-2T
+LBSCR-E5-dual
+LBSCR E5 Class 0-6-2T (dual brake)
 LBSCR-H1
 LBSCR H1 Class "Brighton Atlantic" 4-4-2
+LBSCR-H1-dual
+LBSCR H1 Class "Brighton Atlantic" 4-4-2 (dual brake)
 LBSCR-H1-Tender
 LBSCR Class H1 tender
+LBSCR-H1-Tender-dual
+LBSCR Class H1 tender (dual brake)
 LBSCR-H2
 LBSCR H2 Class "Brighton Atlantic" 4-4-2
+LBSCR-H2-dual
+LBSCR H2 Class "Brighton Atlantic" 4-4-2 (dual brake)
 LBSCR-K
 LBSCR K Class "Brighton Mogul" 2-6-0
+LBSCR-K-dual
+LBSCR K Class "Brighton Mogul" 2-6-0 (dual brake)
 LBSCR-non-cor-lav
 LBSCR six compartment lavatory composite carriage (first/second class)
 LBSCR-non-cor-lav-first
@@ -5712,22 +5849,36 @@ LBSCR-non-cor-lav-brake-front
 LBSCR four compartment lavatory brake carriage (third class)
 LNWR-Jumbo
 LNWR "Jumbo" Class 2-4-0
+LNWR-Jumbo-vacuum
+LNWR "Jumbo" Class 2-4-0 (automatic vacuum brake)
 LNWR-Jumbo-Tender
 LNWR "Jumbo" Class (tender)
+LNWR-Jumbo-Tender-vacuum
+LNWR "Jumbo" Class (tender) (automatic vacuum brake)
 LNWR-Precedent
 LNWR "Precedent" Class 2-4-0
 LNWR-precursor-webb
 LNWR "Precursor" Class 2-4-0
 GER-Claud-Hamilton
 GER S46 Class "Claud Hamilton" 4-4-0
+GER-Claud-Hamilton-dual
+GER S46 Class "Claud Hamilton" 4-4-0 (dual brake)
 GER-Claud-Hamilton-Tender
 GER express tender
+GER-Claud-Hamilton-Tender-dual
+GER express tender (dual brake)
 ger-belpaire-claud
 GER D56 Class "Belpaire Claud" 4-4-0
+ger-belpaire-claud-dual
+GER D56 Class "Belpaire Claud" 4-4-0 (dual brake)
 ger-super-claud
 GER H88 Class "Super Claud" 4-4-0
+ger-super-claud-dual
+GER H88 Class "Super Claud" 4-4-0 (dual brake)
 ger-s69
 GER S69 Class "1500" 4-6-0
+ger-s69-dual
+GER S69 Class "1500" 4-6-0 (dual brake)
 gwr-1813
 GWR 1813 Class 0-6-0T
 gwr-1813-rebuilt
@@ -6070,12 +6221,18 @@ brake-6w-15t
 15t brake van
 BrakeGWR
 GWR 20t "toad" brake van
+BrakeGWR-piped
+GWR 20t "toad" brake van (through-piped)
 BrakeLMS
 LMS 20t brake van
 BrakeLNER
 LNER 20t brake van
+BrakeLNER-piped
+LNER 20t brake van (through-piped)
 BrakeBR
 BR standard 20t brake van
+BrakeBR-piped
+BR standard 20t brake van (through-piped)
 CC-Clerestory-Dining
 GWR corridor clerestory dining car [DEPRECATED]
 GWR-Express-Dining
@@ -6388,8 +6545,12 @@ MR-Clerestory-Dining
 Midland clerestory dining car
 LNWR-6Wheel-Mail
 LNWR six wheel mail carriage
+LNWR-6Wheel-Mail-vacuum
+LNWR six wheel mail carriage (automatic vacuum brake)
 LNWR-6Wheel-tpo
 LNWR six wheel parcel sorting van
+LNWR-6Wheel-tpo-vacuum
+LNWR six wheel parcel sorting van (automatic vacuum brake)
 MR-6Wheel-Mail
 Midland six wheel mail carriage
 LNWR-6Wheel-tpo
@@ -6736,12 +6897,16 @@ LNWR-McConnell-tank
 LNWR McConnell Tank 0-4-2T
 LNWR-coal-tank
 LNWR Coal Tank 0-6-2T
+LNWR-coal-tank-vacuum
+LNWR Coal Tank 0-6-2T (automatic vacuum brake)
 MR-480
 Midland 480 Class 0-6-0
 LBSCR-C
 LBSCR C Class 0-6-0
 LNWR-17in-coal-engine
 LNWR 17in Coal Engine 0-6-0
+LNWR-17in-coal-engine-vacuum
+LNWR 17in Coal Engine 0-6-0 (automatic vacuum brake)
 MR-1377
 Midland 1377 Class 0-6-0T
 MR-700
@@ -6754,6 +6919,8 @@ MR-800-original
 Midland 800 Class 2-4-0
 LBSCR-C1
 LBSCR C1 Class 0-6-0
+LBSCR-C1-dual
+LBSCR C1 Class 0-6-0 (dual brake)
 MR-1357
 Midland 1357 Class 0-6-0
 ltsr-1-class
@@ -6820,6 +6987,8 @@ LNWR-G1Class
 LNWR G1 Class 0-8-0
 LNWR-Mansion-House-tank
 LNWR Mansion House radial tank 2-4-2T
+LNWR-Mansion-House-tank-vacuum
+LNWR Mansion House radial tank 2-4-2T (automatic vacuum brake)
 LNWR-5ft-6-tank
 LNWR 5'6 radial tank 2-4-2T
 LNWR-crewe-type
@@ -6828,34 +6997,62 @@ lnwr-crewe-type-goods
 LNWR Crewe type (goods) 2-4-0
 LNWR-Cauliflower
 LNWR "Cauliflower" Class 0-6-0
+LNWR-Cauliflower-vacuum
+LNWR "Cauliflower" Class 0-6-0 (automatic vacuum brake)
 LNWR-Cauliflower-tender
 LNWR "Cauliflower" Class tender
+LNWR-Cauliflower-tender-vacuum
+LNWR "Cauliflower" Class tender (automatic vacuum brake)
 LNWR-watford-tank
 LNWR "Watford Tank" class 0-6-2T
 LBSCR-D2
 LBSCR D2 "Lyons" Class 0-4-2
+LBSCR-D2-dual
+LBSCR D2 "Lyons" Class 0-4-2 (dual brake)
 LBSCR-D3
 LBSCR D3 Class 0-4-4T
+LBSCR-D3-dual
+LBSCR D3 Class 0-4-4T (dual brake)
 LBSCR-C2
 LBSCR C2 Class 0-6-0
+LBSCR-C2-dual
+LBSCR C2 Class 0-6-0 (dual brake)
 LBSCR-C2-tender
 LBSCR C2 Class tender
+LBSCR-C2-tender-dual
+LBSCR C2 Class tender (dual brake)
 LBSCR-C2x
 LBSCR C2x Class 0-6-0
+LBSCR-C2x-dual
+LBSCR C2x Class 0-6-0 (dual brake)
 LBSCR-B2
 LBSCR B2 Class 4-4-0
+LBSCR-B2-dual
+LBSCR B2 Class 4-4-0 (dual brake)
 LBSCR-B2-tender
 LBSCR B2 Class tender
+LBSCR-B2-tender-dual
+LBSCR B2 Class tender (dual brake)
 LBSCR-B4
 LBSCR B4 Class 4-4-0
+LBSCR-B4-dual
+LBSCR B4 Class 4-4-0 (dual brake)
 LBSCR-B4-tender
 LBSCR B4 Class tender
+LBSCR-B4-tender-dual
+LBSCR B4 Class tender (dual brake)
 LBSCR-B2x
 LBSCR B2x Class 4-4-0
+LBSCR-B2x-dual
+LBSCR B2x Class 4-4-0 (dual brake)
 LBSCR-B4x
 LBSCR B4x Class 4-4-0
+LBSCR-B4x-dual
+LBSCR B4x Class 4-4-0 (dual brake)
 LBSCR-E6
 LBSCR E6 Class 0-6-2T
+LBSCR-E6-dual
+LBSCR E6 Class 0-6-2T (dual brake)
 MR-133
 Midland 133 class 2-2-2
 MR-133-tender
@@ -6878,8 +7075,12 @@ LNWR-Newton-Tender
 LNWR express tender
 LNWR-Waterloo
 LNWR "Waterloo" class 2-4-0
+LNWR-Waterloo-vacuum
+LNWR "Waterloo" class 2-4-0 (automatic vacuum brake)
 LNWR-Waterloo-Tender
 LNWR express tender
+LNWR-Waterloo-Tender-vacuum
+LNWR express tender (automatic vacuum brake)
 LNWR-Sampson
 LNWR "Sampson" class 2-4-0
 LNWR-Sampson-Tender
@@ -6946,6 +7147,8 @@ LBSCR-small-single
 LBSCR small single 2-2-2
 LBSCR-Richmond
 LBSCR Richmond class 0-4-2
+LBSCR-Richmond-dual
+LBSCR Richmond class 0-4-2 (dual brake)
 LBSCR-long-boiler-passenger
 LBSCR long boiler engine (passenger) 2-4-0
 LBSCR-long-boiler-mixed
@@ -6956,26 +7159,40 @@ LBSCR-single-well-tank
 LBSCR single well tank 2-2-2
 LBSCR-G
 LBSCR G class 2-2-2
+LBSCR-G-dual
+LBSCR G class 2-2-2 (dual brake)
 LBSCR-croydon
 LBSCR Croydon engine 2-4-0
 LBSCR-Belgravia
 LBSCR Belgravia class 2-4-0
+LBSCR-Belgravia-dual
+LBSCR Belgravia class 2-4-0 (dual brake)
 LBSCR-Belgravia-tender
 LBSCR tender
+LBSCR-Belgravia-tender-dual
+LBSCR tender (dual brake)
 LBSCR-sharp-well-tank
 LBSCR Sharp well tank 2-2-2WT
 LBR-2-4-0T
 L&BR small tank 2-4-0T
 LNWR-8wheel-radial-brake
 LNWR eight wheel (radial) four compartment brake (third class)
+LNWR-8wheel-radial-brake-vacuum
+LNWR eight wheel (radial) four compartment brake (third class) (automatic vacuum brake)
 LNWR-8wheel-radial-brake-lav-front
 LNWR eight wheel (radial) three compartment lavatory brake (third class)
 LNWR-8wheel-radial-non-lav
 LNWR eight wheel (radial) seven compartment carriage (third class)
+LNWR-8wheel-radial-non-lav-vacuum
+LNWR eight wheel (radial) seven compartment carriage (third class) (automatic vacuum brake)
 LNWR-8wheel-radial-non-lav-composite
 LNWR eight wheel (radial) seven compartment composite carriage (second/third class)
+LNWR-8wheel-radial-non-lav-composite-vacuum
+LNWR eight wheel (radial) seven compartment composite carriage (second/third class) (automatic vacuum brake)
 LNWR-8wheel-radial-non-lav-first
 LNWR eight wheel (radial) five and a half compartment carriage (first class)
+LNWR-8wheel-radial-non-lav-first-vacuum
+LNWR eight wheel (radial) five and a half compartment carriage (first class) (automatic vacuum brake)
 LNWR-8wheel-radial-lav
 LNWR eight wheel (radial) six compartment lavatory carriage (third class)
 LNWR-8wheel-radial-lav-first
@@ -6984,14 +7201,22 @@ LNWR-8wheel-radial-lav-tricomposite
 LNWR eight wheel (radial) four and a half compartment compartment lavatory tricomposite carriage (first/second/third class)
 LNWR-8wheel-radial-brake-rear
 LNWR eight wheel (radial) four compartment brake (third class)
+LNWR-8wheel-radial-brake-rear-vacuum
+LNWR eight wheel (radial) four compartment brake (third class) (automatic vacuum brake)
 LNWR-8wheel-radial-brake-lav-rear
 LNWR eight wheel (radial) three compartment lavatory brake (third class)
 LNWR-8wheel-radial-mail
 LNWR eight wheel (radial) mail carriage
+LNWR-8wheel-radial-mail-vacuum
+LNWR eight wheel (radial) mail carriage (automatic vacuum brake)
 LNWR-8wheel-radial-tpo
 LNWR eight wheel (radial) travelling post office
+LNWR-8wheel-radial-tpo-vacuum
+LNWR eight wheel (radial) travelling post office (automatic vacuum brake)
 LNWR-8wheel-radial-full-brake
 LNWR eight wheel (radial) mail/brake carriage
+LNWR-8wheel-radial-full-brake-vacuum
+LNWR eight wheel (radial) mail/brake carriage (automatic vacuum brake)
 LNWR-42ft-non-cor-brake-front
 LNWR four compartment bogie brake carriage (42ft) (third class)
 LNWR-42ft-non-cor-brake-lav-front
@@ -14481,3 +14706,13 @@ VWPoloMk6(Black)
 Volkswagen Polo
 VWPoloMk6(Blue)
 Volkswagen Polo
+
+LBSCR-C1-tender
+LBSCR C1 Class tender
+LBSCR-C1-tender-dual
+LBSCR C1 Class tender (dual brake)
+
+LBSCR-K-Tender
+LBSCR K Class tender
+LBSCR-K-Tender-dual
+LBSCR K Class tender (dual brake)

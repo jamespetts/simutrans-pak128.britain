@@ -6,6 +6,15 @@
 # Brake force calculated by Freahk here: https://forum.simutrans.com/index.php/topic,17544.0/all.html Tractive effort guessed on the basis the date that given in Wikipedia from which Freakh calculated the tractive effort is for electric power.
 obj=vehicle
 name=BR-800Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -130,6 +139,15 @@ EmptyImage[NE][4]=./railcars/br-802-front-tpe_NE.png
 
 obj=vehicle
 name=BR-800MiddlePower
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
 air_resistance=460
@@ -260,6 +278,16 @@ EmptyImage[NE][4]=./railcars/br-802-middlelogo-hull_NE.png
 
 obj=vehicle
 name=BR-800MiddleTrailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -380,6 +408,15 @@ EmptyImage[NE][4]=./railcars/br-802-middle-hull_NE.png
 
 obj=vehicle
 name=BR-800MiddleComposite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
 air_resistance=460
@@ -512,6 +549,15 @@ EmptyImage[NE][4]=./railcars/br-802-middle-hull_NE.png
 
 obj=vehicle
 name=BR-800MiddleFirst
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
 air_resistance=460
@@ -643,6 +689,15 @@ EmptyImage[NE][4]=./railcars/br-802-middle-hull_NE.png
 
 obj=vehicle
 name=BR-800Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -769,6 +824,15 @@ EmptyImage[NE][4]=./railcars/br-802-rear3-tpe_NE.png
 
 obj=vehicle
 name=BR-800FrontMS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=4
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=4
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
@@ -898,6 +962,15 @@ EmptyImage[NE][4]=./railcars/br-802-middle-hull_NE.png
 
 obj=vehicle
 name=BR-800RearMS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
 air_resistance=460 # 4.60 N/(m/s)^2 (mu-inter-modern) -> 460 raw
@@ -1028,6 +1101,15 @@ EmptyImage[NE][4]=./railcars/br-802-rearms-hull_NE.png
 #Based on First-class/catering vehicle specified by Hull Trains and TransPennine Express. Made available from 2017 for flexibility.
 obj=vehicle
 name=BR-800Rear-compact
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -1155,6 +1237,15 @@ EmptyImage[NE][4]=./railcars/br-802-rear2-tpe_NE.png
 #Based on composite vehicle specified by Hull Trains. Made available from 2017 for player choice.
 obj=vehicle
 name=BR-800Composite18+58
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=40000,8520
 air_resistance=460
@@ -1287,6 +1378,15 @@ EmptyImage[NE][4]=./railcars/br-800-middle-vtec_NE.png
 
 obj=vehicle
 name=BR-800Rear-trolley
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=4
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=4
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired

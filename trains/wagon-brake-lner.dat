@@ -1,5 +1,10 @@
 obj=vehicle
 name=BrakeLNER
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=547
 speed=100
 copyright=James/JamesPetts
@@ -48,3 +53,62 @@ EmptyImage[NW]=./wagons/brake-lner_NW.0.0
 EmptyImage[N]=./wagons/brake-lner_N.0.0
 EmptyImage[NE]=./wagons/brake-lner_NE.0.0
 --
+
+----
+# Through-piped London & North Eastern brake van (diagram 158 of 1940). The guard's hand brake is unchanged, so the vehicle keeps the brake force of its base. Piped only: the pipe runs through; the brake blocks are worked by hand.
+obj=vehicle
+name=BrakeLNER-piped
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+air_resistance=547
+speed=100
+copyright=James/JamesPetts
+intro_year=1926
+intro_month=2
+retire_year=1950
+retire_month=6
+freight=Bucher
+payload=0
+waytype=track
+brake_force=7
+rolling_resistance=19
+length=3
+
+#?
+weight=20
+cost=456207 # 226 GBP1900 x 2018.617 = 456207 raw
+runningcost=1 # target 1.1966 raw, wear multiple 1.13, runningcost 1 and max_running_cost 1; implied duty 47818 km/yr
+fixed_cost=389 # H = 0.80 x A = 7.1220 GBP1900/year; 0.65 x H / 0.01188936 = 389 raw
+# initial_overhaul_cost: initial_overhaul_cost = 24159 raw; P conserved at 3594.2 raw/yr
+initial_overhaul_cost=24159
+# max_overhaul_cost: max_overhaul_cost = 32212 raw; P conserved at 3594.2 raw/yr
+max_overhaul_cost=32212
+# overhauls_before_max_cost: band W12: overhauls_before_max_cost = 2
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: band W12: 117629 km / 76.0917 = 1546 game km
+max_distance_between_overhauls=1546
+# max_months_between_overhauls: band W12: 7.8 yr x 12 = 94 game months
+max_months_between_overhauls=94
+starting_availability=97 # availability: 97/91 pair for interp:Brake van; mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
+minimum_availability=91 # availability: 97/91 pair for interp:Brake van; mean unchanged at 94; donor pair from unpowered.wagon-steel (interpolated; low); decay start 0
+max_running_cost=1 # target 1.1966 raw, wear multiple 1.13, runningcost 1 and max_running_cost 1; implied duty 47818 km/yr
+# overhaul_month_tenths: band W12: overhaul_month_tenths = 2
+overhaul_month_tenths=2
+
+bidirectional=1
+
+staff[2]=1
+
+EmptyImage[E]=./wagons/brake-lner_E.0.0
+EmptyImage[SE]=./wagons/brake-lner_SE.0.0
+EmptyImage[S]=./wagons/brake-lner_S.0.0
+EmptyImage[SW]=./wagons/brake-lner_SW.0.0
+EmptyImage[W]=./wagons/brake-lner_W.0.0
+EmptyImage[NW]=./wagons/brake-lner_NW.0.0
+EmptyImage[N]=./wagons/brake-lner_N.0.0
+EmptyImage[NE]=./wagons/brake-lner_NE.0.0

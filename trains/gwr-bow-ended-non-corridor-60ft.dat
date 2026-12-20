@@ -3,6 +3,14 @@
 # 5 aside in the thirds and 4 aside in the firsts
 obj=vehicle
 name=gwr-bow-ended-non-corridor-60ft-third
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -121,6 +129,14 @@ EmptyImage[NE][3]=./carriages/gwr-bow-ended-non-corridor-60ft-third-br_NE.0.0
 # These are the well-known "B-set" carriages
 obj=vehicle
 name=gwr-bow-ended-non-corridor-60ft-brake-composite-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -185,7 +201,7 @@ Constraint[Next][8]=gwr-bow-ended-non-corridor-60ft-third
 Constraint[Next][9]=gwr-bow-ended-non-corridor-60ft-brake-composite-rear
 Constraint[Next][10]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-chocolate-cream-lined
 liverytype[1]=GWR-shirtbutton
@@ -232,6 +248,14 @@ EmptyImage[NE][3]=./carriages/gwr-bow-ended-non-corridor-60ft-brake-composite-fr
 
 obj=vehicle
 name=gwr-bow-ended-non-corridor-60ft-brake-composite-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -295,7 +319,7 @@ Constraint[Prev][7]=gwr-bow-ended-non-corridor-brake-third-front
 Constraint[Prev][8]=gwr-bow-ended-non-corridor-60ft-third
 Constraint[Prev][9]=gwr-bow-ended-non-corridor-60ft-brake-composite-front
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-chocolate-cream-lined
 liverytype[1]=GWR-shirtbutton

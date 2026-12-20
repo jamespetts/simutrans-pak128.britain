@@ -1,6 +1,15 @@
 # https://en.wikipedia.org/wiki/British_Rail_Class_506
 obj=vehicle
 name=BR-506Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=12000
 air_resistance=597
@@ -104,6 +113,16 @@ EmptyImage[NE][2]=./railcars/br-506-driving-motor-blue-grey_NE.0.0
 
 obj=vehicle
 name=BR-506Centre
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -200,6 +219,15 @@ EmptyImage[NE][2]=./railcars/br-506-centre-trailer-blue-grey_NE.0.0
 
 obj=vehicle
 name=BR-506Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -262,7 +290,7 @@ Constraint[Next][0]=BR-506Front
 Constraint[Next][1]=none
 
 
-staff[2]=1
+consist_staff[2]=1
 
 driver[0]=1
 multiple_working_type=64

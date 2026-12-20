@@ -2,6 +2,15 @@
 # Each type of carriage from which these are built has its own type of trailer.
 obj=vehicle
 name=lbscr-48ft-augmentation-trailer-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=Kieron/JamesPetts
@@ -98,6 +107,15 @@ EmptyImage[NE][2]=./railcars/lbscr-48ft-augmentation-trailer-front-br_NE.0.0
 
 obj=vehicle
 name=lbscr-48ft-augmentation-trailer-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=Kieron/JamesPetts
@@ -195,6 +213,15 @@ EmptyImage[NE][2]=./railcars/lbscr-48ft-augmentation-trailer-rear-br_NE.0.0
 
 obj=vehicle
 name=lbscr-54ft-augmentation-trailer-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=Kieron/JamesPetts
@@ -287,6 +314,15 @@ EmptyImage[NE][2]=./railcars/lbscr-54ft-augmentation-trailer-front-br_NE.0.0
 
 obj=vehicle
 name=lbscr-54ft-augmentation-trailer-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=Kieron/JamesPetts
@@ -379,6 +415,15 @@ EmptyImage[NE][2]=./railcars/lbscr-54ft-augmentation-trailer-rear-br_NE.0.0
 
 obj=vehicle
 name=lswr-48ft-arc-augmentation-trailer-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -483,6 +528,15 @@ EmptyImage[NE][3]=./railcars/lswr-48ft-arc-augmentation-trailer-front-br_NE.0.0
 
 obj=vehicle
 name=lswr-48ft-arc-augmentation-trailer-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -586,6 +640,15 @@ EmptyImage[NE][3]=./railcars/lswr-48ft-arc-augmentation-trailer-rear-br_NE.0.0
 
 obj=vehicle
 name=lswr-48ft-augmentation-trailer-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -690,6 +753,15 @@ EmptyImage[NE][3]=./railcars/lswr-48ft-augmentation-trailer-front-br_NE.0.0
 
 obj=vehicle
 name=lswr-48ft-augmentation-trailer-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -794,6 +866,15 @@ EmptyImage[NE][3]=./railcars/lswr-48ft-augmentation-trailer-rear-br_NE.0.0
 
 obj=vehicle
 name=lswr-56ft-augmentation-trailer-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -896,6 +977,15 @@ EmptyImage[NE][3]=./railcars/lswr-56ft-augmentation-trailer-front-br_NE.0.0
 
 obj=vehicle
 name=lswr-56ft-augmentation-trailer-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=11
 air_resistance=543
 speed=160
 copyright=JamesPetts

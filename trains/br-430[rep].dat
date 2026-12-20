@@ -1,5 +1,16 @@
 obj=vehicle
 name=BR-430[REP]Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[rear][0]=1
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=12000
 air_resistance=553
@@ -87,6 +98,16 @@ EmptyImage[NE]=./railcars/br-430-a-bg_NE.0.0
 
 obj=vehicle
 name=BR-430[REP]Brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 maximum_comfortable_journey_minutes[3]=208 # comfort pass 2026-12-08: R4 regional rail
 maximum_tolerable_journey_minutes[3]=480 # comfort pass 2026-12-08: R4 regional rail
 air_resistance=581
@@ -144,7 +165,7 @@ Constraint[Prev][0]=BR-430[REP]Front
 Constraint[Next][0]=BR-430[REP]Middle
 Constraint[Next][1]=BR-430[REP]Buffet
 
-staff[2]=1
+consist_staff[2]=1
 
 
 
@@ -162,6 +183,16 @@ EmptyImage[NE]=./railcars/br-421-mbso-bg_NE.0.0
 
 obj=vehicle
 name=BR-430[REP]Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -235,6 +266,16 @@ EmptyImage[NE]=./carriages/br-mk1-sk-bg_NE.0.0
 
 obj=vehicle
 name=BR-430[REP]Buffet
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -310,6 +351,17 @@ EmptyImage[NE]=./carriages/br-mk1-rmb-bg_NE.0.0
 
 obj=vehicle
 name=BR-430[REP]Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=12000
 air_resistance=553

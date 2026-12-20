@@ -2,6 +2,13 @@
 # https://railcar.co.uk/type/derby-lightweight/description
 obj=vehicle
 name=BR-Derby-Lightweight-DMBS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=597
@@ -79,7 +86,7 @@ Constraint[Next][0]=BR-Derby-Lightweight-DTCL
 Constraint[Next][1]=BR-Derby-Lightweight-DMCL
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=10
 
 liverytype[0]=BR-Early
@@ -127,6 +134,13 @@ EmptyImage[NE][3]=./railcars/br-derby-lightweight-dmbs-bg_NE.0.0
 
 obj=vehicle
 name=BR-Derby-Lightweight-DTCL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -245,6 +259,13 @@ EmptyImage[NE][3]=./railcars/br-derby-lightweight-dtcl-bg_NE.0.0
 
 obj=vehicle
 name=BR-Derby-Lightweight-DMCL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=597
@@ -375,6 +396,13 @@ EmptyImage[NE][3]=./railcars/br-derby-lightweight-dmcl-bg_NE.0.0
 # Part of the four car set
 obj=vehicle
 name=BR-Derby-Lightweight-DMS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=597
@@ -499,6 +527,14 @@ EmptyImage[NE][3]=./railcars/br-derby-lightweight-dms-bg_NE.0.0
 # Part of the four car set
 obj=vehicle
 name=BR-Derby-Lightweight-TBSL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=7
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -610,6 +646,14 @@ EmptyImage[NE][3]=./railcars/br-derby-lightweight-tbsl-bg_NE.0.0
 # Part of the four car set
 obj=vehicle
 name=BR-Derby-Lightweight-TSL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=7
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -717,6 +761,13 @@ EmptyImage[NE][3]=./railcars/br-derby-lightweight-tsl-bg_NE.0.0
 
 obj=vehicle
 name=BR-Derby-Lightweight-DMBS-single
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=597
@@ -796,7 +847,7 @@ Constraint[Next][2]=BR-Derby-Lightweight-DMS
 Constraint[Next][3]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=10
 
 liverytype[0]=BR-Early

@@ -1,6 +1,13 @@
 # http://www.railcar.co.uk/print/diagrams/523.jpg
 obj=vehicle
 name=BR-101-DMBS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=553
@@ -82,7 +89,7 @@ Constraint[Next][1]=BR-101-DMCL
 Constraint[Next][2]=BR-101-DTCL
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=9
 
 liverytype[0]=BR-Revised
@@ -160,6 +167,14 @@ EmptyImage[NE][6]=./railcars/br-101-dmbs-spt_NE.0.0
 # http://www.railcar.co.uk/print/diagrams/623.jpg
 obj=vehicle
 name=BR-101-TSL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=7
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -288,6 +303,13 @@ EmptyImage[NE][5]=./railcars/br-101-tsl-spt_NE.0.0
 # http://www.railcar.co.uk/print/diagrams/621.jpg
 obj=vehicle
 name=BR-101-DMCL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=553
@@ -446,6 +468,13 @@ EmptyImage[NE][6]=./railcars/br-101-dtcl-spt_NE.0.0
 # http://www.railcar.co.uk/print/diagrams/630.jpg
 obj=vehicle
 name=BR-101-DTCL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

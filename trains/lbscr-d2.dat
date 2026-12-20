@@ -1,5 +1,14 @@
 obj=vehicle
 name=LBSCR-D2
+upgrade[0]=LBSCR-D2-dual
+auto_upgrade_index=0
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=31660
 air_resistance=574
 cut_off_speed=0 # cut_off_speed retired
@@ -83,3 +92,98 @@ EmptyImage[NW][1]=./locomotives/lbscr-d2-umber_NW.0.0
 EmptyImage[N][1]=./locomotives/lbscr-d2-umber_N.0.0
 EmptyImage[NE][1]=./locomotives/lbscr-d2-umber_NE.0.0
 --
+
+----
+# London, Brighton & South Coast: the Southern added vacuum to inherited Westinghouse-braked stock, altering the inherited push-pull sets to vacuum between November 1929 and February 1930, and fitting vacuum in addition to Westinghouse to some locomotives (documented example preserved LBSCR A1X Fenchurch, fitted in 1925-27). The class list and date per class are not established; this model gives a dual-brake upgrade for every air-braked LBSCR locomotive and tender in the pakset, dated from the November 1929 push-pull conversion. The conversion applies to existing stock and is obtainable only by upgrading the base object from 1929-11.
+obj=vehicle
+name=LBSCR-D2-dual
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+available_only_as_upgrade=1
+aux_fuel_per_hour=31660
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2532 # fuel recalibration 2026-12-03: STEAM-welsh steam coal
+engine_type=steam
+smoke=Steam
+speed=110
+# Extrapolated
+power=208
+# Tractive effort taken from:
+# http://en.wikipedia.org/wiki/LB%26SCR_D2_class
+# Steam-physics-calcs.ods "Extrapolation", row for LBSCR D2 Class.
+fuel_per_km=0 # fuel_per_km retired
+range=371 # range: lbscr-d2; inherited; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
+calibration_speed=0 # calibration_speed retired
+tractive_effort=56
+copyright=Kieron/JamesPetts
+intro_year=1929
+intro_month=11
+waytype=track
+freight=None
+payload=0
+length=4
+
+can_lead_from_rear=0
+bidirectional=0
+increase_maintenance_after_years=40
+years_before_maintenance_max_reached=35
+
+# Weight taken from: 
+# http://en.wikipedia.org/wiki/LB%26SCR_D2_class
+weight=35
+axle_load=14
+cost=4826513 # 2391.000 GBP1900 -> 4826513 raw
+runningcost=15 # target 17.141; M 1.26; 15 raw
+fixed_cost=5578 # 0.65 x 102.025 / 0.01188936 = 5578 raw
+# initial_overhaul_cost: 60.9908 GBP1900 -> 123,117 raw
+initial_overhaul_cost=123117
+# max_overhaul_cost: 183.1555 GBP1900 -> 369,721 raw
+max_overhaul_cost=369721
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 45,032 historical miles = 72,471 km = 952 game km (was 3,417 game km)
+max_distance_between_overhauls=952
+# max_months_between_overhauls: 96 game months; late Victorian (1875-1899): 96 months
+max_months_between_overhauls=96
+starting_availability=50 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=45 # availability: 50/45 within-cycle pair; defect-ramp on the steam.new.mixed.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+max_running_cost=19 # target 17.141; M 1.26; 19 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
+overhaul_month_tenths=15
+sound=lwalker-br-4mt-tank.wav
+
+constraint[next][0]=LBSCR-Belgravia-tender-dual
+
+driver[0]=1
+staff[1]=1
+
+liverytype[0]=LBSCR-Stroudley
+liverytype[1]=LBSCR-Marsh
+
+EmptyImage[E][0]=./locomotives/lbscr-d2_E.0.0
+EmptyImage[SE][0]=./locomotives/lbscr-d2_SE.0.0
+EmptyImage[S][0]=./locomotives/lbscr-d2_S.0.0
+EmptyImage[SW][0]=./locomotives/lbscr-d2_SW.0.0
+EmptyImage[W][0]=./locomotives/lbscr-d2_W.0.0
+EmptyImage[NW][0]=./locomotives/lbscr-d2_NW.0.0
+EmptyImage[N][0]=./locomotives/lbscr-d2_N.0.0
+EmptyImage[NE][0]=./locomotives/lbscr-d2_NE.0.0
+
+EmptyImage[E][1]=./locomotives/lbscr-d2-umber_E.0.0
+EmptyImage[SE][1]=./locomotives/lbscr-d2-umber_SE.0.0
+EmptyImage[S][1]=./locomotives/lbscr-d2-umber_S.0.0
+EmptyImage[SW][1]=./locomotives/lbscr-d2-umber_SW.0.0
+EmptyImage[W][1]=./locomotives/lbscr-d2-umber_W.0.0
+EmptyImage[NW][1]=./locomotives/lbscr-d2-umber_NW.0.0
+EmptyImage[N][1]=./locomotives/lbscr-d2-umber_N.0.0
+EmptyImage[NE][1]=./locomotives/lbscr-d2-umber_NE.0.0

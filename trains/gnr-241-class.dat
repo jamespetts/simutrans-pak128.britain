@@ -1,6 +1,11 @@
 # https://www.gnrsociety.com/locomotive-class/sturrock-0-4-2-suburban-tanks/
 obj=vehicle
 name=gnr-241-class
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=23070
 air_resistance=690
 cut_off_speed=0 # cut_off_speed retired

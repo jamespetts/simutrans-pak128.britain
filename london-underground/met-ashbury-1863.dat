@@ -1,5 +1,10 @@
 obj=vehicle
 name=met-ashbury-1863-third-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -95,6 +100,11 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-third-lt_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-composite-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -192,6 +202,11 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-composite-lt_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-first-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -287,6 +302,11 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-first-lt_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-brake-front-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -376,6 +396,11 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-brake-third-lt-front_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-brake-rear-unfitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -474,6 +499,16 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-brake-third-lt-rear_NE.0.0
 ### Fitted hereafter ###
 obj=vehicle
 name=met-ashbury-1863-third-fitted
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=10
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=10
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=10
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -526,45 +561,7 @@ maximum_tolerable_journey_minutes[1]=86 # comfort pass 2026-12-08: U1 metro
 comfort[2]=44
 comfort[3]=64
 
-Constraint[Next][0]=met-jubilee-third
-Constraint[Next][1]=met-jubilee-brake-rear
-Constraint[Next][2]=met-ashbury-1863-brake-rear-fitted
-Constraint[Next][3]=met-ashbury-1863-third-fitted
-Constraint[Next][4]=met-ashbury-1863-composite-fitted
-Constraint[Next][5]=met-ashbury-1863-first-fitted
-Constraint[Next][6]=met-bogie-third
-Constraint[Next][7]=met-bogie-brake-rear
-Constraint[Next][8]=met-dreadnought-third
-Constraint[Next][9]=met-dreadnought-brake-rear
-Constraint[Next][10]=district-4-wheel-third-fitted
-Constraint[Next][11]=district-4-wheel-brake-rear-fitted
-Constraint[Next][12]=district-4-wheel-second-fitted
-Constraint[Next][13]=district-4-wheel-first-fitted
-Constraint[Next][14]=met-jubilee-second
-Constraint[Next][15]=met-jubilee-first
-Constraint[Next][16]=met-bogie-second
-Constraint[Next][17]=met-bogie-first
-Constraint[Next][18]=met-dreadnought-first
 
-Constraint[Prev][0]=met-jubilee-third
-Constraint[Prev][1]=met-jubilee-brake-front
-Constraint[Prev][2]=met-ashbury-1863-brake-front-fitted
-Constraint[Prev][3]=met-ashbury-1863-third-fitted
-Constraint[Prev][4]=met-ashbury-1863-composite-fitted
-Constraint[Prev][5]=met-ashbury-1863-first-fitted
-Constraint[Prev][6]=met-bogie-third
-Constraint[Prev][7]=met-bogie-brake-front
-Constraint[Prev][8]=met-dreadnought-third
-Constraint[Prev][9]=met-dreadnought-brake-front
-Constraint[Prev][10]=district-4-wheel-third-fitted
-Constraint[Prev][11]=district-4-wheel-brake-front-fitted
-Constraint[Prev][12]=district-4-wheel-second-fitted
-Constraint[Prev][13]=district-4-wheel-first-fitted
-Constraint[Prev][14]=met-jubilee-second
-Constraint[Prev][15]=met-jubilee-first
-Constraint[Prev][16]=met-bogie-second
-Constraint[Prev][17]=met-bogie-first
-Constraint[Prev][18]=met-dreadnought-first
 
 liverytype[0]=Metropolitan-Green
 liverytype[1]=LT
@@ -591,6 +588,16 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-third-lt_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-composite-fitted
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=10
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=10
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=10
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -645,45 +652,7 @@ comfort[3]=64
 maximum_comfortable_journey_minutes[3]=77 # comfort pass 2026-12-08: U1 metro
 maximum_tolerable_journey_minutes[3]=120 # comfort pass 2026-12-08: U1 metro
 
-Constraint[Next][0]=met-jubilee-third
-Constraint[Next][1]=met-jubilee-brake-rear
-Constraint[Next][2]=met-ashbury-1863-brake-rear-fitted
-Constraint[Next][3]=met-ashbury-1863-third-fitted
-Constraint[Next][4]=met-ashbury-1863-composite-fitted
-Constraint[Next][5]=met-ashbury-1863-first-fitted
-Constraint[Next][6]=met-bogie-third
-Constraint[Next][7]=met-bogie-brake-rear
-Constraint[Next][8]=met-dreadnought-third
-Constraint[Next][9]=met-dreadnought-brake-rear
-Constraint[Next][10]=district-4-wheel-third-fitted
-Constraint[Next][11]=district-4-wheel-brake-rear-fitted
-Constraint[Next][12]=district-4-wheel-second-fitted
-Constraint[Next][13]=district-4-wheel-first-fitted
-Constraint[Next][14]=met-jubilee-second
-Constraint[Next][15]=met-jubilee-first
-Constraint[Next][16]=met-bogie-second
-Constraint[Next][17]=met-bogie-first
-Constraint[Next][18]=met-dreadnought-first
 
-Constraint[Prev][0]=met-jubilee-third
-Constraint[Prev][1]=met-jubilee-brake-front
-Constraint[Prev][2]=met-ashbury-1863-brake-front-fitted
-Constraint[Prev][3]=met-ashbury-1863-third-fitted
-Constraint[Prev][4]=met-ashbury-1863-composite-fitted
-Constraint[Prev][5]=met-ashbury-1863-first-fitted
-Constraint[Prev][6]=met-bogie-third
-Constraint[Prev][7]=met-bogie-brake-front
-Constraint[Prev][8]=met-dreadnought-third
-Constraint[Prev][9]=met-dreadnought-brake-front
-Constraint[Prev][10]=district-4-wheel-third-fitted
-Constraint[Prev][11]=district-4-wheel-brake-front-fitted
-Constraint[Prev][12]=district-4-wheel-second-fitted
-Constraint[Prev][13]=district-4-wheel-first-fitted
-Constraint[Prev][14]=met-jubilee-second
-Constraint[Prev][15]=met-jubilee-first
-Constraint[Prev][16]=met-bogie-second
-Constraint[Prev][17]=met-bogie-first
-Constraint[Prev][18]=met-dreadnought-first
 
 liverytype[0]=Metropolitan-Green
 liverytype[1]=LT
@@ -710,6 +679,16 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-composite-lt_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-first-fitted
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=10
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=10
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=10
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -762,45 +741,7 @@ comfort[3]=64
 maximum_comfortable_journey_minutes[3]=77 # comfort pass 2026-12-08: U1 metro
 maximum_tolerable_journey_minutes[3]=120 # comfort pass 2026-12-08: U1 metro
 
-Constraint[Next][0]=met-jubilee-third
-Constraint[Next][1]=met-jubilee-brake-rear
-Constraint[Next][2]=met-ashbury-1863-brake-rear-fitted
-Constraint[Next][3]=met-ashbury-1863-third-fitted
-Constraint[Next][4]=met-ashbury-1863-composite-fitted
-Constraint[Next][5]=met-ashbury-1863-first-fitted
-Constraint[Next][6]=met-bogie-third
-Constraint[Next][7]=met-bogie-brake-rear
-Constraint[Next][8]=met-dreadnought-third
-Constraint[Next][9]=met-dreadnought-brake-rear
-Constraint[Next][10]=district-4-wheel-third-fitted
-Constraint[Next][11]=district-4-wheel-brake-rear-fitted
-Constraint[Next][12]=district-4-wheel-second-fitted
-Constraint[Next][13]=district-4-wheel-first-fitted
-Constraint[Next][14]=met-jubilee-second
-Constraint[Next][15]=met-jubilee-first
-Constraint[Next][16]=met-bogie-second
-Constraint[Next][17]=met-bogie-first
-Constraint[Next][18]=met-dreadnought-first
 
-Constraint[Prev][0]=met-jubilee-third
-Constraint[Prev][1]=met-jubilee-brake-front
-Constraint[Prev][2]=met-ashbury-1863-brake-front-fitted
-Constraint[Prev][3]=met-ashbury-1863-third-fitted
-Constraint[Prev][4]=met-ashbury-1863-composite-fitted
-Constraint[Prev][5]=met-ashbury-1863-first-fitted
-Constraint[Prev][6]=met-bogie-third
-Constraint[Prev][7]=met-bogie-brake-front
-Constraint[Prev][8]=met-dreadnought-third
-Constraint[Prev][9]=met-dreadnought-brake-front
-Constraint[Prev][10]=district-4-wheel-third-fitted
-Constraint[Prev][11]=district-4-wheel-brake-front-fitted
-Constraint[Prev][12]=district-4-wheel-second-fitted
-Constraint[Prev][13]=district-4-wheel-first-fitted
-Constraint[Prev][14]=met-jubilee-second
-Constraint[Prev][15]=met-jubilee-first
-Constraint[Prev][16]=met-bogie-second
-Constraint[Prev][17]=met-bogie-first
-Constraint[Prev][18]=met-dreadnought-first
 
 liverytype[0]=Metropolitan-Green
 liverytype[1]=LT
@@ -827,6 +768,14 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-first-lt_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-brake-front-fitted
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=10
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=10
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=10
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -879,28 +828,8 @@ maximum_tolerable_journey_minutes[1]=86 # comfort pass 2026-12-08: U1 metro
 comfort[2]=44
 comfort[3]=64
 
-Constraint[Next][0]=met-jubilee-third
-Constraint[Next][1]=met-jubilee-brake-rear
-Constraint[Next][2]=met-ashbury-1863-brake-rear-fitted
-Constraint[Next][3]=met-ashbury-1863-third-fitted
-Constraint[Next][4]=met-ashbury-1863-composite-fitted
-Constraint[Next][5]=met-ashbury-1863-first-fitted
-Constraint[Next][6]=met-bogie-third
-Constraint[Next][7]=met-bogie-brake-rear
-Constraint[Next][8]=met-dreadnought-third
-Constraint[Next][9]=met-dreadnought-brake-rear
-Constraint[Next][10]=district-4-wheel-third-fitted
-Constraint[Next][11]=district-4-wheel-brake-rear-fitted
-Constraint[Next][12]=district-4-wheel-second-fitted
-Constraint[Next][13]=district-4-wheel-first-fitted
-Constraint[Next][14]=met-jubilee-second
-Constraint[Next][15]=met-jubilee-first
-Constraint[Next][16]=met-bogie-second
-Constraint[Next][17]=met-bogie-first
-Constraint[Next][18]=met-dreadnought-first
-Constraint[Next][19]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=Metropolitan-Green
 liverytype[1]=LT
@@ -927,6 +856,15 @@ EmptyImage[NE][1]=./images/met-ashbury-1863-brake-third-lt-front_NE.0.0
 
 obj=vehicle
 name=met-ashbury-1863-brake-rear-fitted
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=10
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=10
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=10
+coupling_constraint_requires[rear][0]=0
 air_resistance=546
 speed=130
 copyright=James/jamespetts
@@ -979,48 +917,9 @@ maximum_tolerable_journey_minutes[1]=86 # comfort pass 2026-12-08: U1 metro
 comfort[2]=44
 comfort[3]=64
 
-Constraint[Next][0]=met-jubilee-third
-Constraint[Next][1]=met-jubilee-brake-rear
-Constraint[Next][2]=met-ashbury-1863-brake-rear-fitted
-Constraint[Next][3]=met-ashbury-1863-third-fitted
-Constraint[Next][4]=met-ashbury-1863-composite-fitted
-Constraint[Next][5]=met-ashbury-1863-first-fitted
-Constraint[Next][6]=met-bogie-third
-Constraint[Next][7]=met-bogie-brake-rear
-Constraint[Next][8]=met-dreadnought-third
-Constraint[Next][9]=met-dreadnought-brake-rear
-Constraint[Next][10]=district-4-wheel-third-fitted
-Constraint[Next][11]=district-4-wheel-brake-rear-fitted
-Constraint[Next][12]=district-4-wheel-second-fitted
-Constraint[Next][13]=district-4-wheel-first-fitted
-Constraint[Next][14]=met-jubilee-second
-Constraint[Next][15]=met-jubilee-first
-Constraint[Next][16]=met-bogie-second
-Constraint[Next][17]=met-bogie-first
-Constraint[Next][18]=met-dreadnought-first
-Constraint[Next][19]=none
 
-Constraint[Prev][0]=met-jubilee-third
-Constraint[Prev][1]=met-jubilee-brake-front
-Constraint[Prev][2]=met-ashbury-1863-brake-front-fitted
-Constraint[Prev][3]=met-ashbury-1863-third-fitted
-Constraint[Prev][4]=met-ashbury-1863-composite-fitted
-Constraint[Prev][5]=met-ashbury-1863-first-fitted
-Constraint[Prev][6]=met-bogie-third
-Constraint[Prev][7]=met-bogie-brake-front
-Constraint[Prev][8]=met-dreadnought-third
-Constraint[Prev][9]=met-dreadnought-brake-front
-Constraint[Prev][10]=district-4-wheel-third-fitted
-Constraint[Prev][11]=district-4-wheel-brake-front-fitted
-Constraint[Prev][12]=district-4-wheel-second-fitted
-Constraint[Prev][13]=district-4-wheel-first-fitted
-Constraint[Prev][14]=met-jubilee-second
-Constraint[Prev][15]=met-jubilee-first
-Constraint[Prev][16]=met-bogie-second
-Constraint[Prev][17]=met-bogie-first
-Constraint[Prev][18]=met-dreadnought-first
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=Metropolitan-Green
 liverytype[1]=LT

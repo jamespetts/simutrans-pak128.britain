@@ -1,6 +1,15 @@
 # http://www.lner.info/locos/H/h2.shtml
 obj=vehicle
 name=Metropolitan-h-class
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=41030
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired

@@ -2,6 +2,11 @@
 # https://regencyredingote.wordpress.com/2013/04/12/yorkshire-coach-horse-the-regency-aston-martin/
 obj=vehicle
 name=rail-horse-yorkshire-coach-single
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=64
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

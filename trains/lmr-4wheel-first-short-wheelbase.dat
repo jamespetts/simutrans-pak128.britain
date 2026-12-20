@@ -2,6 +2,11 @@
 # See Hamilton Ellis, pp. 15-6
 obj=vehicle
 name=LMR-4wheel-first-short-wheelbase
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=75
 copyright=Kieron/JamesPetts
@@ -87,6 +92,11 @@ FreightImage[NE][0]=./carriages/4wheel-first-short-wheelbase-loaded_NE.0.0
 
 obj=vehicle
 name=LMR-4wheel-first-short-wheelbase-Guard-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=75
 copyright=Kieron/JamesPetts
@@ -174,6 +184,11 @@ FreightImage[NE][0]=./carriages/4wheel-first-short-wheelbase-brake-front-loaded_
 
 obj=vehicle
 name=LMR-4wheel-first-short-wheelbase-Guard-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=75
 copyright=Kieron/JamesPetts

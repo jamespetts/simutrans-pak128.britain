@@ -1,6 +1,17 @@
 # http://www.kernowmodelrailcentre.com/p/54986/32-640Z-Bachmann-Class-438-4-TC-Unit-number-416-BR-Blue
 obj=vehicle
 name=BR-491[TC]Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[rear][0]=1
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 air_resistance=553
 speed=145
 copyright=Kieron/JamesPetts
@@ -76,6 +87,16 @@ EmptyImage[NE]=./railcars/br-491-a-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 speed=145
 copyright=Kieron/JamesPetts
@@ -130,7 +151,7 @@ Constraint[Prev][0]=BR-491[TC]Front
 Constraint[Next][0]=BR-491[TC]Middle
 Constraint[Next][1]=BR-491[TC]Buffet
 
-staff[2]=1
+consist_staff[2]=1
 
 EmptyImage[E]=./railcars/br-421-mbso-bg_E.0.0
 EmptyImage[SE]=./railcars/br-421-mbso-bg_SE.0.0
@@ -145,6 +166,16 @@ EmptyImage[NE]=./railcars/br-421-mbso-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Middle
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 speed=145
 copyright=Kieron/JamesPetts
@@ -211,6 +242,16 @@ EmptyImage[NE]=./carriages/br-mk1-sk-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Buffet
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 speed=145
 copyright=Kieron/JamesPetts
@@ -281,6 +322,17 @@ EmptyImage[NE]=./carriages/br-mk1-rmb-bg_NE.0.0
 
 obj=vehicle
 name=BR-491[TC]Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 air_resistance=553
 speed=145
 copyright=Kieron/JamesPetts

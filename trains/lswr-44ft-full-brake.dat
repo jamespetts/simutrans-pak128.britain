@@ -1,6 +1,14 @@
 # Arc roof
 obj=vehicle
 name=lswr-44ft-full-brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=569
 speed=160
 copyright=JamesPetts
@@ -40,7 +48,7 @@ bidirectional=1
 min_loading_time=35
 max_loading_time=90
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LSWR-pea-green
 liverytype[1]=LSWR-sage
@@ -87,6 +95,14 @@ EmptyImage[NE][3]=./carriages/lswr-44ft-full-brake-malachite_NE.0.0
 
 obj=vehicle
 name=lswr-44ft-fruit-brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=602
 speed=160
 copyright=JamesPetts
@@ -126,7 +142,7 @@ bidirectional=1
 min_loading_time=35
 max_loading_time=90
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LSWR-pea-green
 liverytype[1]=LSWR-sage
@@ -173,6 +189,14 @@ EmptyImage[NE][3]=./carriages/lswr-44ft-full-brake-malachite_NE.0.0
 
 obj=vehicle
 name=lswr-44ft-full-brake-elliptical
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=569
 speed=160
 copyright=JamesPetts
@@ -212,7 +236,7 @@ bidirectional=1
 min_loading_time=35
 max_loading_time=90
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LSWR-pea-green
 liverytype[1]=LSWR-sage
@@ -269,6 +293,14 @@ EmptyImage[NE][4]=./carriages/lswr-44ft-full-brake-elliptical-br_NE.0.0
 
 obj=vehicle
 name=lswr-44ft-fruit-brake-elliptical
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=602
 speed=160
 copyright=JamesPetts
@@ -308,7 +340,7 @@ bidirectional=1
 min_loading_time=35
 max_loading_time=90
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=LSWR-pea-green
 liverytype[1]=LSWR-sage

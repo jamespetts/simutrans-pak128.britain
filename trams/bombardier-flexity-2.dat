@@ -5,6 +5,11 @@
 # Lenghts: 7190+6620+4610+6620+7190=32230 mm
 obj=vehicle
 name=Bombardier-Flexity-2-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=25000
 air_resistance=396
@@ -82,6 +87,11 @@ EmptyImage[NE]=./images/bombardier-flexity-2-front.1.3
 
 obj=vehicle
 name=Bombardier-Flexity-2-middle1
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=438
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -147,6 +157,11 @@ EmptyImage[NE]=./images/bombardier-flexity-2-middle.1.3
 
 obj=vehicle
 name=Bombardier-Flexity-2-middle2
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=438
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -212,6 +227,11 @@ EmptyImage[NE]=./images/bombardier-flexity-2-middle.1.3
 
 obj=vehicle
 name=Bombardier-Flexity-2-panto
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=438
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -277,6 +297,11 @@ EmptyImage[NE]=./images/bombardier-flexity-2-panto.1.3
 
 obj=vehicle
 name=Bombardier-Flexity-2-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=25000
 air_resistance=396

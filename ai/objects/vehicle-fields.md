@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-08; simutrans-extended master @ d09e920
+verified: New working tree, 2026-12-20 (coupling pass applied); simutrans-extended working tree, 2026-12-20
 ---
 # Vehicle fields
 
@@ -189,6 +189,14 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
   makeobj and has no effect; both files were corrected to the canonical key on 2026-12-02
   after a user report that an upgrade-only locomotive was still purchasable as new.
   `[CODE simutrans-extended master @ d09e920]` `[CODE New master @ f8859c42d]`
+- `consist_staff[N]` declares staff of type `N` whom a consist needs once, at the largest
+  number any one of its vehicles declares, in whole persons. It writes a separate map from
+  `staff[N]` and `staff_hundredths[N]`, so a vehicle that declares the same type in both
+  maps is charged for both. If omitted, the vehicle declares no per-consist staff. The guard
+  of a continuously braked vehicle is declared `consist_staff[2]=1`; the guard of a vehicle
+  without a continuous brake stays in `staff[2]`. Counting rule and display:
+  [coupling/engine-mechanics](../coupling/engine-mechanics.md#per-consist-staff);
+  [staff-wages/crew-complements](../staff-wages/crew-complements.md).
 
 ## Obsolescence
 
@@ -204,6 +212,16 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
 - `Constraint[Prev][i]` and `Constraint[Next][i]` name coupling partners, with the special
   values `none` and `any`; if all are omitted the end is free and the placement flags are
   derived as described above. Full rules: [coupling-constraints](coupling-constraints.md).
+- `coupling_constraint_provides[face][N]`, `coupling_constraint_requires[face][N]` and
+  `coupling_constraint_requires_any[face][N]` set the coupling categories of one face:
+  `face` is `front` (the `Constraint[Prev]` side) or `rear` (the `Constraint[Next]` side),
+  `N` is a slot number from 0 to 15, and the value is the category number from 0 to 15. A
+  value of 16 or more is reported by makeobj and ignored. If a mask has no key it is empty,
+  and a face that provides nothing is refused by any neighbour that requires a category. The
+  engine applies the categories on a face without a partner list; a face with a partner list
+  still shows them and offers them to its neighbour. The sixteen categories and the rule each
+  role declares: [coupling/categories](../coupling/categories.md); the engine rule and the
+  defaults: [coupling/engine-mechanics](../coupling/engine-mechanics.md#the-dat-keys).
 - `way_constraint_permissive[i]` and `way_constraint_prohibitive[i]` set way access bits; if
   omitted they are ignored (the writer's sentinel of 255 is out of range), so no constraint
   is set. Full rules: [way-constraints](way-constraints.md).

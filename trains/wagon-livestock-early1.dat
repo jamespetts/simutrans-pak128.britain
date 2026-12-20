@@ -1,5 +1,10 @@
 obj=vehicle
 name=LivestockEarly1
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=502
 # Is this really a thing? What is the use in a horse pulling
 # a lot of other farm animals - they can walk themselves.

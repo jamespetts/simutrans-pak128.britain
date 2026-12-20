@@ -1,6 +1,13 @@
 # https://railcar.co.uk/type/class-114/
 obj=vehicle
 name=BR-114-DMBS
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=3860
 air_resistance=553
@@ -83,7 +90,7 @@ Constraint[Prev][9]=none
 Constraint[Next][0]=BR-114-DTCL
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=9
 
 liverytype[0]=BR-Revised
@@ -131,6 +138,13 @@ EmptyImage[NE][3]=./railcars/br-114-dmbs-sypte_NE.0.0
 ----
 obj=vehicle
 name=BR-114-DTCL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired

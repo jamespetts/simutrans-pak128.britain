@@ -2,6 +2,11 @@
 # as represented by the NRM replicas
 obj=vehicle
 name=LMR-4Wheel-First
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=100
 copyright=Kieron/JamesPetts
@@ -270,6 +275,11 @@ FreightImage[NE][10]=./carriages/4wheel-first-varnished-loaded_NE.0.0
 
 obj=vehicle
 name=LMR-4Wheel-First-Guard-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=100
 copyright=Kieron/JamesPetts
@@ -540,6 +550,11 @@ FreightImage[NE][10]=./carriages/4wheel-first-varnished-brake-front-loaded_NE.0.
 
 obj=vehicle
 name=LMR-4Wheel-First-Guard-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=100
 copyright=Kieron/JamesPetts

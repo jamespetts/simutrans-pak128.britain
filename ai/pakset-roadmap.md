@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
+verified: New working tree, 2026-12-20 (coupling pass applied)
 ---
 # Pakset roadmap
 
@@ -135,7 +135,20 @@ for new engine features.
   rebuild the board to the v2 profile (top 0.95 falling to 0.87, meeting the band's dipped tip
   at 0.915) and re-import. `[RECOLLECTION:2026-09-27]`
 
+- **A wider variety of freight wagons, including through-piped wagons.** Through-piped wagons
+  carry the brake pipe at both ends, have no train brake and declare `brake_force` 0, so that the
+  pipe can run through them to a fitted head. The coupling categories allow such a wagon: it
+  provides the pipe and requires nothing. The pakset has none, because the coupling pass of
+  2026-12-20 added only three through-piped brake vans, which keep the guard's hand brake and its
+  brake force. Categories and rule: [coupling](coupling.md). Not in the current release.
+  `[USER-DIRECTION:2026-12-20]`
+
 ## Completed work
+
+- **Coupling categories and per-consist guards: applied (2026-12-20).** Every rail vehicle
+  declares coupling categories on both faces, and a continuously braked guard vehicle is paid
+  once per train. Applied and uncommitted, with the in-game depot check outstanding. Record:
+  [coupling/pass-2026-12-20](coupling/pass-2026-12-20.md). `[USER-DIRECTION:2026-12-20]`
 
 - **Class 99, Class 93 and Class 69 locomotives: complete (2026-12-02).** The first rail use of
   the photograph-first AI asset pipeline (user assessment: a success,

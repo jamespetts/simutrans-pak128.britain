@@ -1,5 +1,14 @@
 obj=vehicle
 name=BR-210-DM
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=7290
 air_resistance=553
@@ -111,6 +120,16 @@ EmptyImage[NE][2]=./railcars/br-210-front-nse_NE.0.0
 
 obj=vehicle
 name=BR-210-TSO
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=2
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -214,6 +233,16 @@ EmptyImage[NE][2]=./railcars/br-210-trailer-nse_NE.0.0
 
 obj=vehicle
 name=BR-210-TCOL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=2
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -319,6 +348,15 @@ EmptyImage[NE][2]=./railcars/br-210-trailer-composite-nse_NE.0.0
 
 obj=vehicle
 name=BR-210-DTSOL
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=2
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=2
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=2
+coupling_constraint_requires[rear][0]=2
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -385,7 +423,7 @@ Constraint[Prev][1]=BR-210-TCOL
 Constraint[Next][0]=BR-210-DM
 Constraint[Next][1]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 driver[0]=1
 multiple_working_type=66

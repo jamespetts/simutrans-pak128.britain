@@ -1,5 +1,10 @@
 obj=vehicle
 name=b&djr-4wheel-second
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=Kieron/JamesPetts
@@ -268,6 +273,11 @@ FreightImage[NE][10]=./carriages/b&djr-4wheel-second-varnished-loaded_NE.0.0
 
 obj=vehicle
 name=b&djr-4wheel-second-Guard-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=Kieron/JamesPetts
@@ -536,6 +546,11 @@ FreightImage[NE][10]=./carriages/b&djr-4wheel-second-varnished-brake-front-loade
 
 obj=vehicle
 name=b&djr-4wheel-second-Guard-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=Kieron/JamesPetts

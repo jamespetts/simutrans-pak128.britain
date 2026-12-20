@@ -1,5 +1,16 @@
 obj=vehicle
 name=BR-202-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[rear][0]=1
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4760
 air_resistance=553
@@ -101,6 +112,17 @@ EmptyImage[NE][1]=./railcars/br-202-front-bg_NE.0.0
 
 obj=vehicle
 name=BR-202-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 gear=85 # gear 2026-12-04: 1.0000 -> 0.8500 (diesel-electric)
 aux_fuel_per_hour=4760
@@ -175,7 +197,7 @@ Constraint[Next][1]=BR-202-front
 Constraint[Next][2]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=8
 
 liverytype[0]=BR-Revised
@@ -203,6 +225,16 @@ EmptyImage[NE][1]=./railcars/br-202-rear-bg_NE.0.0
 
 obj=vehicle
 name=BR-202-trailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -295,6 +327,16 @@ EmptyImage[NE][1]=./railcars/br-202-trailer-bg_NE.0.0
 
 obj=vehicle
 name=BR-202-trailer-first
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -387,6 +429,16 @@ EmptyImage[NE][1]=./railcars/br-202-trailer-first-bg_NE.0.0
 
 obj=vehicle
 name=BR-202-buffet
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

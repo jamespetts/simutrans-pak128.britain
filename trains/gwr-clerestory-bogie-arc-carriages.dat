@@ -2,6 +2,16 @@
 # http://www.penrhos.me.uk/JSDCmed/C2Lot207.jpg
 obj=vehicle
 name=gwr-bogie-clerestory-third
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=Kieron/James/jamespetts
@@ -55,47 +65,7 @@ maximum_tolerable_journey_minutes[1]=182 # comfort pass 2026-12-08: R3 commuter 
 comfort[2]=76
 comfort[3]=91
 
-Constraint[Next][0]=4-wheel-1870s-fitted
-Constraint[Next][1]=4-wheel-1870s-brake-fitted
-Constraint[Next][2]=4-wheel-1870s-mail-fitted
-Constraint[Next][3]=4-wheel-1870s-tpo-fitted
-Constraint[Next][4]=4-wheel-sub-1870s-fitted
-Constraint[Next][5]=4-wheel-sub-1870s-brake-rear-fitted
-Constraint[Next][6]=4-wheel-1870s-fast-freight-fitted
-Constraint[Next][7]=4-wheel-1870s-milk-fitted
-Constraint[Next][8]=gwr-6-wheel-third
-Constraint[Next][9]=gwr-6-wheel-clerestory-third
-Constraint[Next][10]=gwr-6-wheel-composite
-Constraint[Next][11]=gwr-6-wheel-clerestory-composite
-Constraint[Next][12]=gwr-6-wheel-brake-third
-Constraint[Next][13]=gwr-6-wheel-clerestory-brake-third
-Constraint[Next][14]=gwr-bogie-clerestory-third
-Constraint[Next][15]=gwr-bogie-clerestory-brake-third
-Constraint[Next][16]=gwr-bogie-clerestory-luggage-composite
-Constraint[Next][17]=gwr-bogie-clerestory-brake-composite
-Constraint[Next][18]=gwr-bogie-clerestory-full-brake
-Constraint[Next][19]=gwr-bogie-clerestory-mail
 
-Constraint[Prev][0]=4-wheel-1870s-fitted
-Constraint[Prev][1]=4-wheel-1870s-brake-fitted
-Constraint[Prev][2]=4-wheel-1870s-mail-fitted
-Constraint[Prev][3]=4-wheel-1870s-tpo-fitted
-Constraint[Prev][4]=4-wheel-sub-1870s-fitted
-Constraint[Prev][5]=4-wheel-sub-1870s-brake-front-fitted
-Constraint[Prev][6]=4-wheel-1870s-fast-freight-fitted
-Constraint[Prev][7]=4-wheel-1870s-milk-fitted
-Constraint[Prev][8]=gwr-6-wheel-clerestory-third
-Constraint[Prev][9]=gwr-6-wheel-composite
-Constraint[Prev][10]=gwr-6-wheel-clerestory-composite
-Constraint[Prev][11]=gwr-6-wheel-brake-third
-Constraint[Prev][12]=gwr-6-wheel-clerestory-brake-third
-Constraint[Prev][13]=gwr-6-wheel-third
-Constraint[Prev][14]=gwr-bogie-clerestory-third
-Constraint[Prev][15]=gwr-bogie-clerestory-brake-third
-Constraint[Prev][16]=gwr-bogie-clerestory-luggage-composite
-Constraint[Prev][17]=gwr-bogie-clerestory-brake-composite
-Constraint[Prev][18]=gwr-bogie-clerestory-full-brake
-Constraint[Prev][19]=gwr-bogie-clerestory-mail
 
 liverytype[0]=GWR-two-tone
 liverytype[1]=GWR-overall-brown
@@ -162,6 +132,14 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-clerestory-third-collett-unlined_NE.0.0
 # http://www.penrhos.me.uk/LPhotos/D2_Chilcompton_Mark_Vrettos.jpg
 obj=vehicle
 name=gwr-bogie-clerestory-brake-third
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=564
 speed=160
 copyright=Kieron/James/jamespetts
@@ -212,7 +190,7 @@ maximum_tolerable_journey_minutes[1]=182 # comfort pass 2026-12-08: R3 commuter 
 comfort[2]=76
 comfort[3]=91
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-two-tone
 liverytype[1]=GWR-overall-brown
@@ -279,6 +257,16 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-clerestory-brake-third-collett-unlined_N
 # http://www.penrhos.me.uk/JSDCmed/E11-lot-206.jpg
 obj=vehicle
 name=gwr-bogie-clerestory-luggage-composite
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=Kieron/James/jamespetts
@@ -331,47 +319,7 @@ comfort[3]=91
 maximum_comfortable_journey_minutes[3]=109 # comfort pass 2026-12-08: R4 regional rail
 maximum_tolerable_journey_minutes[3]=273 # comfort pass 2026-12-08: R4 regional rail
 
-Constraint[Next][0]=4-wheel-1870s-fitted
-Constraint[Next][1]=4-wheel-1870s-brake-fitted
-Constraint[Next][2]=4-wheel-1870s-mail-fitted
-Constraint[Next][3]=4-wheel-1870s-tpo-fitted
-Constraint[Next][4]=4-wheel-sub-1870s-fitted
-Constraint[Next][5]=4-wheel-sub-1870s-brake-rear-fitted
-Constraint[Next][6]=4-wheel-1870s-fast-freight-fitted
-Constraint[Next][7]=4-wheel-1870s-milk-fitted
-Constraint[Next][8]=gwr-6-wheel-third
-Constraint[Next][9]=gwr-6-wheel-clerestory-third
-Constraint[Next][10]=gwr-6-wheel-composite
-Constraint[Next][11]=gwr-6-wheel-clerestory-composite
-Constraint[Next][12]=gwr-6-wheel-brake-third
-Constraint[Next][13]=gwr-6-wheel-clerestory-brake-third
-Constraint[Next][14]=gwr-bogie-clerestory-third
-Constraint[Next][15]=gwr-bogie-clerestory-brake-third
-Constraint[Next][16]=gwr-bogie-clerestory-luggage-composite
-Constraint[Next][17]=gwr-bogie-clerestory-brake-composite
-Constraint[Next][18]=gwr-bogie-clerestory-full-brake
-Constraint[Next][19]=gwr-bogie-clerestory-mail
 
-Constraint[Prev][0]=4-wheel-1870s-fitted
-Constraint[Prev][1]=4-wheel-1870s-brake-fitted
-Constraint[Prev][2]=4-wheel-1870s-mail-fitted
-Constraint[Prev][3]=4-wheel-1870s-tpo-fitted
-Constraint[Prev][4]=4-wheel-sub-1870s-fitted
-Constraint[Prev][5]=4-wheel-sub-1870s-brake-front-fitted
-Constraint[Prev][6]=4-wheel-1870s-fast-freight-fitted
-Constraint[Prev][7]=4-wheel-1870s-milk-fitted
-Constraint[Prev][8]=gwr-6-wheel-clerestory-third
-Constraint[Prev][9]=gwr-6-wheel-composite
-Constraint[Prev][10]=gwr-6-wheel-clerestory-composite
-Constraint[Prev][11]=gwr-6-wheel-brake-third
-Constraint[Prev][12]=gwr-6-wheel-clerestory-brake-third
-Constraint[Prev][13]=gwr-6-wheel-third
-Constraint[Prev][14]=gwr-bogie-clerestory-third
-Constraint[Prev][15]=gwr-bogie-clerestory-brake-third
-Constraint[Prev][16]=gwr-bogie-clerestory-luggage-composite
-Constraint[Prev][17]=gwr-bogie-clerestory-brake-composite
-Constraint[Prev][18]=gwr-bogie-clerestory-full-brake
-Constraint[Prev][19]=gwr-bogie-clerestory-mail
 
 liverytype[0]=GWR-two-tone
 liverytype[1]=GWR-overall-brown
@@ -438,6 +386,14 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-luggage-composite-collett-unlined_NE.0.0
 # http://www.penrhos.me.uk/JSDCmed/E11-lot-206.jpg
 obj=vehicle
 name=gwr-bogie-clerestory-brake-composite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160
 copyright=Kieron/James/jamespetts
@@ -490,7 +446,7 @@ comfort[3]=91
 maximum_comfortable_journey_minutes[3]=109 # comfort pass 2026-12-08: R4 regional rail
 maximum_tolerable_journey_minutes[3]=273 # comfort pass 2026-12-08: R4 regional rail
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-two-tone
 liverytype[1]=GWR-overall-brown
@@ -558,6 +514,14 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-brake-composite-collett-unlined_NE.0.0
 # Not strictly a clerestory, but named in series for ease
 obj=vehicle
 name=gwr-bogie-clerestory-full-brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=160
 copyright=Kieron/James/jamespetts
@@ -602,7 +566,7 @@ comfort[1]=66
 comfort[2]=76
 comfort[3]=91
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-two-tone
 liverytype[1]=GWR-overall-brown
@@ -670,6 +634,16 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-clerestory-full-brake-collett-unlined_NE
 # Not strictly a clerestory, but named in series for ease
 obj=vehicle
 name=gwr-bogie-clerestory-mail
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=160
 copyright=Kieron/James/jamespetts
@@ -709,47 +683,7 @@ bidirectional=1
 min_loading_time=17
 max_loading_time=47
 
-Constraint[Next][0]=4-wheel-1870s-fitted
-Constraint[Next][1]=4-wheel-1870s-brake-fitted
-Constraint[Next][2]=4-wheel-1870s-mail-fitted
-Constraint[Next][3]=4-wheel-1870s-tpo-fitted
-Constraint[Next][4]=4-wheel-sub-1870s-fitted
-Constraint[Next][5]=4-wheel-sub-1870s-brake-rear-fitted
-Constraint[Next][6]=4-wheel-1870s-fast-freight-fitted
-Constraint[Next][7]=4-wheel-1870s-milk-fitted
-Constraint[Next][8]=gwr-6-wheel-third
-Constraint[Next][9]=gwr-6-wheel-clerestory-third
-Constraint[Next][10]=gwr-6-wheel-composite
-Constraint[Next][11]=gwr-6-wheel-clerestory-composite
-Constraint[Next][12]=gwr-6-wheel-brake-third
-Constraint[Next][13]=gwr-6-wheel-clerestory-brake-third
-Constraint[Next][14]=gwr-bogie-clerestory-third
-Constraint[Next][15]=gwr-bogie-clerestory-brake-third
-Constraint[Next][16]=gwr-bogie-clerestory-luggage-composite
-Constraint[Next][17]=gwr-bogie-clerestory-brake-composite
-Constraint[Next][18]=gwr-bogie-clerestory-full-brake
-Constraint[Next][19]=gwr-bogie-clerestory-mail
 
-Constraint[Prev][0]=4-wheel-1870s-fitted
-Constraint[Prev][1]=4-wheel-1870s-brake-fitted
-Constraint[Prev][2]=4-wheel-1870s-mail-fitted
-Constraint[Prev][3]=4-wheel-1870s-tpo-fitted
-Constraint[Prev][4]=4-wheel-sub-1870s-fitted
-Constraint[Prev][5]=4-wheel-sub-1870s-brake-front-fitted
-Constraint[Prev][6]=4-wheel-1870s-fast-freight-fitted
-Constraint[Prev][7]=4-wheel-1870s-milk-fitted
-Constraint[Prev][8]=gwr-6-wheel-clerestory-third
-Constraint[Prev][9]=gwr-6-wheel-composite
-Constraint[Prev][10]=gwr-6-wheel-clerestory-composite
-Constraint[Prev][11]=gwr-6-wheel-brake-third
-Constraint[Prev][12]=gwr-6-wheel-clerestory-brake-third
-Constraint[Prev][13]=gwr-6-wheel-third
-Constraint[Prev][14]=gwr-bogie-clerestory-third
-Constraint[Prev][15]=gwr-bogie-clerestory-brake-third
-Constraint[Prev][16]=gwr-bogie-clerestory-luggage-composite
-Constraint[Prev][17]=gwr-bogie-clerestory-brake-composite
-Constraint[Prev][18]=gwr-bogie-clerestory-full-brake
-Constraint[Prev][19]=gwr-bogie-clerestory-mail
 
 liverytype[0]=GWR-two-tone
 liverytype[1]=GWR-overall-brown

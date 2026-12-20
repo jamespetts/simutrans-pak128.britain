@@ -1,6 +1,11 @@
 # See Lacy & Dow p. 4
 obj=vehicle
 name=mcr-4wheel-open-second
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=130
 copyright=Kieron/JamesPetts
@@ -211,6 +216,11 @@ FreightImage[NE][7]=./carriages/mcr-4wheel-open-second-loaded_NE.0.0
 
 obj=vehicle
 name=mcr-4wheel-open-second-brake-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=130
 copyright=Kieron/JamesPetts
@@ -424,6 +434,11 @@ FreightImage[NE][7]=./carriages/mcr-4wheel-open-second-brake-front-loaded_NE.0.0
 
 obj=vehicle
 name=mcr-4wheel-open-second-brake-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=130
 copyright=Kieron/JamesPetts

@@ -1,5 +1,12 @@
 obj=vehicle
 name=LNER-B17-5
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=56000
 cut_off_speed=0 # cut_off_speed retired
 regen_braking_percent=0 # regen: 35 where regenerative, else 0

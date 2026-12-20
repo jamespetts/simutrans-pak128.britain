@@ -2,6 +2,13 @@
 # Jenkinson, p. 431
 obj=vehicle
 name=LMS-EMU-driving-trailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -95,6 +102,14 @@ EmptyImage[NE][1]=./railcars/lms-emu-driving-trailer-br_NE.0.0
 
 obj=vehicle
 name=LMS-EMU-centre-trailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=597
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -186,6 +201,13 @@ EmptyImage[NE][1]=./railcars/lms-emu-centre-trailer-br_NE.0.0
 
 obj=vehicle
 name=LMS-EMU-driving-motor
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=8000
 air_resistance=597
@@ -255,7 +277,7 @@ Constraint[Next][0]=LMS-EMU-driving-trailer
 Constraint[Next][1]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=30
 
 liverytype[0]=LMS-Standard

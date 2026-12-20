@@ -1,5 +1,10 @@
 obj=vehicle
 name=BR-139
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=2370 # 64 kW idle 1.67 L/h + non-AC saloon 0.70 L/h = 2370 mL/h (Class 139 has no air conditioning)
 air_resistance=299 # Armstrong-Swift for actual 9.6x2.4x3.2 m 2-axle Class 139 bodyshell (replaces 23 m coach 460)

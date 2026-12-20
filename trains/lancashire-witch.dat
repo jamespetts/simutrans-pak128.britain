@@ -2,6 +2,11 @@
 # See also Ahrons p. 9
 obj=vehicle
 name=lancashire-witch
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=21600
 air_resistance=470
 cut_off_speed=0 # cut_off_speed retired
@@ -71,6 +76,11 @@ EmptyImage[NE]=./locomotives/lancashire-witch_NE.0.0
 
 obj=vehicle
 name=lancashire-witch-tender
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=595
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

@@ -3,6 +3,11 @@
 # https://ebid.s3.amazonaws.com/upload_big/3/0/0/uo_1465540541-6780-23.jpg
 obj=vehicle
 name=stagecoach-rail
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=20
 copyright=JamesPetts

@@ -1,5 +1,16 @@
 obj=vehicle
 name=BR-304Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[front][3]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[rear][0]=1
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 air_resistance=553
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -120,6 +131,16 @@ EmptyImage[NE][3]=./railcars/br-304-driving-trailer-front-rr_NE.0.0
 
 obj=vehicle
 name=BR-304Centre-Trailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=1
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -231,6 +252,15 @@ EmptyImage[NE][3]=./railcars/br-304-centre-trailer-rr_NE.0.0
 
 obj=vehicle
 name=BR-304Centre-Motor
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires[rear][0]=1
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=12000
 air_resistance=581
@@ -343,6 +373,17 @@ EmptyImage[NE][3]=./railcars/br-304-motor-guard-rr_NE.0.0
 
 obj=vehicle
 name=BR-304Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=1
+coupling_constraint_provides[rear][1]=0
+coupling_constraint_provides[rear][2]=11
+coupling_constraint_provides[rear][3]=12
+coupling_constraint_requires[front][0]=1
+coupling_constraint_requires_any[rear][0]=1
+coupling_constraint_requires_any[rear][1]=0
 air_resistance=553
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -414,7 +455,7 @@ Constraint[Next][4]=BR-310-BDTSOL
 Constraint[Next][5]=none
 
 
-staff[2]=1
+consist_staff[2]=1
 
 driver[0]=1
 multiple_working_type=32

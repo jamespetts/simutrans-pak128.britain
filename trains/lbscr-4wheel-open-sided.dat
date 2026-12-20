@@ -2,6 +2,11 @@
 
 obj=vehicle
 name=LBSCR-4wheel-open-sided
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=JamesPetts
@@ -68,6 +73,11 @@ EmptyImage[NE]=./carriages/lbscr-4wheel-open-sided_NE.0.0
 
 obj=vehicle
 name=LBSCR-4wheel-open-sided-brake
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=JamesPetts

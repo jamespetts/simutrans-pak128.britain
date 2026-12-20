@@ -1,6 +1,15 @@
 #https://en.wikipedia.org/wiki/British_Rail_Class_769
 obj=vehicle
 name=BR-769Front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=3
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=3
+coupling_constraint_requires[rear][0]=7
 air_resistance=432
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -83,6 +92,15 @@ EmptyImage[NE][0]=./railcars/br-319-front-northern2016_NE.png
 
 obj=vehicle
 name=BR-769FrontComposite
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=3
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=3
+coupling_constraint_requires[rear][0]=7
 air_resistance=432
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -171,6 +189,16 @@ EmptyImage[NE][0]=./railcars/br-319-front-northern2016_NE.png
 
 obj=vehicle
 name=BR-769Pantograph
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=460
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -248,6 +276,15 @@ EmptyImage[NE][0]=./railcars/br-319-tsol-northern2016_NE.png
 
 obj=vehicle
 name=BR-769Motor
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=20000, 8830 # electric hotel load 20000 Wh/h (Class 319); diesel idle 8830 mL/h
 air_resistance=460
@@ -334,6 +371,15 @@ EmptyImage[NE][0]=./railcars/br-769-panto-northern2016_NE.png
 
 obj=vehicle
 name=BR-769Rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=12
+coupling_constraint_provides[rear][0]=3
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=12
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=3
 air_resistance=432
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired

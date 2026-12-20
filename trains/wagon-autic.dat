@@ -1,5 +1,13 @@
 obj=vehicle
 name=Autic-4_Car_Transporter(Front)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=759
 speed=120
 copyright=Kieron
@@ -64,6 +72,14 @@ FreightImage[NE]=./wagons/wagon-autic-front_NE.0.0
 ----
 obj=vehicle
 name=Autic-4_Car_Transporter(Rear)
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=0
 air_resistance=759
 speed=120
 copyright=Kieron

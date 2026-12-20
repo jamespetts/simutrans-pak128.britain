@@ -1,5 +1,13 @@
 obj=vehicle
 name=Piece-Fast
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=502
 # Fitted
 speed=80
@@ -50,4 +58,3 @@ EmptyImage[W]=./wagons/wagon-piece-fast_W.0.0
 EmptyImage[NW]=./wagons/wagon-piece-fast_NW.0.0
 EmptyImage[N]=./wagons/wagon-piece-fast_N.0.0
 EmptyImage[NE]=./wagons/wagon-piece-fast_NE.0.0
---

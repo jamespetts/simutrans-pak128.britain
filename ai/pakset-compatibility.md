@@ -1,9 +1,9 @@
 ---
 status: draft
-verified: New working tree, 2026-12-14 (building replenishment masks); New ex-15 working tree,
-  2026-12-03; simutrans-extended ex-15 @ 2a60e66159 and 3a648db873 plus the 2026-11-28 working
-  tree; vehicle extended version 14 read 2026-11-30; staff table addition read 2026-12-03;
-  building extended version 11 read 2026-12-14
+verified: New working tree, 2026-12-20 (coupling pass applied); simutrans-extended ex-15
+  @ 2a60e66159 and 3a648db873 plus the 2026-11-28 and 2026-12-20 working trees; vehicle extended
+  versions 14, 21 and 22 read 2026-12-20; staff table addition read 2026-12-03; building
+  extended version 11 read 2026-12-14
 ---
 # Pakset compatibility
 
@@ -67,6 +67,25 @@ compatibility, and the restrictions on changing them.
   serialised, and `overhaul_time` is the clock for the months trigger. A vehicle bought before the
   pakset change therefore carries its existing `overhaul_time` into the new trigger. Network peers
   need the same engine and pakset. `[CODE simutrans-extended ex-15 working tree, 2026-11-30]`
+
+## Vehicle extended versions 21 and 22: coupling categories and per-consist staff
+
+- The 2026-12-20 pass writes `coupling_constraint_*` and `consist_staff[N]` keys on rail
+  vehicles. A vehicle that declares a coupling category is written with its six masks as
+  sixteen-bit values after the version 20 tail (vehicle extended version 21); a vehicle that
+  declares per-consist staff carries the staff tail as well (version 22). A `.pak` with either
+  tail requires an engine and a makeobj built from the source that reads and writes those
+  versions; an older engine rejects the pak at load with `Incompatible pak file version`.
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-20]`
+- The coupling masks are inputs to `vehicle_desc_t::calc_checksum()`; the staff maps are not.
+  A network game needs this pakset on every peer.
+- The savegame gains no field: the pairing result and the staff headcount are functions of the
+  descriptors and of the saved per-vehicle orientation.
+- A saved consist is not re-validated on load. It is tested when it leaves a depot, so a
+  consist that holds a pair the categories refuse must be re-marshalled; the conditions are
+  in [coupling/categories](coupling/categories.md).
+- `consist_staff[N]` changes what a train is charged for once the pakset loads: a continuously
+  braked train pays one guard where it paid one per brake vehicle.
 
 ## Vehicle range and replenishment values
 

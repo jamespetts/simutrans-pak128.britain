@@ -1,5 +1,14 @@
 obj=vehicle
 name=LNWR-special-dx
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=13
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=13
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+upgrade[0]=LNWR-special-dx-vacuum
+auto_upgrade_index=0
 aux_fuel_per_hour=27560
 air_resistance=574
 cut_off_speed=0 # cut_off_speed retired
@@ -85,3 +94,99 @@ EmptyImage[NW][2]=./locomotives/lnwr-dx-goods-lms_NW.0.0
 EmptyImage[N][2]=./locomotives/lnwr-dx-goods-lms_N.0.0
 EmptyImage[NE][2]=./locomotives/lnwr-dx-goods-lms_NE.0.0
 --
+
+----
+# The London & North Western had adopted the automatic vacuum brake by August 1889 and the changeover was still running in March 1890. The object is the converted form of LNWR-special-dx; its base carries chain. The base class remained in production until 1895-3, so this later form is purchasable new from 1889-08 to 1895-3 and is also obtainable by upgrading the base object.
+obj=vehicle
+name=LNWR-special-dx-vacuum
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+aux_fuel_per_hour=27560
+air_resistance=574
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=2755 # fuel recalibration 2026-12-03: STEAM-bituminous
+engine_type=steam
+smoke=Steam
+speed=85
+# Extrapolated
+power=178
+# Steam-physics-calcs.ods "Extrapolation", row for LNWR Special DX.
+fuel_per_km=0 # fuel_per_km retired
+range=251 # range: lnwr-dx-special; extrapolated; low confidence; Capacity estimated from the nearest measured class and the power ratio; a class coal-capacity row would replace it. Dwell 1,200 s narrow gauge / 5,400 s standard gauge.
+replenishment_seconds=5400 # replenishment: 5400 s steam locomotive; DERIVED
+calibration_speed=0 # calibration_speed retired
+tractive_effort=61
+copyright=James/jamespetts
+intro_year=1889
+intro_month=8
+retire_year=1895
+retire_month=3
+waytype=track
+freight=None
+payload=0
+length=4
+
+# Guessed
+weight=27.5
+axles=3
+cost=3734441 # 1850.000 GBP1900 -> 3734441 raw
+runningcost=14 # target 15.829; M 1.26; 14 raw
+fixed_cost=5151 # 0.65 x 94.213 / 0.01188936 = 5151 raw
+# initial_overhaul_cost: 59.0210 GBP1900 -> 119,141 raw
+initial_overhaul_cost=119141
+# max_overhaul_cost: 177.2402 GBP1900 -> 357,780 raw
+max_overhaul_cost=357780
+# overhauls_before_max_cost: 2 escalation rungs; second and later overhauls cost the maximum
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 47,190 historical miles = 75,944 km = 998 game km (was 1,840 game km)
+max_distance_between_overhauls=998
+# max_months_between_overhauls: 96 game months; late Victorian (1875-1899): 96 months
+max_months_between_overhauls=96
+starting_availability=64 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+minimum_availability=58 # availability: 64/58 within-cycle pair; defect-ramp on the steam.new.shunt.pre1923 budget; very low confidence; decay start 0 (no flat period measured)
+max_running_cost=18 # target 15.829; M 1.26; 18 raw
+# overhaul_month_tenths: 15 tenths of a month; standard-gauge main-line/mixed/freight steam: 15 tenths of a month
+overhaul_month_tenths=15
+sound=lwalker-br-4mt-tank.wav
+
+constraint[next][0]=LNWR-DXgoods-Tender-vacuum
+
+driver[0]=1
+staff[1]=1
+
+liverytype[0]=LNWR-Early
+liverytype[1]=LNWR-Black
+liverytype[2]=LMS-Standard
+
+EmptyImage[E][0]=./locomotives/lnwr-dx-goods_E.0.0
+EmptyImage[SE][0]=./locomotives/lnwr-dx-goods_SE.0.0
+EmptyImage[S][0]=./locomotives/lnwr-dx-goods_S.0.0
+EmptyImage[SW][0]=./locomotives/lnwr-dx-goods_SW.0.0
+EmptyImage[W][0]=./locomotives/lnwr-dx-goods_W.0.0
+EmptyImage[NW][0]=./locomotives/lnwr-dx-goods_NW.0.0
+EmptyImage[N][0]=./locomotives/lnwr-dx-goods_N.0.0
+EmptyImage[NE][0]=./locomotives/lnwr-dx-goods_NE.0.0
+
+EmptyImage[E][1]=./locomotives/lnwr-dx-goods-black_E.0.0
+EmptyImage[SE][1]=./locomotives/lnwr-dx-goods-black_SE.0.0
+EmptyImage[S][1]=./locomotives/lnwr-dx-goods-black_S.0.0
+EmptyImage[SW][1]=./locomotives/lnwr-dx-goods-black_SW.0.0
+EmptyImage[W][1]=./locomotives/lnwr-dx-goods-black_W.0.0
+EmptyImage[NW][1]=./locomotives/lnwr-dx-goods-black_NW.0.0
+EmptyImage[N][1]=./locomotives/lnwr-dx-goods-black_N.0.0
+EmptyImage[NE][1]=./locomotives/lnwr-dx-goods-black_NE.0.0
+
+EmptyImage[E][2]=./locomotives/lnwr-dx-goods-lms_E.0.0
+EmptyImage[SE][2]=./locomotives/lnwr-dx-goods-lms_SE.0.0
+EmptyImage[S][2]=./locomotives/lnwr-dx-goods-lms_S.0.0
+EmptyImage[SW][2]=./locomotives/lnwr-dx-goods-lms_SW.0.0
+EmptyImage[W][2]=./locomotives/lnwr-dx-goods-lms_W.0.0
+EmptyImage[NW][2]=./locomotives/lnwr-dx-goods-lms_NW.0.0
+EmptyImage[N][2]=./locomotives/lnwr-dx-goods-lms_N.0.0
+EmptyImage[NE][2]=./locomotives/lnwr-dx-goods-lms_NE.0.0

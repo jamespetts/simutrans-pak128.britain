@@ -3,6 +3,11 @@
 # See "Highland Railway carriages and wagons" by Peter Tatlow pp. 178-9.
 obj=vehicle
 name=brake-7-5t
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=547
 speed=56
 copyright=James/JamesPetts

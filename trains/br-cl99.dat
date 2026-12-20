@@ -11,6 +11,13 @@
 # Balancing target rows: New/ai/cost-balancing/class93-class99-targets.csv
 obj=vehicle
 name=BR-Class99
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=52360,17240
 air_resistance=628
 regen_braking_percent=35,0 # regen: 35 where regenerative, else 0

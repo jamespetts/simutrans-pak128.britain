@@ -1,5 +1,12 @@
 obj=vehicle
 name=1906TubeStockFront
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4000
 air_resistance=477
@@ -95,6 +102,13 @@ EmptyImage[NE][1]=./images/uerl-1906-red.0.7
 --
 obj=vehicle
 name=1906TubeStockTrailer
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=6
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=6
+coupling_constraint_requires[rear][0]=6
 air_resistance=477
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -187,6 +201,13 @@ EmptyImage[NE][1]=./images/uerl-1906-red.1.7
 --
 obj=vehicle
 name=1906TubeStockRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=6
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=6
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=4000
 air_resistance=477
@@ -256,7 +277,7 @@ Constraint[Next][0]=1906TubeStockFront
 Constraint[Next][1]=none
 
 driver[0]=1
-staff[2]=1
+consist_staff[2]=1
 multiple_working_type=20
 
 liverytype[0]=UERL

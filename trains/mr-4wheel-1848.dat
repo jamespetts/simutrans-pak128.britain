@@ -7,6 +7,11 @@
 # earlier than 1848.
 obj=vehicle
 name=mr-4wheel-1848-first
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=JamesPetts
@@ -181,6 +186,11 @@ FreightImage[NE][5]=./carriages/mr-4wheel-1848-second-varnished-loaded_NE.0.0
 
 obj=vehicle
 name=mr-4wheel-1848-first-brake-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=JamesPetts
@@ -358,6 +368,11 @@ FreightImage[NE][5]=./carriages/mr-4wheel-1848-second-varnished-brake-front-load
 
 obj=vehicle
 name=mr-4wheel-1848-first-brake-rear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=565
 speed=125
 copyright=JamesPetts

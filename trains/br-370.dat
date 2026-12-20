@@ -1,5 +1,14 @@
 obj=vehicle
 name=BR-370FrontCab
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=5
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=5
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired
@@ -82,6 +91,14 @@ EmptyImage[NE]=./railcars/br-370-front-cab-ic_NE.0.0
 # http://www.apt-p.com/APTPVehicleSpecTS.htm
 obj=vehicle
 name=BR-370TrailerSecond
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -168,6 +185,14 @@ EmptyImage[NE]=./railcars/br-370-middle-ic_NE.0.0
 # http://www.apt-p.com/APTPVehicleSpecTF.htm
 obj=vehicle
 name=BR-370TrailerFirst
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -255,6 +280,15 @@ EmptyImage[NE]=./railcars/br-370-middle-first-ic_NE.0.0
 # http://www.apt-p.com/APTPVehicleSpecTRBS.htm
 obj=vehicle
 name=BR-370RestaurantFront
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=5
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=5
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=581 # 5.81 N/(m/s)^2 (mu-inter-br) -> 581 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -340,6 +374,15 @@ EmptyImage[NE]=./railcars/br-370-buffet-front-ic_NE.0.0
 # http://www.apt-p.com/APTPVehicleSpecTBF.htm
 obj=vehicle
 name=BR-370BrakeFirstFront
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=5
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=5
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=7
+coupling_constraint_requires[rear][1]=11
 air_resistance=581 # 5.81 N/(m/s)^2 (mu-inter-br) -> 581 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -407,7 +450,7 @@ Constraint[Prev][0]=BR-370RestaurantFront
 
 Constraint[Next][0]=BR-370FrontPower
 
-staff[2]=1
+consist_staff[2]=1
 
 EmptyImage[E]=./railcars/br-370-brake-first-front-ic_E.0.0
 EmptyImage[SE]=./railcars/br-370-brake-first-front-ic_SE.0.0
@@ -422,6 +465,13 @@ EmptyImage[NE]=./railcars/br-370-brake-first-front-ic_NE.0.0
 
 obj=vehicle
 name=BR-370FrontPower
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=5
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=7
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=5
+coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=20000
 air_resistance=581 # 5.81 N/(m/s)^2 (mu-inter-br) -> 581 raw
@@ -500,6 +550,13 @@ EmptyImage[NE]=./railcars/br-370-power-front-ic_NE.0.0
 
 obj=vehicle
 name=BR-370RearPower
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=5
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[rear][0]=5
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=20000
 air_resistance=581 # 5.81 N/(m/s)^2 (mu-inter-br) -> 581 raw
@@ -578,6 +635,15 @@ EmptyImage[NE]=./railcars/br-370-power-rear-ic_NE.0.0
 # http://www.apt-p.com/APTPVehicleSpecTBF.htm
 obj=vehicle
 name=BR-370BrakeFirstRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=5
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=5
+coupling_constraint_requires[rear][1]=11
 air_resistance=581 # 5.81 N/(m/s)^2 (mu-inter-br) -> 581 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -646,7 +712,7 @@ Constraint[Prev][1]=BR-370RearPower
 
 Constraint[Next][0]=BR-370RestaurantRear
 
-staff[2]=1
+consist_staff[2]=1
 
 EmptyImage[E]=./railcars/br-370-brake-first-rear-ic_E.0.0
 EmptyImage[SE]=./railcars/br-370-brake-first-rear-ic_SE.0.0
@@ -662,6 +728,15 @@ EmptyImage[NE]=./railcars/br-370-brake-first-rear-ic_NE.0.0
 # http://www.apt-p.com/APTPVehicleSpecTRBS.htm
 obj=vehicle
 name=BR-370RestaurantRear
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=5
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=5
+coupling_constraint_requires[rear][1]=11
 air_resistance=581 # 5.81 N/(m/s)^2 (mu-inter-br) -> 581 raw
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
@@ -747,6 +822,15 @@ EmptyImage[NE]=./railcars/br-370-buffet-rear-ic_NE.0.0
 
 obj=vehicle
 name=BR-370RearCab
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=7
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=5
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=7
+coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[rear][0]=5
+coupling_constraint_requires[rear][1]=11
 cut_off_speed=0 # cut_off_speed retired
 calibration_speed=0 # calibration_speed retired
 fuel_per_km=0 # fuel_per_km retired

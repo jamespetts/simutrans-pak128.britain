@@ -10,6 +10,13 @@
 # New/ai/consistency-anomalies.md A33.
 obj=vehicle
 name=BR-Class88
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100, 85 # electric power is at the rail (100); diesel 708 kW is at the engine shaft, 0.85 shaft-to-rail
 aux_fuel_per_hour=35000, 9285 # electric 0.008 x 4000 + 3 = 35.0 kW = 35000 Wh/h; diesel idle 9.285 L/h at 708 kW by the blended locomotive law = 9285 mL/h (auxiliary-rates-land.md section 5)
 air_resistance=626

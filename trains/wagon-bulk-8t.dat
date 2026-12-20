@@ -2,6 +2,11 @@
 # http://www.lnwrs.org.uk/Wagons/coal/Diag053.php
 obj=vehicle
 name=Bulk8T
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 air_resistance=528
 speed=56
 copyright=Kieron

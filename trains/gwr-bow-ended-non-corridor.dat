@@ -2,6 +2,16 @@
 # 5 aside in the thirds and 4 aside in the firsts
 obj=vehicle
 name=gwr-bow-ended-non-corridor-composite
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -54,39 +64,7 @@ comfort[3]=84
 maximum_comfortable_journey_minutes[3]=101 # comfort pass 2026-12-08: R4 regional rail
 maximum_tolerable_journey_minutes[3]=252 # comfort pass 2026-12-08: R4 regional rail
 
-Constraint[Next][0]=gwr-hawksworth-non-corridor-third
-Constraint[Next][1]=gwr-hawksworth-non-corridor-composite
-Constraint[Next][2]=gwr-hawksworth-non-corridor-brake-rear
-Constraint[Next][3]=gwr-non-cor-1930s-third
-Constraint[Next][4]=gwr-non-cor-1930s-first
-Constraint[Next][5]=gwr-non-cor-1930s-brake-rear
-Constraint[Next][6]=gwr-bow-ended-non-corridor-composite
-Constraint[Next][7]=gwr-bow-ended-non-corridor-brake-third-rear
-Constraint[Next][8]=gwr-bow-ended-non-corridor-60ft-third
-Constraint[Next][9]=gwr-bow-ended-non-corridor-60ft-brake-composite-rear
-Constraint[Next][10]=gwr-toplight-non-corridor-composite
-Constraint[Next][11]=gwr-toplight-brake-third-rear
-Constraint[Next][12]=gwr-clerestory-suburban-third
-Constraint[Next][13]=gwr-clerestory-suburban-second
-Constraint[Next][14]=gwr-clerestory-suburban-first
-Constraint[Next][15]=gwr-clerestory-suburban-brake-third-rear
 
-Constraint[Prev][0]=gwr-hawksworth-non-corridor-third
-Constraint[Prev][1]=gwr-hawksworth-non-corridor-composite
-Constraint[Prev][2]=gwr-hawksworth-non-corridor-brake-front
-Constraint[Prev][3]=gwr-non-cor-1930s-third
-Constraint[Prev][4]=gwr-non-cor-1930s-first
-Constraint[Prev][5]=gwr-non-cor-1930s-brake-front
-Constraint[Prev][6]=gwr-bow-ended-non-corridor-composite
-Constraint[Prev][7]=gwr-bow-ended-non-corridor-brake-third-front
-Constraint[Prev][8]=gwr-bow-ended-non-corridor-60ft-third
-Constraint[Prev][9]=gwr-bow-ended-non-corridor-60ft-brake-composite-front
-Constraint[Prev][10]=gwr-toplight-non-corridor-composite
-Constraint[Prev][11]=gwr-toplight-brake-third-front
-Constraint[Prev][12]=gwr-clerestory-suburban-third
-Constraint[Prev][13]=gwr-clerestory-suburban-second
-Constraint[Prev][14]=gwr-clerestory-suburban-first
-Constraint[Prev][15]=gwr-clerestory-suburban-brake-third-front
 
 liverytype[0]=GWR-chocolate-cream-lined
 liverytype[1]=GWR-shirtbutton
@@ -133,6 +111,14 @@ EmptyImage[NE][3]=./carriages/gwr-bow-ended-non-corridor-composite-br_NE.0.0
 
 obj=vehicle
 name=gwr-bow-ended-non-corridor-brake-third-front
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -183,25 +169,8 @@ maximum_tolerable_journey_minutes[1]=199 # comfort pass 2026-12-08: R3 commuter 
 comfort[2]=72
 comfort[3]=84
 
-Constraint[Next][0]=gwr-hawksworth-non-corridor-third
-Constraint[Next][1]=gwr-hawksworth-non-corridor-composite
-Constraint[Next][2]=gwr-hawksworth-non-corridor-brake-rear
-Constraint[Next][3]=gwr-non-cor-1930s-third
-Constraint[Next][4]=gwr-non-cor-1930s-first
-Constraint[Next][5]=gwr-non-cor-1930s-brake-rear
-Constraint[Next][6]=gwr-bow-ended-non-corridor-composite
-Constraint[Next][7]=gwr-bow-ended-non-corridor-brake-third-rear
-Constraint[Next][8]=gwr-bow-ended-non-corridor-60ft-third
-Constraint[Next][9]=gwr-bow-ended-non-corridor-60ft-brake-composite-rear
-Constraint[Next][10]=gwr-toplight-non-corridor-composite
-Constraint[Next][11]=gwr-toplight-brake-third-rear
-Constraint[Next][12]=gwr-clerestory-suburban-third
-Constraint[Next][13]=gwr-clerestory-suburban-second
-Constraint[Next][14]=gwr-clerestory-suburban-first
-Constraint[Next][15]=gwr-clerestory-suburban-brake-third-rear
-Constraint[Next][16]=none
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-chocolate-cream-lined
 liverytype[1]=GWR-shirtbutton
@@ -248,6 +217,15 @@ EmptyImage[NE][3]=./carriages/gwr-bow-ended-non-corridor-brake-third-front-br_NE
 
 obj=vehicle
 name=gwr-bow-ended-non-corridor-brake-third-rear
+Constraint[Prev][0]=any
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -298,24 +276,8 @@ maximum_tolerable_journey_minutes[1]=199 # comfort pass 2026-12-08: R3 commuter 
 comfort[2]=72
 comfort[3]=84
 
-Constraint[Prev][0]=gwr-hawksworth-non-corridor-third
-Constraint[Prev][1]=gwr-hawksworth-non-corridor-composite
-Constraint[Prev][2]=gwr-hawksworth-non-corridor-brake-front
-Constraint[Prev][3]=gwr-non-cor-1930s-third
-Constraint[Prev][4]=gwr-non-cor-1930s-first
-Constraint[Prev][5]=gwr-non-cor-1930s-brake-front
-Constraint[Prev][6]=gwr-bow-ended-non-corridor-composite
-Constraint[Prev][7]=gwr-bow-ended-non-corridor-brake-third-front
-Constraint[Prev][8]=gwr-bow-ended-non-corridor-60ft-third
-Constraint[Prev][9]=gwr-bow-ended-non-corridor-60ft-brake-composite-front
-Constraint[Prev][10]=gwr-toplight-non-corridor-composite
-Constraint[Prev][11]=gwr-toplight-brake-third-front
-Constraint[Prev][12]=gwr-clerestory-suburban-third
-Constraint[Prev][13]=gwr-clerestory-suburban-second
-Constraint[Prev][14]=gwr-clerestory-suburban-first
-Constraint[Prev][15]=gwr-clerestory-suburban-brake-third-front
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=GWR-chocolate-cream-lined
 liverytype[1]=GWR-shirtbutton

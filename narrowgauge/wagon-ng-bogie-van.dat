@@ -1,5 +1,10 @@
 obj=vehicle
 name=wagon-ng-van-bogie
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 air_resistance=350
 speed=56
 copyright=jamespetts

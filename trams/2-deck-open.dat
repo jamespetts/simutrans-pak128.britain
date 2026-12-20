@@ -6,6 +6,11 @@
 # for a Glasgow example, which was actually a rebuilt horse car.
 obj=vehicle
 name=2-Deck-Open
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=8
+coupling_constraint_provides[rear][0]=8
+coupling_constraint_requires[front][0]=8
+coupling_constraint_requires[rear][0]=8
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=1500
 air_resistance=460

@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-03
+verified: New working tree, 2026-12-20 (coupling pass applied)
 ---
 # Vehicle crew complements
 
@@ -23,7 +23,7 @@ The staff types are defined by `config/staff.tab` and are read by the engine as 
 |---:|---|---|---|
 | 0 | Train/engine driver | `driver[0]=1` | locomotive, railcar, multiple-unit driving car, tram engine (not trams, see 5) |
 | 1 | Fireman | `staff[1]=1` | steam locomotive only |
-| 2 | Guard | `staff[2]=1` | brake carriage, brake van, one car of a guarded multiple unit |
+| 2 | Guard | `consist_staff[2]=1` on a continuously braked vehicle; `staff[2]=1` on a vehicle without a continuous brake | brake carriage, brake van, one car of a guarded multiple unit |
 | 3 | Carriage attendant | `staff[3]=n` | dining, kitchen, buffet and Pullman vehicles |
 | 4 | General labourer | not used | station and goods handling is a building cost |
 | 5 | Tram/bus driver | `driver[5]=1` | bus, tram, trolleybus, heavy lorry, horse omnibus, towpath tractor |
@@ -49,11 +49,14 @@ Verified against the ex-15 engine source. `[CODE simutrans-extended ex-15]`
 
 - `driver[n]` and `staff[n]` declare whole persons; `staff_hundredths[n]` declares hundredths of a
   person. `staff[n]` and `staff_hundredths[n]` write the same map, so declaring both for one index
-  is a mistake.
-- `convoi_t::get_salaries` (`simconvoi.cc`) runs per staff type and per convoy. It sums
-  `staff_hundredths` over every vehicle and rounds that total up **once**; it sums `drivers` over
-  the leading vehicle and, when the front vehicle's `multiple_working_type` is non-zero, over every
-  vehicle whose type differs from it, and over every vehicle when the front's type is 0.
+  is a mistake. `consist_staff[n]` declares whole persons whom the consist needs once; it writes a
+  separate map, so a vehicle that declares the same type in both maps is charged for both.
+- `convoi_t::get_staff_count` (`simconvoi.cc`) runs per staff type and per convoy. It sums
+  `staff_hundredths` over every vehicle and rounds that total up **once**; it counts `drivers` as
+  one driver per distinct non-zero `multiple_working_type` among the vehicles that declare them, at
+  the largest number a vehicle of that type declares, while a vehicle whose `multiple_working_type`
+  is zero pays its own; it takes `consist_staff` as the largest number any one vehicle of the
+  convoy declares.
 - The salary is `staff.tab` rate for the game month × the count × the fraction of the month,
   passed through `calc_adjusted_monthly_figure`. No salary is charged while the convoy is laid
   over, in a depot, under maintenance or under overhaul.
@@ -70,7 +73,8 @@ Objects by role:
 |---|---:|---|
 | `driver[0]` | 840 | 381 steam locomotives, 77 diesel and electric locomotives, 382 multiple-unit driving cars and unpowered driving trailers |
 | `staff[1]` | 381 | steam locomotives |
-| `staff[2]` | 521 | 381 brake carriages, brake vans and brake-ended vans, 134 multiple-unit guard cars, 6 non-driving guard cars |
+| `consist_staff[2]` | 428 | continuously braked brake carriages, brake vans, multiple-unit guard cars and driving vans |
+| `staff[2]` | 68 | vehicles without a continuous brake: hand-brake carriages and brake vans of the horse and hand-brake era, narrow-gauge hand-brake vans, the Tyne and Wear Metro rear car and the three through-piped brake vans |
 | `staff[3]` | 84 | catering, dining, kitchen, buffet and Pullman cars (live folders) |
 | `staff[14]` | 27 | Travelling Post Office (TPO) sorting vehicles (`New/trains/`, `staff[14]=3`) |
 | `driver[5]` | 622 | buses, trams, heavy lorries, horse omnibuses and the towpath tractor; 71 road vehicles moved to `driver[20]` on 2026-12-03 |
@@ -106,24 +110,25 @@ once. The air totals are 596 flight-deck persons and 449 cabin crew. `[CODE New 
   formation of units that share a code pays one driver. Trailer cars declare neither a driver nor a
   type: they contribute no drivers, and a type would be meaningless on a vehicle that does not work
   in multiple.
-- The guard is declared `staff[2]=1` on one car per unit: the B-coded car where the class has one,
-  otherwise a rear driving car.
+- The guard is declared `consist_staff[2]=1` on one car per unit, every multiple unit being
+  continuously braked: the B-coded car where the class has one, otherwise a rear driving car.
 - No guard on classes introduced for driver-only operation. The rule and its class lists are in
   [driver-only-operation](driver-only-operation.md).
 
 ### Passenger coaches, brake vehicles and vans
 
-- Brake carriage or brake van: `staff[2]=1`, one whole person. The guard is never split across the
-  formation: the crew cost of a train must not change with the number of carriages the player
-  couples, so each brake vehicle is a separate guard's post and a train with two of them pays two
-  guards. `[USER-DIRECTION:2026-11-23]` The same reasoning rules out `staff_hundredths` here, which
-  would make the charge depend on how many vehicles happened to be in the convoy.
-- The per-vehicle rule is exactly right for the earliest stock. Before continuous brakes every
-  brake vehicle was worked by its own brakesman, because the brakes were applied by hand on each
-  vehicle, so a train with two brake vehicles did carry two men. Continuous brakes removed that
-  need and one guard per train became enough, so the declaration is exact before the 1890s and
-  slightly high afterwards for a train that happens to carry two brake vehicles.
-  `[USER-DIRECTION:2026-11-23]`
+- A vehicle with guard accommodation and a continuous brake declares `consist_staff[2]=1`, one
+  whole person for the train. A vehicle with guard accommodation and no continuous brake declares
+  `staff[2]=1`, one whole person for that vehicle. `[USER-DIRECTION:2026-12-20]` A train pays the
+  largest number any one of its continuously braked guard vehicles declares, so a train with two
+  brake carriages pays one guard and a train with two hand-brake vans pays two.
+- The rule follows the working of the trains: a fully fitted train needs one guard, and a partly
+  fitted or unfitted train needs a guard in every brake van the working provides
+  ([coupling/research-marshalling-and-guards](../coupling/research-marshalling-and-guards.md)).
+- No guard is declared with `staff_hundredths`; the pakset has no such declaration.
+- The converted and through-piped vehicles of the 2026-12-20 pass carry the guard declaration of
+  their base object as a `consist_staff[2]` or `staff[2]` key according to their own brake system.
+  Which vehicle carries a continuous brake is in [coupling/vehicle-classification](../coupling/vehicle-classification.csv).
 - Ordinary coaches, mail coaches and wagons: nothing.
 - Articulated sets: only the body with the brake compartment carries the guard. The middle and
   trailing bodies of the LNER Coronation brake-third twins and triples carry none, even though the

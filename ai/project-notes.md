@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
+verified: New working tree, 2026-12-20 (coupling pass and conversion follow-up applied)
 ---
 # Project notes
 
@@ -284,6 +284,20 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   The applied values, the per-waytype forge table and the residuals are in
   [cost-balancing/way-cost-and-maintenance-pass-2026-12-07](cost-balancing/way-cost-and-maintenance-pass-2026-12-07.md).
   `[CODE New working tree, 2026-12-07]`
+
+- **A guard is paid once per continuously braked train.** A vehicle with guard accommodation and
+  a continuous brake declares `consist_staff[2]=1`; a vehicle with guard accommodation and no
+  continuous brake declares `staff[2]=1`. Which vehicles carry a continuous brake is settled by
+  the coupling categories in [coupling](coupling.md). `[USER-DIRECTION:2026-12-20]`
+- **A brake conversion is a separate vehicle.** For a company rule that changes brake system
+  over time, a base object declares one continuous brake system, the first system in the rule
+  whose dates overlap the object's dates; a later system is a converted object linked from the
+  base by `upgrade[N]` and selected by `auto_upgrade_index=N`. A vehicle fitted with two
+  working systems declares both. A conversion of a class still in production on the
+  conversion date carries the base object's retire date and is purchasable new; a conversion
+  of stock already out of production carries `available_only_as_upgrade=1` and no retire
+  date. Rules, converted objects and open questions are in
+  [coupling/categories](coupling/categories.md). `[USER-DIRECTION:2026-12-20]`
 
 ## Planned sections
 

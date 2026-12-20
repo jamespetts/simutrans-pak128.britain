@@ -2,6 +2,15 @@
 # Therefore graphics re-used until corridor-tender becomes necessary for range
 obj=vehicle
 name=LNER-A3
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 aux_fuel_per_hour=88660
 air_resistance=752
 cut_off_speed=0 # cut_off_speed retired

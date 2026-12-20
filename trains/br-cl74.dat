@@ -4,6 +4,13 @@
 # https://en.wikipedia.org/wiki/British_Rail_Class_74
 obj=vehicle
 name=BR-Class74
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
 power_output_ratio=100, 100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
 aux_fuel_per_hour=16760,5720
 air_resistance=628

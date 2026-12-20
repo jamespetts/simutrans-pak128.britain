@@ -1,5 +1,16 @@
 obj=vehicle
 name=BR-Mk3-DVT
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=1
+coupling_constraint_provides[front][1]=0
+coupling_constraint_provides[front][2]=11
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_requires[front][0]=11
+coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=11
+coupling_constraint_requires_any[front][0]=1
+coupling_constraint_requires_any[front][1]=0
 air_resistance=373
 speed=200
 copyright=Kieron/Rollmaterial
@@ -57,7 +68,7 @@ Constraint[Prev][10]=BR-Mk2-PFP
 Constraint[Prev][11]=BR-Mk2-PFK
 Constraint[Prev][12]=BR-Mk2-PFB
 
-staff[2]=1
+consist_staff[2]=1
 
 liverytype[0]=BR-Blue
 liverytype[1]=IC-Swallow
