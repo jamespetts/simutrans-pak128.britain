@@ -3,9 +3,13 @@ obj=vehicle
 name=mcr-4wheel-open-second
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
 air_resistance=565
 speed=130
 copyright=Kieron/JamesPetts
@@ -218,7 +222,9 @@ obj=vehicle
 name=mcr-4wheel-open-second-brake-front
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=565
@@ -436,7 +442,9 @@ obj=vehicle
 name=mcr-4wheel-open-second-brake-rear
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=565

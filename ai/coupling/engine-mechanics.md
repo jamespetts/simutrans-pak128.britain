@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: simutrans-extended working tree, 2026-12-20 (coupling constraints and per-consist staff implemented, uncommitted); New working tree, 2026-12-20
+verified: simutrans-extended working tree, 2026-12-21 (32-bit coupling masks, vehicle extended version 23 and constraint name/glyph lookups implemented); New working tree, 2026-12-21 (EP/steam-heat/ETS hard constraints, coaching_stock category 16, heating variants and coupling-constraint glyphs applied)
 ---
 # Coupling constraints and per-consist staff: engine mechanics and `.dat` parameters
 
@@ -15,7 +15,7 @@ and how per-consist staff are counted and charged. The categories themselves are
 - **Coupling face**: one end of a vehicle. The *front face* is the `Constraint[Prev]` side
   and the *rear face* is the `Constraint[Next]` side.
 - **Partner list**: the vehicles named by `Constraint[Prev][N]` and `Constraint[Next][N]`.
-- **Coupling category**: a number from 0 to 15 naming equipment or an interface that a face
+- **Coupling category**: a number from 0 to 31 naming equipment or an interface that a face
   may offer or need. The pakset chooses the numbers and their meaning.
 - **Provides**: the set of categories a face offers to the neighbouring face.
 - **Requires**: the categories the neighbouring face must all have.
@@ -28,8 +28,8 @@ and how per-consist staff are counted and charged. The categories themselves are
 
 ## The pairing rule
 
-`coupling_constraints_t` (`dataobj/coupling_constraints.h`) holds three sixteen-bit masks
-per face. Bit *n* names category *n*. `vehicle_desc_t` holds one set per face
+`coupling_constraints_t` (`dataobj/coupling_constraints.h`) holds three thirty-two-bit masks
+per face. Bit *n* names category *n*; the pakset defines seventeen categories (0 to 16). `vehicle_desc_t` holds one set per face
 (`descriptor/vehicle_desc.h`).
 
 Two meeting faces may stand together only if each face accepts the other. A face accepts
@@ -41,6 +41,22 @@ another face when:
 
 There is no negation: a face states what it needs, and a face that provides nothing is
 accepted only by a neighbour that requires nothing of it.
+
+The pakset uses all three masks as hard constraints:
+
+- `requires` is an "all of" set. A fitted vehicle's engine-side face requires its coupler
+  category, its brake system, a single heating or supply service (for example `steam_heat`
+  or `electric_supply`), and `ep` together with its air pipe when it is EP-braked. A
+  through-piped or through-wired vehicle carries the same service requirement on its
+  engine-side face and provides the service on both faces.
+- `requires_any` is one "at least one of" set per face. It holds the brake alternatives of
+  a dual-braked vehicle or the two heating alternatives of a dual-heat vehicle. A face has
+  only one such set: on the 46 dual-heat vehicles with a drophead knuckle coupler the
+  coupler any-of set is omitted so that `requires_any` can hold `steam_heat` and
+  `electric_supply`. The drophead face provides both couplers and every other coupler face
+  requires its own category, so the omission does not open an incompatible coupling.
+- A powered vehicle, multiple-unit motor car, supply vehicle or tender that provides a
+  service requires nothing of its neighbour.
 
 ## Which face decides
 
@@ -79,9 +95,9 @@ coupling_constraint_requires_any[face][N]
 ```
 
 - `face` is `front` or `rear`. Case is not significant.
-- `N` is a slot number from 0 to 15. The slots of one mask need not be consecutive, and the
+- `N` is a slot number from 0 to 31. The slots of one mask need not be consecutive, and the
   order of the slots has no meaning; only the set of category numbers matters.
-- The value is the category number, from 0 to 15. A value of 16 or more is reported as a
+- The value is the category number, from 0 to 31. A value of 32 or more is reported as a
   warning by makeobj and ignored. A slot without a key is skipped.
 - If a mask has no key, it is empty. An empty provides mask leaves the face offering
   nothing, so a neighbour that requires any category refuses it.
@@ -124,16 +140,40 @@ monthly and whenever the vehicle set changes.
 ## Serialisation and compatibility
 
 - A vehicle that declares a coupling category or per-consist staff is written with a tail
-  for each: the coupling tail holds the six masks as sixteen-bit values (vehicle extended
-  version 21), the staff tail a staff map in the encoding of the earlier staff maps (version
-  22). Both tails follow the version 20 tail.
-- A pak that contains either tail requires an engine and a makeobj built from source that
-  reads and writes those versions. An engine that predates them rejects the pak at load.
+  for each: the version 23 tail holds the six coupling masks as thirty-two-bit values and the
+  staff tail as a staff map in the encoding of the earlier staff maps. The tail follows the
+  version 20 tail. The earlier version 21 (sixteen-bit masks) and version 22 (staff map)
+  tails are retained for reading old paks.
+- A pak that contains the version 23 tail requires an engine and a makeobj built from source
+  that reads and writes that version. An engine that predates it rejects the pak at load.
 - The six coupling masks are inputs to `vehicle_desc_t::calc_checksum()`; the staff maps are
   not. Network peers therefore need the same pakset after this pass.
 - Neither mechanism adds simulation state: the pairing result and the headcount are
   functions of the descriptors and of the saved per-vehicle orientation, so the savegame
   format does not change.
+
+## Category names and glyphs
+
+The engine looks up three translation keys for category *n*, from 0 to 16:
+
+- `coupling_constraint_<n>_name` is the short name shown in the constraint table
+  (the category number is shown when it is missing).
+- `coupling_constraint_<n>_description` is the longer tooltip text. Where it
+  differs from the short name, the row uses it as its tooltip.
+- `coupling_constraint_<n>_glyph` names an `Obj=menu` skin image. The engine
+  resolves it through `skinverwaltung_t::get_named_skin()`, which covers the
+  built-in menu symbols and the extra `Obj=menu` images a theme or pakset loads.
+
+The pakset defines all three keys for categories 0 to 16 in `New/text/en.tab`
+and supplies the glyph images as `Obj=menu` objects named `CouplingConstraint<...>`
+in `New/gui/gui64/coupling_constraint_glyphs.dat`. Their images are 16 x 16 pixel
+glyphs in the 64-pixel cells of `New/gui/gui64/coupling_constraints.png`, generated
+by `New/ai/coupling/tools/make_coupling_glyphs.py`. The glyphs are: drawhook,
+knuckle, BSI, Tightlock, Dellner, Scharfenberg, Underground automatic,
+semi-permanent, off-gauge, vacuum, simple vacuum, air, EP wires, chain, steam heat,
+electric supply and coaching stock. `verify_pass.py` checks that every key exists,
+every glyph names a menu object and image cell in the sheet, and the sheet is a
+multiple of 64 pixels.
 
 ## Windows
 
@@ -153,4 +193,12 @@ shown by its number.
 ## Open questions
 
 - The engine's own note asks whether a face with a partner list should also be able to veto
-  a pairing with its own categories.
+  a pairing with its own categories. The EP and heating/supply requirements of the fitted
+  vehicles inside fixed multiple-unit formations are therefore recorded in their masks and
+  displayed, but the partner lists decide those faces.
+- One any-of set per face cannot express independent alternatives for couplers, brakes and
+  heating services. The dual-heat drophead faces omit the coupler any-of requirement as a
+  workaround; a second alternatives mask or per-service role flags would remove it.
+- The pairing rule tests adjacent faces only. A through-piped or through-wired vehicle
+  requires the service on its engine-side face, which makes adjacent chains enforce the
+  service source, but a whole-consist test across a reversed vehicle is not made.

@@ -83,9 +83,12 @@ remain are these.
   Tightlock, Dellner, Scharfenberg, fixed knuckle, Underground, semi-permanent or
   narrow-gauge, tram and maglev category.
 
-The categories, the rule and the pass record are in [coupling](../coupling.md).
+The categories, the rule and the pass record are in [coupling](../coupling.md). The
+`coaching_stock` category (16), added on 2026-12-21, provides the Mark 1 and earlier
+brake-at-both-ends rule on category-decided faces; the remaining named lists stay decided
+by their list.
 
 ## Open questions
 
 - Which of the remaining lists could be replaced by a finer category if the category count
-  were raised above sixteen.
+  were raised above seventeen.

@@ -89,6 +89,16 @@ function get_desc(name)
 	return d
 }
 
+function mask_has(desc, rear, which, bits)
+{
+	return (desc.get_coupling_mask(rear, which) & bits) == bits
+}
+
+function mask_lacks(desc, rear, which, bits)
+{
+	return (desc.get_coupling_mask(rear, which) & bits) == 0
+}
+
 // The engine's oriented pairing rule for a whole formation: the head's
 // leading face, every adjacent pair through can_couple, and the tail's
 // trailing face. This is the predicate set of convoi_t::check_validity().
@@ -231,7 +241,7 @@ local FORMATIONS = [
 	make_formation("T6 simple and automatic vacuum stock do not stand together", false,
 		["BR-4MT-2-6-0", "BR-4MT-Tender", "4-wheel-1870s-brake-fitted", "GNR-6Wheel-First"]),
 	make_formation("T7 a chain-braked carriage stands behind a chain-fitted engine", true,
-		["LNWR-17in-coal-engine", "LNWR-Cauliflower-tender", "LNWR-6wheel-radial", "LNWR-6wheel-radial-brake-third"]),
+		["LNWR-17in-coal-engine", "LNWR-Cauliflower-tender", "LNWR-6wheel-radial-brake-third", "LNWR-6wheel-radial-brake-third"]),
 	make_formation("T8 a chain-braked carriage is not coupled to a vacuum-braked engine and carriage", false,
 		["BR-4MT-2-6-0", "BR-4MT-Tender", "4-wheel-1870s-brake-fitted", "LNWR-6wheel-radial"]),
 	make_formation("T9 the engine-side rule: a braked wagon turned round is tested against its neighbour on the other side", false,
@@ -242,6 +252,23 @@ local FORMATIONS = [
 		["BR-4MT-2-6-0", "BR-4MT-Tender", "4-wheel-1860s-fast-freight", "BrakeBR"]),
 	make_formation("T12 a braked engine hauls a fitted train", true,
 		["BR-4MT-2-6-0", "BR-4MT-Tender", "4-wheel-1870s-brake-fitted", "4-wheel-1870s-brake-fitted"]),
+]
+
+// The six auxiliary-service formulations of test_coupling_design.py: hard steam
+// heat and ETS requirements on the engine-side face, including a through-pipe van.
+local AUX_FORMATIONS = [
+	make_formation("A1 a steam-heated coach behind a steam engine and its tender", true,
+		["GWR-2800", "GWR-2800-Tender", "gwr-bow-ended-corridor-brake-third-front"]),
+	make_formation("A2 a steam-heated coach behind a non-steam vacuum locomotive", false,
+		["BR-Class20", "gwr-bow-ended-corridor-brake-third-front"]),
+	make_formation("A3 an ETS air-braked coach behind an ETS locomotive", true,
+		["BR-Class90", "BR-Mk2-BSO"]),
+	make_formation("A4 an ETS air-braked coach behind a non-ETS air locomotive", false,
+		["BR-Class66", "BR-Mk2-BSO"]),
+	make_formation("A5 a through-pipe GUV between a steam engine and a steam-heated coach", true,
+		["GWR-2800", "GWR-2800-Tender", "BR-Mk1-BSK-front", "BR-Mk1-GUV", "gwr-bow-ended-corridor-brake-third-front"]),
+	make_formation("A6 a through-pipe GUV cannot bridge a non-heat engine to a heated coach", false,
+		["BR-Class20", "BR-Mk1-GUV", "gwr-bow-ended-corridor-brake-third-front"]),
 ]
 
 function is_scenario_completed(pl)
@@ -261,6 +288,13 @@ function start()
 		local oracle = formation_oracle(f)
 		check(oracle == f.expected, f.title + ": engine pairing rule gave " + oracle + ", expected " + f.expected)
 		print("COUPLING-INGAME T" + (i + 1) + " oracle=" + (oracle ? "valid" : "refused"))
+	}
+	for (local i = 0; i < AUX_FORMATIONS.len(); i++)
+	{
+		local f = AUX_FORMATIONS[i]
+		local oracle = formation_oracle(f)
+		check(oracle == f.expected, f.title + ": engine pairing rule gave " + oracle + ", expected " + f.expected)
+		print("COUPLING-INGAME A" + (i + 1) + " oracle=" + (oracle ? "valid" : "refused"))
 	}
 
 	// The coaching-stock reconciliation of 2026-12-20: read the changed
@@ -286,6 +320,78 @@ function start()
 	check((mk3_dvt.get_coupling_mask(false, 0) & AIR) != 0 && (mk3_dvt.get_coupling_mask(false, 0) & VACUUM) == 0, "BR-Mk3-DVT front does not provide air only")
 	local mk5a = get_desc("BR-Mk5a-TFO")
 	check((mk5a.get_coupling_mask(false, 0) & AIR) != 0 && (mk5a.get_coupling_mask(false, 0) & VACUUM) == 0, "BR-Mk5a-TFO front does not provide air only")
+
+	// Auxiliary services and the electro-pneumatic brake control wires: category
+	// bits 12 EP, 14 steam-heat pipe, 15 electric train supply.
+	local EP = 1 << 12
+	local STEAM = 1 << 14
+	local AUX = STEAM | ETS
+	local guv = get_desc("BR-Mk1-GUV")
+	for (local face = 0; face < 2; face++)
+	{
+		check(mask_has(guv, face == 1, 0, AUX), "BR-Mk1-GUV face " + face + " does not provide the through steam pipe and ETS wiring")
+	}
+	check((guv.get_coupling_mask(false, 2) & AUX) == AUX, "BR-Mk1-GUV front does not require either heating service")
+	check(mask_lacks(guv, true, 1, AUX) && mask_lacks(guv, true, 2, AUX), "BR-Mk1-GUV rear requires an auxiliary service")
+	local tlv = get_desc("BR-499[TLV]")
+	check(mask_has(tlv, false, 0, ETS) && mask_has(tlv, true, 0, ETS), "BR-499[TLV] does not provide the through ETS wiring on both faces")
+	check(mask_has(tlv, false, 0, EP) && mask_has(tlv, false, 1, EP), "BR-499[TLV] front does not provide and require the EP control wires")
+	check(mask_lacks(tlv, true, 1, EP), "BR-499[TLV] rear requires EP")
+	check(mask_has(tlv, false, 1, ETS), "BR-499[TLV] front does not require ETS")
+	check(mask_lacks(tlv, true, 1, AUX) && mask_lacks(tlv, true, 2, AUX), "BR-499[TLV] rear requires an auxiliary service")
+	local epb = get_desc("BR-4EPB(centre1)")
+	check(mask_has(epb, false, 0, EP) && mask_has(epb, false, 1, EP), "BR-4EPB(centre1) front does not both provide and require EP")
+	check(mask_has(epb, false, 1, AIR) && mask_has(epb, false, 1, ETS), "BR-4EPB(centre1) front does not require the automatic air pipe and ETS with EP")
+	local class73 = get_desc("BR-Class73")
+	check(mask_has(class73, false, 0, EP) && mask_has(class73, false, 0, ETS), "BR-Class73 does not provide EP control wires and ETS")
+	check(mask_lacks(class73, false, 1, EP) && mask_lacks(class73, false, 2, EP), "BR-Class73 requires EP")
+	local class66 = get_desc("BR-Class66")
+	check(mask_lacks(class66, false, 0, EP), "BR-Class66 unexpectedly provides EP")
+	local guv_steam = get_desc("gwr-hawksworth-non-corridor-brake-front")
+	check(mask_has(guv_steam, false, 0, STEAM) && mask_has(guv_steam, false, 1, STEAM), "gwr-hawksworth-non-corridor-brake-front does not provide and require the through steam pipe")
+	check(mask_lacks(get_desc("gwr-hawksworth-non-corridor-third"), false, 0, STEAM), "gwr-hawksworth-non-corridor-third unexpectedly provides steam heat")
+	local cor404 = get_desc("SR-404[COR]Front")
+	check(mask_has(cor404, false, 0, AIR) && mask_lacks(cor404, false, 0, EP) && mask_lacks(cor404, false, 0, VACUUM), "SR-404[COR]Front does not provide air only without EP")
+	check(mask_has(cor404, false, 0, ETS), "SR-404[COR]Front does not provide ETS")
+	local nol = get_desc("SR-2-NOL-front")
+	check(mask_has(nol, false, 0, AIR) && mask_lacks(nol, false, 0, VACUUM) && mask_has(nol, false, 0, ETS), "SR-2-NOL-front does not provide air and ETS without vacuum")
+	local dd = get_desc("SR-4DD-front")
+	check(mask_has(dd, false, 0, AIR) && mask_has(dd, false, 0, EP) && mask_has(dd, false, 0, ETS), "SR-4DD-front does not provide air, EP and ETS")
+	local class21 = get_desc("BR-Class21")
+	check(mask_has(class21, false, 0, STEAM), "BR-Class21 does not provide steam heat")
+	local class67 = get_desc("BR-Class67")
+	check(mask_has(class67, false, 0, ETS), "BR-Class67 does not provide ETS")
+	local class47 = get_desc("BR-Class47")
+	check(mask_has(class47, false, 0, STEAM) && mask_lacks(class47, false, 0, ETS), "BR-Class47 does not provide steam heat only")
+	local class47_3 = get_desc("BR-Class47-3")
+	check(mask_lacks(class47_3, false, 0, AUX), "BR-Class47-3 unexpectedly provides heating")
+	local class47_4 = get_desc("BR-Class47-4")
+	check(mask_has(class47_4, false, 0, ETS) && mask_lacks(class47_4, false, 0, STEAM), "BR-Class47-4 does not provide ETS only")
+	local class47_8 = get_desc("BR-Class47-8")
+	check(mask_has(class47_8, false, 0, ETS) && mask_lacks(class47_8, false, 0, STEAM), "BR-Class47-8 does not provide ETS only")
+	local class31_4 = get_desc("BR-Class31-4")
+	check(mask_has(class31_4, false, 0, ETS) && mask_lacks(class31_4, false, 0, STEAM), "BR-Class31-4 does not provide ETS only")
+	local class31_1 = get_desc("BR-Class31-1")
+	check(mask_has(class31_1, false, 0, STEAM) && mask_lacks(class31_1, false, 0, ETS), "BR-Class31-1 does not provide steam heat only")
+	local COACHING = 1 << 16
+	local tso1 = get_desc("BR-Mk1-TSO")
+	check(mask_has(tso1, false, 0, COACHING) && mask_has(tso1, true, 0, COACHING), "BR-Mk1-TSO does not provide coaching_stock on both faces")
+	check(mask_has(tso1, false, 1, COACHING) && mask_has(tso1, true, 1, COACHING), "BR-Mk1-TSO does not require coaching_stock on both faces")
+	local bsk1 = get_desc("BR-Mk1-BSK-front")
+	check(mask_has(bsk1, false, 0, COACHING) && mask_lacks(bsk1, false, 1, COACHING), "BR-Mk1-BSK-front coaching_stock masks are wrong")
+	local mk2tso = get_desc("BR-Mk2-TSO")
+	check(mask_has(mk2tso, false, 0, COACHING) && mask_lacks(mk2tso, false, 1, COACHING), "BR-Mk2-TSO coaching_stock masks are wrong")
+	local sub = get_desc("BR-Mk1-Sub")
+	check(mask_has(sub, false, 0, STEAM) && mask_has(sub, false, 1, STEAM), "BR-Mk1-Sub does not provide and require steam heat")
+	local rb = get_desc("BR-Mk1-RB")
+	check(mask_has(rb, false, 0, AUX), "BR-Mk1-RB does not provide steam heat and ETS")
+	check((rb.get_coupling_mask(false, 2) & AUX) == AUX, "BR-Mk1-RB front does not require either heating service")
+	local tube = get_desc("1938TubeStockFront")
+	check(mask_has(tube, false, 0, ETS), "1938TubeStockFront does not provide ETS")
+	local mk3 = get_desc("BR-Mk3-TSO")
+	check(mask_has(mk3, false, 1, ETS), "BR-Mk3-TSO front does not require ETS")
+	check(mask_lacks(get_desc("BR-Class66"), false, 0, ETS), "BR-Class66 unexpectedly provides ETS")
+	check(mask_has(get_desc("BR-Class90"), false, 0, ETS), "BR-Class90 does not provide ETS")
 
 	// Conversion checks: the later vacuum and dual-brake objects (2026-12-20
 	// follow-up). Category bits: vacuum 9, simple vacuum 10, air 11.
@@ -317,7 +423,7 @@ function start()
 	check(formation_oracle(make_formation("simple-vacuum MET Jubilee with a vacuum train", false,
 		["BR-4MT-2-6-0", "BR-4MT-Tender", "met-jubilee-first", "met-jubilee-brake-rear"])) == false, "simple-vacuum MET Jubilee is not refused behind an automatic vacuum tender")
 	check(formation_oracle(make_formation("automatic-vacuum MET Jubilee with a vacuum train", true,
-		["BR-4MT-2-6-0", "BR-4MT-Tender", "met-jubilee-first-vacuum", "met-jubilee-brake-rear-vacuum"])) == true, "automatic-vacuum MET Jubilee is refused behind an automatic vacuum tender")
+		["BR-4MT-2-6-0", "BR-4MT-Tender", "met-jubilee-brake-front-vacuum", "met-jubilee-first-vacuum", "met-jubilee-brake-rear-vacuum"])) == true, "automatic-vacuum MET Jubilee is refused behind an automatic vacuum tender")
 
 	local depot = build_rail_depot(pl)
 
@@ -349,6 +455,19 @@ function start()
 			check_vehicle_staff_totals(cnv, 2, "T12")
 			check(cnv.get_salaries(100) > 0, "T12 monthly salaries are not positive")
 		}
+		destroy_consist(pl, cnv)
+	}
+
+	// Assemble the three valid auxiliary-service formations in the depot.
+	for (local i = 0; i < AUX_FORMATIONS.len(); i++)
+	{
+		local f = AUX_FORMATIONS[i]
+		if (!f.expected)
+		{
+			continue
+		}
+		local cnv = assemble_in_depot(depot, pl, f)
+		print("COUPLING-INGAME A" + (i + 1) + " assembled in depot, " + cnv.get_vehicles().len() + " vehicles")
 		destroy_consist(pl, cnv)
 	}
 

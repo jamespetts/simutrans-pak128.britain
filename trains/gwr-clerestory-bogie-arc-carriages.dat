@@ -2,16 +2,20 @@
 # http://www.penrhos.me.uk/JSDCmed/C2Lot207.jpg
 obj=vehicle
 name=gwr-bogie-clerestory-third
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=543
 speed=160
 copyright=Kieron/James/jamespetts
@@ -135,8 +139,10 @@ name=gwr-bogie-clerestory-brake-third
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
@@ -257,16 +263,20 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-clerestory-brake-third-collett-unlined_N
 # http://www.penrhos.me.uk/JSDCmed/E11-lot-206.jpg
 obj=vehicle
 name=gwr-bogie-clerestory-luggage-composite
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=543
 speed=160
 copyright=Kieron/James/jamespetts
@@ -389,8 +399,10 @@ name=gwr-bogie-clerestory-brake-composite
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
@@ -517,8 +529,10 @@ name=gwr-bogie-clerestory-full-brake
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
@@ -634,16 +648,20 @@ EmptyImage[NE][5]=./carriages/gwr-bogie-clerestory-full-brake-collett-unlined_NE
 # Not strictly a clerestory, but named in series for ease
 obj=vehicle
 name=gwr-bogie-clerestory-mail
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=160
 copyright=Kieron/James/jamespetts

@@ -2,7 +2,9 @@ obj=vehicle
 name=LMR-4Wheel-Mail
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=565
@@ -83,7 +85,9 @@ obj=vehicle
 name=LMR-4Wheel-Mail-Guard-front
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=565
@@ -165,7 +169,9 @@ obj=vehicle
 name=LMR-4Wheel-Mail-Guard-rear
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=565

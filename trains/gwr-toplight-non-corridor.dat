@@ -4,16 +4,20 @@
 # Not clear whether any toplight non-corridor carriages had any second class compartments: probably not.
 obj=vehicle
 name=gwr-toplight-non-corridor-composite
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=543
 speed=160
 copyright=JamesPetts
@@ -166,8 +170,10 @@ name=gwr-toplight-brake-third-front
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
@@ -319,15 +325,17 @@ EmptyImage[NE][8]=./carriages/gwr-toplight-non-corridor-brake-third-front-br_NE.
 
 obj=vehicle
 name=gwr-toplight-brake-third-rear
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
+Constraint[Prev][0]=any
 air_resistance=543
 speed=160
 copyright=JamesPetts

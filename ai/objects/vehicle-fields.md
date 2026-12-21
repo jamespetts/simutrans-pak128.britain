@@ -219,7 +219,7 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
   value of 16 or more is reported by makeobj and ignored. If a mask has no key it is empty,
   and a face that provides nothing is refused by any neighbour that requires a category. The
   engine applies the categories on a face without a partner list; a face with a partner list
-  still shows them and offers them to its neighbour. The sixteen categories and the rule each
+  still shows them and offers them to its neighbour. The seventeen categories and the rule each
   role declares: [coupling/categories](../coupling/categories.md); the engine rule and the
   defaults: [coupling/engine-mechanics](../coupling/engine-mechanics.md#the-dat-keys).
 - `way_constraint_permissive[i]` and `way_constraint_prohibitive[i]` set way access bits; if

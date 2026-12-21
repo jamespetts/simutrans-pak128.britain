@@ -5,8 +5,10 @@ name=BR-501(DMB)
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
 coupling_constraint_provides[rear][0]=7
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=7
 power_output_ratio=100 # power_output_ratio 2026-12-04: 100, or the measured service calibration
@@ -114,10 +116,15 @@ name=BR-501(T)
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=7
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
+coupling_constraint_provides[front][3]=16
 coupling_constraint_provides[rear][0]=7
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
+coupling_constraint_provides[rear][3]=16
 coupling_constraint_requires[front][0]=7
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=15
 coupling_constraint_requires[rear][0]=7
 air_resistance=581
 cut_off_speed=0 # cut_off_speed retired
@@ -217,8 +224,10 @@ name=BR-501(DTB)
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=7
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=15
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=15
 coupling_constraint_requires[front][0]=7
 coupling_constraint_requires[rear][0]=0
 air_resistance=581

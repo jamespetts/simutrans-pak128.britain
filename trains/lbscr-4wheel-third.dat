@@ -4,11 +4,16 @@
 # Five compartments
 obj=vehicle
 name=LBSCR-4Wheel-third
+Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
 air_resistance=565
 speed=145
 copyright=Kieron
@@ -108,16 +113,20 @@ EmptyImage[NE][3]=./carriages/lbscr-4wheel-second-olive_NE.0.0
 
 obj=vehicle
 name=LBSCR-4Wheel-third-fitted
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=145
 copyright=Kieron/JamesPetts

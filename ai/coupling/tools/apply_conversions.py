@@ -169,7 +169,7 @@ def main():
     apply = "--apply" in sys.argv
     rows = list(csv.DictReader(open(CLASS, encoding="utf-8")))
     meta = {r["name"]: r for r in rows}
-    new_rows = [r for r in rows if r["new_object"] == "1"]
+    new_rows = [r for r in rows if r["new_object"] == "1" and not r["rule"].startswith("heating variant")]
     # A new conversion row exists for each base name; map base names to converted names.
     base_to_new = {}
     for r in new_rows:

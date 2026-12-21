@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coupling_lib as cl  # noqa: E402
+import heating_variants as hv  # noqa: E402
 
 ROOT = cl.ROOT
 OUT = os.path.join(ROOT, "New", "ai", "coupling", "vehicle-classification.csv")
@@ -129,8 +130,25 @@ def R0(pat, **kw):
     RULES.insert(0, (re.compile(pat, re.I), kw))
 
 
+AUX_RULES = []
+
+
+def AX(pat, aux, ev_aux, note="", src_aux=None, roles=None, name=False, name_pat=None):
+    """Auxiliary-service classification override; the most recently added AX wins."""
+    AUX_RULES.insert(0, (re.compile(pat, re.I), dict(
+        aux=set(aux), ev_aux=ev_aux, note=note, src_aux=src_aux or A2,
+        roles=set(roles) if roles else None, name=name,
+        name_pat=re.compile(name_pat, re.I) if name_pat else None)))
+
+
+def AX_STEMS(stems, aux, ev_aux, note="", src_aux=None, roles=None, name=False, name_pat=None):
+    AX("^(?:%s)$" % "|".join(re.escape(s) for s in stems), aux, ev_aux, note,
+       src_aux=src_aux, roles=roles, name=name, name_pat=name_pat)
+
+
 # ---- updates from the class-level rows of research-brakes-round-2.md
-R0(r"^br-cl74$", cpl="draw", sys={AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B2, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Class 74: air brake controller in each cab; coupler not established.")
+R0(r"^br-cl74$", cpl="draw", sys={AIR, EP}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B2, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2,
+   note="Class 74: air brake controller in each cab; high-level control and brake jumpers for working with electro-pneumatic multiple-unit stock (research-brakes-round-2); coupler not established.")
 R0(r"^br-cl86$", cpl="draw", sys={V, AIR}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2, note="Class 86: dual-braked (air and vacuum) with two exhausters.")
 R0(r"^br-cl87$", cpl="draw", sys={AIR}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2, note="Class 87: designed for hauling air-braked trains only.")
 R0(r"^br-cl88$", cpl="draw", sys={AIR}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Class 88: UIC 520 screw coupling; train air braking equipment.")
@@ -255,8 +273,8 @@ R0(r"^tyne-wear-cl994$", unit=True, cpl="bsi", cpl_in="bsi", sys=set(), ev_cpl="
    note="Self-contained Metrocars with rheostatic, electro-pneumatic disc and track brakes; no train pipe between cars is stated, so no brake category is declared.")
 R0(r"^br-175$", unit=True, cpl="scharf", cpl_in="semi", sys={AIR, EP}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2, note="Westinghouse Westcode brakes.")
 R0(r"^br-mk1-pullman$", cpl="drop", sys={V}, aux={STEAM, ETS}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B3, ev_aux="STATED", src_aux=A2, note="Mk1 Pullman cars: drophead buckeye both ends; automatic vacuum as built (PCS Special Edition No. 13; BRB 1967); air brake fitted from 1970 and dual by 1971-75, after the pakset retire date; steam heating as built, dual heating from 1968-75.")
-R0(r"^br-mk1-sub", cpl="draw", sys={V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B3, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Mk1 non-gangwayed suburban stock: screw couplings with ordinary buffers on one forum statement; automatic vacuum as built on the SEmG non-gangwayed Mark 1 tables; exact diagram-to-object mapping not established.")
-R0(r"^br-mk1-rb$", cpl="drop", sys={V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Mk1 restaurant buffet: drophead buckeye both ends; automatic vacuum as built (SEmG Vol. 1); later some air-braked; heating not established.")
+R0(r"^br-mk1-sub", cpl="draw", sys={V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B3, aux={STEAM}, ev_aux="STATED", src_aux=B3, note="Mk1 non-gangwayed suburban stock: screw couplings with ordinary buffers on one forum statement; automatic vacuum as built on the SEmG non-gangwayed Mark 1 tables; steam heating (SH) as built in SEmG Vol. 1 for the non-gangwayed composite and second classes; exact diagram-to-object mapping not established.")
+R0(r"^br-mk1-rb$", cpl="drop", sys={V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, aux={STEAM, ETS}, ev_aux="STATED", src_aux=A2 + "; " + B3, note="Mk1 restaurant buffet: drophead buckeye both ends; automatic vacuum as built (SEmG Vol. 1); later some air-braked; steam heating as built (SEmG Vol. 1 SH code); electric heating on converted vehicles (research-auxiliaries-round-2).")
 R0(r"^br-mk2a-", cpl="drop", sys={AIR}, aux={STEAM, ETS}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, ev_aux="STATED", src_aux=A2, note="Mk2a: drophead buckeye both ends; automatic air as built from the Mark IIa introduction in late 1967 (RCTS 2024 Introduction; SEmG Vol. 1); dual heating. The pakset intro date of 1964 precedes the historical Mark IIa.")
 R0(r"^br-mk2-(bfk|bso|fo|rfb|to|tsot)$", cpl="drop", sys={AIR}, aux={ETS}, ev_cpl="STATED", src_cpl=CO_SRC, ev="DERIVED", src=B3, ev_aux="STATED", src_aux=A2,
    note="Generic Mk2 of 1973-77: drophead buckeye both ends; electric heating. No lot or batch is named; the pakset dates fall after the late-1967 Mark IIa air-brake introduction, so automatic air is derived from the Mark IIa-onward rule; the early Mark 2 batches were vacuum as built and the identity of these generic objects is not established.")
@@ -274,6 +292,39 @@ R0(r"^pullman-(1928|1951)$", cpl="drop", sys={V}, aux={STEAM}, ev_cpl="ESTIMATE"
 R0(r"^ner-tyne-petrol-electric-railcar$", cpl="draw", sys={AIR}, ev_cpl="DERIVED", src_cpl=CO_SRC, ev="STATED", src=B2, note="North Eastern petrol-electric railcar with a Westinghouse air brake.")
 R0(r"^whr-(open|brake|buffet)$", cpl="off", sys={V, AIR}, role="fitted", ev_cpl="STATED", src_cpl=NG, ev="ESTIMATE", src=NG + "; " + B2,
    note="The two research reports conflict: 'Vacuum brakes are fitted to every carriage' (c. 1925) against a Westinghouse air brake of 1892-96 with some dual-fitted vehicles in 1921-24. Both systems are declared.")
+
+# ---- Southern electric multiple units: Westinghouse automatic air (round 2) and the 4-DD electro-pneumatic fit
+R0(r"^sr-(2-nol|2hal|3sub|4-lav|401\[bil\]|bullied-4-sub)$", unit=True, cpl="draw", cpl_in="semi", sys={AIR}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2,
+   note="Southern electric multiple unit: Westinghouse automatic air brake (research-brakes-round-2); central drawhook with side buffers at the cab ends and close coupling inside.")
+R0(r"^sr-404\[cor\]$", unit=True, cpl="draw", cpl_in="semi", sys={AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B2,
+   note="Southern 4-COR: Westinghouse automatic air brake; the electro-pneumatic equipment named in the source is traction control, not the brake (research-brakes-round-2 correction).")
+R0(r"^sr-bullied-4dd$", unit=True, cpl="draw", cpl_in="semi", sys={AIR, EP}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B1 + "; " + B2,
+   note="Bulleid 4-DD: screw couplings with side buffers at the unit ends, centre buffer and three-link chain between vehicles; Westinghouse automatic air brake with electro-pneumatic control from 1949.")
+R0(r"^sr-cc$", cpl="draw", role="powered", sys={V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B2, aux={STEAM}, ev_aux="ESTIMATE", src_aux=A2,
+   note="Southern Railway CC (Bulleid/Raworth, later Class 70): air brake on the locomotive only and vacuum brake on the train; two Reavell vacuum exhausters; the locomotive brake equipment was stated not to be available for the usual Westinghouse automatic brake on Westinghouse-fitted trains (Lynes and Simmons, J. Instn Loco. Engrs. 34 (1944), 345-395, discussion at steamindex.com/people/cox.htm; Table 4 of the Class 70 study gives Air on Loco / Vacuum on train). Steam-heat generator reported by the RCTS with a caveat; identification [UNVERIFIED].")
+
+# ---- Auxiliary-service classification overrides (research-auxiliaries-round-2.md family table)
+AX(r"^sr-", {STEAM}, "DERIVED", "Southern Railway steam locomotives and tenders: steam heating from 1924 (company-level; Eastleigh tender drawings).", roles=("powered", "tender"))
+AX(r"^lbscr-", set(), "UNAVAILABLE", "Steam heating apparatus not established for this class; the Brighton Works drawing B6928 of 1908 names Class H (LBSCR-H1) only.", roles=("powered", "tender"))
+AX(r"^gwr-(railmotor|pr-railcar|gloucester-railcar|gloucester-parcel-railcar|swindon-railcar|swindon-twinset|railcar-parcels)$", set(), "UNAVAILABLE", "Steam heating not established for Great Western railmotors and railcars (research-auxiliaries-round-2 family table).")
+AX(r"^br-(2mt-tank|4mt-tank|4mt-2-6-0|4mt-4-6-0|5mt|8p)$", set(), "UNAVAILABLE", "Steam heating apparatus not established for this class; class-level evidence in research-auxiliaries-round-2 covers BR-7MT only.")
+AX(r"^lbscr-h1$", {STEAM}, "DERIVED", "Brighton Works drawing B6928 of 1908, 'Steam Heating Arrangement, Class H' (LBSCR H1 class; company-level).")
+AX(r"^gwr-hawksworth-non-corridor-brake-(front|rear)$", {STEAM}, "STATED", "Steam through pipe on the 1949 brake third (Swindon drawing 'steam heating, train pipe: non-corridor brake 3rd class carriage', 1949/04); other vehicles in the family not established.", name=True)
+AX(r"^lnwr-(42ft-cor|50ft-cor|57ft-cor|60ft-6in-diner|60ft-6in-diner-non-clerestory|dining-twin)$", {STEAM}, "STATED", "London & North Western corridor and dining stock: steam heating from 1905 (company-level; Wolverton drawing 8425 of 1905).")
+AX(r"^lnwr-(42ft-non-cor|45ft-non-cor-lav|45ft-full-brake|50ft-full-brake|50ft-non-cor-arc|50ft-non-cor-eliptical|54ft-non-cor|57ft-non-cor-lav|57ft-non-cor)$", {STEAM}, "STATED", "Steam through pipe on London & North Western guards vans and brake vehicles (Wolverton drawing 5705 of 1900 for guards vans); the vehicle carries the pipe and is not itself heated.", name_pat=r"(?:brake|guard)")
+AX(r"^mr-(31ft-clerestory-carriages|33ft-6-clerestory-carriages|45ft-clerestory-carriages|48ft-clerestory-carriages|48ft-clerestory-corridor-carriages|60ft-clerestory-carriages|48ft-arc-carriages|50ft-arc-carriages|54ft-clerestory-carriages|54ft-clerestory-corridor-carriages|54ft-eliptical-carriages|54ft-eliptical-corridor-carriages|65ft-clerestory-dining|65ft-eliptical-dining)$", {STEAM}, "STATED", "Midland Railway clerestory and arc stock: steam heating from 1902 (company-level; 1902 joint drawing and 1914-1915 Plaistow drawings).")
+AX(r"^teak-clerestory-", {STEAM}, "STATED", "Great Eastern clerestory stock: steam heating from 1904 on the main line and 1910 for new main-line stock (company-level).")
+AX(r"^gnr-(clerestory-cor|howlden-bogie|gresley-cor|non-cor-elliptical|suburban-4wheel)$", {STEAM}, "STATED", "Great Northern corridor and main-line stock: steam heating from 1911 (company-level).")
+AX_STEMS(["br-cl37", "br-cl40", "br-cl42"], {STEAM}, "DERIVED", "Steam-heating boiler fitted to part of the class (RCTS list; research-auxiliaries-round-2 family table).")
+AX_STEMS(["br-cl21", "br-cl28", "br-cl29", "br-cl31", "br-cl35", "br-cl41", "br-cl52", "br-cl55"], {STEAM}, "STATED", "Steam-heating boiler fitted to the whole class as built (RCTS list of locomotives fitted with steam heat generators).")
+AX_STEMS(["br-cl45", "br-cl47"], {STEAM, ETS}, "DERIVED", "Steam-heating boiler on part of the class as built; electric train supply fitted to converted locomotives (Classes 45/1 and 47/4) (research-auxiliaries-round-2 family table).")
+AX_STEMS(["br-cl33", "br-cl71", "br-cl73", "br-cl74", "br-cl81", "br-cl83", "br-cl85", "br-cl86", "br-cl87"], {ETS}, "STATED", "Electric train heating fitted from new (Model Rail article; research-auxiliaries-round-2 section 3.3).")
+AX(r"^br-cl67$", {ETS}, "STATED", "Class 67 supplied up to 300 hp for train heating and air-conditioning (research-auxiliaries-round-2 section 3.3).")
+AX(r"^br-499$", {ETS}, "ESTIMATE", "Through-wired electric train supply on the pakset comment (electric through, not heated); no independent source found.")
+AX_STEMS(["1890-tube-stock", "1898-tube-stock", "1900-tube-stock", "1906-tube-stock", "1906-tube-stock-airdoor", "1914-tube-stock", "1915-tube-stock", "1923-tube-stock-orig", "1938-tube-stock", "1940-wc-stock", "1959-tube-stock", "1967-tube-stock", "1973-tube-stock", "1983-tube-stock", "1992-tube-stock-LU", "1995-tube-stock", "2009-tube-stock", "br-cl483", "br-cl485"], {ETS}, "STATED", "Electric heating supplied from the traction supply within the unit (London Underground tube and surface stock; company-level).")
+AX_STEMS(["sr-2-nol", "sr-2hal", "sr-3sub", "sr-4-lav", "sr-401[bil]", "sr-404[cor]", "sr-5-bel", "sr-6-pan", "sr-bullied-4-sub", "sr-bullied-4dd", "br-310", "br-312", "br-410[cep]", "br-414[hap]", "br-415[epb]", "br-421[cig]", "br-423", "br-430[rep]", "br-442", "br-444", "br-450", "br-455", "br-456", "br-458", "br-460", "br-465", "br-501", "br-506", "br-507"], {ETS}, "STATED", "Electric train heating supplied from the traction supply within the unit (Southern Region pattern; research-auxiliaries-round-2 family table).")
+AX(r"^sr-cc$", {STEAM}, "ESTIMATE", "Southern Railway CC electric locomotive: steam-heat generator reported by the RCTS with a caveat; identification of the class is [UNVERIFIED].")
+AX(r"^sr-1-co-co-1$", set(), "UNAVAILABLE", "Not in the RCTS list of locomotives fitted with steam heat generators; no electric train supply source found (research-auxiliaries-round-2).")
 
 
 TRAM_SPEC = dict(cpl="off", sys=set(), role="powered", ev_cpl="UNAVAILABLE", src_cpl=NG, ev="UNAVAILABLE", src=NG,
@@ -374,8 +425,8 @@ R(r"^lner-(a1|a3|a4)(-tender)?$", co="LNER", ev_cpl="DERIVED", src_cpl=CO_SRC, e
   name_cpl=[(r"^LNER-A[134]-Tender$", ("draw", "drop"), "STATED", "Gresley Pacifics carried a buckeye coupling on the tender rear; the engine end is a drawhook.")])
 R(r"^sr-(maunsell-carriages|bullied-corridor-carriages)$", co="SR", cpl="drop", ev_cpl="STATED", src_cpl=CO_SRC, aux={STEAM, ETS}, ev_aux="STATED", src_aux=A2, ev="DERIVED", src=B1,
   note="Southern corridor stock from 1925-26 standardises the buckeye with retractable buffers and Pullman gangways. Steam heating as built; electric heating on converted vehicles from 1959.")
-R(r"^sr-", co="SR", ev_cpl="DERIVED", src_cpl=CO_SRC, ev="ESTIMATE", src=B1 + "; " + B2, loco_aux={STEAM}, ev_aux="DERIVED", src_aux=A2,
-  note="Southern steam locomotives: brake apparatus not established; automatic vacuum is taken from the 1926 Maunsell carriages they hauled. Steam heating from 1924.")
+R(r"^sr-", co="SR", ev_cpl="DERIVED", src_cpl=CO_SRC, ev="ESTIMATE", src=B1 + "; " + B2,
+  note="Southern company rule applied to the object's own dates; brake apparatus not established and automatic vacuum is taken from the 1926 Maunsell carriages they hauled.")
 for pat, kw in (
     (r"^sr-(2-nol|2hal|3sub|4-lav|401\[bil\]|bullied-4-sub)$", dict(unit=True, cpl="draw", cpl_in="semi", sys={AIR}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B1 + "; " + B2,
       note="Southern suburban electric units: central drawhook with side buffers at the cab ends, centre buffer and three-link chain between vehicles; Westinghouse air brake.")),
@@ -385,12 +436,12 @@ for pat, kw in (
       note="Bulleid 4-DD: screw couplings with side buffers at the unit ends, centre buffer and three-link chain between vehicles; Westinghouse air brake with electro-pneumatic control from 1949.")),
     (r"^sr-augmentation-trailers$", dict(unit=True, cpl="draw", cpl_in="semi", sys={AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B1,
       note="Augmentation trailers worked in Southern electric units; coupler not established; Westinghouse air brake of the units they joined.")),
-    (r"^(sr-cc|sr-1-co-co-1)$", dict(cpl="draw", role="powered", sys={AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B2,
-      note="Southern electric locomotives: coupler and brake not established; assigned a drawhook and Westinghouse air.")),
+    (r"^sr-1-co-co-1$", dict(cpl="draw", role="powered", sys={AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B2,
+      note="Southern electric locomotive: coupler and brake not established; assigned a drawhook and Westinghouse air.")),
 ):
     R(pat, **kw)
-R(r"^sr-cc$", cpl="draw", role="powered", sys={AIR}, aux={STEAM}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, ev_aux="ESTIMATE", src_aux=A2,
-  note="Electric locomotive CC1: coupler not established; steam heat generator reported by the RCTS with a caveat.")
+R(r"^sr-cc$", cpl="draw", role="powered", sys={V}, aux={STEAM}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B2, ev_aux="ESTIMATE", src_aux=A2,
+  note="Electric locomotive CC1: coupler not established; air brake on the locomotive and vacuum brake on the train (Lynes and Simmons 1944, J. Instn Loco. Engrs. 34, 345-395; Class 70 Table 4 Air on Loco / Vacuum on train); steam heat generator reported by the RCTS with a caveat.")
 for pat, kw in (
     (r"^pullman-(vestibule|vestibule-12-wheel|elliptical-8-wheel|1908)$", dict(sys={V}, ev_cpl="DERIVED", src_cpl=CO_SRC, ev="ESTIMATE", src=B1,
       note="Pullman cars of 1888-1924: loose-link coupling; automatic vacuum assumed from the Midland and Southern practice of the period.")),
@@ -402,8 +453,10 @@ for pat, kw in (
     R(pat, **kw)
 
 # ============================================================ British Railways standard steam, coaching stock, locomotives
-for pat in (r"^br-(2mt-tank|4mt-tank|4mt-2-6-0|4mt-4-6-0|5mt|7mt|7mt-tender|8p)$",):
-    R(pat, cpl="draw", sys={V}, aux={STEAM}, ev_cpl="DERIVED", src_cpl=CO_SRC, ev="STATED", src=B2, ev_aux="STATED", src_aux=A2, note="British Railways standard steam locomotive with vacuum ejector; steam heating apparatus.")
+for pat in (r"^br-(7mt|7mt-tender)$",):
+    R(pat, cpl="draw", sys={V}, aux={STEAM}, ev_cpl="DERIVED", src_cpl=CO_SRC, ev="STATED", src=B2, ev_aux="STATED", src_aux=A2, note="British Railways Standard Class 7: carriage warming pressure reducing valve and train pipes at both ends of the locomotive and tender (photograph captions); class-level evidence.")
+for pat in (r"^br-(2mt-tank|4mt-tank|4mt-2-6-0|4mt-4-6-0|5mt|8p)$",):
+    R(pat, cpl="draw", sys={V}, aux=set(), ev_cpl="DERIVED", src_cpl=CO_SRC, ev="STATED", src=B2, ev_aux="UNAVAILABLE", src_aux=A2, note="British Railways standard steam locomotive with vacuum ejector; steam heating apparatus not established for this class (class-level evidence covers BR-7MT only).")
 R(r"^br-9f", cpl="draw", sys={V}, ev_cpl="DERIVED", src_cpl=CO_SRC, ev="STATED", src=B2, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Steam heating apparatus not established for this class.")
 R(r"^wd-austerity", cpl="draw", sys={V}, ev_cpl="DERIVED", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, note="War Department locomotive in British use: vacuum brake assumed.")
 for pat in (r"^br-mk1-(bfk|bsk|bso|ck|fk|fo|rb|rmb|sk|tso)$",):
@@ -412,7 +465,7 @@ for pat in (r"^br-mk1-(bfk|bsk|bso|ck|fk|fo|rb|rmb|sk|tso)$",):
 R(r"^br-mk1-bg$", cpl="drop", sys={V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Mk1 brake gangwayed van: drophead buckeye both ends; automatic vacuum as built (SEmG Non-Passenger Vol. 1 Brake column VB); later some dual-braked or air-braked; heating not established.")
 R(r"^br-mk1-pos-rm$", cpl="drop", sys={V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Mk1 post office sorting van: drophead buckeye both ends; automatic vacuum as built for the first 1959 batch (SVR Wiki; SEmG Non-Passenger Vol. 1); later lots dual-braked per RCTS and SEmG, with SVR Wiki saying some later examples were air-braked only; heating not established.")
 R(r"^br-mk1-tpo$", cpl="drop", sys={V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="DERIVED", src=B3, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Mk1 TPO: no distinct Mark 1 TPO vehicle class found; TPO trains used POS/POT/BPOT vans, so the brake is derived from the POS first batch's vacuum; drophead buckeye both ends; heating not established.")
-R(r"^br-mk1-guv-b$", cpl="draw", sys={V}, aux={STEAM}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, ev_aux="STATED", src_aux=A2, note="Mk1 general utility van: screw both ends; automatic vacuum as built for the 1958-59 lots read in SEmG Non-Passenger Vol. 2; later some dual-braked and air-braked; steam heating as built.")
+R(r"^br-mk1-guv-b$", cpl="draw", sys={V}, aux={STEAM, ETS}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B3, ev_aux="STATED", src_aux=A2, note="Mk1 general utility van: screw both ends; automatic vacuum as built for the 1958-59 lots read in SEmG Non-Passenger Vol. 2; later some dual-braked and air-braked; through steam pipe (not itself steam heated) and electric train-heating through wiring on some (TOPS code NJV); steam through from the 1958 build, electric through not dated (Severn Valley Railway wiki citing its stock book and Longworth).")
 for pat in (r"^br-mk1-sub",):
     R(pat, cpl="draw", sys={V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B3, aux=set(), ev_aux="UNAVAILABLE", src_aux=A2, note="Mk1 non-gangwayed suburban stock: screw couplings with ordinary buffers on one forum statement; automatic vacuum as built on the SEmG non-gangwayed Mark 1 tables; exact diagram-to-object mapping not established.")
 R(r"^br-mk2-pullman$", cpl="drop", sys={V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B3, aux={ETS}, ev_aux="STATED", src_aux=B3, note="Mk2 Pullman cars of 1966-77: drophead buckeye both ends (coupling research); automatic vacuum as built (PCS Special Edition No. 9: 1966 vacuum only); air brakes fitted Autumn 1986, after the pakset retirement; 800 V AC train heating supply from the locomotive.")
@@ -447,7 +500,7 @@ for pat, kw in (
     (r"^br-cl69$", dict(cpl="draw", sys={V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, note="Retains the Class 56 drawgear, so a screw coupling is inferred; brake assumed vacuum.")),
     (r"^br-cl70$", dict(cpl="draw", sys={AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, note="Coupler not established; side buffers imply a loose-link coupling; air brake.")),
     (r"^br-cl71$", dict(cpl="draw", sys={AIR, V}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, note="Coupler not established; dual brake}")),
-    (r"^br-cl73$", dict(cpl="drop", sys={AIR, V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2, note="Drophead buckeye both ends; all 49 dual-braked.")),
+    (r"^br-cl73$", dict(cpl="drop", sys={AIR, V, EP}, ev_cpl="STATED", src_cpl=CO_SRC, ev="STATED", src=B2, note="Drophead buckeye both ends; all 49 dual-braked; the control is also suitable for electro-pneumatic-braked multiple-unit stock (research-brakes-round-2).")),
     (r"^br-cl(81|83|85)$", dict(cpl="draw", sys={V, AIR}, ev_cpl="ESTIMATE", src_cpl=CO_SRC, ev="STATED", src=B2, note="Vacuum only as built; air brakes fitted in 1971-73.")),
     (r"^br-cl86$", dict(cpl="draw", sys={V, AIR}, ev_cpl="STATED", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, note="Screw both ends; vacuum as built with air fitted later.")),
     (r"^br-cl87$", dict(cpl="draw", sys={V}, ev_cpl="STATED", src_cpl=CO_SRC, ev="ESTIMATE", src=B2, note="Screw both ends; vacuum assumed.")),
@@ -716,6 +769,26 @@ def classify(row, by_name):
     if not systems and role in ("fitted", "piped") and not is_loco:
         role = "unfitted"
 
+    ev_aux = spec.get("ev_aux", "UNAVAILABLE")
+    src_aux = spec.get("src_aux", A1 + "; " + A2)
+    for pat, kw in AUX_RULES:
+        if kw["roles"] is not None and role not in kw["roles"]:
+            continue
+        if kw["name_pat"] is not None and not kw["name_pat"].search(row["name"]):
+            continue
+        target = row["name"] if kw["name"] else stemname
+        if pat.search(target):
+            aux = set(kw["aux"])
+            ev_aux = kw["ev_aux"]
+            src_aux = kw["src_aux"]
+            if kw["note"]:
+                note = (note + " " + kw["note"]).strip() if note else kw["note"]
+            break
+    if role == "fitted":
+        need_ep = "ep" in (systems or set())
+    else:
+        need_ep = False
+
     if isinstance(cpl, tuple):
         cpl_front, cpl_rear = cpl
     elif unit:
@@ -727,24 +800,36 @@ def classify(row, by_name):
         cpl_front = cpl_rear = cpl
     req = set(spec.get("req_sys") or systems)
     if "ep" in req and len(req) > 1:
-        # The control wires are offered to the neighbour, not required of it: a neighbour without
-        # the wires is still braked by the automatic air brake, and the pakset's own partner lists
-        # couple electro-pneumatic stock to stock without it.
+        # EP vehicles also need their automatic air pipe; the EP control wires are added as a
+        # separate "requires" entry by masks() below rather than as one of the brake alternatives.
         req.discard("ep")
     return dict(rule=rule, cpl_front=cpl_front, cpl_rear=cpl_rear, role=role, systems=sorted(systems or set()), req=sorted(req),
-                aux=sorted(aux), ev_cpl=ev_cpl, src_cpl=src_cpl, ev=ev, src=src, ev_aux=spec.get("ev_aux", "UNAVAILABLE"),
-                src_aux=spec.get("src_aux", A1 + "; " + A2), note=note, unit=unit, kind=k, company=co)
+                need_ep=need_ep, aux=sorted(aux), ev_cpl=ev_cpl, src_cpl=src_cpl, ev=ev, src=src, ev_aux=ev_aux,
+                src_aux=src_aux, note=note, unit=unit, kind=k, company=co)
 
 
 def masks(spec, side, require_here):
     provides, requires, requires_any = (list(x) for x in CPL[spec["cpl_" + side]])
     provides = provides + list(spec["systems"]) + list(spec["aux"])
-    if spec["role"] == "fitted" and spec["req"] and require_here:
+    if spec["role"] == "fitted" and require_here:
         need = list(spec["req"])
         if len(need) == 1:
             requires = requires + need
-        else:
+        elif len(need) > 1:
             requires_any = requires_any + need
+        if spec.get("need_ep"):
+            requires = requires + ["ep"]
+        aux_need = list(spec["aux"])
+        if len(aux_need) == 1:
+            # A single heating/supply service is a hard requirement of the engine-side face.
+            requires = requires + aux_need
+        elif len(aux_need) > 1:
+            # Dual heat requires one of the two services. The engine has one any-of set per
+            # face; a drophead knuckle's own any-of {knuckle, drawhook} is redundant because
+            # it provides both and every other coupler face requires its own category.
+            if requires_any == ["knuckle", "drawhook"]:
+                requires_any = []
+            requires_any = requires_any + aux_need
     return provides, requires, requires_any
 
 
@@ -886,6 +971,124 @@ def main():
                         rule="piped variant of " + base_stem, ev_cpl=spec["ev_cpl"], src_cpl=spec["src_cpl"], ev_brk=ev, src_brk=B2,
                         ev_aux="UNAVAILABLE", src_aux="", note=note + " Piped only: the pipe runs through; the brake blocks are worked by hand.", status="proposed",
                         new_intro=row["intro"], new_json=""))
+    # Modernisation-plan diesel heating variants, user direction 2026-12-21.
+    AUX_T = ("steam_heat", "electric_supply")
+    _by_name_out = {r["name"]: r for r in out}
+    for base, ch in hv.BASE_CHANGES.items():
+        r = _by_name_out.get(base)
+        if r is None:
+            continue
+        aux_new = ch.get("aux", r["aux"])
+        r["aux"] = aux_new
+        for col in ("front_provides", "rear_provides"):
+            toks = [t for t in r[col].split() if t not in AUX_T]
+            if aux_new:
+                toks += aux_new.split()
+            r[col] = " ".join(toks)
+        if ch.get("note_suffix") and "base object is Class" not in r["note"]:
+            r["note"] = (r["note"] + ch["note_suffix"]).strip()
+    _new_variant_rows = []
+    for spec in hv.VARIANTS:
+        base = _by_name_out.get(spec["base"])
+        if base is None:
+            continue
+        r = {k: base.get(k, "") for k in base}
+        r.update({
+            "file": spec["file"], "name": spec["name"], "new_object": "1",
+            "base_name": spec["base"], "kind": base["kind"], "role": "powered",
+            "aux": spec["aux"], "guard": "none",
+            "rule": "heating variant of %s [modernisation-plan diesel]" % spec["base"],
+            "ev_aux": "STATED" if spec["aux"] else "UNAVAILABLE",
+            "src_aux": hv.RESEARCH_DOC if spec["aux"] else "",
+            "note": spec["note"] + " Source: " + spec["source"] + ". [USER-DIRECTION:2026-12-21]",
+            "new_intro": "%d-%d" % spec["intro"],
+            "new_retire": ("%d-%d" % spec["retire"]) if spec["retire"] else "",
+            "available_only_as_upgrade": "1" if spec["upgrade_only"] else "0",
+            "new_brake_force": "",
+            "status": "applied", "approved_by": "user direction 2026-12-21",
+            "approved_date": "2026-12-21",
+        })
+        toks = [t for t in base["front_provides"].split() if t not in AUX_T]
+        if spec["aux"]:
+            toks += spec["aux"].split()
+        r["front_provides"] = " ".join(toks)
+        r["rear_provides"] = " ".join(toks)
+        r["front_requires"] = "drawhook"
+        r["rear_requires"] = "drawhook"
+        r["front_requires_any"] = ""
+        r["rear_requires_any"] = ""
+        _by_name_out[spec["name"]] = r
+        _new_variant_rows.append(r)
+    _out2 = []
+    _inserted = set()
+    for r in out:
+        _out2.append(r)
+        if r["name"] in {sp["base"] for sp in hv.VARIANTS} and r["name"] not in _inserted:
+            for sp in hv.VARIANTS:
+                if sp["base"] == r["name"]:
+                    _out2.append(_by_name_out[sp["name"]])
+                    _inserted.add(sp["name"])
+    for r in _new_variant_rows:
+        if r["name"] not in _inserted:
+            _out2.append(r)
+    out[:] = _out2
+
+    # Coaching-stock constraint (category 16), user direction 2026-12-21.
+    # Provides: every standard-gauge passenger coaching vehicle, Mark 1 and
+    # earlier as well as Mark 2 and later, so that Mark 1 and earlier coaches can
+    # couple to Mark 2 and later stock.
+    # Requires and any/any placement: non-brake coaching stock up to and including
+    # Mark 1 whose two faces are decided by categories (no named partner list on
+    # either face).
+    import re as _re
+    _MK2 = _re.compile(r"mk(?:2|3|4|5)|mark ?(?:2|3|4|5)", _re.I)
+    _CACHE = {}
+    def _face_states(rel, name):
+        key = (rel, name)
+        if key in _CACHE:
+            return _CACHE[key]
+        path = os.path.join(cl.NEW, rel)
+        prev, nxt = [], []
+        if os.path.exists(path):
+            txt = open(path, encoding="utf-8", errors="replace").read()
+            for b in _re.split(r"\n\s*-{2,}\s*\n", txt):
+                m = _re.search(r"^name\s*=\s*(.*)$", b, _re.M)
+                if not m or m.group(1).strip() != name:
+                    continue
+                for ln in b.splitlines():
+                    mm = _re.match(r"^Constraint\[(Prev|Next)\]\[\d+\]\s*=\s*(.*)$", ln.strip(), _re.I)
+                    if mm:
+                        (prev if mm.group(1).lower() == "prev" else nxt).append(mm.group(2).strip())
+                break
+        def st(v):
+            if not v:
+                return "free"
+            if len(v) == 1 and v[0].lower() == "any":
+                return "any"
+            return "list"
+        _CACHE[key] = (st(prev), st(nxt))
+        return _CACHE[key]
+    for r in out:
+        if r["kind"] != "coach" or r["waytype"] != "track":
+            continue
+        for col in ("front_provides", "rear_provides"):
+            names = r[col].split()
+            if "coaching_stock" not in names:
+                names.append("coaching_stock")
+                r[col] = " ".join(names)
+        if r["guard"] in ("consist", "vehicle") or r["role"] not in ("fitted", "unfitted"):
+            continue
+        if _MK2.search(r["name"] + " " + r["file"]):
+            continue
+        ps, ns = _face_states(r["file"], r["name"])
+        if ps in ("any", "free") and ns in ("any", "free"):
+            for col in ("front_requires", "rear_requires"):
+                names = r[col].split()
+                if "coaching_stock" not in names:
+                    names.append("coaching_stock")
+                    r[col] = " ".join(names)
+            if "coaching_stock" not in r["note"]:
+                r["note"] = (r["note"] + " Coaching-stock constraint (category 16): both faces provide and require coaching_stock and are interior-only while this rule applies to Mark 1 and earlier coaching stock; [USER-DIRECTION:2026-12-21].").strip()
     cols = ["file", "name", "new_object", "base_name", "waytype", "kind", "company", "front_cpl", "rear_cpl", "role", "systems", "aux",
             "requirement_face", "guard", "front_provides", "front_requires", "front_requires_any", "rear_provides", "rear_requires",
             "rear_requires_any", "rule", "ev_cpl", "src_cpl", "ev_brk", "src_brk", "ev_aux", "src_aux", "note", "new_intro",

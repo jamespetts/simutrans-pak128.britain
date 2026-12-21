@@ -3,16 +3,20 @@
 # Third class
 obj=vehicle
 name=LBSCR-6Wheel-5-com
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=150
 copyright=Kieron/James/JamesPetts
@@ -109,16 +113,20 @@ EmptyImage[NE][3]=./carriages/lbscr-6wheel-third-olive_NE.0.0
 
 obj=vehicle
 name=LBSCR-6Wheel-5-com-second
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=150
 copyright=Kieron/James/JamesPetts/Jeremy
@@ -216,16 +224,20 @@ EmptyImage[NE][3]=./carriages/lbscr-6wheel-second-olive_NE.0.0
 #Composite 1st/2nd class
 obj=vehicle
 name=LBSCR-6Wheel-composite
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=150
 copyright=Kieron/James/JamesPetts/Jeremy
@@ -324,16 +336,20 @@ EmptyImage[NE][3]=./carriages/lbscr-6wheel-composite-olive_NE.0.0
 # Four compartment 1st class
 obj=vehicle
 name=LBSCR-6Wheel-4-com-first
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=150
 copyright=Kieron/James/JamesPetts/Jeremy
@@ -433,8 +449,10 @@ name=LBSCR-6Wheel-brake-front
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
 coupling_constraint_requires[rear][0]=0
@@ -532,15 +550,17 @@ EmptyImage[NE][3]=./carriages/lbscr-6wheel-brake-olive-front_NE.0.0
 
 obj=vehicle
 name=LBSCR-6Wheel-brake-rear
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
 coupling_constraint_requires[rear][0]=0
+Constraint[Prev][0]=any
 air_resistance=565
 speed=150
 copyright=Kieron/James/JamesPetts
@@ -637,8 +657,10 @@ name=LBSCR-6Wheel-guard
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
 coupling_constraint_requires[rear][0]=0
@@ -728,16 +750,20 @@ EmptyImage[NE][3]=./carriages/lbscr-6wheel-full-brake-olive_NE.0.0
 
 obj=vehicle
 name=LBSCR-6Wheel-mail
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=565
 speed=150
 copyright=Kieron/James/JamesPetts

@@ -75,7 +75,8 @@ NARROW = 'narrowgauge/'
 # Rail locomotive duties: New/ai/vehicle-cost/mean-annual-distance.md.
 LOCO_BANDS = [(0, 1947, 40000), (1948, 1960, 65000), (1961, 1989, 113000), (1990, 9999, 150000)]
 LOCO_OVERRIDE = {
-    'BR-Class37': 81000, 'BR-Class47': 113000, 'BR-Class55': 226000,
+    'BR-Class37': 81000, 'BR-Class37-4': 81000, 'BR-Class47': 113000, 'BR-Class55': 226000,
+    'BR-Class45-1': 65000,
     'BR-Class66': 88900, 'BR-Class69': 88900, 'BR-Class86': 176000,
     'BR-Class87': 274000, 'BR-Class92': 150000, 'BR-Class93': 150000, 'BR-Class99': 88900,
     'BR-Class43': 200000, 'BR-Class43Rear': 200000,

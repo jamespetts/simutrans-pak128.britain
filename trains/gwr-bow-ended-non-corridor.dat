@@ -2,16 +2,20 @@
 # 5 aside in the thirds and 4 aside in the firsts
 obj=vehicle
 name=gwr-bow-ended-non-corridor-composite
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -114,8 +118,10 @@ name=gwr-bow-ended-non-corridor-brake-third-front
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
@@ -217,15 +223,17 @@ EmptyImage[NE][3]=./carriages/gwr-bow-ended-non-corridor-brake-third-front-br_NE
 
 obj=vehicle
 name=gwr-bow-ended-non-corridor-brake-third-rear
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
 coupling_constraint_requires[rear][0]=0
+Constraint[Prev][0]=any
 air_resistance=521
 speed=160
 copyright=JamesPetts

@@ -2,11 +2,16 @@
 # Also: https://www.flickr.com/photos/terry_browne/6821217682
 obj=vehicle
 name=pullman-open-platform-parlour-unfitted
+Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[front][1]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
 air_resistance=543
 speed=150
 copyright=JamesPetts
@@ -124,14 +129,19 @@ EmptyImage[NE][4]=./carriages/pullman-open-platform-parlour-mr_NE.0.0
 
 obj=vehicle
 name=pullman-open-platform-parlour
+Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
 air_resistance=543
 speed=150
 copyright=JamesPetts
@@ -247,14 +257,19 @@ EmptyImage[NE][4]=./carriages/pullman-open-platform-parlour-mr_NE.0.0
 # Fitted from the outset
 obj=vehicle
 name=pullman-open-platform-kitchen
+Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
 air_resistance=543
 speed=150
 copyright=JamesPetts

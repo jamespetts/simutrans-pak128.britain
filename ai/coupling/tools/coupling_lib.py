@@ -43,11 +43,13 @@ CATEGORIES = {
     13: ("chain", "Clarke & Webb chain brake"),
     14: ("steam_heat", "Steam-heating pipe"),
     15: ("electric_supply", "Electric train supply"),
+    16: ("coaching_stock", "Passenger coaching stock body"),
 }
 KEY_TO_BIT = {v[0]: k for k, v in CATEGORIES.items()}
 COUPLING_KEYS = [CATEGORIES[i][0] for i in range(9)]
 BRAKE_KEYS = [CATEGORIES[i][0] for i in range(9, 14)]
 AUX_KEYS = [CATEGORIES[i][0] for i in range(14, 16)]
+COACHING_KEY = "coaching_stock"
 
 
 def mask(names):
@@ -63,7 +65,7 @@ def mask(names):
 
 
 def mask_names(m):
-    return [CATEGORIES[i][0] for i in range(16) if m & (1 << i)]
+    return [CATEGORIES[i][0] for i in range(len(CATEGORIES)) if m & (1 << i)]
 
 
 def year_month(text):

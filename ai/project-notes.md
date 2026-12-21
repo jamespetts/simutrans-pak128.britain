@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New working tree, 2026-12-20 (coupling pass and conversion follow-up applied)
+verified: New working tree, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16 and diesel heating variants applied)
 ---
 # Project notes
 
@@ -298,6 +298,28 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   of stock already out of production carries `available_only_as_upgrade=1` and no retire
   date. Rules, converted objects and open questions are in
   [coupling/categories](coupling/categories.md). `[USER-DIRECTION:2026-12-20]`
+- **Mark 1 and earlier passenger coaches require a brake carriage at both ends.** Category 16
+  (`coaching_stock`) is provided on every standard-gauge passenger coaching vehicle; every
+  non-brake coaching vehicle up to and including Mark 1 whose faces are category-decided
+  requires it on both faces and carries `Constraint[Prev/Next][0]=any`. Mark 2 and later
+  stock carries no requirement. The rule is static, not date-bounded; see
+  [coupling/coaching-constraint-and-heating-variants-2026-12-21](coupling/coaching-constraint-and-heating-variants-2026-12-21.md).
+  `[USER-DIRECTION:2026-12-21]`
+- **Modernisation-plan diesel locomotives carry separate heat-fit variants.** Class 47 has
+  47/0 (steam), 47/3 (no heat), 47/4 (electric, upgradeable from 47/0 and 47/3) and 47/8
+  (electric extended range, upgrade-only); Class 31 has 31/1 steam and 31/4 electric with
+  `power_output_ratio=70` for the ETH load; Classes 45, 37 and 27 have electric 45/1, 37/4
+  and 27/2 variants. The evidence and conflicts are in
+  [coupling/coaching-constraint-and-heating-variants-2026-12-21](coupling/coaching-constraint-and-heating-variants-2026-12-21.md).
+  `[USER-DIRECTION:2026-12-21]`
+- **Heating, electric train supply and EP control wires are hard coupling requirements.**
+  A fitted vehicle carrying `steam_heat` or `electric_supply` requires the service (either
+  when dual-heat) on its engine-side face; a through-piped or through-wired vehicle requires
+  and provides it; a powered provider or tender provides without requiring. A fitted EP
+  vehicle requires `ep` with its air pipe. Air conditioning uses `electric_supply`. The rule,
+  affected objects and forbidden workings are in
+  [coupling/follow-up-2026-12-21](coupling/follow-up-2026-12-21.md).
+  `[USER-DIRECTION:2026-12-21]`
 
 ## Planned sections
 

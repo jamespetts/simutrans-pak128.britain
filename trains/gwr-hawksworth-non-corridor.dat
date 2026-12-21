@@ -1,16 +1,20 @@
 # See "Great Western Coaches from 1890" by Michael Harris at pp. 106-111 for details
 obj=vehicle
 name=gwr-hawksworth-non-corridor-third
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -87,16 +91,20 @@ EmptyImage[NE][1]=./carriages/gwr-hawksworth-non-corridor-third-br_NE.0.0
 
 obj=vehicle
 name=gwr-hawksworth-non-corridor-composite
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=521
 speed=160
 copyright=JamesPetts
@@ -178,10 +186,15 @@ name=gwr-hawksworth-non-corridor-brake-front
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[front][3]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_provides[rear][3]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=14
 coupling_constraint_requires[rear][0]=0
 air_resistance=521
 speed=160
@@ -261,15 +274,20 @@ EmptyImage[NE][1]=./carriages/gwr-hawksworth-non-corridor-brake-front-br_NE.0.0
 
 obj=vehicle
 name=gwr-hawksworth-non-corridor-brake-rear
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[front][3]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_provides[rear][3]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=14
 coupling_constraint_requires[rear][0]=0
+Constraint[Prev][0]=any
 air_resistance=521
 speed=160
 copyright=JamesPetts

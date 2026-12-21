@@ -2,7 +2,7 @@
 status: draft
 verified: New working tree, 2026-12-20 (coupling pass applied); simutrans-extended ex-15
   @ 2a60e66159 and 3a648db873 plus the 2026-11-28 and 2026-12-20 working trees; vehicle extended
-  versions 14, 21 and 22 read 2026-12-20; staff table addition read 2026-12-03; building
+  versions 14, 21, 22 and 23 read 2026-12-21; staff table addition read 2026-12-03; building
   extended version 11 read 2026-12-14
 ---
 # Pakset compatibility
@@ -68,14 +68,16 @@ compatibility, and the restrictions on changing them.
   pakset change therefore carries its existing `overhaul_time` into the new trigger. Network peers
   need the same engine and pakset. `[CODE simutrans-extended ex-15 working tree, 2026-11-30]`
 
-## Vehicle extended versions 21 and 22: coupling categories and per-consist staff
+## Vehicle extended versions 21, 22 and 23: coupling categories and per-consist staff
 
-- The 2026-12-20 pass writes `coupling_constraint_*` and `consist_staff[N]` keys on rail
-  vehicles. A vehicle that declares a coupling category is written with its six masks as
-  sixteen-bit values after the version 20 tail (vehicle extended version 21); a vehicle that
-  declares per-consist staff carries the staff tail as well (version 22). A `.pak` with either
-  tail requires an engine and a makeobj built from the source that reads and writes those
-  versions; an older engine rejects the pak at load with `Incompatible pak file version`.
+- The 2026-12-20 pass wrote `coupling_constraint_*` and `consist_staff[N]` keys on rail
+  vehicles with six sixteen-bit coupling masks (version 21) and the staff tail (version 22).
+  The 2026-12-21 engine change widens the six coupling masks to thirty-two bits in the single
+  version 23 tail, which also carries the per-consist staff map (category 16,
+  `coaching_stock`, uses bit 16). The reader retains versions 21 and 22 for older paks. A
+  `.pak` with the version 23 tail requires an engine and a makeobj built from the source that
+  reads and writes that version; an older engine rejects the pak at load with
+  `Incompatible pak file version`.
   `[CODE simutrans-extended ex-15 working tree, 2026-12-20]`
 - The coupling masks are inputs to `vehicle_desc_t::calc_checksum()`; the staff maps are not.
   A network game needs this pakset on every peer.

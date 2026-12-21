@@ -2,7 +2,9 @@ obj=vehicle
 name=district-4-wheel-third-unfitted
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=558
@@ -103,7 +105,9 @@ obj=vehicle
 name=district-4-wheel-second-unfitted
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=558
@@ -204,7 +208,9 @@ obj=vehicle
 name=district-4-wheel-first-unfitted
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=558
@@ -305,7 +311,9 @@ obj=vehicle
 name=district-4-wheel-brake-front-unfitted
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=558
@@ -399,7 +407,9 @@ obj=vehicle
 name=district-4-wheel-brake-rear-unfitted
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=16
 coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[rear][0]=0
 air_resistance=558
@@ -492,16 +502,20 @@ EmptyImage[NE][1]=./images/district-4-wheel-brake-rear-brown_NE.0.0
 
 obj=vehicle
 name=district-4-wheel-third-fitted
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=558
 speed=130
 copyright=James/jamespetts
@@ -582,16 +596,20 @@ EmptyImage[NE][1]=./images/district-4-wheel-third-brown_NE.0.0
 
 obj=vehicle
 name=district-4-wheel-second-fitted
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=558
 speed=130
 copyright=James/jamespetts
@@ -672,16 +690,20 @@ EmptyImage[NE][1]=./images/district-4-wheel-third-brown_NE.0.0
 
 obj=vehicle
 name=district-4-wheel-first-fitted
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
+coupling_constraint_requires[front][2]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=558
 speed=130
 copyright=James/jamespetts
@@ -762,15 +784,17 @@ EmptyImage[NE][1]=./images/district-4-wheel-first-brown_NE.0.0
 
 obj=vehicle
 name=district-4-wheel-brake-front-fitted
-Constraint[Next][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
 coupling_constraint_requires[rear][0]=0
+Constraint[Next][0]=any
 air_resistance=558
 speed=130
 copyright=James/jamespetts
@@ -852,15 +876,17 @@ EmptyImage[NE][1]=./images/district-4-wheel-brake-front-brown_NE.0.0
 
 obj=vehicle
 name=district-4-wheel-brake-rear-fitted
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=11
 coupling_constraint_requires[rear][0]=0
+Constraint[Prev][0]=any
 air_resistance=558
 speed=130
 copyright=James/jamespetts

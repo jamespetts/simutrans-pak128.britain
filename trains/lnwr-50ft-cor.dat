@@ -3,16 +3,23 @@
 
 obj=vehicle
 name=LNWR-50ft-cor
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[front][3]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_provides[rear][3]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=14
+coupling_constraint_requires[front][3]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=543
 speed=160
 copyright=Kieron/jamespetts
@@ -89,16 +96,23 @@ EmptyImage[NE][1]=./carriages/lnwr-50ft-cor-third-lms_NE.0.0
 
 obj=vehicle
 name=LNWR-50ft-cor-first
-Constraint[Next][0]=any
-Constraint[Prev][0]=any
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[front][3]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_provides[rear][3]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=14
+coupling_constraint_requires[front][3]=16
 coupling_constraint_requires[rear][0]=0
+coupling_constraint_requires[rear][1]=16
+Constraint[Next][0]=any
+Constraint[Prev][0]=any
 air_resistance=543
 speed=160
 copyright=Kieron/jamespetts
@@ -182,10 +196,15 @@ name=LNWR-50ft-cor-brake
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=9
+coupling_constraint_provides[front][2]=14
+coupling_constraint_provides[front][3]=16
 coupling_constraint_provides[rear][0]=0
 coupling_constraint_provides[rear][1]=9
+coupling_constraint_provides[rear][2]=14
+coupling_constraint_provides[rear][3]=16
 coupling_constraint_requires[front][0]=0
 coupling_constraint_requires[front][1]=9
+coupling_constraint_requires[front][2]=14
 coupling_constraint_requires[rear][0]=0
 air_resistance=543
 speed=160

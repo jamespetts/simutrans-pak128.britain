@@ -1,5 +1,6 @@
 obj=vehicle
 name=BR-Class45
+upgrade[0]=BR-Class45-1
 # Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
 coupling_constraint_provides[front][0]=0
 coupling_constraint_provides[front][1]=11
@@ -76,7 +77,10 @@ Constraint[Prev][7]=BR-Class31-1
 Constraint[Prev][8]=BR-Class37
 Constraint[Prev][9]=BR-Class40
 Constraint[Prev][10]=BR-Class45
-Constraint[Prev][11]=none
+Constraint[Prev][11]=BR-Class31-4
+Constraint[Prev][12]=BR-Class37-4
+Constraint[Prev][13]=BR-Class27-2
+Constraint[Prev][14]=none
 
 driver[0]=1
 multiple_working_type=1
@@ -102,3 +106,94 @@ EmptyImage[NW][1]=./locomotives/br-cl45-blue_NW.0.0
 EmptyImage[N][1]=./locomotives/br-cl45-blue_N.0.0
 EmptyImage[NE][1]=./locomotives/br-cl45-blue_NE.0.0
 --
+
+----
+# Class 45/1: ETH conversion of 50 Class 45/0 locomotives at Toton 1973-75 (45101-45150); steam boiler removed, ETH index 66, Brush BL100-30 Mk II alternator, no multiple working. Weight 135 t (RailwayCentre; RailPerf gives 135.1 t against 138.2 t for 45/0; the existing base weight 136 is left unchanged).
+obj=vehicle
+name=BR-Class45-1
+Constraint[Prev][0]=none
+# Coupling constraint categories (2026-12-20 pass): see New/ai/coupling/categories.md
+coupling_constraint_provides[front][0]=0
+coupling_constraint_provides[front][1]=11
+coupling_constraint_provides[front][2]=9
+coupling_constraint_provides[front][3]=15
+coupling_constraint_provides[rear][0]=0
+coupling_constraint_provides[rear][1]=11
+coupling_constraint_provides[rear][2]=9
+coupling_constraint_provides[rear][3]=15
+coupling_constraint_requires[front][0]=0
+coupling_constraint_requires[rear][0]=0
+weight=135
+available_only_as_upgrade=1
+intro_year=1973
+intro_month=1
+aux_fuel_per_hour=17620
+air_resistance=630
+cut_off_speed=0 # cut_off_speed retired
+regen_braking_percent=0 # regen: 35 where regenerative, else 0
+fuel_per_kwh=274 # fuel recalibration 2026-12-03: D228-electric; fuel 2026-12-04: output boundary x0.50 (321 -> 161); fuel 2026-12-04: reconverted for the literal gear
+engine_type=diesel
+smoke=Diesel-heavy
+speed=145
+gear=85 # gear 2026-12-04: 0.5000 -> 0.8500 (diesel-electric)
+power=1864
+fuel_per_km=0 # fuel_per_km retired
+replenishment_seconds=1500 # replenishment: 1500 s diesel locomotive; DERIVED
+calibration_speed=0 # calibration_speed retired
+tractive_effort=245
+copyright=Kieron/jamespetts
+# Actually built until 1962, but extend until class 47s become available, as we have no class 46s.
+waytype=track
+freight=None
+payload=0
+length=12
+rolling_resistance=13
+
+axles=8
+cost=45671203
+runningcost=32 # target 35.709; M 1.23; 32 raw
+fixed_cost=15251 # 0.60 x 302.205 / 0.01188936 = 15251 raw
+# initial_overhaul_cost: initial overhaul cost 3211956 raw
+initial_overhaul_cost=3211956
+# max_overhaul_cost: maximum overhaul cost 4588508 raw
+max_overhaul_cost=4588508
+# overhauls_before_max_cost: 2 major overhauls before the maximum event cost
+overhauls_before_max_cost=2
+# max_distance_between_overhauls: 10.00 years x 65000 historical km a year = 650000 historical km; 8542 game km
+max_distance_between_overhauls=8542
+# max_months_between_overhauls: 10.00 years x 12 = 120 game months
+max_months_between_overhauls=120
+starting_availability=84 # availability: 84/78; reconstructed defect-ramp plus qualitative class note; very low confidence
+minimum_availability=78 # availability: 84/78; reconstructed defect-ramp plus qualitative class note; very low confidence
+max_running_cost=39 # target 35.709; M 1.23; 39 raw
+# overhaul_month_tenths: 12 tenths of a game month out of service
+overhaul_month_tenths=12
+sound=russell-thewils-class-46.wav
+
+can_lead_from_rear=0
+bidirectional=1
+
+# Blue star
+
+driver[0]=1
+
+liverytype[0]=BR-Revised
+liverytype[1]=BR-Blue
+
+EmptyImage[E][0]=./locomotives/br-cl45-green_E.0.0
+EmptyImage[SE][0]=./locomotives/br-cl45-green_SE.0.0
+EmptyImage[S][0]=./locomotives/br-cl45-green_S.0.0
+EmptyImage[SW][0]=./locomotives/br-cl45-green_SW.0.0
+EmptyImage[W][0]=./locomotives/br-cl45-green_W.0.0
+EmptyImage[NW][0]=./locomotives/br-cl45-green_NW.0.0
+EmptyImage[N][0]=./locomotives/br-cl45-green_N.0.0
+EmptyImage[NE][0]=./locomotives/br-cl45-green_NE.0.0
+
+EmptyImage[E][1]=./locomotives/br-cl45-blue_E.0.0
+EmptyImage[SE][1]=./locomotives/br-cl45-blue_SE.0.0
+EmptyImage[S][1]=./locomotives/br-cl45-blue_S.0.0
+EmptyImage[SW][1]=./locomotives/br-cl45-blue_SW.0.0
+EmptyImage[W][1]=./locomotives/br-cl45-blue_W.0.0
+EmptyImage[NW][1]=./locomotives/br-cl45-blue_NW.0.0
+EmptyImage[N][1]=./locomotives/br-cl45-blue_N.0.0
+EmptyImage[NE][1]=./locomotives/br-cl45-blue_NE.0.0
