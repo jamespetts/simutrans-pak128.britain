@@ -5,6 +5,7 @@ jobs:
     uses: jamespetts/simutrans-pak128.britain/.github/workflows/build.yml@master
     with:
       pakset_ref: ${{ github.ref }}
+      simutrans_ref: ${{ github.ref == 'refs/heads/ex-15' && 'ex-15' || 'Nightly' }}
 
   upload:
     runs-on: ubuntu-latest
