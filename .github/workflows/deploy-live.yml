@@ -5,7 +5,8 @@ jobs:
     uses: jamespetts/simutrans-pak128.britain/.github/workflows/build.yml@master
     with:
       pakset_ref: ${{ github.ref }}
-      simutrans_ref: ${{ github.ref == 'refs/heads/ex-15' && 'ex-15' || 'Nightly' }}
+      # ex-15 pakset needs a v23-capable makeobj; use the last ex-15 engine commit with a green CI artifact.
+      simutrans_ref: ${{ github.ref == 'refs/heads/ex-15' && 'cec3decdb3d2b5f0d97f26352c1652ad93f52d19' || 'Nightly' }}
 
   upload:
     runs-on: ubuntu-latest
