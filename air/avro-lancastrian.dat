@@ -1,0 +1,161 @@
+# Avro 691 Lancastrian C.1 and Lancastrian 3
+#
+# Visual references: Research/Avro-Lancastrian/ (photographs and three-view).
+# Dimensions, powerplant and performance: Jane's All the World's Aircraft 1947
+# and A. J. Jackson, Avro Aircraft since 1908, as quoted at
+# https://en.wikipedia.org/wiki/Avro_Lancastrian and
+# https://www.britishaviation-ptp.com/Companies/A/avro_691.html .
+# Take-off distance to 50 ft is 3,600 ft (1,100 m), from Jane's 1947.
+# Capital cost: Hansard written answer, 16 March 1949, vol 462 cc185-186W,
+# https://api.parliament.uk/historic-hansard/written-answers/1949/mar/16/lancastrian-aircraft-sale-and-hire
+# ("provisionally priced at GBP 42,000 each in 1946"). The GBP 14,000 1949
+# surplus sale price is not used: it is a second-hand government sale.
+# Cost, overhaul, availability and fuel rows come from the evidence target
+# rows, which pass validate_evidence.py. Estate values marked ESTIMATE are
+# inherited from the Douglas DC-6 class anchor under [USER-DIRECTION:2026-12-21].
+# The writer reads payload[0], [1], ... and stops at the first absent index,
+# so every class is declared explicitly (vehicle_writer.cc).
+
+obj=vehicle
+name=avro-lancastrian-c1
+copyright=Pak128.Britain-Ex contributors
+waytype=air
+engine_type=petrol
+speed=507
+power=4840
+tractive_effort=15
+# Published equipped empty weight, 37,190 lb.
+weight=16.869
+# ESTIMATE: mid-cruise gross mass.
+fuel_ref_weight=25
+# 1,232.7 L/h at 470 km/h from published calculation.
+fuel_per_km=2623
+calibration_speed=470
+# DC-6 anchor 123 x (16.869/23.8)^0.75.
+air_resistance=95
+ground_fuel_km=12.0
+cruise_altitude_meters=5300
+aux_fuel_per_hour=0
+freight=Passagiere
+payload[0]=0
+payload[1]=0
+payload[2]=0
+# Nine day passengers in the C.1 cabin.
+payload[3]=9
+# GBP 42,000 (1946) / 2.25 / 0.00049539.
+cost=37680750
+# ESTIMATE: DC-6 class; mean with max_running_cost is 175.
+runningcost=161
+# ESTIMATE: DC-6 anchor 103,240 x (16.869/23.8)^0.75.
+fixed_cost=79750
+max_running_cost=188
+initial_overhaul_cost=7459996
+max_overhaul_cost=22379990
+overhauls_before_max_cost=3
+max_distance_between_overhauls=53377
+# Unpressurised airframe: flight-hour and calendar regime, with no
+# pressure-cycle limit (aircraft-cycles-review section 4).
+max_takeoffs=0
+max_months_between_overhauls=62
+overhaul_month_tenths=8
+# 2,790 active hours and 42.4 days downtime; ESTIMATE.
+starting_availability=88
+# Same Large piston class time budget; ESTIMATE.
+minimum_availability=87
+intro_year=1945
+retire_year=1951
+maximum_comfortable_journey_minutes[3]=171
+maximum_tolerable_journey_minutes[3]=770
+min_loading_time=2200
+max_loading_time=2200
+catering_level=3
+# Published take-off to 50 ft, 3,600 ft.
+minimum_runway_length=1100
+# 14,429 L at 2,623 mL/km.
+range=5501
+replenishment_seconds=2400
+staff[10]=4
+staff[11]=1
+Constraint[Prev][0]=none
+Constraint[Next][0]=none
+EmptyImage[E]=./images/avro-lancastrian-c1_E.0.0
+EmptyImage[SE]=./images/avro-lancastrian-c1_SE.0.0
+EmptyImage[S]=./images/avro-lancastrian-c1_S.0.0
+EmptyImage[SW]=./images/avro-lancastrian-c1_SW.0.0
+EmptyImage[W]=./images/avro-lancastrian-c1_W.0.0
+EmptyImage[NW]=./images/avro-lancastrian-c1_NW.0.0
+EmptyImage[N]=./images/avro-lancastrian-c1_N.0.0
+EmptyImage[NE]=./images/avro-lancastrian-c1_NE.0.0
+--
+
+obj=vehicle
+name=avro-lancastrian-c3
+copyright=Pak128.Britain-Ex contributors
+waytype=air
+engine_type=petrol
+speed=507
+power=4840
+tractive_effort=15
+# Published equipped empty weight, 37,190 lb.
+weight=16.869
+# ESTIMATE: mid-cruise gross mass.
+fuel_ref_weight=25
+# 1,232.7 L/h at 470 km/h from published calculation.
+fuel_per_km=2623
+calibration_speed=470
+# DC-6 anchor 123 x (16.869/23.8)^0.75.
+air_resistance=95
+ground_fuel_km=12.0
+cruise_altitude_meters=5300
+aux_fuel_per_hour=0
+freight=Passagiere
+payload[0]=0
+payload[1]=0
+payload[2]=0
+# Thirteen seats in the C.3 cabin.
+payload[3]=13
+# GBP 42,000 (1946) / 2.25 / 0.00049539.
+cost=37680750
+# ESTIMATE: DC-6 class; mean with max_running_cost is 175.
+runningcost=161
+# ESTIMATE: DC-6 anchor 103,240 x (16.869/23.8)^0.75.
+fixed_cost=79750
+max_running_cost=188
+initial_overhaul_cost=7459996
+max_overhaul_cost=22379990
+overhauls_before_max_cost=3
+max_distance_between_overhauls=53377
+# Unpressurised airframe: flight-hour and calendar regime, with no
+# pressure-cycle limit (aircraft-cycles-review section 4).
+max_takeoffs=0
+max_months_between_overhauls=62
+overhaul_month_tenths=8
+# 2,790 active hours and 42.4 days downtime; ESTIMATE.
+starting_availability=88
+# Same Large piston class time budget; ESTIMATE.
+minimum_availability=87
+intro_year=1946
+retire_year=1952
+maximum_comfortable_journey_minutes[3]=255
+maximum_tolerable_journey_minutes[3]=1148
+min_loading_time=2400
+max_loading_time=2400
+catering_level=4
+# Published take-off to 50 ft, 3,600 ft.
+minimum_runway_length=1100
+# 9,792 L wing tanks only at 2,623 mL/km.
+range=3733
+replenishment_seconds=2400
+staff[10]=4
+staff[11]=1
+Constraint[Prev][0]=none
+Constraint[Next][0]=none
+EmptyImage[E]=./images/avro-lancastrian-c3_E.0.0
+EmptyImage[SE]=./images/avro-lancastrian-c3_SE.0.0
+EmptyImage[S]=./images/avro-lancastrian-c3_S.0.0
+EmptyImage[SW]=./images/avro-lancastrian-c3_SW.0.0
+EmptyImage[W]=./images/avro-lancastrian-c3_W.0.0
+EmptyImage[NW]=./images/avro-lancastrian-c3_NW.0.0
+EmptyImage[N]=./images/avro-lancastrian-c3_N.0.0
+EmptyImage[NE]=./images/avro-lancastrian-c3_NE.0.0
+--

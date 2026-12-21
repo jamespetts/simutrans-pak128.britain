@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New working tree, 2026-12-20 (coupling pass applied)
+verified: New working tree, 2026-12-21 (Lancastrian added; coupling pass applied)
 ---
 # Pakset roadmap
 
@@ -98,7 +98,8 @@ for new engine features.
   named P1, P2 and P3 gaps are closed; the pre-1920 audit is closed; the outfits are built. The
   current coverage audit and the remaining segment, marque, body-style and luxury-richness gaps
   are in [objects/citycar-asset-gaps](objects/citycar-asset-gaps.md). Produce any new car by the
-  divided workflow in [graphics/car-batch-production](graphics/car-batch-production.md):
+  divided workflow in [graphics/delegated-build](graphics/delegated-build.md), with the
+  car-specific mechanics in [graphics/car-batch-production](graphics/car-batch-production.md):
   orchestrator research, frontier-model geometry, orchestrator `.dat` and compile.
   Photograph-first per [graphics/visual-asset-controls](graphics/visual-asset-controls.md).
   `[USER-DIRECTION:2026-11-15]` `[EXECUTION-VERIFIED:2026-11-21]`
@@ -145,6 +146,17 @@ for new engine features.
 
 ## Completed work
 
+- **Avro 691 Lancastrian C.1 and C.3: added (2026-12-21).** `New/air/avro-lancastrian.dat`
+  defines two aircraft objects; sixteen 128 x 128 RGBA views are in `New/air/images/`, and
+  `New/text/en.tab` carries the names. Capital cost is the Hansard 1946 new-build price of
+  GBP 42,000 deflated at the pakset vehicle-purchase index; fields with no type-specific
+  source are labelled `ESTIMATE` with their formulas and the user direction.
+  `max_takeoffs` is `0` under the unpressurised regime in
+  [aircraft-cycles-review](cost-balancing/aircraft-cycles-review-2026-12-14.md).
+  Geometry was built in Blender 4.5 by the delegated Sol builder in the gear-up configuration and
+  rendered through the verified Blender 2.79 rig. Evidence gate, field-semantics gate,
+  `make air` and headless map generation pass. `[USER-DIRECTION:2026-12-21]`
+  `[EXECUTION-VERIFIED:2026-12-21]`
 - **Coupling categories and per-consist guards: applied (2026-12-20).** Every rail vehicle
   declares coupling categories on both faces, and a continuously braked guard vehicle is paid
   once per train. Applied and uncommitted, with the in-game depot check outstanding. Record:
@@ -194,7 +206,7 @@ for new engine features.
   citycars pak compiles with the outfit included. The `.dat` header carries the dimensions,
   parc reasoning, colour sources and image credits; the reference images are in the blends
   repository under `citycars/references/bsa-m21-watsonian/`. The build also produced the
-  divided-workflow rules now in [graphics/car-batch-production](graphics/car-batch-production.md),
+  divided-workflow rules now in [graphics/delegated-build](graphics/delegated-build.md),
   including the no-automatic-correction-round rule.
   `[USER-DIRECTION:2026-11-15]` `[EXECUTION-VERIFIED:2026-11-15]`
 - BSA 557 cc outfit (1923 Model H with Type 1 sidecar): the second of the motorcycle series,
