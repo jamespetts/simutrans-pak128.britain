@@ -1,7 +1,7 @@
 ---
 status: draft
 verified: New master @ 92c7b701c; the 2026-11-28 makeobj/64-bit note checked on the New ex-15 working
-  tree, 2026-11-28
+  tree, 2026-11-28; release staging cross-link checked on New ex-15 @ fe31167f6, 2026-12-21
 ---
 # Build and toolchain
 
@@ -85,6 +85,10 @@ verified: New master @ 92c7b701c; the 2026-11-28 makeobj/64-bit note checked on 
   `pak128.Britain-Ex` subdirectory of the destination. `[CODE New master @ 92c7b701c]`
 - `New/parameter.mos` defines the `!makeobj` executable path and the `!OUTPUT` directory as
   absolute paths inside the same engine workspace. `[CODE New master @ 92c7b701c]`
+- Release builds stage the clean `pak128.Britain-Ex/` package from
+  `simutrans-extended-sources/simutrans/pak128.Britain-Ex/` and publish it as a GitHub
+  pre-release; the build, verification, archive and publication steps are in
+  [releases-and-versioning](releases-and-versioning.md). `[CODE New ex-15 @ fe31167f6, 2026-12-21]`
 
 ## Alternative builds and observed differences
 
@@ -132,4 +136,6 @@ verified: New master @ 92c7b701c; the 2026-11-28 makeobj/64-bit note checked on 
 
 ## Open questions
 
-- Is the canonical build the `make` path, or should it be documented differently for releases?
+- Should the `New/Makefile` `archives` target be repaired to archive `$(PAKDIR)`? The release
+  archive is currently produced by the staging step in
+  [releases-and-versioning](releases-and-versioning.md).

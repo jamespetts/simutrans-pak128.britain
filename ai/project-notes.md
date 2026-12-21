@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New working tree, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants, indexed payload rule and staff wage timescale correction recorded)
+verified: New ex-15 @ fe31167f6, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants, indexed payload rule, staff wage timescale correction and release pipeline recorded)
 ---
 # Project notes
 
@@ -332,6 +332,18 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   in [staff-wages/reconstruction](staff-wages/reconstruction.md). Applied record:
   [cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
   `[USER-DIRECTION:2026-12-21]` `[CODE New ex-15 working tree, 2026-12-21]`
+- **Pakset version string and beta releases.** The compiled version string is the `copyright`
+  value in `New/pak1file/128/outside.dat`, compiled into `ground.Outside.pak`.
+  `New/grounds/outside-old.dat` mirrors the value as a comment, and the commented
+  `VERSION_STRING` line in `New/Makefile` is not read by any build rule. Beta releases are
+  staged from the debug build and published as GitHub pre-releases; the procedure is in
+  [releases-and-versioning](releases-and-versioning.md). `[CODE New ex-15 @ fe31167f6, 2026-12-21]`
+- **The debug pakset folder can hold runtime-only test scenarios.**
+  `simutrans-extended-sources/simutrans/pak128.Britain-Ex/scenario/` can contain
+  `automated-tests` and `pending-runtime-*` scenarios outside `New/scenario/`.
+  `make clean DESTDIR=...` deletes the whole `pak128.Britain-Ex/` directory including those
+  scenarios; run `make DESTDIR=...` without `clean`, or preserve and restore `scenario/`, when
+  the runtime test scenarios are needed. `[CODE New ex-15 @ fe31167f6, 2026-12-21]`
 
 ## Planned sections
 

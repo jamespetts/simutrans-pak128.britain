@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: 2026-12-21 re-check of the validator counts at New working tree; New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling, physics_probe.cc), 2026-12-08
+verified: New ex-15 @ fe31167f6, 2026-12-21 (validator counts re-checked; A46 register count updated); New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling, physics_probe.cc), 2026-12-08
 ---
 # Consistency anomalies
 
@@ -133,7 +133,7 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | A43 | `way_only_cost` written to 88 ground-level ways and overwrote 19 elevated values | 2026-12-07 | [cost-balancing/way-only-cost-audit-2026-12-07](cost-balancing/way-only-cost-audit-2026-12-07.md) |
 | A44 | 84 ground-level ways carried single class-column rates instead of permanent-way accounts | 2026-12-07 | [cost-balancing/ways-tunnels-depots-rebalance-2026-12-07](cost-balancing/ways-tunnels-depots-rebalance-2026-12-07.md) |
 | A45 | `forge_cost_*` and way `cost` derived as residuals of each other | 2026-12-07 | Rebased from bed-preparation accounts in [cost-balancing/ways-tunnels-depots-rebalance-2026-12-07](cost-balancing/ways-tunnels-depots-rebalance-2026-12-07.md) |
-| A46 | Recurring costs derived as a percentage of capital across infrastructure and vehicles | 2026-12-07 | Re-derived on physical drivers per [maintenance-not-a-share-of-capital](maintenance-not-a-share-of-capital.md); `audit_capital_proportional.py` reports 360 explained, 0 unexplained |
+| A46 | Recurring costs derived as a percentage of capital across infrastructure and vehicles | 2026-12-07 | Re-derived on physical drivers per [maintenance-not-a-share-of-capital](maintenance-not-a-share-of-capital.md); `audit_capital_proportional.py` reports 363 explained, 0 unexplained |
 | A47 | Road same-chassis variant splits and undifferentiated specialist freight bodies | 2026-12-07 | [cost-balancing/road-vehicle-consistency-targets-2026-12-07.csv](cost-balancing/road-vehicle-consistency-targets-2026-12-07.csv) and [cost-balancing/special-road-bodies-targets-2026-12-07.csv](cost-balancing/special-road-bodies-targets-2026-12-07.csv) |
 | A48 | Road capital misrouting (`MercedesSprinter` vs artics) and 18 bus metadata errors | 2026-12-08 | [cost-balancing/road-capital-rebalance-targets-2026-12-08.csv](cost-balancing/road-capital-rebalance-targets-2026-12-08.csv), `vehicle-features-general.csv`, `vehicle-adjustments.csv` |
 | A49 | Road upkeep/overhaul misrouting, steam road locomotives, and BEB/trolley/hybrid ratios | 2026-12-08 | [cost-balancing/road-maint-rebalance-targets-2026-12-08.csv](cost-balancing/road-maint-rebalance-targets-2026-12-08.csv), [cost-balancing/road-batch1b-rebalance-targets-2026-12-08.csv](cost-balancing/road-batch1b-rebalance-targets-2026-12-08.csv), [cost-balancing/research-gaps-2026-12-08](cost-balancing/research-gaps-2026-12-08.md) |
