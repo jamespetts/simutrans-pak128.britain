@@ -101,12 +101,13 @@ analysis).
 - The pre-MCP procedure is superseded: its failures survived every check it had, because it
   could not see the model it was building. Its error categories remain a useful checklist of
   geometry mistakes ([error-categories-pre-mcp](error-categories-pre-mcp.md)).
-- **Private-car batch production is divided between two agents.** The orchestrator researches
-  references, measurements, colours and dates, writes the `.dat` and the text entry, and runs
-  the compile; a delegated builder on GPT-6.1 Sol does Stage A geometry and Gate B comparisons in
-  the live MCP session from the image files supplied in its brief. The builder must view the
-  photographs itself. A badly wrong build is flagged to the user rather than corrected
-  automatically; the user authorises any second round. Roles, brief template and handover files:
+- **Geometry work may be divided between an orchestrating agent and a delegated builder.** The
+  orchestrator researches references, measurements and dates, writes the image-only brief, and
+  owns the `.dat`, text entry and compile; the builder does Stage A geometry and Gate B
+  comparisons in the live MCP session from the image files supplied in its brief. The builder
+  must view the photographs itself. A badly wrong build is reported to the user rather than
+  corrected automatically; the user authorises any second round. Roles, builder selection and
+  brief template: [delegated-build](delegated-build.md). Car-specific mechanics:
   [car-batch-production](car-batch-production.md). `[USER-DIRECTION:2026-11-15]`
 - **The first motorcycle-and-sidecar outfit reached acceptance.** The BSA M21 with Watsonian
   Maxstoke sidecar was installed and compiled in three colourways on 2026-11-15. The build

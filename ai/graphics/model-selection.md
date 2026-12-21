@@ -30,7 +30,7 @@ The user's assessment of the models tried for this project's Blender MCP work is
 - **DeepSeek 4.1 Flash, Inkling 2 Small and MiMo 2.6 Pro failed.**
   DeepSeek 4.1 Flash is also the model used for this project's orchestration work — research,
   `.dat` writing and compilation — which is text and arithmetic work rather than geometry
-  ([car-batch-production](car-batch-production.md)). `[USER-DIRECTION:2026-11-15]`
+  ([delegated-build](delegated-build.md)). `[USER-DIRECTION:2026-11-15]`
 
 `[USER-DIRECTION:2026-11-15]` `[RECOLLECTION:2026-11-15]`
 The Sol Anglia result was also observed in this session.

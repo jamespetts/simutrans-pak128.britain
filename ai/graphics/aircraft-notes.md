@@ -4,10 +4,18 @@ verified: none
 ---
 # Aircraft authoring notes
 
-**Covers**: aircraft-specific refinements to the AI pipeline: scale, render conversion,
-mirror workflow, the TexFace livery system, procedural livery artwork, and exposure rules.
-Parent: [graphics-pipelines](../graphics-pipelines.md). General pipeline rules:
-[ai-pipeline](ai-pipeline.md).
+**Covers**: aircraft-specific refinements to the AI pipeline: scale, gear configuration,
+render conversion, mirror workflow, the TexFace livery system, procedural livery artwork,
+and exposure rules. Parent: [graphics-pipelines](../graphics-pipelines.md). General pipeline
+rules: [ai-pipeline](ai-pipeline.md).
+
+## Gear configuration
+
+- Aircraft graphics show the aircraft in the gear-up, in-flight configuration: the landing
+  gear is retracted and the gear doors are closed, so extended wheels, struts and open gear
+  bays are absent from the model. A reference photograph of an aircraft on the ground
+  supplies airframe shape; the pakset's gear configuration governs the configuration of the
+  model. `[USER-DIRECTION:2026-12-21]`
 
 ## Scale and placement
 
@@ -188,7 +196,8 @@ performance). Given a base `.blend` (existing model or `air-template.blend`):
 
 1. **Model**: orient fuselage along Y, nose at −Y; scale to the 46 m rule (128 px = 46 m;
    for a 707-sized model in a 192 cell: factor ≈ 0.80, then raise +2.2 Z); flat-shade every
-   polygon; apply mirror modifiers.
+   polygon; apply mirror modifiers; build with the landing gear retracted as described in
+   [Gear configuration](#gear-configuration).
 2. **Light rig**: SUN lamp parented to `Sphere` with `matrix_parent_inverse = identity`,
    local rotation `(117.3791°, 0, -143.7421°)`, colour `(0.56, 0.56, 0.56)`; set energy by
    matching a shipped sibling's lit-pixel means (DC-8: `0.035`); world ambient `(0,0,0)`.

@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New working tree, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16 and diesel heating variants applied)
+verified: New working tree, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants and indexed payload rule recorded)
 ---
 # Project notes
 
@@ -39,6 +39,13 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   inline `#` comment to any `key=value` line. Automated checks: `New/ai/validate_field_semantics.py`
   (`STRING_XREF_KEYS`) and `New/ai/cost-balancing/dat_pass.py`. `[USER-DIRECTION:2026-12-08]`
   `[CODE simutrans-extended ex-15 descriptor/writer/vehicle_writer.cc]`
+- **Indexed `.dat` keys are read from index 0 up to the first absent index.** The vehicle writer
+  reads `payload[0]`, `payload[1]`, ... and stops at the first key that is absent. A vehicle with
+  only `payload[3]=9` compiles without a diagnostic and has zero capacity, because the writer
+  falls back to the unindexed `payload` key (default 0). Declare every lower index, including
+  zeros, before the class that carries capacity. Details:
+  [objects/vehicle-fields](objects/vehicle-fields.md#capacity-comfort-and-loading).
+  `[CODE simutrans-extended ex-15 descriptor/writer/vehicle_writer.cc]`
 - Pakset `.dat` values are consumed by Simutrans-Extended. Changing capacities, constraints,
   prices or other save-relevant fields can affect existing savegames and network games; see
   [pakset-compatibility](pakset-compatibility.md) before doing so.
@@ -60,14 +67,13 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   [graphics/blend-creation](graphics/blend-creation.md); procedure:
   [graphics/ai-pipeline](graphics/ai-pipeline.md).
   `[RECOLLECTION:2026-09-27]` `[USER-DIRECTION:2026-11-15]`
-- Private cars are produced by a divided workflow: the orchestrating agent researches
-  identity, photographs, dimensions, colour range and dates, writes a build brief that carries
-  the image files, and does the `.dat`, text entry and compile; a delegated builder agent on
-  GPT-6.1 Sol builds the geometry in the live Blender MCP session. The builder must view the
-  photographs itself and measure shape from them — a brief that describes shape in words is
-  forbidden. A badly wrong build is reported to the user, not sent back for automatic
-  correction: correction rounds cost frontier tokens and are the user's decision. Roles, brief
-  template and handover files:
+- Geometry work uses a divided workflow: an orchestrating agent researches the subject and
+  writes a brief that carries the image files, and a delegated builder builds Stage A geometry
+  in the live Blender MCP session. The builder must view the photographs itself and measure
+  shape from them; a brief that describes shape in words is forbidden. A badly wrong build is
+  reported to the user, not sent back for automatic correction: correction rounds cost frontier
+  tokens and are the user's decision. Roles, builder selection and brief template:
+  [graphics/delegated-build](graphics/delegated-build.md); car-specific mechanics:
   [graphics/car-batch-production](graphics/car-batch-production.md). `[USER-DIRECTION:2026-11-15]`
 - Acceptance strictness follows the asset's size on screen: motorcycle outfits and the smallest
   cars are judged on their outline alone; cars get the outline plus defining features; trains,

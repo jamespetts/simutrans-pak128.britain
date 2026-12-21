@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New working tree, 2026-12-20 (coupling pass applied); simutrans-extended working tree, 2026-12-20
+verified: New working tree, 2026-12-21 (indexed payload writer rule recorded); simutrans-extended working tree, 2026-12-21 (vehicle_writer.cc payload scan)
 ---
 # Vehicle fields
 
@@ -148,6 +148,13 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
 ## Capacity, comfort and loading
 
 - `payload[i]` is capacity per accommodation class index (`payload` when unindexed; default 0).
+  The writer reads the indexed keys consecutively from index 0 and stops at the first absent
+  index. When `payload[0]` is absent it uses the unindexed `payload` key (default 0) and ignores
+  higher indices. A section containing only `payload[3]=9` therefore compiles without a
+  diagnostic and carries no passengers. Declare every lower index, including explicit zeros,
+  before the class that carries capacity: `payload[0]=0`, `payload[1]=0`, `payload[2]=0`,
+  `payload[3]=9`.
+  `[CODE simutrans-extended ex-15, descriptor/writer/vehicle_writer.cc]`
   Passenger comfort per class index is declared directly in journey minutes via
   `maximum_comfortable_journey_minutes[i]` and `maximum_tolerable_journey_minutes[i]` (or their
   unindexed / `_tenths` forms; `uint16` tenths of a minute up to `6,553` min;
@@ -242,3 +249,5 @@ The general rule is a hard-coded default in makeobj: absent keys are read as emp
 - What historical sources calibrate `brake_force` values? None located: thread 8087 covers
   only the braking-distance formula, and `.dat` comments cross-reference other vehicles
   (for example Class 331 reuses Class 195 brakes).
+- Should `New/ai/validate_field_semantics.py` reject an indexed `payload[n]` key when any
+  lower index is absent? The writer silently treats the vehicle as having zero capacity.

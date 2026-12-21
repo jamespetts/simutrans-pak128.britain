@@ -102,17 +102,16 @@ wanted mid-run, the run pauses and RESUMES IN THE SAME SESSION — never by dele
 `[USER-DIRECTION:2026-11-15]`
 
 **Divided workflow (amendment, 2026-11-15).** Photograph sourcing and measurement may be done
-by an orchestrating agent, with the geometry built by a delegated builder agent on a frontier
-model. This replaces the requirement above that one agent both gathers and builds; every other
+by an orchestrating agent, with the geometry built by a delegated builder agent. Every other
 part of the rule stands, and its operative requirement is unchanged: **the brief must deliver
 the image files themselves, the builder must open and view them before any geometry, and the
-builder must measure the subject from them.** A brief that conveys shape in words — profile
-descriptions, proportions, a named rear-window form — instead of images is the failure this
-section exists to prevent, whatever the division of labour. Research and build remain one
-session for the builder, which may not delegate further, so that the images it measured from
-stay in its context; a mid-run pause still resumes in that same builder session. Division
-mechanics and the brief template: [car-batch-production](car-batch-production.md).
-`[USER-DIRECTION:2026-11-15]`
+builder must measure the subject from them.** A brief that conveys shape in words instead of
+images is the failure this section exists to prevent, whatever the division of labour. Research
+and build remain one session for the builder, which may not delegate further, so that the images
+it measured from stay in its context; a mid-run pause still resumes in that same builder
+session. Roles, builder selection, the brief template and correction rounds are in
+[delegated-build](delegated-build.md); car-specific mechanics are in
+[car-batch-production](car-batch-production.md). `[USER-DIRECTION:2026-11-15]`
 
 ## Strictness scales with the object's size
 
@@ -188,11 +187,10 @@ cannot pass a gate stops; it does not proceed on judgement.
    pointer; [project-notes](../project-notes.md) carries the hard rule. Standing briefs
    used for delegated runs must reproduce the rule and gates and are checked against these
    docs at each run. `[USER-DIRECTION:2026-11-15]`
-8. **Correction rounds are the user's decision.** On delegated private-car batch runs, when the
-   orchestrator finds a mismatch it records the fault and presents it; it does not send the
-   builder an automatic second round. The user authorises any correction round. For other asset
-   classes the user sets the policy per run. Badly-wrong threshold and reporting form:
-   [car-batch-production](car-batch-production.md#correction-rounds-are-the-users-decision).
+8. **Correction rounds are the user's decision.** On any delegated geometry run, when the
+   orchestrator finds a mismatch it records the fault and presents it; one correction round is
+   the default and the user authorises it. The badly-wrong threshold and reporting form are in
+   [delegated-build](delegated-build.md#correction-rounds).
    `[USER-DIRECTION:2026-11-15]`
 
 ## Open questions
