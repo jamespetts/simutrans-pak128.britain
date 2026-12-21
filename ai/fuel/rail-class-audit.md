@@ -96,7 +96,7 @@ This is deliberate. Both branches arrived with the fuel system itself in `ce3079
 "assuming maximum power output", the second "for power output if not accelerating". The design is
 a two-branch approximation with one tuning parameter, `fuel_per_km`; it is not a defect, and an
 earlier note in the anomaly register that treated it as one was corrected on 2026-12-03
-([engine-bugs](../engine-bugs.md), "Checked and not defects").
+(consistency anomaly `A2`).
 
 What the law means for the pakset, written as the total charge over a journey:
 

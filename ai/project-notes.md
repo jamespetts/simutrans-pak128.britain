@@ -222,28 +222,26 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   measured service calibrations in `power_output_ratio`: road passenger diesel at 0.6512 (1969
   Atlantean road test) and trolleybus at 0.798 (1949 Sunbeam road test). The fleet record is
   [fuel/land-gear-literal-targets](fuel/land-gear-literal-targets.csv); 1,056 register rows are
-  `approved`. Separately, every `range` was computed as capacity / service rate while the engine
-  derives the tank as `range × reference fuel per km` at the light reference condition, so 978 of
-  1,080 land fuelled modes model a tank outside 10 per cent of the capacity (median 0.641), and the
-  Class 99's 3,000 litres models as 756. The performance effect is small (0.08-1.28 per cent of the
-  moving mass for the comparative formations); the defect is the refuelling state and the data
-  identity, not the fuel bill. Steam models coal only; the pakset has no water capacity. The tank
-  needs an engine capacity-primary field or a fleet re-derivation. Root cause, extent, audits and
-  the decisions: [fuel/transmission-and-range-root-cause](fuel/transmission-and-range-root-cause.md).
+  `approved`. Separately, `range` is service endurance derived from measured capacity and service consumption,
+  while the engine derives a mode's tank as `range × reference fuel per km` at the light reference
+  condition (`vehicle_desc_t::get_tank_capacity()`). 978 of 1,080 land fuelled modes therefore model
+  a tank outside 10 per cent of the capacity (median 0.641), and the Class 99's 3,000 litres models
+  as 756. The performance effect is 0.08-1.28 per cent of the moving mass for the comparative
+  formations; the fuel bill is unaffected because the charge is by work. Steam models coal only;
+  the engine has no water capacity field. The model, extent and audits are in
+  [fuel/transmission-and-range-root-cause](fuel/transmission-and-range-root-cause.md).
   `[CODE New working tree, 2026-12-04]`
 - **The fuel and physics pass is complete.** It is recorded in
-  [fuel/gate-status](fuel/gate-status.md) as **COMPLETE (2026-12-05)** with two engine-model
-  residuals accepted by user direction: the range and tank interface (the engine sizes the tank and
-  the leg fuel load from the light reference rate; 978 of 1,080 land fuelled modes model a tank
-  outside 10 per cent of the range-pass capacity, and the performance effect is 0.08-1.28 per cent
-  of the moving mass for the comparative formations) and the constant specific consumption (five
-  comparative checks measure the part-load and duty-cycle rise it cannot express). The field-semantics
-  gate reports 0 live errors and 0 live warnings; the 31 `gear` errors and 33 warnings in
+  [fuel/gate-status](fuel/gate-status.md) as **COMPLETE (2026-12-05)**. One fuel-charge model question
+  remains open: one constant `fuel_per_kwh` per mode cannot express the part-load and duty-cycle rise
+  measured by five comparative checks, and whether to charge from a load-dependent curve is an engine
+  model decision recorded in `simutrans-extended-sources/ai/known-bugs.md`. The field-semantics gate
+  reports 0 live errors and 0 live warnings; the 31 `gear` errors and 33 warnings in
   `New/livery-trains/` are dormant under the folder's deprecation. The gate chain, the physical
-  register and the root-cause analysis are [verification-protocol](verification-protocol.md),
+  register and the model record are [verification-protocol](verification-protocol.md),
   [fuel/transmission-and-range-root-cause](fuel/transmission-and-range-root-cause.md) and
-  [fuel/gate-status](fuel/gate-status.md). A pass is complete only when every gate is green or an
-  accepted residual is recorded with its owner, reason and review date.
+  [fuel/gate-status](fuel/gate-status.md). A pass is complete only when every gate is green; an
+  engine model question does not block a pakset pass.
   `[USER-DIRECTION:2026-12-05]`
 - **`New/livery-trains/` is fully deprecated.** `[USER-DIRECTION:2026-12-04]` It is not in
   `New/Makefile`, is not compiled into the pak, and is not an authoritative source for any

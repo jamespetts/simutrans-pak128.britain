@@ -27,7 +27,7 @@ Modern UK default city and intercity roads in `New/ways/` (`city_road`, `hr-asph
 
 Connected trailer maintenance (`fixed_cost`, `runningcost`, `max_running_cost`) uses the Freight Transport Association 35% trailer share on bulk tonnage synced in [build_road_maint_targets_2026-12-08.py](build_road_maint_targets_2026-12-08.py), plus researched specialist-body add-ons from [special-road-bodies-targets-2026-12-07.csv](special-road-bodies-targets-2026-12-07.csv). One coincidental 1.5% capital-ratio match (`ScammellCrusaderTrailerCool`, `fixed_cost=895 = 350 + 545`) is registered as `driver-rate` in [capital-share-explanations-2026-12-07.csv](capital-share-explanations-2026-12-07.csv).
 
-`New/config/simuconf.tab` covers every year from `1700` to `2199` exactly once across `city_road`, `intercity_road` and `industry_road` (`city_road[3]` and `intercity_road[6]` terminate at `1997`, matching `city_road[4]` and `intercity_road[7]`). Engine automatic-renewal behaviour on equal-speed road upgrades is recorded in [engine-bugs](../engine-bugs.md) section 8.
+`New/config/simuconf.tab` covers every year from `1700` to `2199` exactly once across `city_road`, `intercity_road` and `industry_road` (`city_road[3]` and `intercity_road[6]` terminate at `1997`, matching `city_road[4]` and `intercity_road[7]`). Engine automatic-renewal behaviour on equal-speed road upgrades is recorded in `simutrans-extended-sources/ai/known-bugs.md`.
 
 ## Rigid lorries, light vans and measured tare weights
 

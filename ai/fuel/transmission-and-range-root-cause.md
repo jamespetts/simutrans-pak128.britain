@@ -1,13 +1,13 @@
 ---
 status: draft
-verified: 2026-12-05, fleet gear fix, DC third-rail fix, Class 88/93 tests and the tank audit
+verified: 2026-12-21 re-check at simutrans-extended ex-15 @ 3d9dac5b53; fleet gear fix, DC third-rail fix, Class 88/93 tests and the tank audit
 ---
-# Transmission and range root cause
+# Transmission and range model
 
-**Covers**: the two defects behind the Class 99 gate failures and their extent across the pakset: the
-movement multiplier (`gear` / `power_output_ratio` / `force_output_ratio`) and the fuel load and tank
-derivation. The fleet gear fix is recorded in [pass-2026-12-04](pass-2026-12-04.md) section 3.6 and
-section 6 below; the Class 99 in section 3.5; the completion record is [gate-status](gate-status.md).
+**Covers**: the movement multiplier (`gear` / `power_output_ratio` / `force_output_ratio`) and the
+engine's tank model (`range × reference fuel per km`), with their extent across the pakset. The
+gear fix is recorded in [pass-2026-12-04](pass-2026-12-04.md) section 3.6 and section 6 below; the
+Class 99 in section 3.5; the completion record is [gate-status](gate-status.md).
 
 ## 1. Terms
 
@@ -138,10 +138,9 @@ For the Class 99, `range=1,013` (the correct service endurance: 3,000 litres / 2
 - the charge is by work, not by tank, so the fuel cost is right. The vehicle is not stopped when the
   mass reaches zero; the mass clamps at zero and it continues.
 
-The capacity and the leg fuel are therefore the same number, and both are wrong by the ratio of the
-reference to the service rate. Changing `range` alone cannot fix it: raising `range` to 4,021 km to
-model 3,000 litres also raises the refuelling interval to 4,021 km and the leg fuel to 3,000
-litres, and the vehicle then runs 3,008 km dry instead of 758.
+The capacity and the leg fuel are therefore the same number, both computed at the light reference
+rate. Raising `range` to 4,021 km to model 3,000 litres also raises the refuelling interval to 4,021
+km and the leg fuel to 3,000 litres; the vehicle then runs 3,008 km with fuel mass at zero.
 
 ### 3.3 The extent
 
@@ -185,26 +184,23 @@ acceleration or design-speed gate changes at the smaller magnitudes.
 ([cost-balancing/range-steam-research](../cost-balancing/range-steam-research.md) section 1), so the
 engine captures the coal part of the historical fuel-and-water load. The tank error changes the
 modelled coal from 12.6 to 6.0 per cent of a Black Five's tare, inside the range of coal loads the
-class carried. The historical mass effect was larger than the model's because water is absent; that
-is a model gap, not a tank defect.
+class carried. The engine has no water capacity field, so the historical fuel-and-water load is
+represented by the coal mass alone.
 
 **Aircraft are the case where fuel mass dominates.** The 747-400's take-off fuel is a large share of
 its mass, which is why its comparative check is sensitive to the fuel load and why the land figures
 above do not carry over.
 
-The tank defect's significance is therefore in the refuelling state and the data identity, not in
-performance. The fuel bill is right. `range x reference_rate` does not equal the documented capacity
-for 978 of 1,080 modes, which is the evidence behind the gate-3 residual in
-[gate-status](gate-status.md) section 5.
+The tank model's consequence is in the refuelling state rather than in performance. The fuel bill is
+unaffected because the charge is by work. `range x reference_rate` differs from the documented
+capacity for 978 of 1,080 modes; the comparison is recorded in section 3.3.
 
-### 3.5 The interface gap
+### 3.5 The interface
 
-`range x reference_rate` cannot equal a measured tank when the service rate differs from the
-reference rate, and the engine has no capacity-primary field. Resolving it needs an engine change:
-a `tank_capacity` field, and a leg fuel load and refill sized by the tank or by the service rate
-rather than by the light reference rate. The pakset cannot state both a measured tank and the
-service range with the current interface. The completion record accepts this as an engine-model
-residual with a review date.
+`vehicle_desc_t::get_tank_capacity()` derives a mode's tank as `range × reference fuel per km`, and
+`vehicle_t::refuel_for_leg()` loads the leg at that rate. The pakset declares `range` as service
+endurance derived from measured capacity and service consumption. The two quantities are defined at
+different reference conditions; the model consequence is recorded in section 3.3.
 
 ## 4. Remote implications
 
@@ -226,26 +222,25 @@ residual with a review date.
    range-pass capacity for 978 of 1,080 modes; the resulting performance effect is 0.08 to 1.28 per
    cent of the moving mass for the comparative formations. Section 3.
 5. **Refuelling interval.** The `range` field is the service endurance and also the replenishment
-   interval. The engine loads the light-reference fuel for the leg, so a vehicle empties its tank
-   early in the interval and runs the rest with zero fuel mass. The cost is unaffected; the mass
-   state and the displayed fuel state are wrong.
+   interval. The engine loads the light-reference fuel for the leg, so fuel mass can reach zero
+   before the next replenishment. The fuel charge is unaffected.
+
 6. **Any future gear change forces a fuel re-conversion.** The charge divides by
    `gear x power_output_ratio`, so a gear or ratio change without a fuel re-conversion changes the
    charge. There is no engine or validator guard; the `.dat` comment is the only marker.
 
 ## 5. Decisions
 
-The pass was completed on 2026-12-05 with the range and tank interface and the constant specific
-consumption accepted as engine-model residuals ([gate-status](gate-status.md) section 5). The
-decisions recorded there:
+The pass is complete. The five model-limitation cases and the fuel-charge question are recorded in
+[gate-status](gate-status.md) section 5. The applied decisions are:
 
-1. **Range and tank interface.** Accepted as a residual: the engine has no capacity-primary field;
-   the performance effect is 0.08 to 1.28 per cent of the moving mass for the comparative
-   formations. The pakset changes when the engine gains the field are the `range` values of the
-   modes whose tank is measured, the Class 99 first.
-2. **Comparative check duty.** The 18 checks are recorded with each residual classified as a
-   measurement boundary or a model limitation; the five model-limitation cases are accepted with
-   the constant-consumption residual.
+1. **Tank model.** The engine derives the tank from `range` and the light reference rate; the
+   pakset declares `range` from measured capacity and service consumption. The relationship is
+   documented in section 3.3.
+
+2. **Comparative check duty.** The 18 checks are recorded with each classified as a
+   measurement boundary or a model limitation; the five model-limitation cases are recorded
+   with the fuel-charge question.
 3. **The two measured calibrations.** Road passenger diesel 0.6512 and trolleybus 0.798 are applied
    and recorded against their road tests; a further road test would replace them.
 

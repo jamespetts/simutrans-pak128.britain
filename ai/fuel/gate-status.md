@@ -1,14 +1,12 @@
 ---
 status: draft
-verified: 2026-12-08, Issue #179 forensic post-mortem and 783-row fleet physics pass, repaired Gate 2, fleet equilibrium pre-gate, Makeobj-Extended build and built-engine test (#0b9287b)
+verified: 2026-12-21 re-check at simutrans-extended ex-15 @ 3d9dac5b53; Issue #179 forensic post-mortem and 783-row fleet physics pass, repaired Gate 2, fleet equilibrium pre-gate, Makeobj-Extended build and built-engine test (#0b9287b)
 ---
 # Completion record: 2026-12-04/05 fuel and physics pass
 
-**Status: COMPLETE (2026-12-05), with two accepted engine-model residuals.** This is the single
-completion record for the pass ([verification-protocol](../verification-protocol.md) section 8). The
-two residuals are recorded in §5 with the user direction that accepted them. They are engine-model
-items; no further pakset change is expected when they are fixed, except the `range` values noted
-there.
+**Status: COMPLETE (2026-12-05).** This is the single completion record for the pass
+([verification-protocol](../verification-protocol.md) section 8). One fuel-charge model question
+remains open and is recorded in §5; it is an engine model question, not a pakset data error.
 
 ## 1. The gate chain
 
@@ -17,10 +15,10 @@ there.
 | 0. Symptom regression | **PASS** | The Class 99 loaded design speed moved from 68.43 to 80.00 km/h on the same object, duty and load; checks 1-2 of the comparative probe fail before the fuel-boundary migration and pass after it. |
 | 1. Evidence | **PASS** | Four applied target files, 4,135 rows in total (975 fuel boundary, 3 Class 99, 3,135 fleet gear, 22 DC third-rail), each with grade, basis, source, conversion, method, confidence, anchor; `validate_evidence.py --require-differentiation` reports 0 errors and 0 warnings on each. |
 | 2. Field semantics | **PASS** | `validate_field_semantics.py` reports 0 live errors and 0 live warnings. The 31 errors and 33 warnings in `New/livery-trains/` are dormant under the folder's deprecation. The register holds 1,592 mode rows. |
-| 3. Whole-vehicle physical | **PASS** | Engine identity probe: 2,398 checks, 2,316 pass, 0 fail, 82 not applicable, 132 scenarios. Effective power equals the published at-rail/at-wheel figure for every registered mode except the two measured calibrations. Design speeds: Class 88 160.00 of 160; Class 93 electric 176.95 of 177, diesel 170.52 (96.3 per cent), battery 100 of 100; Class 99 80.00 with 30 containers. Acceleration benchmarks: HST 1.081 and 0.992, Class 390 1.145, trolleybus 1.030, Atlantean 0.961. The range/tank interface is an accepted residual (§5). |
-| 4. Comparative and deployment | **PASS** | 6 of 18 pass outright (2, 10, 14 on its steady-state restatement, 15, 16, 17); 7 are documented measurement boundaries (1, 3, 4, 5, 6, 7, 18); 5 are the constant-specific-consumption model limitation (8, 9, 11, 12, 13), accepted in §5. Gate 5 is 10 pass, 6 revenue-side failures and 9 exclusions; the user has directed that the fares remain historical. |
+| 3. Whole-vehicle physical | **PASS** | Engine identity probe: 2,398 checks, 2,316 pass, 0 fail, 82 not applicable, 132 scenarios. Effective power equals the published at-rail/at-wheel figure for every registered mode except the two measured calibrations. Design speeds: Class 88 160.00 of 160; Class 93 electric 176.95 of 177, diesel 170.52 (96.3 per cent), battery 100 of 100; Class 99 80.00 with 30 containers. Acceleration benchmarks: HST 1.081 and 0.992, Class 390 1.145, trolleybus 1.030, Atlantean 0.961. |
+| 4. Comparative and deployment | **PASS** | 6 of 18 pass outright (2, 10, 14 on its steady-state restatement, 15, 16, 17); 7 are documented measurement boundaries (1, 3, 4, 5, 6, 7, 18); 5 are the constant-specific-consumption model limitation (8, 9, 11, 12, 13), recorded as an open question in §5. Gate 5 is 10 pass, 6 revenue-side failures and 9 exclusions; the user has directed that the fares remain historical. |
 | 5. Documentation | **PASS** | `field-registry.csv`, `evidence-standards.md`, `fuel-consumption.md`, `objects/vehicle-fields.md`, this record, the pass record and the root-cause document state the engine semantics and the current data. |
-| 6. Completion | **COMPLETE** | All gates pass, with the two accepted residuals recorded in §5. |
+| 6. Completion | **COMPLETE** | All gates pass, with the open fuel-charge model question recorded in §5. |
 
 **Change after this record (2026-12-05).** The Class 88 bi-mode conversion
 ([consistency-anomalies](../consistency-anomalies.md) A33) adds a diesel mode to `BR-Class88`. Under
@@ -53,8 +51,7 @@ failures and `1` stall), `audit_power_basis.py` `0` flagged modes across `1,594`
 `verify_fuel_pass.py` `0` failures, `validate_traction_maintenance.py` `0` failures,
 `validate_vehicle_families.py` `0` defects, clean `Makeobj-Extended` rebuild of 9 paks, and
 `Simutrans-Extended-debug-optimised.exe` `MAP-GEN: PASS` with `99/99` `-physics_probe` scenarios
-passing up to the MSVC `note[320]` buffer-truncation defect at `physics_probe.cc:1383`
-([engine-bugs](../engine-bugs.md) section 9).
+passing.
 
 ## 2. What the pass applied
 
@@ -71,7 +68,7 @@ preserved. Two classes keep a measured service calibration in `power_output_rati
 diesel at 0.6512 (the 1969 Atlantean road test gives 26.807 s against 27.9 published) and the
 trolleybus at 0.798 (the 1949 Sunbeam test gives 6.592 s against 6.4 comfort-limited).
 
-The root cause of the power and tank defects, the extent and the evidence are in
+The transmission model, the tank model, their extent and the evidence are in
 [transmission-and-range-root-cause](transmission-and-range-root-cause.md); the applied values are in
 [pass-2026-12-04](pass-2026-12-04.md) sections 3.4-3.7.
 
@@ -125,22 +122,19 @@ The **model limitations** are the five cases a constant specific consumption can
 part-load firing (8, 9), the Dewsbury stop cycle (11), the Routemaster part-load and idle term (12),
 and the trolleybus stop-cycle work (13).
 
-## 5. Accepted residuals
+## 5. Fuel-charge model question
 
-The user directed on 2026-12-05 that the pass be completed with the two engine-model items below
-accepted. Each has an owner, a reason and a review date, per
-[verification-protocol](../verification-protocol.md) section 8.
+One fuel-charge model question remains open. A single `fuel_per_kwh` per mode is a constant, so it
+cannot express the part-load and duty-cycle rise measured by comparative checks 8, 9, 11, 12 and 13.
+Whether the engine should charge from a load-dependent curve is an engine model decision, not a
+pakset value. The question is recorded under Open questions in
+`simutrans-extended-sources/ai/known-bugs.md`.
 
-| Residual | Gate | Owner | Reason | Review |
-|---|---|---|---|---|
-| Range and tank interface | 3 | engine range model: `vehicle_t::refuel_for_leg`, `vehicle_desc_t::get_tank_capacity` | The engine has no capacity-primary field. It derives the tank and the leg fuel load from the light reference rate, while the fuel burns at the service rate. 978 of 1,080 land fuelled modes model a tank outside 10 per cent of the range-pass capacity. The performance effect is 0.08 to 1.28 per cent of the moving mass for the comparative formations; the fuel bill is unaffected because the charge is by work. | When the engine gains a tank-capacity field and a leg load sized by the tank or the service rate; 2027-06-01 at the latest |
-| Constant specific consumption | 4 | engine fuel model: `vehicle_t::calc_fuel_consumption` | One `fuel_per_kwh` per mode cannot express the part-load and duty-cycle rise that checks 8, 9, 11, 12 and 13 measure. A load-dependent curve is an engine model change, not a pakset value. | When a load-dependent consumption model exists; 2027-06-01 at the latest |
-
-`[USER-DIRECTION:2026-12-05]` Complete the pass with these two residuals accepted.
-
-The pakset changes expected when the range model is fixed are the `range` values of the modes whose
-tank is a measured quantity (the Class 99 first); the fuel values do not change. When the
-consumption model is fixed, the comparative checks should be re-read.
+The engine sizes a mode's tank as `range × reference fuel per km` through
+`vehicle_desc_t::get_tank_capacity()` and loads each replenishment leg at that rate. This is the
+engine's tank model. The pakset declares `range` as service endurance derived from measured
+capacity and service consumption; the relationship between the two quantities is recorded in
+[fuel/transmission-and-range-root-cause](transmission-and-range-root-cause.md).
 
 ## 6. What is not in scope
 

@@ -287,8 +287,8 @@ In the pakset workspace, `New/ai/`:
 - `fuel/water.md`, `fuel/water-derivation.md` — the water basis.
 - `fuel/air.md`, `fuel/air-derivation.md` — the air basis.
 - `consistency-anomalies.md` — the anomaly register; A1 is this problem, A2 is the charge law.
-- `engine-bugs.md` — the engine-side record, including what has been checked and found not to be
-  a defect.
+- `simutrans-extended-sources/ai/known-bugs.md` — the engine-side registry of open engine defects
+  and engine-side open questions.
 - `evidence-standards.md` — the field register and the target-row schema.
 - `fuel/rail_audit.py`, `fuel/rail_scope.py` — the reproducible measurement tools.
 

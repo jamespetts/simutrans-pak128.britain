@@ -12,14 +12,15 @@ Priority scale: 0 = critical showstopper (reserved); 1 = severe; 2 = significant
 
 ## Open bugs
 
-- **Priority 2: vehicle-cost invariant failures.** The 237 multiple-unit and tube/metro duty rebases
-  were applied on 2026-12-05 (`New/ai/cost-balancing/fleet-duty-targets.csv`, 474 rows). The coverage
-  gaps that the duty identity cannot check (A26-A30) are recorded in the forensic report section 5.1.
+None. The vehicle-cost duty-coherence validator reports zero failures; the sections outside its
+single-split check are recorded as `A26`, `A27` and `A30` in
+[consistency-anomalies](consistency-anomalies.md).
 
 ## Engine bugs
 
-Pakset bugs are listed above. Open engine defects and decisions that block pakset work are recorded
-in [engine-bugs](engine-bugs.md), because their fixes are made in a different repository.
+Pakset bugs are listed above. Engine defects and suspected engine defects are recorded in
+`simutrans-extended-sources/ai/known-bugs.md`, not in this knowledge base. Decision notes that
+affect pakset data but are not defects are in [engine-bugs](engine-bugs.md).
 
 ## Notes
 

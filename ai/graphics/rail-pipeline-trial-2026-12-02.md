@@ -95,7 +95,7 @@ class the user accepted on the first object.
   tri-mode. `[EXECUTION-VERIFIED:2026-12-02]`
 - The ASan debug build crashes in static initialisation, which blocks the `-generate_map`
   smoke test on that binary; the test passes on `Simutrans-Extended-ex-15-sdl3.exe`
-  (`MAP-GEN: PASS size=64x64`). Recorded as entry 2 of [engine-bugs](../engine-bugs.md).
+  (`MAP-GEN: PASS size=64x64`). Recorded in `simutrans-extended-sources/ai/known-bugs.md`.
 
 ## Open questions
 

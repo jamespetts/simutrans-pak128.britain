@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling, physics_probe.cc), 2026-12-08
+verified: 2026-12-21 re-check of the validator counts at New working tree; New ex-15 working tree, 2026-12-08; simutrans-extended ex-15 @ 39db47c223 plus staged working tree (convoy.cc Option-A vessel-grouped scaling, physics_probe.cc), 2026-12-08
 ---
 # Consistency anomalies
 
@@ -46,15 +46,15 @@ Six external-research, asset-gap or engine-limit entries remain open (`A9`, `A10
 |---|---|---|---|---|
 | A9 | The `0.85` diesel-electric transmission efficiency in `fuel_per_kwh` is a component estimate (bounded `0.82`–`0.88`) awaiting British class-level dynamometer measurements | all diesel-electric vehicles | component estimate | open |
 | A10 | `BR-Class93` battery-to-wheel efficiency (`0.85`) and light-move factor (`0.60`) are estimates governing its 28 km battery range | `trains/br-cl93.dat`; future battery rail vehicles | local estimate | open |
-| A89 | Overnight rail sleeper carriages are absent from `New/trains/` (domestic rail `R5` caps at 18 h day/express endurance), and ocean liners (`S4`) are capped at `6,553` minutes (4.55 days) by the engine's `uint16` tenths binary field ([engine-bugs](engine-bugs.md) section 9) | `New/trains/`, `New/boats/` (`S4`), engine `vehicle_desc.h` | asset gap and engine field-width ceiling | open |
+| A89 | Overnight rail sleeper carriages are absent from `New/trains/` (domestic rail `R5` caps at 18 h day/express endurance), and ocean liners (`S4`) are capped at `6,553` minutes (4.55 days) by the engine's `uint16` tenths binary field (recorded in `simutrans-extended-sources/ai/known-bugs.md`) | `New/trains/`, `New/boats/` (`S4`), engine `vehicle_desc.h` | asset gap and engine field-width ceiling | open |
 
 ### Integer-field resolution and validator-coverage limits (`A26`, `A27`, `A30`)
 
 | ID | Anomaly | Scope | Classification | Status |
 |---|---|---|---|---|
-| A26 | Rail freight wagons carry the 65/35 split at 40,000 km where integer resolution permits, leaving 23 early/light wagons truncated to `runningcost=0` (`<0.5` raw/km) and 70 at `runningcost` 1–4 below the 5-unit duty-identity threshold (`4` wagons duty-checked, passing `0.96`–`1.05`) | 97 wagon sections in `New/trains/` and `New/narrowgauge/` | integer-field resolution limit | open |
-| A27 | Rail carriages carry the 70/30 split across all 896 real carriages (`183` duty-checked, passing `0.92`–`1.04`), leaving 713 carriages at `runningcost` 1–4 below the 5-unit duty-identity threshold | 896 carriage sections in `New/trains/` and `New/narrowgauge/` | integer-field resolution limit | open |
-| A30 | Duty-identity validator covers 1,359 of 3,682 live sections (0 failures, 0 ambiguous); the remaining 2,323 sections fall outside a single-split check due to duty-dependent band splits or zero-fixed design (1,091 sections: 716 road, 230 air, 123 powered water, 22 maglev), all-fixed design (410 sections: 249 unpowered-other including holds and tenders, 93 all-fixed water, 36 tram horses and zero-cost LRV sections, 23 early/light wagons truncated to `runningcost=0`, 9 rail horses) and integer rounding at `runningcost` 1–4 (822 sections: 713 carriages, 70 wagons, 33 multiple units, 6 trams) | 2,323 live vehicle sections across `New/` | validator coverage boundaries | open |
+| A26 | Rail freight wagons carry the 65/35 split at 40,000 km where integer resolution permits, leaving 23 early/light wagons truncated to `runningcost=0` (`<0.5` raw/km) and 73 at `runningcost` 1–4 below the 5-unit duty-identity threshold (`4` wagons duty-checked, passing `0.96`–`1.05`) | 100 wagon sections in `New/trains/` and `New/narrowgauge/` | integer-field resolution limit | open |
+| A27 | Rail carriages carry the 70/30 split across all 931 real carriages (`183` duty-checked, passing `0.92`–`1.04`), leaving 748 carriages at `runningcost` 1–4 below the 5-unit duty-identity threshold | 931 carriage sections in `New/trains/` and `New/narrowgauge/` | integer-field resolution limit | open |
+| A30 | Duty-identity validator covers 1,410 of 3,786 live sections (0 failures, 0 ambiguous); the remaining 2,376 sections fall outside a single-split check due to duty-dependent band splits (1,092 sections: 716 road, 231 air, 123 powered water, 22 maglev), all-fixed design (424 sections: 263 unpowered-other including holds and tenders, 93 all-fixed water, 36 tram horses and zero-cost LRV sections, 23 early/light wagons truncated to `runningcost=0`, 9 rail horses) and integer rounding at `runningcost` 1–4 (860 sections: 748 carriages, 73 wagons, 33 multiple units, 6 trams) | 2,376 live vehicle sections across `New/` | validator coverage boundaries | open |
 
 ---
 
@@ -67,23 +67,23 @@ Six external-research, asset-gap or engine-limit entries remain open (`A9`, `A10
 
 ### A26, A27 and A30 — Integer `runningcost` resolution and validator coverage
 
-Live [cost-balancing/validate_traction_maintenance.py](cost-balancing/validate_traction_maintenance.py) coverage across all 3,682 live sections (`duty_failures=0`, `structural_and_series_failures=0`, `ambiguous=0`):
+Live [cost-balancing/validate_traction_maintenance.py](cost-balancing/validate_traction_maintenance.py) coverage across all 3,786 live sections (`duty_failures=0`, `structural_and_series_failures=0`, `ambiguous=0`):
 
 | Class group | Total | Duty-checked | All-fixed | Rounding (`rc` 1–4) | Band / no single split |
 |---|---:|---:|---:|---:|---:|
-| `loco-steam` | 373 | 373 | 0 | 0 | 0 |
-| `loco-diesel` (incl. electric) | 71 | 71 | 0 | 0 | 0 |
+| `loco-steam` | 417 | 417 | 0 | 0 | 0 |
+| `loco-diesel` (incl. electric) | 78 | 78 | 0 | 0 | 0 |
 | `horse-rail` | 9 | 0 | 9 | 0 | 0 |
 | `mu` | 708 | 675 | 0 | 33 | 0 |
-| `carriage` | 896 | 183 | 0 | 713 (`A27`) | 0 |
+| `carriage` | 931 | 183 | 0 | 748 (`A27`) | 0 |
 | `tram` | 95 | 53 | 36 (horses + 30 zero-cost LRV) | 6 | 0 |
-| `wagon` | 97 | 4 | 23 (`A26`) | 70 (`A26`) | 0 |
+| `wagon` | 100 | 4 | 23 (`A26`) | 73 (`A26`) | 0 |
 | `road` | 716 | 0 | 0 | 0 | 716 (band split; audited in `A47`–`A49`) |
 | `water` | 216 | 0 | 93 (sail/unpowered/horses) | 0 | 123 (60/40 band; `A28`, `A53`) |
-| `air` | 230 | 0 | 0 | 0 | 230 (DMC calendar/km band; `A28`, `A54`) |
+| `air` | 231 | 0 | 0 | 0 | 231 (DMC calendar/km band; `A28`, `A54`) |
 | `maglev` | 22 | 0 | 0 | 0 | 22 (`fixed_cost=0`; `A50`) |
-| `unpowered-other` | 249 | 0 | 249 (tenders/Garratt/holds) | 0 | 0 |
-| **Total** | **3,682** | **1,359** | **410** | **822** | **1,091** |
+| `unpowered-other` | 263 | 0 | 263 (tenders/Garratt/holds) | 0 | 0 |
+| **Total** | **3,786** | **1,410** | **424** | **860** | **1,092** |
 
 Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carriages (`A27`) and freight wagons (`A26`) cannot represent a precise fixed/running ratio below `runningcost=5` without changing engine field resolution; they still recover their full annual maintenance envelope through `fixed_cost`.
 
@@ -94,7 +94,7 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | ID | Summary | Closed | Resolution record |
 |---|---|---|---|
 | A1 | Fuel rates fitted as service averages while the engine adds its full-power acceleration branch | 2026-12-03 | [fuel/pass-2026-12-03](fuel/pass-2026-12-03.md) (work-based `fuel_per_kwh` charge) |
-| A2 | Two-branch rail fuel charge law (`vehicle_t::calc_fuel_consumption`) | 2026-12-03 | Intentional engine design since `ce30792ba7`; recorded in [engine-bugs](engine-bugs.md) |
+| A2 | Two-branch rail fuel charge law (`vehicle_t::calc_fuel_consumption`) | 2026-12-03 | Intentional engine design since `ce30792ba7`; explained in [fuel/rail-class-audit](fuel/rail-class-audit.md) |
 | A3 | `BR-Class99` and `BR-Class93` electric vs diesel fuel-rate mismatch | 2026-12-03 | Closed with `A1` in [fuel/pass-2026-12-03](fuel/pass-2026-12-03.md) |
 | A4 | `BR-Class88` carried `power=4700` (Class 91 rating) and 2,980 kW fuel rate | 2026-12-03 | Corrected to `4000` kW; diesel mode added in `A33` |
 | A5 | Five `BR-374` power cars carried `power=2000` with a 3,200 kW fuel rate | 2026-12-03 | Aligned to `2000` kW |
@@ -157,14 +157,14 @@ Because 1 raw `runningcost` unit equals `0.00005208` GBP1900/km, low-upkeep carr
 | A67 | `power-signalbox-deco` carried stale 2026-11-29 capital-proportional `maintenance=84782` | 2026-12-08 | Replaced with per-controlled-post rate `58931` (`36 x 1636.98`) in [cost-balancing/signalbox-maintenance-rebalance-2026-12-08.csv](cost-balancing/signalbox-maintenance-rebalance-2026-12-08.csv) and synced in `measured-infrastructure.csv` |
 | A68 | Non-wheeled road biological traction (20 horse/drover/post-boy objects) and `MailBike` carried solid-tyre `rolling_resistance=110` (Issue #179) | 2026-12-08 | Restored `rolling_resistance=0` on 20 non-wheeled road `bio` objects and `15` on `MailBike` in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv); post-mortem in [fuel/forensic-audit-2026-12-08](fuel/forensic-audit-2026-12-08.md) |
 | A69 | 12 solid-tyred 1928 Sentinel DG4/DG6 wagons carried `rolling_resistance=55`; 23 documented pre-1928 pneumatic buses/coaches/trolleybuses carried `110`; 2 `LeylandT45Roadtrain*` radial tractors carried `30` | 2026-12-08 | Reclassified by documented tyre equipment (`110`, `55` and `15`) in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv) |
-| A70 | Towpath traction (`BoatHorsesSingle`, `BoatHorsesFly`, `TowpathTractor`) carried hull `water_resistance`; 134 water hold modules lacked `air_resistance=1` (triggering `25.0 N/(m/s)^2` fallback) or carried `water_resistance`; 3 zero-length land mail holds lacked `air_resistance=1` and host rolling resistance | 2026-12-08 | Moved towpath traction to `fuel_model=1` with land drag/rolling resistance; removed 7 erroneous `water_resistance` keys; set `air_resistance=1` across all 134 water holds and 3 land mail holds; logged engine defects in [engine-bugs](engine-bugs.md) sections 7–8 |
+| A70 | Towpath traction (`BoatHorsesSingle`, `BoatHorsesFly`, `TowpathTractor`) carried hull `water_resistance`; 134 water hold modules lacked `air_resistance=1` (triggering `25.0 N/(m/s)^2` fallback) or carried `water_resistance`; 3 zero-length land mail holds lacked `air_resistance=1` and host rolling resistance | 2026-12-08 | Moved towpath traction to `fuel_model=1` with land drag/rolling resistance; removed 7 erroneous `water_resistance` keys; set `air_resistance=1` across all 134 water holds and 3 land mail holds; logged engine defects in `simutrans-extended-sources/ai/known-bugs.md` |
 | A71 | `ThameslineRiverbus` misclassified as displacement hull (`water_resistance=1452649`); `TyneFerry` and `SeineNetterDiesel` carried undocumented excessive speeds (`25`/`30 km/h`); 24 water hulls in `water-resistance.csv` treated non-tonne payload units as tonnes | 2026-12-08 | Moved `ThameslineRiverbus` to `fuel_model=3`, `air_resistance=985`; updated `TyneFerry` and `SeineNetterDiesel` to documented particulars (`20 km/h`) and re-derived 24 mass-bugged hulls in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv), `water-resistance.csv` and `hull_model.py` |
 | A72 | All 22 `New/maglev/*.dat` electric vehicles carried stale `fuel_per_kwh=2500` (fuel-cell) and `RMU-aerocab(rear)` omitted `gear=100` / `power_output_ratio=100` | 2026-12-08 | Set `fuel_per_kwh=1176` across all 22 maglev objects and `gear=100`, `power_output_ratio=100` on `RMU-aerocab(rear)`; synced `physical-register.csv` |
 | A73 | 161 powered road passenger diesel buses remained at `power_output_ratio=86` instead of documented `74` (`0.6512`); `optare-solo-ev` (`gear=50`) and `BR-Class93` mode 1 battery (`gear=80`) were skipped by `apply_literal_gear.py` | 2026-12-08 | Completed `power_output_ratio=74` with charge-preserving `fuel_per_kwh` reconversion across all 161 buses; set battery literal `gear=85` and `fuel_per_kwh=1000` on `optare-solo-ev` and `BR-Class93`; synced 164 rows in `physical-register.csv` |
 | A74 | 14 Thornycroft semi-trailers (`thornycroft-amazon.dat`, `thornycroft-q-artic.dat`) retained pre-20% incremental drag (`86`/`92`) and 53 converted trailers kept stale increment comments | 2026-12-08 | Converted 14 trailers to standalone drag (`429`/`459`) and updated 53 stale comments |
 | A75 | `Blackpool-Millenium` (`aux=50000, ar=396, fk=1218`), `BR-139` (`aux=4670, ar=460`), 4 streamlined GWR railcars and `leyland-railbus` (`ar=597`) misclassified by `intro_year`/body class; zero-length `Garrett-*-middle` carried duplicate `air_resistance=372`; `rail-air-drag.csv` drifted from `.dat` by 39 `A63` rows | 2026-12-08 | Corrected all 9 objects in [fuel/issue179-physics-corrections-2026-12-08.csv](fuel/issue179-physics-corrections-2026-12-08.csv), synced 48 rows in `rail-air-drag.csv`, and repaired Gate 2 (`validate_field_semantics.py`) plus added `audit_fleet_equilibrium.py` |
 | A76 | Six zero-payload sailing hull+holds ships (`BrigHull`, `SchoonerHull`, `EastIndiamanHull`, `BlackwallFrigateHull`, `ClipperHull`, `WindjammerHull`) omitted `fuel_ref_weight` and carried bare-hull `water_resistance`, inflating loaded hull drag under Option-A vessel-grouped scaling | 2026-12-08 | Whole-vessel laden `fuel_ref_weight` and re-derived `water_resistance` applied in [fuel/sailing-hull-ref-weight-2026-12-08.csv](fuel/sailing-hull-ref-weight-2026-12-08.csv), synced in [fuel/water-resistance.csv](fuel/water-resistance.csv), enforced in `validate_field_semantics.py` and verified in `audit_fleet_equilibrium.py` and engine `-physics_probe` |
-| A77 | One-year 1996 timeline gap in `city_road` and `intercity_road` transitions in `New/config/simuconf.tab` | 2026-12-08 | Extended `city_road[3]` and `intercity_road[6]` end year from `1996` to `1997`; engine equal-topspeed renewal check logged in [engine-bugs](engine-bugs.md) section 8 |
+| A77 | One-year 1996 timeline gap in `city_road` and `intercity_road` transitions in `New/config/simuconf.tab` | 2026-12-08 | Extended `city_road[3]` and `intercity_road[6]` end year from `1996` to `1997`; engine equal-topspeed renewal check logged in `simutrans-extended-sources/ai/known-bugs.md` |
 | A78 | Modern articulated semi-trailers (`StandardArticTrailer*`, `LargeArticTrailer*`, `ScammellCrusaderTrailer*`, `Scammell1955Trailer*`) exceeded UK statutory gross combination weight and axle limits (`14 t` axle blocked on `12 t` default roads), and four-axle heavy rigids plus `LeylandRoadrunner` carried gross weight in tare, split tares and illegal payloads | 2026-12-08 | UK statutory payloads, `axle_load` (`8`–`10 t`), `way_wear_factor`, Commercial Motor weighbridge tares and recomputed Freight Transport Association trailer maintenance applied in [cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv](cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv) ([cost-balancing/issue179-freight-pass-2026-12-08](cost-balancing/issue179-freight-pass-2026-12-08.md)); `axle_load <= 12` Gate 2 invariant added to `validate_field_semantics.py` |
 | A79 | Road light vans out-carried 7.5 t rigids; 10 cargo aircraft plus DC-6A carried 4–8× structural payload in piece/cool crates; 2 LSWR fruit vans, `CarferryAddCool1`, `skiff-wherry`, `tub-boat` and `ClydePufferBulk` carried inconsistent capacities or split tares | 2026-12-08 | Mass-based payloads, diagram/pair fixes and `ClydePufferBulk` tare alignment applied in [cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv](cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv); `<= 0.55 x fuel_ref_weight` cargo-aircraft Gate 2 invariant added to `validate_field_semantics.py` |
 | A80 | Five modern buses (`VolvoB7TL`, `MercedesCitaroG`, `caetano-levante-3-axle`, `volvo-b10m-coach`, `volvo-b12m-coach`) carried GVW in `weight` | 2026-12-08 | Replaced with measured primary unladen weights in [cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv](cost-balancing/issue179-freight-and-weights-targets-2026-12-08.csv); remaining 10 unmeasured modern bus families and `leyland-comet.dat` tracked in `A82` |

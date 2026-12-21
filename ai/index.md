@@ -31,7 +31,7 @@ do not use line-number references to files that change. Never edit a document's 
 - [fuel/gate-status](fuel/gate-status.md) — read before trusting or quoting the 2026-12-04 fuel pass: the current gate status, the field-semantics errors and the open physical findings.
 - [project-notes](project-notes.md) — read at the start of most tasks: short cross-cutting notes that are easy to miss.
 - [known-bugs](known-bugs.md) — read when starting any bug-fix task or after fixing a bug (the list must be updated); open bugs only, priority-ranked.
-- [engine-bugs](engine-bugs.md) — read before investigating a discrepancy between an engine-reported cost or distance and the value the pakset data implies; open engine defects and decisions that block pakset balancing, with the evidence to fix them.
+- [engine-bugs](engine-bugs.md) — read before investigating a discrepancy between an engine-reported cost or distance and the value the pakset data implies; points to the engine's `simutrans-extended-sources/ai/known-bugs.md` registry and records the pakset-facing engine decisions. No engine defect is recorded in this pakset knowledge base.
 - [documentation-architecture](documentation-architecture.md) — read before authoring or restructuring any doc: what belongs in docs and the size, nesting and canonical-location rules.
 
 ## Design & planning

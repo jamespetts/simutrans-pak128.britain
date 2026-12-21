@@ -16,7 +16,7 @@ This pakset does not use legacy `comfort` or `comfort[i]` points. All comfort ca
 - **Comfortable Time (`c`)**: the whole-minute value written to `maximum_comfortable_journey_minutes` (or `maximum_comfortable_journey_minutes[i]` on indexed-payload vehicles). Within this duration, passenger comfort revenue is unpenalised and luxury bonuses apply where class expectations are exceeded.
 - **Tolerable Time (`t`)**: the whole-minute value written to `maximum_tolerable_journey_minutes` (or `maximum_tolerable_journey_minutes[i]` on indexed-payload vehicles). Beyond this duration, journey-time comfort penalties rise steeply until passengers reject the service.
 - **Category**: the service-role classification assigned to each live passenger vehicle by `classify()` in [build_player_comfort_targets_2026-12-08.py](build_player_comfort_targets_2026-12-08.py): `B` for road, `T` for tram, `U` for underground/metro, `R` for rail, `S` for sea/inland water, `A` for air and `M` for maglev.
-- **Comfort Ceiling**: `6,553` minutes (`65,530` tenths of a minute), the maximum whole-minute value representable in the engine's `uint16` tenths-of-minute binary field (`vehicle_writer.cc`; see [engine-bugs](../engine-bugs.md) section 9).
+- **Comfort Ceiling**: `6,553` minutes (`65,530` tenths of a minute), the maximum whole-minute value representable in the engine's `uint16` tenths-of-minute binary field (`vehicle_writer.cc`; recorded in `simutrans-extended-sources/ai/known-bugs.md`).
 - **Legacy Comfort Points**: the deprecated 0–255 `comfort` or `comfort[i]` key retained only as an inactive engine fallback in older `.dat` files; unused for pakset calibration (`[USER-DIRECTION:2026-12-14]`).
 
 ## Engine mechanics and `.dat` syntax
@@ -39,7 +39,7 @@ t = max(c, min(R * c, C))
 
 Two special families use dedicated endurance rules:
 - **Horse-drawn inter-city coaching (`B5`, `B6`, `B5s`)**: aligns with the horse-drawn carriage line in [comfort-calibration](../comfort-calibration.md#the-line) (`t = min(cap, base + 4 * c0)` with `c = c0`), separating urban hire cabs (`B1`, including `hansom-cab` at 28/85 min) from multi-hour inter-city stagecoaches and mail coaches.
-- **Ocean passage (`S4`)**: `c = min(max(3 * c0, 360), 2880)` and `t = 6553` (the `uint16` tenths Comfort Ceiling, 4.55 days), representing multi-day ocean voyages until the engine widens the binary field ([engine-bugs](../engine-bugs.md) section 9).
+- **Ocean passage (`S4`)**: `c = min(max(3 * c0, 360), 2880)` and `t = 6553` (the `uint16` tenths Comfort Ceiling, 4.55 days), representing multi-day ocean voyages until the engine widens the binary field (recorded in `simutrans-extended-sources/ai/known-bugs.md`).
 
 | Category | Role | Rule (`R`, `C` or formula) | Objects | Classes | `c` range (min) | `t` range (min) | Timetable anchor |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
@@ -102,5 +102,5 @@ Two special families use dedicated endurance rules:
 ## Open questions
 
 - Overnight sleeper carriages are absent from `New/trains/`; once sleeper stock is added, it requires a dedicated sleeper category above `R5` ([consistency-anomalies](../consistency-anomalies.md) `A89`).
-- Ocean liners (`S4`) are capped at `6,553` minutes (4.55 days) by the `uint16` tenths binary field; once the engine widens the field ([engine-bugs](../engine-bugs.md) section 9), `S4` tolerable times should expand to 14,400–20,160 minutes (10–14 days).
+- Ocean liners (`S4`) are capped at `6,553` minutes (4.55 days) by the `uint16` tenths binary field; once the engine widens the field (recorded in `simutrans-extended-sources/ai/known-bugs.md`), `S4` tolerable times should expand to 14,400–20,160 minutes (10–14 days).
 - Whether to strip the inactive legacy `comfort` / `comfort[i]` lines from existing `.dat` files in a cleanup pass (new objects and recalibrations omit them; `[USER-DIRECTION:2026-12-14]`).

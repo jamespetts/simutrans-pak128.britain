@@ -76,6 +76,6 @@ evidence is in the private-car audit of that date.
   long trips? They carry no running cost, so comfort is currently the only brake. Test on a
   large map before treating the line as final.
 - Should ocean liners exceed the 6,553-minute (`uint16` tenths) engine ceiling once the binary
-  field is widened ([engine-bugs](engine-bugs.md) section 9)?
+  field is widened (recorded in `simutrans-extended-sources/ai/known-bugs.md`)?
 - What dedicated sleeper category should govern overnight rail sleeper carriages once sleeper
   stock is added to `New/trains/` ([consistency-anomalies](consistency-anomalies.md) `A89`)?

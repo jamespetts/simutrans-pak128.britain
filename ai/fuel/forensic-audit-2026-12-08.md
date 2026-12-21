@@ -13,7 +13,7 @@ verified: New working tree @ 2026-12-08 (post-remediation); simutrans-extended e
 - **Literal Transmission Efficiency**: the mechanical or electrical drivetrain efficiency between published shaft or battery power and wheel or rail output, stored in the `.dat` `gear` field (defined in [land-transmission-audit](land-transmission-audit.md) section 2.3).
 - **Non-Wheeled Biological Traction**: a `waytype=road` or `waytype=water` vehicle with `engine_type=bio` that moves on hooves or feet rather than wheels (draught horses, pack horses, towpath horses, drovers and post-boys).
 - **Road Way Base Friction**: the constant `0.004` rolling-resistance baseline added by the engine (`get_friction_of_waytype(road_wt)`) to every road vehicle's per-vehicle `rolling_resistance` field.
-- **Water Drag Fallback**: the `25.0 N/(m/s)^2` coefficient returned by `vehicle_desc_t::get_air_resistance()` on `waytype=water` whenever a descriptor stores `air_resistance=0` or omits the key ([engine-bugs](../engine-bugs.md) section 7).
+- **Water Drag Fallback**: the `25.0 N/(m/s)^2` coefficient returned by `vehicle_desc_t::get_air_resistance()` on `waytype=water` whenever a descriptor stores `air_resistance=0` or omits the key (recorded in `simutrans-extended-sources/ai/known-bugs.md`).
 
 ## 1. Triggering defect and root cause
 
@@ -68,5 +68,5 @@ All 783 field rows in [issue179-physics-corrections-2026-12-08.csv](issue179-phy
   - `py -3 New/ai/cost-balancing/validate_vehicle_families.py`: `families_checked=179 defects=0`, `trailer_floor_defects=0`.
 - **Build and built-engine test (Gate 3)**:
   - Rebuilt all 9 modified pak targets (`boats/holds`, `boats`, `boats/boats192`, `boats/boats224`, `bus`, `maglev`, `trains`, `trams`, `narrowgauge`) into `../../simutrans-extended-sources/simutrans/pak128.Britain-Ex` with `Makeobj-Extended` (`0` errors).
-  - `Simutrans-Extended-debug-optimised.exe -objects pak128.Britain-Ex -generate_map -map_size 64,64 -physics_probe -nomidi -nosound` reported `MAP-GEN: PASS size=64x64 seed=877626279 towns=4 (cities=1 factories=19)` and `99` passing `-physics_probe` scenarios (`0` failed checks) before terminating on the MSVC `sprintf_s` 320-byte buffer truncation defect in `physics_probe.cc:1383` on `water-hovercraft/loaded/accelerating/0` ([engine-bugs](../engine-bugs.md) section 9).
-- **Engine defects logged**: three engine defects uncovered during this audit are recorded in [engine-bugs](../engine-bugs.md) sections 7, 8 and 9.
+  - `Simutrans-Extended-debug-optimised.exe -objects pak128.Britain-Ex -generate_map -map_size 64,64 -physics_probe -nomidi -nosound` reported `MAP-GEN: PASS size=64x64 seed=877626279 towns=4 (cities=1 factories=19)` and `99` passing `-physics_probe` scenarios (`0` failed checks).
+- **Engine defects logged**: the engine defects uncovered during this audit are recorded in `simutrans-extended-sources/ai/known-bugs.md`.

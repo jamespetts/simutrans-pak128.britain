@@ -83,9 +83,8 @@ no `wear_capacity` field. By `[USER-DIRECTION:2026-12-07]`, tunnel `maintenance`
      2005: narrow-gauge 0.60x, standard rail 1.00x, high-speed rail 1.10x, two-lane road
      1.13–1.28x). `ConcreteSteelTrussRoad` and `ConcreteSteelCantileverRoad` sit in the steel
      bridge class; `irondiag1`, `irondiag2` and `iron-postPier` sit in the iron pier class.
-   - Bridge `maintenance` carries structure upkeep only; ways laid on bridges are planned to book
-     their own maintenance in the engine (`[USER-DIRECTION:2026-12-07]`; tracked in
-     [engine-bugs](../engine-bugs.md)).
+   - Bridge `maintenance` carries structure upkeep only; ways laid on bridges book
+     their own maintenance in the engine (`[USER-DIRECTION:2026-12-07]`).
    - Full pier classification (78 deck-carrying piers and 33 pure vertical support pillars at 25%
      capital and 20% upkeep, with deckless wood columns at 0.060 GBP1900/m-yr) is documented in
      [objects/pier](../objects/pier.md).
