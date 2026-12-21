@@ -230,6 +230,7 @@ VARIANT_TESTS = [
     ("V3 Class 47/4 ETS locomotive hauling an ETS air-braked coach", [("BR-Class47-4", False), ("BR-Mk2-BSO", False)], True),
     ("V4 Class 47/3 no-heat locomotive cannot haul a steam-heated coach", [("BR-Class47-3", False), ("gwr-bow-ended-corridor-brake-third-front", False)], False),
     ("V5 Bulleid Raworth CC hauls Bulleid vacuum corridor carriages with brake carriages at both ends", [("SR-CC", False), ("SR-Bulleid-Express-Brake-front", False), ("SR-Bulleid-Express-Coach", False), ("SR-Bulleid-Express-Brake-rear", False)], True),
+    ("V6 Bulleid Raworth CC double-headed by a second CC in the depot's default orientation", [("SR-CC", False), ("SR-CC", False)], True),
 ]
 for title, names, expected in VARIANT_TESTS:
     failures = check(names)
@@ -239,6 +240,40 @@ for title, names, expected in VARIANT_TESTS:
     print(("PASS " if ok else "FAIL ") + title + " -> " + ("valid" if got else "refused") + (" | " + "; ".join(failures) if failures else ""))
     if not ok or failures:
         print("      " + ", ".join(n for n, _ in names))
+
+# Wider closed-end audit: the bidirectional locomotives whose legacy
+# Constraint[Prev][0]=none was removed, and the two fixed formations whose
+# closed outer cab ends now name the unit's opposite cab before none.
+DOUBLE_HEAD_LOCOMOTIVES = [
+    "BR-Class09", "BR-Class45-1", "BR-Class52", "BR-Class55", "BR-Class62",
+    "BR-Class69", "BR-Class71", "BR-Class81", "BR-Class83", "BR-Class85",
+    "BR-Class88", "BR-Class93", "BR-Class99", "BR-Class10800",
+    "LNER-ClassEM2", "NER-ClassEE1", "NER-ClassEF1", "NER-ClassES1",
+]
+closed_failures = []
+for name in DOUBLE_HEAD_LOCOMOTIVES:
+    r = A[name]
+    if not (cl.can_couple(r, r, False, False) and cl.can_be_front(r) and cl.can_be_tail(r)):
+        closed_failures.append(name + " cannot double-head with itself")
+for rear, front, label in (
+    ("BR-370RearCab", "BR-370FrontCab", "Class 370 APT"),
+    ("BR-373RearCab", "BR-373FrontCab", "Class 373 Eurostar"),
+):
+    a, b = A[rear], A[front]
+    if not cl.can_couple(a, b, False, False):
+        closed_failures.append(label + " sets do not couple " + rear + "->" + front)
+    if not cl.can_be_front(b):
+        closed_failures.append(label + " front cab cannot lead")
+    if not cl.can_be_tail(a):
+        closed_failures.append(label + " rear cab cannot trail")
+for name in ("gwr-collett-autotrailer", "gwr-hawksworth-autocoach", "MR-push-pull-front"):
+    if cl.can_follow(A[name], A["BR-Class52"], False, False):
+        closed_failures.append(name + " is no longer front-only")
+if closed_failures:
+    fails += 1
+    print("FAIL wider closed-end audit | " + "; ".join(closed_failures))
+else:
+    print("PASS wider closed-end audit: %d locomotives double-head; APT and Eurostar sets couple; push-pull fronts stay front-only" % len(DOUBLE_HEAD_LOCOMOTIVES))
 
 for title, ok in (
     ("the EP requirement is enforced against the air-and-EP locomotive and fails against the non-EP locomotive",

@@ -425,6 +425,37 @@ function start()
 	check(formation_oracle(make_formation("automatic-vacuum MET Jubilee with a vacuum train", true,
 		["BR-4MT-2-6-0", "BR-4MT-Tender", "met-jubilee-brake-front-vacuum", "met-jubilee-first-vacuum", "met-jubilee-brake-rear-vacuum"])) == true, "automatic-vacuum MET Jubilee is refused behind an automatic vacuum tender")
 
+	// The Bulleid Raworth CC is not fitted for multiple working and has no
+	// multiple_working_type (0), so two CC locomotives double-head in the
+	// default orientation and each pays its own driver.
+	local cc_double = make_formation("two SR-CC locomotives double-headed", true, ["SR-CC", "SR-CC"])
+	check(formation_oracle(cc_double) == true, "SR-CC double-head is refused by the pairing rule")
+
+	// Wider closed-end audit: the bidirectional locomotives whose legacy
+	// Constraint[Prev][0]=none was removed must couple to themselves and be
+	// usable at either end; the APT and Eurostar outer cabs must couple the
+	// rear cab of one set to the front cab of the next.
+	local DOUBLE_HEAD_LOCOMOTIVES = [
+		"BR-Class09", "BR-Class45-1", "BR-Class52", "BR-Class55", "BR-Class62",
+		"BR-Class69", "BR-Class71", "BR-Class81", "BR-Class83", "BR-Class85",
+		"BR-Class88", "BR-Class93", "BR-Class99", "BR-Class10800",
+		"LNER-ClassEM2", "NER-ClassEE1", "NER-ClassEF1", "NER-ClassES1"
+	]
+	foreach (name in DOUBLE_HEAD_LOCOMOTIVES)
+	{
+		local d = get_desc(name)
+		check(d.can_couple(d, false, false, true), name + " cannot couple to itself")
+		check(d.can_be_first() && d.can_be_last(), name + " cannot stand at both ends")
+	}
+	local apt_rear = get_desc("BR-370RearCab")
+	local apt_front = get_desc("BR-370FrontCab")
+	check(apt_rear.can_couple(apt_front, false, false, true), "Class 370 APT sets cannot couple rear cab to front cab")
+	check(apt_front.can_be_first() && apt_rear.can_be_last(), "Class 370 APT cabs cannot stand at the ends")
+	local es_rear = get_desc("BR-373RearCab")
+	local es_front = get_desc("BR-373FrontCab")
+	check(es_rear.can_couple(es_front, false, false, true), "Class 373 sets cannot couple rear cab to front cab")
+	check(es_front.can_be_first() && es_rear.can_be_last(), "Class 373 cabs cannot stand at the ends")
+
 	local depot = build_rail_depot(pl)
 
 	// Valid formations: assemble in a depot through depot_x.append_vehicle.
@@ -470,6 +501,31 @@ function start()
 		print("COUPLING-INGAME A" + (i + 1) + " assembled in depot, " + cnv.get_vehicles().len() + " vehicles")
 		destroy_consist(pl, cnv)
 	}
+
+	// Double-headed SR-CC: both locomotives can stand together and the
+	// consist pays two drivers (staff type 0) because neither has a
+	// multiple-working code.
+	local cc_cnv = assemble_in_depot(depot, pl, cc_double)
+	check(cc_cnv.get_staff_count(0) == 2, "SR-CC double-head driver headcount is " + cc_cnv.get_staff_count(0) + ", expected 2")
+	check_vehicle_staff_totals(cc_cnv, 0, "SR-CC double-head")
+	print("COUPLING-INGAME SR-CC double-head assembled in depot, drivers=" + cc_cnv.get_staff_count(0))
+	destroy_consist(pl, cc_cnv)
+
+	// Double-headed Class 52 (no multiple working): two drivers.
+	local c52_double = make_formation("two BR-Class52 locomotives double-headed", true, ["BR-Class52", "BR-Class52"])
+	local c52_cnv = assemble_in_depot(depot, pl, c52_double)
+	check(c52_cnv.get_staff_count(0) == 2, "Class 52 double-head driver headcount is " + c52_cnv.get_staff_count(0) + ", expected 2")
+	check_vehicle_staff_totals(c52_cnv, 0, "Class 52 double-head")
+	print("COUPLING-INGAME Class 52 double-head assembled in depot, drivers=" + c52_cnv.get_staff_count(0))
+	destroy_consist(pl, c52_cnv)
+
+	// Double-headed Class 69 (multiple working code 77): one driver.
+	local c69_double = make_formation("two BR-Class69 locomotives double-headed", true, ["BR-Class69", "BR-Class69"])
+	local c69_cnv = assemble_in_depot(depot, pl, c69_double)
+	check(c69_cnv.get_staff_count(0) == 1, "Class 69 double-head driver headcount is " + c69_cnv.get_staff_count(0) + ", expected 1")
+	check_vehicle_staff_totals(c69_cnv, 0, "Class 69 double-head")
+	print("COUPLING-INGAME Class 69 double-head assembled in depot, drivers=" + c69_cnv.get_staff_count(0))
+	destroy_consist(pl, c69_cnv)
 
 	// Two unfitted hand-brake brake vans: each declares staff[2]=1, so the
 	// consist pays two guards.

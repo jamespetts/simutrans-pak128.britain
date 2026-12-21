@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New working tree, 2026-12-21 (coupling pass, conversions, EP/steam-heat/ETS hard constraints, coaching_stock category 16 and diesel heating variants applied)
+verified: New working tree, 2026-12-21 (coupling pass, conversions, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants and closed-end audit applied)
 ---
 # Coupling categories and per-consist staff
 
@@ -24,6 +24,9 @@ classification behind both, and the research on which they rest.
 - You are changing the `coaching_stock` rule, Mark 1 brake-carriage constraints or the
   modernisation-plan diesel heating variants: read the
   [2026-12-21 coaching and heating record](coupling/coaching-constraint-and-heating-variants-2026-12-21.md).
+- You are reviewing a `Constraint[Prev][0]=none` or `Constraint[Next][0]=none` face, or
+  changing whether two locomotives or unit ends may couple: read the
+  [closed-end audit](coupling/closed-end-audit-2026-12-21.md).
 - You are changing a vehicle's guard, brake system or coupler: read
   [vehicle classification](coupling/vehicle-classification.csv) for the object's row and the
   rule, evidence grade and source that produced it.
@@ -40,12 +43,16 @@ classification behind both, and the research on which they rest.
   effect on existing games and the open questions of the 2026-12-20 pass.
 - [follow-up 2026-12-21](coupling/follow-up-2026-12-21.md) — the audit and completion of
   `ep`, `steam_heat` and `electric_supply`, the hard heating, supply and EP requirements,
-  the evidence corrections, forbidden workings, gates and remaining engine questions.
+  the evidence corrections, forbidden workings, gates and remaining engine questions; the
+  SR-CC brake and double-heading corrections.
 - [coaching-constraint-and-heating-variants-2026-12-21](coupling/coaching-constraint-and-heating-variants-2026-12-21.md)
   — the `coaching_stock` category 16, the Mark 1 and earlier brake-at-both-ends rule, the
   modernisation-plan diesel heating variants and the open questions.
 - [research-heating-variants-2026-12-21](coupling/research-heating-variants-2026-12-21.md)
   — the sources and figures for the diesel heating variants.
+- [closed-end-audit-2026-12-21](coupling/closed-end-audit-2026-12-21.md) — the audit of every
+  sole `Constraint[...][0]=none` face: the locomotives and Class 370/373 cab ends opened,
+  the push-pull, tail, tube, maglev and tram closed ends retained, and the verification run.
 - [vehicle classification](coupling/vehicle-classification.csv) — one row per rail vehicle
   (2,494 rows): the categories of both faces, the role, the guard declaration, the rule that
   produced the row, the evidence grade and the source. Auxiliary declarations are on 841

@@ -62,8 +62,9 @@ can_lead_from_rear=0
 bidirectional=1
 way_constraint_permissive[0]=0
 
-# No multiple working
-Constraint[Prev][0]=none
+# No multiple working: multiple_working_type is omitted (0), so each locomotive pays its own driver.
+# The front face is decided by the coupling categories (requires drawhook), so a second locomotive
+# may stand ahead of this one and the pair pays two drivers.
 
 driver[0]=1
 

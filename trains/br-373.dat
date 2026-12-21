@@ -62,7 +62,8 @@ min_loading_time=35
 max_loading_time=165
 air_resistance=432
 
-Constraint[Prev][0]=none
+Constraint[Prev][0]=BR-373RearCab
+Constraint[Prev][1]=none
 
 Constraint[Next][0]=BR-373FrontPower
 
@@ -1251,7 +1252,8 @@ air_resistance=432
 
 Constraint[Prev][0]=BR-373RearPower
 
-Constraint[Next][0]=none
+Constraint[Next][0]=BR-373FrontCab
+Constraint[Next][1]=none
 
 driver[0]=1
 multiple_working_type=54
