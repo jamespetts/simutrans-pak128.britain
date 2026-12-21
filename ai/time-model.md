@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29
+verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
 ---
 # Time model
 
@@ -62,8 +62,11 @@ measured cost.**
 - What it does mean for economics is that **the month is the short timescale**: six and a half
   hours of play carries a month of the world's activity, and every cost and revenue attached to
   that activity is the world's monthly figure. The revenue timescale in
-  [conversion-chains](conversion-chains.md) is the one that carries the compression; the capital
-  timescale does not. Wages are on the revenue timescale.
+  [conversion-chains](conversion-chains.md) carries the compression for per-kilometre flows: a
+  vehicle covers about 1/76 of its real annual distance in a game year, so per-kilometre revenues
+  and running costs take the revenue rate. The capital timescale applies to one-off purchases and
+  to monthly charges, including monthly salaries: a salary is paid for the whole game month, and
+  there are twelve game months in a game year. Wages are therefore on the capital timescale.
 
 ## The monthly normalisation
 
@@ -85,26 +88,29 @@ normalisation instead. The full conversion table is in [conversion-chains](conve
 
 ## What a head is
 
-The wage is an **hourly** cost on the revenue (short) timescale, like every other operating
-figure. A game month is 6.4 hours of game time, so an employee is paid 6.4 hours at the hourly
-rate, and the monthly salary in `config/staff.tab` is exactly that product: annual salary divided
-by 76.8 game hours a year is the hourly rate, and multiplied by 6.4 it is annual/12, the monthly
-figure already stored. `[CODE conversion-chains; time-model, the compression above]`
+The wage is a **monthly** cost on the capital (long) timescale, alongside vehicle `fixed_cost` and
+building maintenance. A game month is 6.4 hours of game time and represents a calendar month of
+the simulated world. The monthly salary in `config/staff.tab` is the annual salary divided by 12,
+stored at the capital conversion: annual old pence × 0.0438068, equivalently annual GBP × 10.5136
+([conversion-chains](conversion-chains.md)). `[CODE conversion-chains; time-model, the compression
+above]`
 
-The engine then charges one monthly salary per declared head per month
+The engine charges one monthly salary per declared head per month
 (`finance_t::get_staff_costs_with_bits`), or, for a vehicle, the in-service fraction of it
-(`convoi_t::book_salaries`) - which is the same hourly charge expressed per hour of service.
+(`convoi_t::book_salaries`), applying the engine's ×2 monthly factor through
+`calc_adjusted_monthly_figure` exactly as it does to other monthly charges.
 
-Three consequences follow, and they are the ones to keep straight:
+Four consequences follow, and they are the ones to keep straight:
 
 - **A head is one person at the post.** The game month is 6.4 hours, shorter than a single
   shift, so one person covers a post for the whole month. There is no rest-day relief and no
   multiplication by turns.
 - **The declared headcount is the number of staff at work**, not the number employed over a
   week of turns. A box with one signalman on the frame declares one.
-- **The hourly rate is the monthly salary divided by 6.4**, and it must be compared only with
-  revenue-scale figures. Comparing a wage with a capital-scale figure is the error the two
-  timescales exist to prevent.
+- **The wage is a monthly charge, not a per-kilometre amount.** The 6.4-hour month is the payment
+  period, not a distance rate; the salary therefore uses the capital timescale, like `fixed_cost`
+  and building maintenance. An hourly rate, if one is quoted from the monthly salary, is monthly
+  salary divided by 6.4 and is a management figure only; it is not the engine storage basis.
 - **`employment_capacity` follows the same convention.** It is the number of people at work in
   the building at any one time, not the number employed across a week of turns. The two fields
   count the same thing and are set equal on every player building.

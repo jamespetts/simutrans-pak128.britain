@@ -2,8 +2,8 @@
 status: draft
 verified: New working tree, 2026-12-20 (coupling pass applied); simutrans-extended ex-15
   @ 2a60e66159 and 3a648db873 plus the 2026-11-28 and 2026-12-20 working trees; vehicle extended
-  versions 14, 21, 22 and 23 read 2026-12-21; staff table addition read 2026-12-03; building
-  extended version 11 read 2026-12-14
+  versions 14, 21, 22 and 23 read 2026-12-21; staff table addition read 2026-12-03; staff
+  timescale correction read 2026-12-21; building extended version 11 read 2026-12-14
 ---
 # Pakset compatibility
 
@@ -124,12 +124,16 @@ compatibility, and the restrictions on changing them.
 
 - `config/staff.tab` is read at world load into `karte_t::salaries`. The salary table is also
   serialised in the savegame (`karte_t::staff_rdwr`, extended version 15 and above), and loading
-  a save clears and replaces the table from the save. A grade added to the pakset after a save was
-  written has an empty record in that save; `karte_t::get_staff_salary` returns 0 for an empty
-  record. A vehicle that declares the new grade therefore pays no wage in an old save until the
-  save is written again with the new pakset. The staff maps are not in the vehicle descriptor
-  checksum, so there is no network mismatch. `[CODE simutrans-extended ex-15: simworld.cc,
-  descriptor/vehicle_desc.cc]`
+  a save clears and replaces the table from the save unless `pak_overrides_savegame_settings = 1`
+  in `simuconf.tab`. A grade added to the pakset after a save was written has an empty record in
+  that save; `karte_t::get_staff_salary` returns 0 for an empty record. A vehicle that declares the
+  new grade therefore pays no wage in an old save until the save is written again with the new
+  pakset. The staff maps are not in the vehicle descriptor checksum, so there is no network
+  mismatch. `[CODE simutrans-extended ex-15: simworld.cc, descriptor/vehicle_desc.cc]`
+- Because the table is loaded from the save, an existing save keeps its stored salary series when
+  `config/staff.tab` is edited. To apply a revised wage table to an existing save, either start a
+  new game or enable `pak_overrides_savegame_settings = 1` before loading the save. The default
+  setting is 0. `[CODE simutrans-extended ex-15: dataobj/settings.cc; simworld.cc]`
 - The van driver grade (`staff[20]`, added 2026-12-03) is the first grade added after this
   behaviour was identified; the rule applies to every future grade. The grade's scope and
   evidence are in [staff-wages/van-driver](staff-wages/van-driver.md).

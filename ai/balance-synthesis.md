@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ e01f6b504 (cost-pass-2026-11-29), 2026-11-29
+verified: New ex-15 @ e01f6b504 plus the 2026-12-21 staff timescale correction (working tree), 2026-12-21
 ---
 # Balance synthesis
 
@@ -141,15 +141,17 @@ table.
 Arithmetic: `runningcost` 199 is per kilometre by definition; standing charges are `fixed_cost × 2` a
 month ([vehicle-cost-model](vehicle-cost-model.md)) × 12 ÷ 37,000 km; way maintenance is
 550 × 0.125 × 16 × 12 ÷ 12,410 km and station maintenance (11,800 + 2 × 2,700) × 0.125 × 12 ÷ 5 ÷
-12,410; crew is £266.72 ÷ 37,000 km at the revenue rate (1907 earnings: driver 45s 11d, fireman
-27s 5d, guard 29s 3d).
+12,410; crew is £266.72 a train-year at the capital rate divided by the time-model game distance
+37,000 ÷ 76.0917 = 486.3 game km, giving 138.4 Simucents a game train-kilometre (1907 earnings:
+driver 45s 11d, fireman 27s 5d, guard 29s 3d).
 
 **The pakset charges crew almost nowhere.** Only two of the 871 train `.dat` files declare any
 `staff`, and an undeclared type is absent from the engine's staff map rather than defaulted.
 `[CODE New ex-15 @ 8d0603d81]` The 138.4 is the whole crew cost, not an addition. `staff.tab` now
-charges the measured 1907 rates, or 123.3 Simucents a train-kilometre (driver £104, fireman
-£61.75, guard £71.93; [staff-wages/reconstruction](staff-wages/reconstruction.md)); the remaining
-gap is coverage, not the wage level.
+charges the measured 1907 rates on the capital timescale, or 123.3 Simucents a game train-kilometre
+(driver £104, fireman £61.75, guard £71.93;
+[staff-wages/reconstruction](staff-wages/reconstruction.md)); the remaining gap is coverage, not
+the wage level.
 
 **The timescale caveat.** Per-month charges are 76 times smaller in pounds than per-kilometre charges of
 the same engine value. Way maintenance therefore reads 0.03 per cent of receipts in engine cash but 1.5
@@ -342,8 +344,9 @@ they are expressed per train-kilometre, which is an assumption about utilisation
 3. **M3 — `fuel[steam]` unit and basis.** Pithead or delivered, and whether consumption is grammes or
    kilograms. The series equals the pithead price in shillings and the file comment says kilograms;
    both cannot be right. [fuel-evidence](fuel-evidence.md)
-4. **M4 — the staff domain (resolved 2026-11-23).** `staff.tab` is now compiled as annual old
-   pence × 10/3, with twelve grade series: seven land grades from the 1907 Board of Trade rates, the
+4. **M4 — the staff domain (resolved 2026-11-23; timescale corrected 2026-12-21).** `staff.tab` is
+   compiled as annual old pence × 0.0438068 (capital timescale; equivalently annual GBP × 10.5136).
+   The grade series include seven land grades anchored on the 1907 Board of Trade rates, the
    1914-1925 Hansard ranges, the 1962 Hansard standard time rates (1914, 1920, 1930, 1940, 1950,
    1961), the 1946 grades, the New Earnings Survey of April 1980 and the ASHE medians 1999-2026;
    three sea grades from the 18th-century rates, the 1912 able seaman, the 1928-1960 National

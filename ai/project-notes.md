@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New working tree, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants and indexed payload rule recorded)
+verified: New working tree, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants, indexed payload rule and staff wage timescale correction recorded)
 ---
 # Project notes
 
@@ -324,6 +324,14 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   affected objects and forbidden workings are in
   [coupling/follow-up-2026-12-21](coupling/follow-up-2026-12-21.md).
   `[USER-DIRECTION:2026-12-21]`
+
+- **Staff wages use the capital timescale.** `config/staff.tab` stores monthly salaries as annual
+  old pence × 0.0438068 (equivalently annual GBP × 10.5136; 1 old penny = 1.05136 Simucents), the
+  same monthly charge path as vehicle `fixed_cost` and building maintenance. The 2026-12-21
+  correction divided the earlier revenue-rate stored values by 76.0917 and closed the open question
+  in [staff-wages/reconstruction](staff-wages/reconstruction.md). Applied record:
+  [cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
+  `[USER-DIRECTION:2026-12-21]` `[CODE New ex-15 working tree, 2026-12-21]`
 
 ## Planned sections
 

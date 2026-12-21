@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-11-29
+verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
 ---
 # Signal box and signalling centre staff
 
@@ -30,10 +30,10 @@ two men for every box, which cannot cover a box open round the clock.
 
 ## One head per post
 
-The wage is an hourly cost and a game month is 6.4 hours of game time, so one person covers a
-post for the whole month: the month is shorter than a single shift, and there is no rest-day
-relief to add. The declared figure is the number of signallers **at the post**, not a weekly
-establishment. The derivation is in [time-model](../time-model.md).
+A salary is a monthly charge on the capital timescale, paid for the whole game month, so one
+person covers a post for the whole month: the 6.4-hour game month is shorter than a single shift,
+and there is no rest-day relief to add. The declared figure is the number of signallers **at the
+post**, not a weekly establishment. The derivation is in [time-model](../time-model.md).
 
 That means one signalman for every mechanical box worked by a single man, with the leading
 signalman added where a large box carried one, and the cleaner retained. The measured 24-hour

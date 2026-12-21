@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-07
+verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
 ---
 # Staff wage reconstruction
 
@@ -28,8 +28,9 @@ this document govern. The workbook predates the van driver grade; the grade's re
 
 - interpolates linearly between the listed years and clamps at both ends
   (`karte_t::get_staff_salary`);
-- charges the salary per person per month, for the staff a vehicle declares, and passes the
-  total through `calc_adjusted_monthly_figure` (`convoi_t::get_salaries`).
+- charges the salary per person per month, for the staff a vehicle or a player-owned building
+  declares. The vehicle path passes the total through `calc_adjusted_monthly_figure`
+  (`convoi_t::get_salaries`); building staff go through `finance_t::get_staff_costs_with_bits`.
   `[CODE simutrans-extended ex-15]`
 
 At `bits_per_month = 22` and `meters_per_tile = 125` the monthly factor is
@@ -37,29 +38,32 @@ At `bits_per_month = 22` and `meters_per_tile = 125` the monthly factor is
 
 ### The conversion
 
-The series is compiled as **nominal annual wages in old pence** (240 to the pound).
+The series is compiled as **nominal annual wages in old pence** (240 to the pound) and converted
+at the **capital timescale**, because a salary is a monthly/annual charge (1 Simucredit =
+£0.396311 in 1900):
 
-- 1 old penny = £1/240 = 0.4167 new pence.
-- 1 new penny = 192 Simucents at the revenue rate (£1 = 100 new pence; 1 Simucent =
-  £0.00005208).
-- Therefore 1 old penny = 0.4167 × 192 = **80 Simucents**.
-- Annual wage W old pence = 80W Simucents a year = 80W/12 = 6⅔W Simucents a month.
-- The engine doubles the monthly figure, so the stored value is half: **W × 10/3**.
+- 1 old penny = £1/240.
+- 1 Simucredit = 100 Simucents = £0.396311, so £1 = 252.327 Simucents and 1 old penny =
+  252.327/240 = **1.05136 Simucents**.
+- Annual wage W old pence = 1.05136W Simucents a year = 0.087613W Simucents a month.
+- The engine doubles the monthly figure, so the stored value is half: **W × 0.0438068**
+  (equivalently annual GBP × 10.5136).
 
-The 2026-11-23 rebuild corrected a file that held the annual-pence values without this
-conversion, so the engine charged 3/10 of the annual figure it stored. The 1907 driver, for
-example, was stored as 14,848 and charged as £17.28 a year; the stored annual figure was £61.87,
-and the measured driver rate was £104. The file now stores 83,200 and charges £104.
+The 2026-11-23 rebuild corrected a file that held the annual-pence values without conversion, so
+the engine charged 3/10 of the annual figure it stored, but that rebuild used the revenue rate
+(1 old penny = 80 Simucents; ×10/3), which put wages 76.0917 times above the capital-scale monthly
+charges. The 2026-12-21 correction divided every stored value by 76.0917. The 1907 driver, for
+example, is stored as 1,093 and charges £104 a year at the capital rate.
 `[CODE New ex-15; arithmetic]`
 
-The 2030-2050 projection is rebuilt on the new 2026 anchor and checked by converting every
-stored value back: stored × 3/10 / 240 is the annual pound figure, and stored × 3/10 / 624 the
-implied weekly rate. The ×10/3 conversion is applied exactly once. See
-[post-1980](post-1980.md) section 4.
+The 2030-2050 projection is rebuilt on the 2026 anchor and checked by converting every stored
+value back: stored / 10.5136 is the annual pound figure, stored / 546.7 the implied weekly pounds
+and stored / 27.335 the implied weekly shillings. See [post-1980](post-1980.md) section 4 and the pass record
+[cost-balancing/staff-wages-timescale-2026-12-21](../cost-balancing/staff-wages-timescale-2026-12-21.md).
 
 ## 2. The vehicle crew series
 
-All values below are annual old pence, before the ×10/3 conversion. "Measured" means a wage
+All values below are annual old pence, before conversion to stored Simucents. "Measured" means a wage
 rate or earnings figure in a cited source; "derived" means a measured figure multiplied by a
 measured ratio; "estimated" means an assumption, labelled as such. Post-1980 points are
 measured, derived or projected as set out in [post-1980](post-1980.md) section 5; the tables
@@ -383,9 +387,11 @@ The 2026-11-23 rebuild replaced seven series. The table below records that chang
 | Tram/bus driver | 14,848 | 65,433 | 4.41 | 10,075,443 | 27,143,600 | 2.69 |
 | Tram/bus conductor | 9,267 | 60,095 | 6.49 | 6,716,962 | 24,184,161 | 3.60 |
 
-The 1907 change is the ×10/3 engine conversion (3.33) times the move from an all-grades railway
-average to the measured driver rate (1.68), with the grade ratios correcting the rest. The 2026
-column is the same conversion applied to the ASHE medians.
+The 1907 stored-value change in that table was the revenue-rate ×10/3 conversion (3.33) times the
+move from an all-grades railway average to the measured driver rate (1.68), with the grade ratios
+correcting the rest. The 2026 column was the same conversion applied to the ASHE medians. The
+2026-12-21 correction leaves the annual pound figures unchanged and replaces every stored value
+above by its value divided by 76.0917 (capital conversion, ×0.0438068 per annual old pence).
 
 The 2026-11-23 post-1980 pass left the 2026 endpoints almost unchanged (driver, fireman,
 attendant and bus driver under 0.01 per cent; guard 0.03), because 2019 and 2026 were already
@@ -431,10 +437,6 @@ The order of value for further work:
 
 ## 5. Open questions
 
-- Is the revenue timescale the right one for staff? The file uses the revenue rate
-  (192 Simucents = 1 new penny). On the capital rate the same stored values would charge
-  76 times as much. The engine has one currency; the choice is a pakset convention, not an
-  engine property.
 - Should the engine's monthly factor apply to staff at all? It does, through
   `calc_adjusted_monthly_figure`; the file is built for that behaviour. If the engine is
   changed to stop doubling staff, every value must be doubled.

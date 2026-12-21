@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-07
+verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
 ---
 # Transport crew wages, 1750-2050
 
@@ -23,8 +23,9 @@ per year, per hour, or per week, by staff type and era, for `New/config/staff.ta
 
 ## Current grade structure (22 grades, `staff[0]`-`staff[21]`)
 
-`New/config/staff.tab` holds twenty-two grade series in nominal annual old pence multiplied by
-`10/3` (equivalently `annual GBP x 800`): eight land vehicle grades (`staff[0]`-`staff[6]`,
+`New/config/staff.tab` holds twenty-two grade series in nominal annual old pence converted at the
+capital timescale by multiplying by `0.0438068` (equivalently `annual GBP x 10.5136`): eight land
+vehicle grades (`staff[0]`-`staff[6]`,
 `staff[20]`), three sea grades (`staff[7]`-`staff[9]`), two air grades (`staff[10]`-`staff[11]`,
 anchored at 1909 for the earliest airship `zeppelin-lz6` in August 1909 and deflated back to 1710
 along the general wage path `staff[4]` at sparse points), four signalling grades (`staff[13]`,
@@ -37,7 +38,11 @@ management, signalling, catering and airship-era tables are in
 [staff-wages/admin-and-air-evidence](staff-wages/admin-and-air-evidence.md).
 
 The method, anchor table and measured/derived/estimated status are in
-[staff-wages/reconstruction](staff-wages/reconstruction.md). The 1839-1946 evidence added in
+[staff-wages/reconstruction](staff-wages/reconstruction.md). Staff wages use the capital timescale
+(monthly/annual charge); the 2026-12-21 correction from the earlier revenue-rate conversion and its
+verification are recorded in
+[cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
+The 1839-1946 evidence added in
 this pass, including the 1914-1925 Hansard tables, the 1885-1946 signalman record and the
 1946 grades, is in [staff-wages/evidence-1914-1946](staff-wages/evidence-1914-1946.md). The
 1980-2050 evidence — the New Earnings Survey 1980 anchor and the measured 1982-1995 years, the
