@@ -325,13 +325,15 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   [coupling/follow-up-2026-12-21](coupling/follow-up-2026-12-21.md).
   `[USER-DIRECTION:2026-12-21]`
 
-- **Staff wages use the capital timescale.** `config/staff.tab` stores monthly salaries as annual
-  old pence × 0.0438068 (equivalently annual GBP × 10.5136; 1 old penny = 1.05136 Simucents), the
-  same monthly charge path as vehicle `fixed_cost` and building maintenance. The 2026-12-21
-  correction divided the earlier revenue-rate stored values by 76.0917 and closed the open question
-  in [staff-wages/reconstruction](staff-wages/reconstruction.md). Applied record:
-  [cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
-  `[USER-DIRECTION:2026-12-21]` `[CODE New ex-15 working tree, 2026-12-21]`
+- **Staff pay is hourly for every grade, not a monthly salary.** `config/staff.tab` stores an
+  hourly wage multiplied by the 6.4 game hours of a game month on the revenue timescale; the
+  hourly wage is annual pay divided by the hours one employee actually works in a year under the
+  grade's era working pattern, not by the 5,843.84 active hours of the year. A declared head is a
+  post, so the charge funds the shift cover needed to man it. Headquarters grades 14, 17, 18 and
+  21 use business-hours-only patterns in the same model. No new staff grades are introduced. Rule,
+  arithmetic and applied work hours: [staff-wages/work-hours](staff-wages/work-hours.md) and
+  [staff-wages/work-hours-research](staff-wages/work-hours-research.md).
+  `[USER-DIRECTION:2026-12-22]` `[CODE New ex-15 working tree, 2026-12-22]`
 - **An operator's name is excluded from a vehicle's display name.** The English display name in
   `New/text/en.tab` is the manufacturer and model designation (for example `Avro Lancastrian
   C.1`); operator identity is a livery scheme. Rule:

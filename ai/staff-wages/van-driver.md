@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly basis)
 ---
 # Van driver grade: light goods vehicles and small minibuses
 
@@ -18,8 +18,9 @@ the annual gross pay of one such driver, full-time equivalent, in the year state
 pounds. Gross pay means earnings before tax and National Insurance, including overtime, shift pay
 and bonuses, and excluding employer on-costs. It is the quantity that the New Earnings Survey
 (NES) and the Annual Survey of Hours and Earnings (ASHE) publish, and the quantity that
-`staff.tab` stores: the file holds a monthly salary in Simucents, converted from annual old pence
-at ×0.0438068 (capital timescale), as [reconstruction](reconstruction.md) section 1 sets out.
+`staff.tab` stores: the file holds a game-month charge in Simucents built from the hourly wage
+multiplied by the 6.4 game hours of a month on the revenue timescale, as
+[work-hours](work-hours.md) and [reconstruction](reconstruction.md) section 1 set out.
 
 A **light goods vehicle** here is a motor goods vehicle whose own unladen weight does not exceed
 3.0 tonnes. **Unladen weight** is the weight of the vehicle with fuel, tools and body but without
@@ -269,8 +270,9 @@ The resulting anchors are:
 | 2026 | 6,700,073 | 27,916.97 | derived | 8214 × 1.0864 (chained) |
 | 2050 | 11,203,415 | 46,680.89 | projection | 2026 real × general index |
 
-The value stored in `staff.tab` is the annual old pence multiplied by 0.0438068 (the capital
-conversion) and rounded to the nearest integer; the applied line is in [../staff-wages](../staff-wages.md) and in the file
+The value stored in `staff.tab` is derived from the annual old pence by the operational hourly
+conversion `annual old pence × 256/A` (see [work-hours](work-hours.md)) and rounded to the nearest
+integer; the applied line is in [../staff-wages](../staff-wages.md) and in the file
 itself. The full set of anchors, including every labourer anchor between 1710 and 1968 and every
 ASHE year between 2002 and 2020, is in `config/staff.tab` on the `staff[20]` line.
 
@@ -299,10 +301,11 @@ values that share their evidence or mechanic, per
   bulk and piece variants of one chassis keep the same driver grade. The two minibus objects are
   single-body files. The `thornycroft-bt` car carrier and the `morris-fg` light lorry move with
   their siblings.
-- **Conversion closure.** Stored / 10.5136 returns the annual pound figure in the table within
-  rounding; the engine charges stored × 2 Simucents a month because
-  `calc_adjusted_monthly_figure` doubles the monthly figure and the stored value is half of it,
-  as [reconstruction](reconstruction.md) section 1 sets out.
+- **Conversion closure.** The stored hourly-derived game-month value recovers the annual pound
+  figure through `A` and the 6.4-hour month; the engine charges stored × 2 Simucents a month
+  because `calc_adjusted_monthly_figure` doubles the monthly figure and the stored value is half
+  of it, as [work-hours](work-hours.md) and [reconstruction](reconstruction.md) section 1 set
+  out.
 
 ## 6. Savegame and network effect
 

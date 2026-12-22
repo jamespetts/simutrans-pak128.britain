@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ e01f6b504 plus the 2026-12-21 staff timescale correction (working tree), 2026-12-21
+verified: New ex-15 @ e01f6b504 plus the 2026-12-22 staff hourly basis (working tree), 2026-12-22
 ---
 # Balance synthesis
 
@@ -147,9 +147,9 @@ driver 45s 11d, fireman 27s 5d, guard 29s 3d).
 
 **The pakset charges crew almost nowhere.** Only two of the 871 train `.dat` files declare any
 `staff`, and an undeclared type is absent from the engine's staff map rather than defaulted.
-`[CODE New ex-15 @ 8d0603d81]` The 138.4 is the whole crew cost, not an addition. `staff.tab` now
-charges the measured 1907 rates on the capital timescale, or 123.3 Simucents a game train-kilometre
-(driver £104, fireman £61.75, guard £71.93;
+`[CODE New ex-15 @ 8d0603d81]` The 138.4 is the whole crew cost, not an addition. `staff.tab`
+charges the measured 1907 rates on the hourly basis of
+[staff-wages/work-hours](staff-wages/work-hours.md) (driver £104, fireman £61.75, guard £71.93;
 [staff-wages/reconstruction](staff-wages/reconstruction.md)); the remaining gap is coverage, not
 the wage level.
 
@@ -344,8 +344,9 @@ they are expressed per train-kilometre, which is an assumption about utilisation
 3. **M3 — `fuel[steam]` unit and basis.** Pithead or delivered, and whether consumption is grammes or
    kilograms. The series equals the pithead price in shillings and the file comment says kilograms;
    both cannot be right. [fuel-evidence](fuel-evidence.md)
-4. **M4 — the staff domain (resolved 2026-11-23; timescale corrected 2026-12-21).** `staff.tab` is
-   compiled as annual old pence × 0.0438068 (capital timescale; equivalently annual GBP × 10.5136).
+4. **M4 — the staff domain.** `staff.tab` is compiled as annual old pence × 256 / A, where A is
+   the grade's and era's actual annual hours on the revenue-scale hourly game-month rule of
+   [staff-wages/work-hours](staff-wages/work-hours.md).
    The grade series include seven land grades anchored on the 1907 Board of Trade rates, the
    1914-1925 Hansard ranges, the 1962 Hansard standard time rates (1914, 1920, 1930, 1940, 1950,
    1961), the 1946 grades, the New Earnings Survey of April 1980 and the ASHE medians 1999-2026;

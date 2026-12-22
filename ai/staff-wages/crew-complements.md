@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New working tree, 2026-12-20 (coupling pass applied)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly basis; coupling pass applied 2026-12-20)
 ---
 # Vehicle crew complements
 
@@ -18,6 +18,9 @@ units carry a guard).
 ## Role map
 
 The staff types are defined by `config/staff.tab` and are read by the engine as indices 0-254.
+Operational crew grades are charged as an hourly wage multiplied by the 6.4 game hours of a month
+on the revenue timescale, so a declared crew post funds the shift cover for the active month; the
+rule and arithmetic are in [work-hours](work-hours.md).
 
 | Type | Grade in `staff.tab` | Declared as | Charged on |
 |---:|---|---|---|

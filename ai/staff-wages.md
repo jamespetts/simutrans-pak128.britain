@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly pay basis)
 ---
 # Transport crew wages, 1750-2050
 
@@ -18,14 +18,30 @@ wages on the operating account, and with [vehicle-cost-model](vehicle-cost-model
 how the engine charges crew. The crew complements declared in the `.dat` files are in
 [staff-wages/crew-complements](staff-wages/crew-complements.md).
 
+## Hourly pay basis
+
+**For every grade the stored pay is an hourly wage multiplied by the 6.4 game hours of a game
+month, converted on the revenue timescale.** The hourly wage is the annual pay divided by the
+hours one employee actually works in a year under the grade's era working pattern. It is not
+annual pay divided by the 5,843.84 active hours of the year, and the monthly charge is not an
+employee's monthly salary: it pays for the shifts needed to cover the declared post.
+
+Headquarters/administrative grades 14, 17, 18 and 21 are business-hours-only workers; the same
+hourly model applies, with their business-hours working pattern supplying A (equivalently the
+revenue-scale monthly salary divided by hours per month gives the hourly wage). The full rule,
+arithmetic, grade patterns and applied working hours are in
+[staff-wages/work-hours](staff-wages/work-hours.md) and
+[staff-wages/work-hours-research](staff-wages/work-hours-research.md).
+
 Evidence file for the `staff` domain of the pakset cost calibration. Target: a wage rate per person
 per year, per hour, or per week, by staff type and era, for `New/config/staff.tab`.
 
 ## Current grade structure (22 grades, `staff[0]`-`staff[21]`)
 
-`New/config/staff.tab` holds twenty-two grade series in nominal annual old pence converted at the
-capital timescale by multiplying by `0.0438068` (equivalently `annual GBP x 10.5136`): eight land
-vehicle grades (`staff[0]`-`staff[6]`,
+`New/config/staff.tab` holds twenty-two grade series in nominal annual old pence. Every grade
+converts annual old pence to a game-month charge by the hourly rate × 6.4 game hours rule
+(stored = annual old pence × 256/A, where A is actual annual working hours under that grade's
+working pattern). The eight land vehicle grades (`staff[0]`-`staff[6]`,
 `staff[20]`), three sea grades (`staff[7]`-`staff[9]`), two air grades (`staff[10]`-`staff[11]`,
 anchored at 1909 for the earliest airship `zeppelin-lz6` in August 1909 and deflated back to 1710
 along the general wage path `staff[4]` at sparse points), four signalling grades (`staff[13]`,
@@ -38,10 +54,9 @@ management, signalling, catering and airship-era tables are in
 [staff-wages/admin-and-air-evidence](staff-wages/admin-and-air-evidence.md).
 
 The method, anchor table and measured/derived/estimated status are in
-[staff-wages/reconstruction](staff-wages/reconstruction.md). Staff wages use the capital timescale
-(monthly/annual charge); the 2026-12-21 correction from the earlier revenue-rate conversion and its
-verification are recorded in
-[cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
+[staff-wages/reconstruction](staff-wages/reconstruction.md). Staff wages use the hourly game-month
+rule in [staff-wages/work-hours](staff-wages/work-hours.md); the applied working hours and
+sources are in [staff-wages/work-hours-research](staff-wages/work-hours-research.md).
 The 1839-1946 evidence added in
 this pass, including the 1914-1925 Hansard tables, the 1885-1946 signalman record and the
 1946 grades, is in [staff-wages/evidence-1914-1946](staff-wages/evidence-1914-1946.md). The
@@ -174,8 +189,11 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
 6. **Air, 1909-1923, 1925-1953, 1955-1968 and 1970-1998.** The air grades were added on 2026-11-23
    with measured anchors at 1924, 1954 and 1969 and ASHE from 1999. The gaps are filled by
    interpolation; the 1969-1999 gap carries a derived 1980 point.
-7. **Hours.** Most weekly and daily figures are published without hours of duty. No hourly rate can
-   be derived from them without an assumption, and none has been made here.
+7. **Hours.** Most weekly and daily figures are published without hours of duty. The hourly pay
+   basis uses the working-hour patterns and sources recorded in
+   [staff-wages/work-hours](staff-wages/work-hours.md) and
+   [staff-wages/work-hours-research](staff-wages/work-hours-research.md); where a grade or era has
+   no measured duty hours, the applied pattern is an `ESTIMATE` recorded there.
 8. **Overtime and allowances.** Only the 1907 railway table separates a rate for ordinary time from
    actual earnings. The 1906 tram, 1912 sea and 1956-1968 figures are earnings and their overtime
    content is not stated. The 1912 sea rates are wages only, with food in addition.
@@ -189,6 +207,12 @@ and its estimated points are listed in [staff-wages/reconstruction](staff-wages/
 
 ## Child docs
 
+- [staff-wages/work-hours](staff-wages/work-hours.md) — read before setting or checking any
+  `staff[N]` value or any operational staff charge: the hourly-wage rule, the game-month
+  conversion, the administrative and managerial exception and the grade split.
+- [staff-wages/work-hours-research](staff-wages/work-hours-research.md) — read with
+  [staff-wages/work-hours](staff-wages/work-hours.md) for the measured and estimated working
+  hours by grade and era and the sources.
 - [staff-wages/admin-and-air-evidence](staff-wages/admin-and-air-evidence.md) — read when setting
   or checking administrative, supervisory, operational and senior management (`staff[14]`,
   `staff[17]`, `staff[18]`, `staff[21]`), signalling (`staff[13]`, `staff[15]`, `staff[16]`,

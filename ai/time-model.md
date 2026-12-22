@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly basis)
 ---
 # Time model
 
@@ -62,11 +62,11 @@ measured cost.**
 - What it does mean for economics is that **the month is the short timescale**: six and a half
   hours of play carries a month of the world's activity, and every cost and revenue attached to
   that activity is the world's monthly figure. The revenue timescale in
-  [conversion-chains](conversion-chains.md) carries the compression for per-kilometre flows: a
-  vehicle covers about 1/76 of its real annual distance in a game year, so per-kilometre revenues
-  and running costs take the revenue rate. The capital timescale applies to one-off purchases and
-  to monthly charges, including monthly salaries: a salary is paid for the whole game month, and
-  there are twelve game months in a game year. Wages are therefore on the capital timescale.
+  [conversion-chains](conversion-chains.md) carries the compression for per-kilometre flows and
+  for hourly staff pay: a vehicle covers about 1/76 of its real annual distance in a game year,
+  and an hourly wage multiplied by the 6.4 game hours of a month pays for the 487 active hours of
+  a continuously manned post. The rule and its arithmetic are in
+  [staff-wages/work-hours](staff-wages/work-hours.md).
 
 ## The monthly normalisation
 
@@ -88,12 +88,18 @@ normalisation instead. The full conversion table is in [conversion-chains](conve
 
 ## What a head is
 
-The wage is a **monthly** cost on the capital (long) timescale, alongside vehicle `fixed_cost` and
-building maintenance. A game month is 6.4 hours of game time and represents a calendar month of
-the simulated world. The monthly salary in `config/staff.tab` is the annual salary divided by 12,
-stored at the capital conversion: annual old pence × 0.0438068, equivalently annual GBP × 10.5136
-([conversion-chains](conversion-chains.md)). `[CODE conversion-chains; time-model, the compression
-above]`
+The wage is an **hourly** cost on the revenue (short) timescale for every grade. A game month is
+6.4 game hours and represents 487 active hours of the simulated world. The stored
+`config/staff.tab` value is the hourly wage multiplied by those 6.4 game hours and converted on
+the revenue timescale, so the engine's monthly charge per declared head covers the shifts needed
+to man that post through the active day. The hourly wage is annual nominal pay divided by the
+hours one employee actually works in a year under the grade's era working pattern; it is not
+annual pay divided by the 5,843.84 active hours of the year. The derivation and the applied
+working hours are in [staff-wages/work-hours](staff-wages/work-hours.md). For headquarters
+grades 14, 17, 18 and 21, the pattern is business hours only; dividing the revenue-scale monthly
+salary by hours per month gives the hourly wage, and multiplying by the 6.4 game hours gives the
+stored game-month charge. `[CODE conversion-chains; time-model, the compression above;
+staff-wages/work-hours]`
 
 The engine charges one monthly salary per declared head per month
 (`finance_t::get_staff_costs_with_bits`), or, for a vehicle, the in-service fraction of it
@@ -102,15 +108,16 @@ The engine charges one monthly salary per declared head per month
 
 Four consequences follow, and they are the ones to keep straight:
 
-- **A head is one person at the post.** The game month is 6.4 hours, shorter than a single
-  shift, so one person covers a post for the whole month. There is no rest-day relief and no
-  multiplication by turns.
-- **The declared headcount is the number of staff at work**, not the number employed over a
-  week of turns. A box with one signalman on the frame declares one.
-- **The wage is a monthly charge, not a per-kilometre amount.** The 6.4-hour month is the payment
-  period, not a distance rate; the salary therefore uses the capital timescale, like `fixed_cost`
-  and building maintenance. An hourly rate, if one is quoted from the monthly salary, is monthly
-  salary divided by 6.4 and is a management figure only; it is not the engine storage basis.
+- **A declared head is a post, not one employee.** One person cannot cover 487 active hours; the
+  hourly-derived monthly charge for the post pays the \(5,843.84 / A\) employees needed to cover
+  it, where \(A\) is one employee's actual annual hours under the grade's working pattern.
+- **The declared headcount is the number of staff at work at any one moment**, not the number
+  employed over a week of turns. A box with one signalman on the frame declares one post.
+- **The monthly figure is a game-month charge derived from an hourly wage, not a monthly
+  salary.** For operational grades the 6.4-hour game month is the payment period; the wage
+  takes the revenue timescale because it is hourly. Treating annual pay ÷ 12 as the monthly
+  charge pays one shift only; the arithmetic is in
+  [staff-wages/work-hours](staff-wages/work-hours.md).
 - **`employment_capacity` follows the same convention.** It is the number of people at work in
   the building at any one time, not the number employed across a week of turns. The two fields
   count the same thing and are set equal on every player building.
@@ -118,8 +125,7 @@ Four consequences follow, and they are the ones to keep straight:
 A figure taken from a real staff return is therefore an **establishment**, and has to be divided
 by the number of turns before it can be declared. Rowsley's 76 shed staff, or a head office's 180
 clerks, are the number employed over the week; the number at work at any one moment is smaller by
-the shift factor. Declaring the establishment directly overstates the wage bill by that factor,
-which for a three-turn facility is about three.
+the shift factor. The hourly charge then funds all shifts needed to man each declared post.
 
 ## Vehicles are not on this basis
 

@@ -4,6 +4,13 @@ verified: New ex-15 working tree, 2026-12-21
 ---
 # Staff wages timescale correction, 2026-12-21
 
+> **Superseded 2026-12-22 by
+> [staff-wages-hourly-basis-2026-12-22](staff-wages-hourly-basis-2026-12-22.md).** This pass
+> corrected the revenue-to-capital timescale but retained the one-employee monthly salary model;
+> `config/staff.tab` now uses the hourly game-month rule for every grade. This record is kept for
+> the historical conversion arithmetic; the validator path named below is replaced by
+> `New/ai/cost-balancing/validate_staff_hours.py`.
+
 **Covers**: the stored salary values in `New/config/staff.tab`, their conversion from nominal
 annual old pence to Simucents, and the documents that state that conversion:
 [conversion-chains](../conversion-chains.md), [time-model](../time-model.md),

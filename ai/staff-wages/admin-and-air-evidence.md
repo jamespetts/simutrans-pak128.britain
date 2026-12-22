@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly basis)
 ---
 # Administrative, management, signalling, catering and airship-era wage evidence
 
@@ -9,8 +9,9 @@ grades `staff[3]` (carriage attendant), `staff[10]` (flight crew), `staff[11]` (
 `staff[12]` (workshop and maintenance staff), `staff[13]`/`staff[15]`/`staff[16]`/`staff[19]`
 (signalling grades), `staff[14]` (station and office staff), `staff[17]` (foreman and supervisor),
 `staff[18]` (operational manager) and `staff[21]` (senior manager and company officer). Parent:
-[staff-wages](../staff-wages.md). Engine conversion (`stored = annual GBP x 10.5136` at the
-capital timescale): [reconstruction](reconstruction.md).
+[staff-wages](../staff-wages.md). Engine conversion for every grade is the hourly game-month rule
+in [work-hours](work-hours.md); headquarters grades 14, 17, 18 and 21 use business-hours-only
+patterns. Evidence: [reconstruction](reconstruction.md).
 
 ## 1. Units and status vocabulary
 

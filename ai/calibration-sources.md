@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly basis)
 ---
 # Calibration sources
 
@@ -99,10 +99,13 @@ Stop waiting comfort is recorded in the headers of the affected `New/stations/*.
   reaches back that far. The consequence is that the pre-1980 range of that index carries
   building prices. The method, the link factors and the test that rejected the forum structure
   prices as a substitute are in [prices-infrastructure](prices-infrastructure.md).
-- `staff[*]` is compiled as nominal annual old pence and converted at **×0.0438068** to the
-  engine's monthly Simucents on the capital timescale: 1 old penny = 1.05136 Simucents, divided by
-  12 months and by the engine's ×2 monthly factor (equivalently annual GBP × 10.5136). The anchor
-  table, the measured/derived/estimated status and the remaining gaps are in
+- `staff[*]` is compiled as nominal annual old pence and converted by the hourly game-month rule:
+  stored = annual old pence × 256/A, where A is the grade's actual annual working hours on the
+  revenue timescale (1 old penny = 80 Simucents at the revenue rate; hourly wage × 6.4 game hours
+  × 19,200/2). The rule, applied A values and sources are in
+  [staff-wages/work-hours](staff-wages/work-hours.md) and
+  [staff-wages/work-hours-research](staff-wages/work-hours-research.md). The anchor table, the
+  measured/derived/estimated status and the remaining gaps are in
   [staff-wages](staff-wages.md) and [staff-wages/reconstruction](staff-wages/reconstruction.md).
 
 ## Open questions

@@ -68,7 +68,7 @@ toolchain and the `makeobj` version checks.
      ([verification-protocol](verification-protocol.md)); require zero live errors and zero
      live warnings.
    - `py -3 New/ai/cost-balancing/validate_traction_maintenance.py` — require zero failures.
-   - `py -3 New/ai/cost-balancing/validate_staff_timescale.py` — require `RESULT: PASS`.
+   - `py -3 New/ai/cost-balancing/validate_staff_hours.py` — require `RESULT: PASS`.
    - `py -3 New/ai/cost-balancing/audit_capital_proportional.py` — require zero unexplained
      rows.
    - Headless engine load from `simutrans-extended-sources/simutrans/`:

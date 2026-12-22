@@ -260,7 +260,7 @@ Each of these must pass before a target file is written, and the results are rec
 
 ## 11. Out of scope
 
-Whole-company return on capital also depends on two matters that this pass must not distort to compensate for: ship `runningcost` values are near zero and mutually inconsistent, as `fuel/water-derivation.md` §1.8 records; and `New/config/prices.tab` goods and fare rates diverge from real freight and airline yields. Each is a separate pass. The staff-wage timescale was corrected separately on 2026-12-21 ([cost-balancing/staff-wages-timescale-2026-12-21](../cost-balancing/staff-wages-timescale-2026-12-21.md)).
+Whole-company return on capital also depends on two matters that this pass must not distort to compensate for: ship `runningcost` values are near zero and mutually inconsistent, as `fuel/water-derivation.md` §1.8 records; and `New/config/prices.tab` goods and fare rates diverge from real freight and airline yields. Each is a separate pass.
 
 ## 12. Research tasks
 

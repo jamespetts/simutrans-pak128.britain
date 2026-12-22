@@ -1,8 +1,8 @@
 ---
 status: draft
 verified: simutrans-extended ex-15 working tree, 2026-11-29; New ex-15 @ e01f6b504 plus the
-  2026-12-07 roadsign capital unit pass and the 2026-12-21 staff timescale correction
-  (working tree), 2026-12-21
+  2026-12-07 roadsign capital unit pass and the 2026-12-22 staff hourly basis
+  (working tree), 2026-12-22
 ---
 # Conversion chains
 
@@ -52,7 +52,7 @@ the factor, and the result is 1900 pounds.
 | Corporation tax | `prices.tab` `corporation tax` | percentage, not a price | n/a | n/a | n/a | verified |
 | Interest | `prices.tab` `base rate` plus the `simuconf.tab` margin | percentage, not a price | n/a | n/a | n/a | verified |
 | Fuel | `fuel.tab` per fuel type, per kg / litre / kWh; `fuel_per_km` per km | ÷ 1000 | revenue | no | **0.00005208 per Simucent; a `fuel.tab` value is 192 × the price in pence per unit** | verified |
-| Staff wages | stored monthly salary in `staff.tab` (annual old pence × 0.0438068, equivalently annual GBP × 10.5136) | none | capital | **yes** | **0.00792622 per stored unit per month** | verified |
+| Staff wages, all grades | stored game-month charge in `staff.tab` (hourly wage × 6.4 game hours; annual old pence × 256/A) | none | revenue | **yes** | **0.00010416 per stored unit per month** | verified |
 
 ## The four rules this table enforces
 
@@ -95,15 +95,16 @@ reading was a coincidence — one shilling a ton is 0.945 stored units per kilog
 withdrawn. Figures per vehicle and per sector: [fuel-consumption](fuel-consumption.md).
 `[CODE New ex-15 working tree @ 6d28e20d5]`
 
-**Staff (capital timescale, corrected 2026-12-21).** `staff.tab` holds a monthly salary per person
-in Simucents on the capital timescale: stored = nominal annual old pence × 0.0438068 (equivalently
-annual GBP × 10.5136). One old penny is 1.05136 Simucents at the capital rate; the annual figure is
-divided by 12 months and by the engine's ×2 monthly factor, so the stored value is half the monthly
-charge. The 2026-11-23 rebuild had used the revenue rate (×10/3; 80 Simucents per old penny), which
-overcharged every wage by 76.0917 relative to purchase prices and monthly `fixed_cost`; the
-correction divides that stored value by 76.0917. The reconstruction, anchors and estimates are in
-[staff-wages/reconstruction](staff-wages/reconstruction.md) and the pass record is
-[cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
+**Staff (hourly basis).** `staff.tab` uses one conversion for every grade. The stored value is
+a game-month charge built from an hourly wage: hourly wage × 6.4 game hours, converted on the
+revenue timescale. Equivalently stored = annual old pence × 256/A, where A is the hours one
+employee actually works in a year under the grade's and era's working pattern. The engine doubles
+the stored value to obtain the monthly Simucents; one stored unit is therefore 0.00010416 pounds
+per month at the revenue rate. A monthly salary paid per declared head would fund one shift
+only; the full derivation, the working-hour patterns and their sources are in
+[staff-wages/work-hours](staff-wages/work-hours.md) and
+[staff-wages/work-hours-research](staff-wages/work-hours-research.md). The reconstruction,
+anchors and estimates are in [staff-wages/reconstruction](staff-wages/reconstruction.md).
 
 ## What this replaces
 

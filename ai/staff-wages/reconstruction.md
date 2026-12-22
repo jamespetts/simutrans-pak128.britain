@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly pay basis)
 ---
 # Staff wage reconstruction
 
@@ -12,7 +12,7 @@ engine conversion from annual wages to monthly Simucents, and the status (measur
 estimated) of each anchor. The van driver grade (`staff[20]`) is reconstructed in
 [van-driver](van-driver.md).
 
-Read with [staff-wages](../staff-wages.md) for the pre-1980 register and the 1901-1968 official
+Read with [staff-wages](../staff-wages.md) and [work-hours](work-hours.md) for the hourly conversion, the pre-1980 register and the 1901-1968 official
 tables, [post-1980](post-1980.md) for the New Earnings Survey 1980 anchor, the ASHE annual
 series and the 2026-2050 projection, and [vehicle-cost-model](../vehicle-cost-model.md) for the
 engine's monthly scaling.
@@ -24,7 +24,8 @@ this document govern. The workbook predates the van driver grade; the grade's re
 
 ## 1. The engine basis
 
-`config/staff.tab` holds a monthly salary per person per staff type, in Simucents. The engine:
+`config/staff.tab` holds a game-month charge per staff type, in Simucents; for every grade it is
+derived from an hourly wage under [work-hours](work-hours.md). The engine:
 
 - interpolates linearly between the listed years and clamps at both ends
   (`karte_t::get_staff_salary`);
@@ -39,27 +40,22 @@ At `bits_per_month = 22` and `meters_per_tile = 125` the monthly factor is
 ### The conversion
 
 The series is compiled as **nominal annual wages in old pence** (240 to the pound) and converted
-at the **capital timescale**, because a salary is a monthly/annual charge (1 Simucredit =
-£0.396311 in 1900):
+by one rule for every grade: the stored value is an hourly wage multiplied by the 6.4 game hours
+of a game month and converted on the **revenue** timescale. The hourly wage is annual pay
+divided by the hours one employee actually works in a year (A) under the grade's and era's
+working pattern; headquarters grades 14, 17, 18 and 21 use business-hours-only patterns. With
+1 Simucredit = £0.005208 (1 pound = 19,200 Simucents) and the engine's ×2 monthly factor:
 
-- 1 old penny = £1/240.
-- 1 Simucredit = 100 Simucents = £0.396311, so £1 = 252.327 Simucents and 1 old penny =
-  252.327/240 = **1.05136 Simucents**.
-- Annual wage W old pence = 1.05136W Simucents a year = 0.087613W Simucents a month.
-- The engine doubles the monthly figure, so the stored value is half: **W × 0.0438068**
-  (equivalently annual GBP × 10.5136).
+- \(H = W(\text{old pence}) / 240 / A\) pounds per hour;
+- stored = \(H \times 6.4 \times 19{,}200 / 2 = \text{annual old pence} \times 256 / A\).
 
-The 2026-11-23 rebuild corrected a file that held the annual-pence values without conversion, so
-the engine charged 3/10 of the annual figure it stored, but that rebuild used the revenue rate
-(1 old penny = 80 Simucents; ×10/3), which put wages 76.0917 times above the capital-scale monthly
-charges. The 2026-12-21 correction divided every stored value by 76.0917. The 1907 driver, for
-example, is stored as 1,093 and charges £104 a year at the capital rate.
-`[CODE New ex-15; arithmetic]`
+For a headquarters grade this is equivalently the revenue-scale monthly salary \(W / 12\)
+divided by hours per month to give the hourly wage, then multiplied by 6.4 game hours. The full
+rule, terms and applied working hours are in [work-hours](work-hours.md) and
+[work-hours-research](work-hours-research.md). `[CODE New ex-15; arithmetic]`
 
-The 2030-2050 projection is rebuilt on the 2026 anchor and checked by converting every stored
-value back: stored / 10.5136 is the annual pound figure, stored / 546.7 the implied weekly pounds
-and stored / 27.335 the implied weekly shillings. See [post-1980](post-1980.md) section 4 and the pass record
-[cost-balancing/staff-wages-timescale-2026-12-21](../cost-balancing/staff-wages-timescale-2026-12-21.md).
+The 2030-2050 projection is rebuilt on the 2026 anchor. Stored values convert back through the
+grade's applied A and the 6.4-hour game month. See [post-1980](post-1980.md) section 4.
 
 ## 2. The vehicle crew series
 
@@ -387,11 +383,11 @@ The 2026-11-23 rebuild replaced seven series. The table below records that chang
 | Tram/bus driver | 14,848 | 65,433 | 4.41 | 10,075,443 | 27,143,600 | 2.69 |
 | Tram/bus conductor | 9,267 | 60,095 | 6.49 | 6,716,962 | 24,184,161 | 3.60 |
 
-The 1907 stored-value change in that table was the revenue-rate ×10/3 conversion (3.33) times the
-move from an all-grades railway average to the measured driver rate (1.68), with the grade ratios
-correcting the rest. The 2026 column was the same conversion applied to the ASHE medians. The
-2026-12-21 correction leaves the annual pound figures unchanged and replaces every stored value
-above by its value divided by 76.0917 (capital conversion, ×0.0438068 per annual old pence).
+The 1907 stored-value comparison in that table uses the revenue-rate ×10/3 conversion (3.33)
+times the move from an all-grades railway average to the measured driver rate (1.68), with the
+grade ratios correcting the rest; the 2026 column uses the same conversion on the ASHE medians.
+The applied `staff.tab` stored values are the hourly game-month charges in
+[work-hours](work-hours.md); the annual pound figures in the table are unchanged.
 
 The 2026-11-23 post-1980 pass left the 2026 endpoints almost unchanged (driver, fireman,
 attendant and bus driver under 0.01 per cent; guard 0.03), because 2019 and 2026 were already

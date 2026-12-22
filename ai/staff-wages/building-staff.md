@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 working tree, 2026-12-21 (staff timescale correction)
+verified: New ex-15 working tree, 2026-12-22 (staff hourly pay basis)
 ---
 # Building staff
 
@@ -11,11 +11,15 @@ covers only how many people each building employs and in which grade.
 
 ## The time base
 
-A head is one person **at the post**, not an establishment: a salary is a monthly charge on the
-capital timescale, paid for the whole game month, so one person covers a post for the whole month
-and no relief is added. `employment_capacity` means the same thing. The derivation is in
-[time-model](../time-model.md). Figures taken from real staff returns are establishments and
-must be divided by their shift factor before they are declared.
+A head is one **post**, not one employee: the declared figure is the number of people at work at
+the post at any one moment. The engine's monthly charge for every grade is an hourly wage
+multiplied by the 6.4 game hours of a month on the revenue timescale, which pays for the several
+employees needed to cover that post under the grade's working-hour pattern; headquarters grades
+14, 17, 18 and 21 use business-hours-only patterns.
+`employment_capacity` means the same thing. The rule and arithmetic are in
+[work-hours](work-hours.md); the time base is in [time-model](../time-model.md). Figures taken
+from real staff returns are establishments and must be divided by their shift factor before they
+are declared.
 
 ## The field
 
