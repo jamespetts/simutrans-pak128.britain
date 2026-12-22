@@ -30,6 +30,9 @@ verified: New ex-15 @ b42b8dc1c, 2026-12-22
   efficiency from each traction boundary to the rail or wheel, by mode, drive type and era.
 - [liveries-and-special-colours](../graphics/liveries-and-special-colours.md) — read when adding or changing a livery.
 - [image-layout](../graphics/image-layout.md) — read when indexing images, including loaded states.
+- [aircraft-asset-gaps](aircraft-asset-gaps.md) — read when auditing or planning passenger aircraft
+  coverage on UK domestic and near-European routes up to roughly 3,000 km: the prioritised missing
+  types, the operator evidence and the existing coverage map.
 
 ## Folders by waytype
 

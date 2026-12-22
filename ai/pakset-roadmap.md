@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New working tree, 2026-12-21 (Lancastrian added; coupling pass applied)
+verified: New ex-15 @ 96f459812, 2026-12-22 (Lancastrian added; coupling pass applied)
 ---
 # Pakset roadmap
 
@@ -135,6 +135,14 @@ for new engine features.
   `trains/Locomotives/GER-S69/`. B12/3: the three blends carry the known-wrong v1 front board;
   rebuild the board to the v2 profile (top 0.95 falling to 0.87, meeting the band's dipped tip
   at 0.915) and re-import. `[RECOLLECTION:2026-09-27]`
+
+- **Aircraft asset gaps: UK short-haul passenger types.** The coverage audit of `New/air/`
+  identifies the missing passenger aircraft significant on UK domestic and near-European routes up
+  to roughly 3,000 km, ranked by UK operator evidence. The leading candidates are the Boeing
+  757-200, Bombardier Dash 8/Q400 family, BAe Jetstream 31/41, Hawker Siddeley/Avro/BAe 748 and
+  Airbus A320neo/A321neo; the Britten-Norman BN-2 Islander is sixth if island and small-regional
+  coverage matters. Full register, evidence and open questions:
+  [objects/aircraft-asset-gaps](objects/aircraft-asset-gaps.md).
 
 - **A wider variety of freight wagons, including through-piped wagons.** Through-piped wagons
   carry the brake pipe at both ends, have no train brake and declare `brake_force` 0, so that the
