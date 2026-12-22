@@ -4,6 +4,10 @@ verified: New ex-15 working tree, 2026-12-14; simutrans-extended ex-15 working t
 ---
 # Fleet-Wide Major-Overhaul Redesign Pass (2026-12-14)
 
+**Road and bio objects:** replaced by [road-overhaul-fuel-class-pass-2026-12-22](road-overhaul-fuel-class-pass-2026-12-22.md)
+on 2026-12-22. This document remains the record for rail, water and air; its road class points remain the
+basis of the 2026-12-22 road classes wherever that pass makes no override.
+
 **Covers**: the applied fleet-wide major-overhaul calibration across all `3,683` live compiled vehicle sections in `New/` (`3,546` sections targeted across five validated CSVs; `137` zero-cost cargo holds, ship mail-add compartments, and rear articulated bus sections excluded from overhaul events). Read before changing any vehicle's `max_distance_between_overhauls`, `max_months_between_overhauls`, `max_takeoffs`, `overhauls_before_max_cost`, `overhaul_month_tenths`, `initial_overhaul_cost`, or `max_overhaul_cost`.
 
 ## Terms

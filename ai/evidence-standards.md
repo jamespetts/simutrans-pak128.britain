@@ -84,8 +84,9 @@ This applies to every field and every object, not only to fuel, cost or availabi
 7. **Show the arithmetic.** Every `DERIVED` or `ESTIMATE` row states its components, their sources
    and the formula. A reader must be able to reproduce the applied value from the row.
 8. **Grade every row and state what would move it.** `ESTIMATE` carries the rung from
-   [wear-research-brief](cost-balancing/wear-research-brief.md) and a direction. `UNAVAILABLE` is a
-   valid research result and cannot be applied.
+   [wear-research-brief](cost-balancing/wear-research-brief.md) and a direction. `UNAVAILABLE` records
+   that no measurement was found; it is never the value of a field (see
+   [Always estimate when data are unavailable](#always-estimate-when-data-are-unavailable)).
 9. **Carry the provenance chain.** A target row names the field definition, the observed quantity,
    the source, the conversion, the grade, the approver and the date. A value with no chain is not
    applied.
@@ -98,6 +99,17 @@ This applies to every field and every object, not only to fuel, cost or availabi
 12. **A defect in the evidence is a defect in the value.** When a value is found not to measure the
     field quantity, the value is withdrawn. The correction is a new observation or a stated
     conversion, not a new word for the old value.
+
+## Always estimate when data are unavailable
+
+**Always estimate rather than omit where data are not available** (`[USER-DIRECTION:2026-12-22]`). A
+field that has no measured value takes the best estimate available, graded `ESTIMATE` with its basis,
+its rung and what would move it. Leaving the field unset, writing a zero that disables the engine's
+behaviour, or removing the object from a model are not valid outcomes of an unavailable measurement.
+
+The estimate is never presented as a measurement: the row's grade is `ESTIMATE`, the evidence trail
+records `UNAVAILABLE` for the measurement, and a measured or published value is never replaced by an
+estimate. Where a field already carries a measurement, the measurement stands.
 
 ## Estimates are per object
 
@@ -114,7 +126,10 @@ function is preferred to a handful of bands, and a band value is preferred to a 
 Where exact per-vehicle data are unavailable, members of a class still vary within the class's
 evidence-backed band (`[USER-DIRECTION:2026-12-13]`):
 
-1. Direct per-vehicle or per-class measurements take precedence and keep their measured value.
+1. Direct per-vehicle measurements keep their measured value. A per-class measurement is the class
+   anchor, the first term of the differentiated formula, and every distinct design inside the class
+   still takes its own value under items 2 and 3. A class anchor is never written unchanged to every
+   member of the class.
 2. Physical, era, duty, company and qualitative reliability differences (such as
    `New/ai/cost-balancing/vehicle-adjustments.csv`) differentiate distinct designs inside the class.
 3. Where physical and qualitative evidence cannot distinguish two distinct designs in the same
@@ -136,6 +151,13 @@ requires identity:
 "The class value" is not a reason. An `ESTIMATE` row whose basis gives neither a differentiating
 formula (including qualitative or deterministic seeded variation within a stated band) nor an
 evidence-based identity justification is refused by `New/ai/validate_evidence.py`.
+
+**No identical numbers on differing vehicles.** Two distinct designs carry the same written value
+only where there is positive reason to believe they are the same in the property the field measures.
+Where data cannot tell designs apart, differentiate them by qualitative evidence (item 2), and where
+that is absent by a small deterministic seeded variance (item 3). A band clamp that would move several
+designs onto the same band edge is not a permitted way to stay inside a band; the variance range is
+narrowed to the part of the band the object can occupy instead.
 
 Worked examples from the range pass:
 
@@ -196,7 +218,9 @@ user has directed this for the availability research (2026-11-30). The method hi
 4. **Inherited**: a value taken from a contemporary class with the same maintenance regime, duty and
    era, where the class has no figure of its own and the research has no basis for an interpolation.
 5. **Extrapolated**: a value beyond the known range of the type or subtype, with a stated bound.
-6. **Unavailable**: no value is written; the engine default applies and the gap is recorded.
+6. **Unavailable**: no measurement was found. The gap is recorded, and the field takes the best
+   estimate available at rung 5 or 4 above, graded `ESTIMATE`; it is never left unset, zeroed or
+   disabled (see [Always estimate when data are unavailable](#always-estimate-when-data-are-unavailable)).
 
 The rules:
 
