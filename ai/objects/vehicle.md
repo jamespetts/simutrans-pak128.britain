@@ -1,6 +1,6 @@
 ---
 status: draft
-verified: New ex-15 @ 8b04b2114
+verified: New ex-15 @ b42b8dc1c, 2026-12-22
 ---
 # Vehicle objects
 
@@ -140,6 +140,13 @@ verified: New ex-15 @ 8b04b2114
   locomotives and units use prefixes such as `BR-`, `LMS-` or `GWR-`; unit parts append
   `Front`, `Middle`, `Rear`, `Pantograph` or similar; livery variants append the livery in
   parentheses. `[CODE New master @ f8859c42d]`
+- A vehicle's display name is the manufacturer and model designation, for example
+  `Avro Lancastrian C.1`. The English display name is the value paired with the object's
+  `name=` key in `New/text/en.tab`
+  ([translations-and-text](../translations-and-text.md#object-name-entries-in-entab-required-for-every-new-object)).
+  The display name excludes the operator: operator identity is a livery scheme
+  ([liveries-and-special-colours](../graphics/liveries-and-special-colours.md)), so one vehicle
+  object serves every operator that used the type. `[USER-DIRECTION:2026-12-22]`
 - Dates run from sailing ships in 1700 (for example `BrigAddPax` in
   `New/boats/holds/brig-holds.dat`) through the 1750 timeline start to current stock with
   introductions in 2025 and retirements into the 2030s. `[CODE New master @ f8859c42d]`

@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New ex-15 @ f22a41c83; simutrans-extended ex-15 @ b914de7f4
+verified: New ex-15 @ b42b8dc1c, 2026-12-22; simutrans-extended ex-15 working tree, 2026-12-22
 ---
 # Translations and text
 
@@ -70,6 +70,11 @@ names.
   `Rover200R8` → `Rover 200`. The internal `name=` still distinguishes the generation; the
   display name does not. Every colourway of a model carries the same display name.
   `[USER-DIRECTION:2026-11-21]` `[EXECUTION-VERIFIED:2026-11-21]`
+- **Vehicle display names exclude the operator.** A vehicle's English display name is the
+  manufacturer and model designation (for example `Avro Lancastrian C.1`); operator identity
+  is a livery scheme. Rule and example:
+  [objects/vehicle](objects/vehicle.md#naming-dates-and-era-coverage).
+  `[USER-DIRECTION:2026-12-22]`
 - All 1,911 citycar keys belong in the `City cars` section, in `citycars-models.csv` order,
   rather than scattered through later sections; the section also holds the two non-citycar
   road entries that historically lived there (`LondonTaxi-Lanchester`, `Volvo-V70-Police`). The

@@ -1,6 +1,7 @@
 ---
 status: draft
-verified: New ex-15 release commit fe31167f6 and its verified beta release archive, 2026-12-21
+verified: New ex-15 @ 586a35d23 (development version string after the 1.0.0-beta.1 release),
+  2026-12-22
 ---
 # Releases and versioning
 
@@ -25,6 +26,24 @@ copy.
   `<major>.<minor>.<patch>-beta.<n>` and sets the pakset version string to
   `Pak128.Britain-Ex-<major>.<minor>.<patch>-beta.<n>`. The version change is committed with a
   `VERSION:` commit message. `[CODE New ex-15 working tree, 2026-12-21]`
+- Development commits between releases carry a development version string. The working tree
+  after the `1.0.0-beta.1` release carries `Pak128.Britain-Ex-1.0.0-beta.1.dev` in the same
+  three files. The development string is written once, by a `VERSION:` commit immediately
+  after the release is published, and every ordinary commit up to the next release leaves it
+  unchanged; the next release's `VERSION:` commit replaces it with the release version.
+  Development builds are published on the `Nightly` GitHub release, and the compiled string
+  states the source state rather than the publishing channel. `[CODE New ex-15 @
+  586a35d23, 2026-12-22]`
+- The development string sorts above the release it follows and below every candidate next
+  release under Semantic Versioning 2.0.0 precedence: `1.0.0-beta.1` < `1.0.0-beta.1.dev` <
+  `1.0.0-beta.2` < `1.0.0-rc.1` < `1.0.0`. The value names no particular next release, so one
+  string serves whether the next release is a beta, a release candidate or the final release.
+  A `.dev` suffix on a final release would sort below that release, so development after a
+  final release takes the next version number with a `-dev` suffix instead (for example
+  `1.0.1-dev` after `1.0.0`). The engine stores the string in `ground.Outside.pak` and
+  publishes it as display text in its server announcement (`simworld.cc`); no code parses or
+  compares it. `[CODE New ex-15 @ 586a35d23, 2026-12-22]`
+  `[CODE simutrans-extended ex-15 working tree, 2026-12-22]`
 - `New/readme.txt` holds the historic readme and release history through 2011. Current release
   records are the GitHub releases. `[CODE New ex-15 working tree, 2026-12-21]`
 
@@ -57,6 +76,9 @@ toolchain and the `makeobj` version checks.
      require `MAP-GEN: PASS`.
    - `py -3 New/ai/coupling/tools/run_in_game_check.py` — require `COUPLING-INGAME PASS`.
 5. Record the version string, verification commands and results in the GitHub release notes.
+6. Commit the development version string for the commits after the release, as stated in
+   "Version string and version scheme", with a `VERSION:` commit message, and push it before
+   any further work is committed.
 
 The debug pakset folder can hold developer test scenarios under its `scenario/` directory,
 including `automated-tests` and `pending-runtime-*` scenarios that exist only in the engine

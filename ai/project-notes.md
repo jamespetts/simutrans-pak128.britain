@@ -1,6 +1,6 @@
 ---
 status: stub
-verified: New ex-15 @ fe31167f6, 2026-12-21 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants, indexed payload rule, staff wage timescale correction and release pipeline recorded)
+verified: New ex-15 @ b42b8dc1c, 2026-12-22 (coupling pass, conversion follow-up, EP/steam-heat/ETS hard constraints, coaching_stock category 16, diesel heating variants, indexed payload rule, staff wage timescale correction, release pipeline, development version string and operator-name rule recorded)
 ---
 # Project notes
 
@@ -332,12 +332,21 @@ capture rule). `[USER-DIRECTION:2026-11-15]`
   in [staff-wages/reconstruction](staff-wages/reconstruction.md). Applied record:
   [cost-balancing/staff-wages-timescale-2026-12-21](cost-balancing/staff-wages-timescale-2026-12-21.md).
   `[USER-DIRECTION:2026-12-21]` `[CODE New ex-15 working tree, 2026-12-21]`
-- **Pakset version string and beta releases.** The compiled version string is the `copyright`
-  value in `New/pak1file/128/outside.dat`, compiled into `ground.Outside.pak`.
+- **An operator's name is excluded from a vehicle's display name.** The English display name in
+  `New/text/en.tab` is the manufacturer and model designation (for example `Avro Lancastrian
+  C.1`); operator identity is a livery scheme. Rule:
+  [objects/vehicle](objects/vehicle.md#naming-dates-and-era-coverage).
+  `[USER-DIRECTION:2026-12-22]`
+- **Pakset version string, releases and development builds.** The compiled version string is
+  the `copyright` value in `New/pak1file/128/outside.dat`, compiled into `ground.Outside.pak`.
   `New/grounds/outside-old.dat` mirrors the value as a comment, and the commented
-  `VERSION_STRING` line in `New/Makefile` is not read by any build rule. Beta releases are
-  staged from the debug build and published as GitHub pre-releases; the procedure is in
-  [releases-and-versioning](releases-and-versioning.md). `[CODE New ex-15 @ fe31167f6, 2026-12-21]`
+  `VERSION_STRING` line in `New/Makefile` is not read by any build rule. A release version
+  string belongs to its published release: the working tree then carries a development string
+  (`Pak128.Britain-Ex-1.0.0-beta.1.dev` after the `1.0.0-beta.1` release), written once by a
+  `VERSION:` commit and unchanged by the intervening commits until the next release. Beta
+  releases are staged from the debug build and published as GitHub pre-releases; the
+  procedure and the development-string rule are in
+  [releases-and-versioning](releases-and-versioning.md). `[CODE New ex-15 @ 586a35d23, 2026-12-22]`
 - **The debug pakset folder can hold runtime-only test scenarios.**
   `simutrans-extended-sources/simutrans/pak128.Britain-Ex/scenario/` can contain
   `automated-tests` and `pending-runtime-*` scenarios outside `New/scenario/`.

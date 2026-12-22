@@ -12,7 +12,20 @@ Priority scale: 0 = critical showstopper (reserved); 1 = severe; 2 = significant
 
 ## Open bugs
 
-None. The vehicle-cost duty-coherence validator reports zero failures; the sections outside its
+- **3 - blank lines in `New/text/en.tab` break two LBSCR C1 tender texts.** The translation
+  table reader (`dataobj/translator.cc`, `load_language_file_body`) skips a line only when it
+  begins with `#` and reads every other line as the key or the value of a consecutive pair, so
+  a blank line is read as a key. The blank line after the `VWPoloMk6(Blue)` entry stores an
+  entry with an empty key whose value is the following `#` comment line; pairing resumes at the
+  next content line. The two blank lines around the `LBSCR-C1-tender` entries consume
+  `LBSCR-C1-tender` and `LBSCR C1 Class tender (dual brake)` as values of the empty key and
+  mis-pair the lines between them, so the keys `LBSCR-C1-tender` and `LBSCR-C1-tender-dual`
+  (both defined in `New/trains/lbscr-c1.dat`) resolve to nothing and the two tenders display
+  their raw `name=` values in game. Fix: delete the blank lines and re-walk the file by the
+  procedure in [translations-and-text](translations-and-text.md). `[CODE New ex-15 @
+  b42b8dc1c, 2026-12-22]`
+
+The vehicle-cost duty-coherence validator reports zero failures; the sections outside its
 single-split check are recorded as `A26`, `A27` and `A30` in
 [consistency-anomalies](consistency-anomalies.md).
 

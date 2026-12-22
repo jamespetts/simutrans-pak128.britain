@@ -133,5 +133,5 @@ do not use line-number references to files that change. Never edit a document's 
 ## Content, text & community
 
 - [translations-and-text](translations-and-text.md) — read when touching user-facing text: `text/` `.tab` files, city name lists, simutranslator, or object names.
-- [releases-and-versioning](releases-and-versioning.md) - read when making a release, incrementing the pakset version, or building and publishing a beta release archive.
+- [releases-and-versioning](releases-and-versioning.md) - read when making a release, incrementing the pakset version, setting the development version string after a release, or building and publishing a beta release archive.
 - [research-and-forum](research-and-forum.md) — read when sourcing historical or balancing data; how to use and cite the Simutrans forum and research material.
