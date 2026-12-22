@@ -28,20 +28,20 @@ axles=2
 cost=294718 # 2003 Transit Connect 1.8 TDCi: 10250 / 70.30 = 146 GBP1900; equals 294718 raw.
 runningcost=4
 fixed_cost=130
-# initial_overhaul_cost: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
-initial_overhaul_cost=30595
-# max_overhaul_cost: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
-max_overhaul_cost=91782
-# overhauls_before_max_cost: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
+# initial_overhaul_cost: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
+initial_overhaul_cost=30647
+# max_overhaul_cost: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
+max_overhaul_cost=91938
+# overhauls_before_max_cost: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
 overhauls_before_max_cost=3
-# max_distance_between_overhauls: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
+# max_distance_between_overhauls: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
 max_distance_between_overhauls=2770
-# max_months_between_overhauls: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
-max_months_between_overhauls=101
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=4
-# overhaul_month_tenths: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
+# overhaul_month_tenths: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
 overhaul_month_tenths=5
 intro_year=2002
 intro_month=1
@@ -93,20 +93,20 @@ axles=2
 cost=456813 # specialist body: 294718 x 1.55 = 456813 raw on the general-freight floor 294718 raw
 runningcost=4 # A47 road asset-family unification 2026-12-07: aligned to FordTransitConnectPiece
 fixed_cost=624 # special road bodies 2026-12-07: R2 fixed_cost = 624 (add-on 494 raw, not a proportion of purchase price)
-# initial_overhaul_cost: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
-initial_overhaul_cost=30595
-# max_overhaul_cost: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
-max_overhaul_cost=91782
-# overhauls_before_max_cost: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
+# initial_overhaul_cost: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
+initial_overhaul_cost=30647
+# max_overhaul_cost: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
+max_overhaul_cost=91938
+# overhauls_before_max_cost: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
 overhauls_before_max_cost=3
-# max_distance_between_overhauls: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
+# max_distance_between_overhauls: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
 max_distance_between_overhauls=2770
-# max_months_between_overhauls: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
-max_months_between_overhauls=101
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=4 # A47 road asset-family unification 2026-12-07: aligned to FordTransitConnectPiece
-# overhaul_month_tenths: R22: 2770 game km, 101 months, 3 rungs, 5 tenths, 30595/91782 raw events
+# overhaul_month_tenths: R22-diesel: 2770 game km, 0 months, 3 rungs, 5 tenths, 30647/91938 raw events
 overhaul_month_tenths=5
 intro_year=2002
 intro_month=1
@@ -156,20 +156,20 @@ weight=2
 cost=294718 # 2003 Transit Connect 1.8 TDCi: 10250 / 70.30 = 146 GBP1900; equals 294718 raw.
 runningcost=4 # A47 road asset-family unification 2026-12-07: aligned to FordTransitConnectPiece
 fixed_cost=130 # A47 road asset-family unification 2026-12-07: aligned to FordTransitConnectPiece
-# initial_overhaul_cost: R22: 2688 game km, 98 months, 3 rungs, 5 tenths, 29686/89056 raw events
-initial_overhaul_cost=29686
-# max_overhaul_cost: R22: 2688 game km, 98 months, 3 rungs, 5 tenths, 29686/89056 raw events
-max_overhaul_cost=89056
-# overhauls_before_max_cost: R22: 2688 game km, 98 months, 3 rungs, 5 tenths, 29686/89056 raw events
+# initial_overhaul_cost: R22-diesel: 2688 game km, 0 months, 3 rungs, 5 tenths, 29739/89216 raw events
+initial_overhaul_cost=29739
+# max_overhaul_cost: R22-diesel: 2688 game km, 0 months, 3 rungs, 5 tenths, 29739/89216 raw events
+max_overhaul_cost=89216
+# overhauls_before_max_cost: R22-diesel: 2688 game km, 0 months, 3 rungs, 5 tenths, 29739/89216 raw events
 overhauls_before_max_cost=3
-# max_distance_between_overhauls: R22: 2688 game km, 98 months, 3 rungs, 5 tenths, 29686/89056 raw events
+# max_distance_between_overhauls: R22-diesel: 2688 game km, 0 months, 3 rungs, 5 tenths, 29739/89216 raw events
 max_distance_between_overhauls=2688
-# max_months_between_overhauls: R22: 2688 game km, 98 months, 3 rungs, 5 tenths, 29686/89056 raw events
-max_months_between_overhauls=98
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=96 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
 minimum_availability=90 # availability: 96/90 within-cycle pair; AC Transit donor slope 1.714 points a year over the 4.0-year works interval at the modal 220,000 km overhaul rung, centred on the class level 93; the direct reading 2.0 gives 97/89; rung 2; low confidence; decay start 0 (no flat period measured)
 max_running_cost=4 # A47 road asset-family unification 2026-12-07: aligned to FordTransitConnectPiece
-# overhaul_month_tenths: R22: 2688 game km, 98 months, 3 rungs, 5 tenths, 29686/89056 raw events
+# overhaul_month_tenths: R22-diesel: 2688 game km, 0 months, 3 rungs, 5 tenths, 29739/89216 raw events
 overhaul_month_tenths=5
 intro_year=2002
 intro_month=1

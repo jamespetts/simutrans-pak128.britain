@@ -25,20 +25,20 @@ length=5
 cost=3102614
 runningcost=26 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1935
 fixed_cost=1959 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1935
-# initial_overhaul_cost: R05: 1864 game km, 35 months, 2 rungs, 5 tenths, 263406/526812 raw events
-initial_overhaul_cost=263406
-# max_overhaul_cost: R05: 1864 game km, 35 months, 2 rungs, 5 tenths, 263406/526812 raw events
-max_overhaul_cost=526812
-# overhauls_before_max_cost: R05: 1864 game km, 35 months, 2 rungs, 5 tenths, 263406/526812 raw events
+# initial_overhaul_cost: R05-electric: 1864 game km, 0 months, 2 rungs, 5 tenths, 266858/533717 raw events
+initial_overhaul_cost=266858
+# max_overhaul_cost: R05-electric: 1864 game km, 0 months, 2 rungs, 5 tenths, 266858/533717 raw events
+max_overhaul_cost=533717
+# overhauls_before_max_cost: R05-electric: 1864 game km, 0 months, 2 rungs, 5 tenths, 266858/533717 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R05: 1864 game km, 35 months, 2 rungs, 5 tenths, 263406/526812 raw events
+# max_distance_between_overhauls: R05-electric: 1864 game km, 0 months, 2 rungs, 5 tenths, 266858/533717 raw events
 max_distance_between_overhauls=1864
-# max_months_between_overhauls: R05: 1864 game km, 35 months, 2 rungs, 5 tenths, 263406/526812 raw events
-max_months_between_overhauls=35
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=94 # availability: 94/86 within-cycle pair; defect-ramp on the 90 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=86 # availability: 94/86 within-cycle pair; defect-ramp on the 90 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=28 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1935
-# overhaul_month_tenths: R05: 1864 game km, 35 months, 2 rungs, 5 tenths, 263406/526812 raw events
+# overhaul_month_tenths: R05-electric: 1864 game km, 0 months, 2 rungs, 5 tenths, 266858/533717 raw events
 overhaul_month_tenths=5
 intro_year=1935
 intro_month=4

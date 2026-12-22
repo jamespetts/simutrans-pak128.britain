@@ -27,20 +27,20 @@ length=5
 cost=2030728
 runningcost=29 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1914
 fixed_cost=2165 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1914
-# initial_overhaul_cost: R03: 694 game km, 19 months, 1 rungs, 5 tenths, 138064/138064 raw events
-initial_overhaul_cost=138064
-# max_overhaul_cost: R03: 694 game km, 19 months, 1 rungs, 5 tenths, 138064/138064 raw events
-max_overhaul_cost=138064
-# overhauls_before_max_cost: R03: 694 game km, 19 months, 1 rungs, 5 tenths, 138064/138064 raw events
+# initial_overhaul_cost: R03-electric: 694 game km, 0 months, 1 rungs, 5 tenths, 137046/137046 raw events
+initial_overhaul_cost=137046
+# max_overhaul_cost: R03-electric: 694 game km, 0 months, 1 rungs, 5 tenths, 137046/137046 raw events
+max_overhaul_cost=137046
+# overhauls_before_max_cost: R03-electric: 694 game km, 0 months, 1 rungs, 5 tenths, 137046/137046 raw events
 overhauls_before_max_cost=1
-# max_distance_between_overhauls: R03: 694 game km, 19 months, 1 rungs, 5 tenths, 138064/138064 raw events
+# max_distance_between_overhauls: R03-electric: 694 game km, 0 months, 1 rungs, 5 tenths, 137046/137046 raw events
 max_distance_between_overhauls=694
-# max_months_between_overhauls: R03: 694 game km, 19 months, 1 rungs, 5 tenths, 138064/138064 raw events
-max_months_between_overhauls=19
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=94 # availability: 94/85 within-cycle pair; defect-ramp on the 89 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=85 # availability: 94/85 within-cycle pair; defect-ramp on the 89 per cent trolleybus level with the TR2 tram split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=31 # trolleybus factor 0.75 on live routine fields, running ramp re-split at era M=1.04 for introduction 1914
-# overhaul_month_tenths: R03: 694 game km, 19 months, 1 rungs, 5 tenths, 138064/138064 raw events
+# overhaul_month_tenths: R03-electric: 694 game km, 0 months, 1 rungs, 5 tenths, 137046/137046 raw events
 overhaul_month_tenths=5
 intro_year=1914
 intro_month=9

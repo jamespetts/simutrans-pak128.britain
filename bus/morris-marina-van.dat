@@ -26,20 +26,20 @@ axle_load=1 # 0.9 t tare + 0.356 t rated payload = 1.256 t gross on two axles (0
 cost=205899
 runningcost=3
 fixed_cost=120
-# initial_overhaul_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-initial_overhaul_cost=15819
-# max_overhaul_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-max_overhaul_cost=47297
-# overhauls_before_max_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# initial_overhaul_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
+initial_overhaul_cost=15694
+# max_overhaul_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
+max_overhaul_cost=46923
+# overhauls_before_max_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# max_distance_between_overhauls: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 max_distance_between_overhauls=1101
-# max_months_between_overhauls: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-max_months_between_overhauls=38
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=3
-# overhaul_month_tenths: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# overhaul_month_tenths: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 overhaul_month_tenths=5
 intro_year=1973
 intro_month=3
@@ -92,20 +92,20 @@ axle_load=1 # 0.9 t tare + 0.356 t rated payload = 1.256 t gross on two axles (0
 cost=319143 # special road bodies 2026-12-07: R2 cost = 205899 x 1.55 = 319143
 runningcost=3 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
 fixed_cost=614 # special road bodies 2026-12-07: R2 fixed_cost = 614 (add-on 494 raw, not a proportion of purchase price)
-# initial_overhaul_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-initial_overhaul_cost=15819
-# max_overhaul_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-max_overhaul_cost=47297
-# overhauls_before_max_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# initial_overhaul_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
+initial_overhaul_cost=15694
+# max_overhaul_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
+max_overhaul_cost=46923
+# overhauls_before_max_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# max_distance_between_overhauls: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 max_distance_between_overhauls=1101
-# max_months_between_overhauls: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-max_months_between_overhauls=38
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=91 # availability: 93/91 within-cycle pair; defect-ramp on the interp:Van budget (W 250; D_c 13.15; D_w 8.59); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=3 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
-# overhaul_month_tenths: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# overhaul_month_tenths: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 overhaul_month_tenths=5
 intro_year=1973
 intro_month=3
@@ -157,20 +157,20 @@ axles=2
 cost=205899 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
 runningcost=3 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
 fixed_cost=120 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
-# initial_overhaul_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-initial_overhaul_cost=15819
-# max_overhaul_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-max_overhaul_cost=47297
-# overhauls_before_max_cost: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# initial_overhaul_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
+initial_overhaul_cost=15694
+# max_overhaul_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
+max_overhaul_cost=46923
+# overhauls_before_max_cost: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# max_distance_between_overhauls: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 max_distance_between_overhauls=1101
-# max_months_between_overhauls: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
-max_months_between_overhauls=38
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=3 # A47 road asset-family unification 2026-12-07: aligned to MorrisMarinaPiece
-# overhaul_month_tenths: R24: 1101 game km, 38 months, 2 rungs, 5 tenths, 15819/47297 raw events
+# overhaul_month_tenths: R24-petrol: 1101 game km, 0 months, 2 rungs, 5 tenths, 15694/46923 raw events
 overhaul_month_tenths=5
 intro_year=1973
 intro_month=3

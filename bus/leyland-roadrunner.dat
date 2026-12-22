@@ -29,20 +29,20 @@ way_wear_factor=1250 # two-axle Roadrunner at a 4 t axle_load
 cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8
 fixed_cost=553
-# initial_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-initial_overhaul_cost=45202
-# max_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_overhaul_cost=135608
-# overhauls_before_max_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# initial_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+initial_overhaul_cost=45089
+# max_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_overhaul_cost=135270
+# overhauls_before_max_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_distance_between_overhauls=1878
-# max_months_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_months_between_overhauls=43
+# max_distance_between_overhauls: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_distance_between_overhauls=1879
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=10
-# overhaul_month_tenths: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# overhaul_month_tenths: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhaul_month_tenths=5
 intro_year=1984
 intro_month=3
@@ -146,20 +146,20 @@ way_wear_factor=1250 # two-axle Roadrunner at a 4 t axle_load
 cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8
 fixed_cost=553
-# initial_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-initial_overhaul_cost=45202
-# max_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_overhaul_cost=135608
-# overhauls_before_max_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# initial_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+initial_overhaul_cost=45089
+# max_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_overhaul_cost=135270
+# overhauls_before_max_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_distance_between_overhauls=1878
-# max_months_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_months_between_overhauls=43
+# max_distance_between_overhauls: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_distance_between_overhauls=1879
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=10
-# overhaul_month_tenths: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# overhaul_month_tenths: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhaul_month_tenths=5
 intro_year=1984
 intro_month=3
@@ -234,20 +234,20 @@ way_wear_factor=1250 # two-axle Roadrunner at a 4 t axle_load
 cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 fixed_cost=553 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
-# initial_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-initial_overhaul_cost=45202
-# max_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_overhaul_cost=135608
-# overhauls_before_max_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# initial_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+initial_overhaul_cost=45089
+# max_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_overhaul_cost=135270
+# overhauls_before_max_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_distance_between_overhauls=1878
-# max_months_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_months_between_overhauls=43
+# max_distance_between_overhauls: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_distance_between_overhauls=1879
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
-# overhaul_month_tenths: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# overhaul_month_tenths: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhaul_month_tenths=5
 intro_year=1984
 intro_month=3
@@ -303,20 +303,20 @@ way_wear_factor=1250 # two-axle Roadrunner at a 4 t axle_load
 cost=1201077 # specialist body: 857912 x 1.40 = 1201077 raw on the general-freight floor 857912 raw
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 fixed_cost=1070 # special road bodies 2026-12-07: R3 fixed_cost = 1070 (add-on 517 raw, not a proportion of purchase price)
-# initial_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-initial_overhaul_cost=45202
-# max_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_overhaul_cost=135608
-# overhauls_before_max_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# initial_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+initial_overhaul_cost=45089
+# max_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_overhaul_cost=135270
+# overhauls_before_max_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_distance_between_overhauls=1878
-# max_months_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_months_between_overhauls=43
+# max_distance_between_overhauls: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_distance_between_overhauls=1879
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
-# overhaul_month_tenths: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# overhaul_month_tenths: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhaul_month_tenths=5
 intro_year=1984
 intro_month=3
@@ -372,20 +372,20 @@ way_wear_factor=1250 # two-axle Roadrunner at a 4 t axle_load
 cost=1218235 # specialist body: 857912 x 1.42 = 1218235 raw on the general-freight floor 857912 raw
 runningcost=12 # special road bodies 2026-12-07: L3 runningcost = 12 (M=1.15 wear ramp)
 fixed_cost=957 # special road bodies 2026-12-07: L3 fixed_cost = 957 (add-on 404 raw, not a proportion of purchase price)
-# initial_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-initial_overhaul_cost=45202
-# max_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_overhaul_cost=135608
-# overhauls_before_max_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# initial_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+initial_overhaul_cost=45089
+# max_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_overhaul_cost=135270
+# overhauls_before_max_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_distance_between_overhauls=1878
-# max_months_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_months_between_overhauls=43
+# max_distance_between_overhauls: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_distance_between_overhauls=1879
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=93 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=89 # availability: 93/89 within-cycle pair; defect-ramp on the interp:Rigid lorry, 1961-2026 budget (W 300; D_c 17.95; D_w 11.72); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=13 # special road bodies 2026-12-07: L3 max_running_cost = 13 (M=1.15 wear ramp)
-# overhaul_month_tenths: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# overhaul_month_tenths: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhaul_month_tenths=5
 intro_year=1984
 intro_month=3
@@ -441,20 +441,20 @@ length=4
 cost=857912 # 1984 Roadrunner complete: 11650 / 32.10 x 1.17 = 425 GBP1900; equals 857912 raw.
 runningcost=8 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
 fixed_cost=553 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
-# initial_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-initial_overhaul_cost=45202
-# max_overhaul_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_overhaul_cost=135608
-# overhauls_before_max_cost: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# initial_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+initial_overhaul_cost=45089
+# max_overhaul_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_overhaul_cost=135270
+# overhauls_before_max_cost: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_distance_between_overhauls=1878
-# max_months_between_overhauls: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
-max_months_between_overhauls=43
+# max_distance_between_overhauls: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
+max_distance_between_overhauls=1879
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=91 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=87 # availability: 91/87 within-cycle pair; defect-ramp on the interp:Provincial diesel single-deck bus budget (W 320; D_c 22.05; D_w 17.50); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=10 # A47 road asset-family unification 2026-12-07: aligned to LeylandRoadrunnerBulk
-# overhaul_month_tenths: R15: 1878 game km, 43 months, 2 rungs, 5 tenths, 45202/135608 raw events
+# overhaul_month_tenths: R15-diesel: 1879 game km, 0 months, 2 rungs, 5 tenths, 45089/135270 raw events; design residual range 0.9409-1.0600, the part of the range that the class band allows
 overhaul_month_tenths=5
 intro_year=1984
 intro_month=3

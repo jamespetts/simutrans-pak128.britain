@@ -13,20 +13,20 @@ length=4
 cost=175620
 runningcost=0
 fixed_cost=1009 # horse upkeep 2026-12-07: 12.00 GBP1900/veh-yr = 1.50 x measured 8.00 (ESTIMATE, 4-8 horse stage wagon) / 0.01188936 = 1009
-# initial_overhaul_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-initial_overhaul_cost=21872
-# max_overhaul_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-max_overhaul_cost=43912
-# overhauls_before_max_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# initial_overhaul_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
+initial_overhaul_cost=21889
+# max_overhaul_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
+max_overhaul_cost=43945
+# overhauls_before_max_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# max_distance_between_overhauls: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 max_distance_between_overhauls=548
-# max_months_between_overhauls: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-max_months_between_overhauls=50
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=87 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-# overhaul_month_tenths: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# overhaul_month_tenths: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 overhaul_month_tenths=3
 intro_year=1750
 intro_month=1
@@ -82,20 +82,20 @@ length=4
 cost=201963 # special road bodies 2026-12-07: R0 cost = 175620 x 1.15 = 201963
 runningcost=0
 fixed_cost=1051 # special road bodies 2026-12-07: R0 fixed_cost = 1051 (add-on 42 raw, not a proportion of purchase price)
-# initial_overhaul_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-initial_overhaul_cost=21872
-# max_overhaul_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-max_overhaul_cost=43912
-# overhauls_before_max_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# initial_overhaul_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
+initial_overhaul_cost=21889
+# max_overhaul_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
+max_overhaul_cost=43945
+# overhauls_before_max_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# max_distance_between_overhauls: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 max_distance_between_overhauls=548
-# max_months_between_overhauls: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-max_months_between_overhauls=50
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=87 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-# overhaul_month_tenths: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# overhaul_month_tenths: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 overhaul_month_tenths=3
 intro_year=1750
 intro_month=1
@@ -150,20 +150,20 @@ length=4
 cost=175620 # capital correction 2026-12-07: 87 GBP1900 x 2018.617 = 175620, matched to StageWagonPiece/Cool
 runningcost=0
 fixed_cost=1009 # horse upkeep 2026-12-07: 12.00 GBP1900/veh-yr inherited from the physically identical stage-wagon siblings => 1009 (ESTIMATE)
-# initial_overhaul_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-initial_overhaul_cost=21872
-# max_overhaul_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-max_overhaul_cost=43912
-# overhauls_before_max_cost: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# initial_overhaul_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
+initial_overhaul_cost=21889
+# max_overhaul_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
+max_overhaul_cost=43945
+# overhauls_before_max_cost: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# max_distance_between_overhauls: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 max_distance_between_overhauls=548
-# max_months_between_overhauls: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
-max_months_between_overhauls=50
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=94 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=87 # availability: 94/87 within-cycle pair; defect-ramp on the 90 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-# overhaul_month_tenths: R28: 548 game km, 50 months, 2 rungs, 3 tenths, 21872/43912 raw events
+# overhaul_month_tenths: R28-none: 548 game km, 0 months, 2 rungs, 3 tenths, 21889/43945 raw events
 overhaul_month_tenths=3
 intro_year=1750
 intro_month=1

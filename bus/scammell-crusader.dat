@@ -27,20 +27,20 @@ length=2
 cost=1984237
 runningcost=10 # GCW 32 t, cap_eq 22.069 t, H 30.7278 GBP1900/yr, mean_rc 11.0627 raw/km, mean overhaul 52.6763 GBP1900, mdo 2103
 fixed_cost=646 # GCW 32 t, cap_eq 22.069 t, H 30.7278 GBP1900/yr, mean_rc 11.0627 raw/km, mean overhaul 52.6763 GBP1900, mdo 2103
-# initial_overhaul_cost: R16: 2284 game km, 46 months, 2 rungs, 5 tenths, 50945/152834 raw events
-initial_overhaul_cost=50945
-# max_overhaul_cost: R16: 2284 game km, 46 months, 2 rungs, 5 tenths, 50945/152834 raw events
-max_overhaul_cost=152834
-# overhauls_before_max_cost: R16: 2284 game km, 46 months, 2 rungs, 5 tenths, 50945/152834 raw events
-overhauls_before_max_cost=2
-# max_distance_between_overhauls: R16: 2284 game km, 46 months, 2 rungs, 5 tenths, 50945/152834 raw events
+# initial_overhaul_cost: R16-long-diesel: 2284 game km, 0 months, 3 rungs, 5 tenths, 72179/216534 raw events
+initial_overhaul_cost=72179
+# max_overhaul_cost: R16-long-diesel: 2284 game km, 0 months, 3 rungs, 5 tenths, 72179/216534 raw events
+max_overhaul_cost=216534
+# overhauls_before_max_cost: R16-long-diesel: 2284 game km, 0 months, 3 rungs, 5 tenths, 72179/216534 raw events
+overhauls_before_max_cost=3
+# max_distance_between_overhauls: R16-long-diesel: 2284 game km, 0 months, 3 rungs, 5 tenths, 72179/216534 raw events
 max_distance_between_overhauls=2284
-# max_months_between_overhauls: R16: 2284 game km, 46 months, 2 rungs, 5 tenths, 50945/152834 raw events
-max_months_between_overhauls=46
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=92 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=88 # availability: 92/88 within-cycle pair; defect-ramp on the interp:Articulated lorry budget (W 300; D_c 20.17; D_w 13.17); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=12 # GCW 32 t, cap_eq 22.069 t, H 30.7278 GBP1900/yr, mean_rc 11.0627 raw/km, mean overhaul 52.6763 GBP1900, mdo 2103
-# overhaul_month_tenths: R16: 2284 game km, 46 months, 2 rungs, 5 tenths, 50945/152834 raw events
+# overhaul_month_tenths: R16-long-diesel: 2284 game km, 0 months, 3 rungs, 5 tenths, 72179/216534 raw events
 overhaul_month_tenths=5
 intro_year=1968
 intro_month=8
@@ -85,20 +85,20 @@ length=6
 cost=720646 # 1969 35 t semi-trailer: 2094 / 5.87 = 357 GBP1900.
 runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
 fixed_cost=350 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-initial_overhaul_cost=126844
-# max_overhaul_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# initial_overhaul_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
+initial_overhaul_cost=127403
+# max_overhaul_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 overhauls_before_max_cost=3
-# max_distance_between_overhauls: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# max_distance_between_overhauls: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 max_distance_between_overhauls=2112
-# max_months_between_overhauls: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-max_months_between_overhauls=64
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
-# overhaul_month_tenths: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# overhaul_month_tenths: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8
@@ -185,20 +185,20 @@ length=5
 cost=720646 # 1969 35 t semi-trailer: 2094 / 5.87 = 357 GBP1900.
 runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
 fixed_cost=350 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-initial_overhaul_cost=126844
-# max_overhaul_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# initial_overhaul_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
+initial_overhaul_cost=127403
+# max_overhaul_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 overhauls_before_max_cost=3
-# max_distance_between_overhauls: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# max_distance_between_overhauls: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 max_distance_between_overhauls=2112
-# max_months_between_overhauls: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-max_months_between_overhauls=64
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
-# overhaul_month_tenths: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# overhaul_month_tenths: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8
@@ -255,20 +255,20 @@ length=6
 cost=720646 # 1969 35 t semi-trailer: 2094 / 5.87 = 357 GBP1900.
 runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
 fixed_cost=350 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-initial_overhaul_cost=126844
-# max_overhaul_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# initial_overhaul_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
+initial_overhaul_cost=127403
+# max_overhaul_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 overhauls_before_max_cost=3
-# max_distance_between_overhauls: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# max_distance_between_overhauls: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 max_distance_between_overhauls=2112
-# max_months_between_overhauls: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
-max_months_between_overhauls=64
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
-# overhaul_month_tenths: R30: 2112 game km, 64 months, 3 rungs, 4 tenths, 126844/126844 raw events
+# overhaul_month_tenths: R30-none: 2112 game km, 0 months, 3 rungs, 4 tenths, 127403/127403 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8
@@ -306,20 +306,20 @@ length=6
 cost=1441292 # specialist body: 720646 x 2.00 = 1441292 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
 runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
 fixed_cost=895 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: special-body trailer floored at 126844/126844 raw
-initial_overhaul_cost=126844
-# max_overhaul_cost: special-body trailer floored at 126844/126844 raw
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# initial_overhaul_cost: special-body trailer floored at 127403/127403 raw
+initial_overhaul_cost=127403
+# max_overhaul_cost: special-body trailer floored at 127403/127403 raw
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# max_distance_between_overhauls: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 max_distance_between_overhauls=1943
-# max_months_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
-max_months_between_overhauls=59
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
-# overhaul_month_tenths: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# overhaul_month_tenths: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8
@@ -357,20 +357,20 @@ length=6
 cost=1153034 # specialist body: 720646 x 1.60 = 1153034 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
 runningcost=12 # split_rc(13.1987, 1.19) = 12/14 raw/km
 fixed_cost=1191 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: special-body trailer floored at 126844/126844 raw
-initial_overhaul_cost=126844
-# max_overhaul_cost: special-body trailer floored at 126844/126844 raw
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# initial_overhaul_cost: special-body trailer floored at 127403/127403 raw
+initial_overhaul_cost=127403
+# max_overhaul_cost: special-body trailer floored at 127403/127403 raw
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# max_distance_between_overhauls: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 max_distance_between_overhauls=1943
-# max_months_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
-max_months_between_overhauls=59
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=14 # split_rc(13.1987, 1.19) = 12/14 raw/km
-# overhaul_month_tenths: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# overhaul_month_tenths: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8
@@ -410,20 +410,20 @@ length=6
 cost=1441292 # specialist body: 720646 x 2.00 = 1441292 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
 runningcost=5 # split_rc(5.9987, 1.19) = 5/7 raw/km
 fixed_cost=763 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: special-body trailer floored at 126844/126844 raw
-initial_overhaul_cost=126844
-# max_overhaul_cost: special-body trailer floored at 126844/126844 raw
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# initial_overhaul_cost: special-body trailer floored at 127403/127403 raw
+initial_overhaul_cost=127403
+# max_overhaul_cost: special-body trailer floored at 127403/127403 raw
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# max_distance_between_overhauls: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 max_distance_between_overhauls=1943
-# max_months_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
-max_months_between_overhauls=59
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=7 # split_rc(5.9987, 1.19) = 5/7 raw/km
-# overhaul_month_tenths: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# overhaul_month_tenths: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8
@@ -462,20 +462,20 @@ length=6
 cost=1333195 # specialist body: 720646 x 1.85 = 1333195 raw on the general-freight floor 720646 raw; refurbishment overhaul 0.33 x cost
 runningcost=8 # split_rc(8.6867, 1.19) = 8/9 raw/km
 fixed_cost=1057 # bulk 20 t, A_gross 23.8027 GBP1900/yr, H 16.6619, target_rc 5.9987 raw/km
-# initial_overhaul_cost: special-body trailer floored at 126844/126844 raw
-initial_overhaul_cost=126844
-# max_overhaul_cost: special-body trailer floored at 126844/126844 raw
-max_overhaul_cost=126844
-# overhauls_before_max_cost: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# initial_overhaul_cost: special-body trailer floored at 127403/127403 raw
+initial_overhaul_cost=127403
+# max_overhaul_cost: special-body trailer floored at 127403/127403 raw
+max_overhaul_cost=127403
+# overhauls_before_max_cost: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# max_distance_between_overhauls: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 max_distance_between_overhauls=1943
-# max_months_between_overhauls: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
-max_months_between_overhauls=59
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=95 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 minimum_availability=93 # availability: 95/93 within-cycle pair; defect-ramp on the interp:Motor trailer budget (W 300; D_c 11.58; D_w 7.56); rung 2; very low confidence; decay start 0 (no flat period measured)
 max_running_cost=9 # split_rc(8.6867, 1.19) = 8/9 raw/km
-# overhaul_month_tenths: R30: 1943 game km, 59 months, 2 rungs, 4 tenths, 116935/116935 raw events
+# overhaul_month_tenths: R30-none: 1943 game km, 0 months, 2 rungs, 4 tenths, 127142/127142 raw events
 overhaul_month_tenths=4
 intro_year=1968
 intro_month=8

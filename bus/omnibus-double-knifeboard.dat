@@ -21,20 +21,20 @@ length=3
 cost=292699
 runningcost=0
 fixed_cost=2944 # annual omnibus keep 35 GBP1900/year
-# initial_overhaul_cost: R27: 578 game km, 35 months, 2 rungs, 3 tenths, 25674/51230 raw events
-initial_overhaul_cost=25674
-# max_overhaul_cost: R27: 578 game km, 35 months, 2 rungs, 3 tenths, 25674/51230 raw events
-max_overhaul_cost=51230
-# overhauls_before_max_cost: R27: 578 game km, 35 months, 2 rungs, 3 tenths, 25674/51230 raw events
+# initial_overhaul_cost: R27-none: 578 game km, 0 months, 2 rungs, 3 tenths, 25810/51500 raw events
+initial_overhaul_cost=25810
+# max_overhaul_cost: R27-none: 578 game km, 0 months, 2 rungs, 3 tenths, 25810/51500 raw events
+max_overhaul_cost=51500
+# overhauls_before_max_cost: R27-none: 578 game km, 0 months, 2 rungs, 3 tenths, 25810/51500 raw events
 overhauls_before_max_cost=2
-# max_distance_between_overhauls: R27: 578 game km, 35 months, 2 rungs, 3 tenths, 25674/51230 raw events
+# max_distance_between_overhauls: R27-none: 578 game km, 0 months, 2 rungs, 3 tenths, 25810/51500 raw events
 max_distance_between_overhauls=578
-# max_months_between_overhauls: R27: 578 game km, 35 months, 2 rungs, 3 tenths, 25674/51230 raw events
-max_months_between_overhauls=35
+# max_months_between_overhauls: no calendar trigger: no road-vehicle type has a source-backed calendar overhaul limit (research-road-calendar-overhaul-2026-12-22)
+max_months_between_overhauls=0
 starting_availability=87 # availability: 87/74 within-cycle pair; defect-ramp on the 80 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 minimum_availability=74 # availability: 87/74 within-cycle pair; defect-ramp on the 80 per cent horse-drawn level with the wooden wagon split; ESTIMATE, very low confidence; decay start 0
 max_running_cost=0 # running cost: cap 0 = runningcost 0; zero-cost section, no ramp; DERIVED, user direction 2026-12-01
-# overhaul_month_tenths: R27: 578 game km, 35 months, 2 rungs, 3 tenths, 25674/51230 raw events
+# overhaul_month_tenths: R27-none: 578 game km, 0 months, 2 rungs, 3 tenths, 25810/51500 raw events
 overhaul_month_tenths=3
 intro_year=1851
 intro_month=3
